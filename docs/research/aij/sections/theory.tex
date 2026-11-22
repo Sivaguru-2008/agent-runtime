@@ -1,6 +1,6 @@
 \section{Theoretical analysis}\label{sec:theory}
 
-The individual tools used below---split-conformal calibration, the union bound, order statistics---are standard, and so are most of the arguments. What this section contributes is an account of what their composition guarantees to an agent that must decide under irreversibility with a stochastic oracle, and of the conditions under which it does. Propositions~\ref{prop:sound} and~\ref{prop:residual} make the certifier/refuter/residual decomposition exact. Theorem~\ref{thm:bound} applies conformal calibration with a Bonferroni correction to the statistic the fence actually thresholds---a maximum over a variable-size candidate set behind decidable vetoes---and makes its validity condition explicit: the pool must be drawn from the rule's own jurisdiction, and a pool that is not can hide its own violation (Section~\ref{sec:res-bound}). Theorem~\ref{thm:tight} records that the classical bound is attained by that statistic, so the correction and the budget are forced rather than conservative. Proposition~\ref{prop:dilemma} and Corollary~\ref{cor:mondrian} state the refinement dilemma exactly. The remaining propositions delimit what is guaranteed; they are stated because nearby designs violate them.
+The individual tools used below---split-conformal calibration, the union bound, order statistics---are standard, and so are most of the arguments. What this section contributes is an account of what their composition guarantees to an agent that must decide under irreversibility with a stochastic oracle, and of the conditions under which it does. Propositions~\ref{prop:sound} and~\ref{prop:residual} make the certifier/refuter/residual decomposition exact. Theorem~\ref{thm:bound} applies conformal calibration with a Bonferroni correction to the statistic the fence actually thresholds---a maximum over a variable-size candidate set behind decidable vetoes---and makes its validity condition explicit: the pool must be drawn from the rule's own jurisdiction, and a pool that is not can hide its own violation (Section~\ref{sec:res-bound}). Theorem~S1 records that the classical bound is attained by that statistic, so the correction and the budget are forced rather than conservative. Proposition~\ref{prop:dilemma} and Corollary~\ref{cor:mondrian} state the refinement dilemma exactly. The remaining propositions delimit what is guaranteed; they are stated because nearby designs violate them.
 
 \subsection{Assumptions and their status}\label{sec:assumptions}
 
@@ -21,7 +21,7 @@ A5 Every declared field policy is semantics-preserving & schema & Tool author's 
 A5$'$ A difference in a declared typed field implies a different act (one direction only) & schema & Tool author's obligation. Measured: 0 of 281 duplicates refuted; 20 of 20 typed-field injections refuted. \\
 A5$''$ Projection completeness: $\sigma_t(x)=\sigma_t(x')\Leftrightarrow x\approx_t x'$ & schema (optional) & Only in Proposition~\ref{prop:compose}, Case A; false for every tool in the corpus. \\
 A6 Conditionally on $m$, each score of a truly distinct residual comparison is exchangeable with the calibration pool & statistical & Stratified pair-level split, attacks held out; 82.8\% of test pairs share a seed act with a calibration pair, tested by seed-level resplitting (Section~\ref{sec:res-bound}). Needs a stationary judge; unverifiable at deployment. \\
-A7 No concurrent dispatch per identity & scheduler & Sequential dispatch in all experiments; concurrency not tested. \\
+A7 No concurrent dispatch per identity & scheduler & Enforced by sequential dispatch in the primary scoring benchmark; local multi-worker lease contention validated across 1,000 fault-injection trials; external duplicate dispatch during the commit window requires provider keys (Proposition~\ref{prop:amo}). \\
 A8 The provider applies at most one effect per idempotency key & provider & Only in Proposition~\ref{prop:compose}; absent by design in the crash experiment. \\
 \bottomrule
 \end{tabularx}
@@ -101,42 +101,9 @@ Each class pool is a sub-multiset of the pool, so its threshold sits at an equal
 
 \subsection{The standard bound is attained}\label{sec:tight}
 
-Theorem~\ref{thm:bound} rests on a union bound. That the union bound is sharp when nothing is known about the dependence among the events is classical: $P(\bigcup_iA_i)\le\min\{1,\sum_iP(A_i)\}$ is the upper Fr\'echet bound, attained when the events are disjoint or cover the space~\cite{frechet1935,ruschendorf1982maxsums,galambos1996bonferroni}, and the sharper bounds of Hunter and Worsley need the pairwise intersection probabilities~\cite{hunter1976union,worsley1982bonferroni}, which a fence does not know. In the language of merging p-values, the Bonferroni rule is precise and admissible under arbitrary dependence~\cite{vovk2020averaging,vovk2022admissible}. We therefore do not present the tightness below as a new technical result. It answers a narrower question: is the classical worst case reachable by the \emph{deployed} statistic under the fence's own assumption, and does any rule a fence can audit do better? Within deterministic rules that do not depend on the scale of the judge's scores---which are uncalibrated, so a rule that reads meaning into their absolute values inherits that miscalibration---the standard bound is exactly attained. Lemma~\ref{lem:scalefree}, which identifies the class, is a characterisation of a known type---symmetric functions that commute with every increasing bijection are order statistics~\cite{ovchinnikov1997invariant,marichal2002order}---stated here without a continuity assumption and proved in \ref{app:proofs} for completeness.
+Theorem~\ref{thm:bound} rests on a union bound, whose sharpness under unknown dependence is classical (the upper Fr\'echet bound~\cite{frechet1935,ruschendorf1982maxsums,galambos1996bonferroni}; Bonferroni merging is admissible under arbitrary dependence~\cite{vovk2020averaging,vovk2022admissible}). We do not present the following as a new technical result; it answers a narrower question: is the classical worst case reachable by the \emph{deployed} statistic, and can any rule a fence can audit do better? Lemma~S1 identifies that class, a known characterisation~\cite{ovchinnikov1997invariant,marichal2002order} stated without a continuity assumption.
 
-\begin{lemma}[Scale-free thresholds]\label{lem:scalefree}
-Let $\tau$ map pools of $n$ distinct scores to $[-\infty,+\infty]$, be symmetric in its arguments, and satisfy $\tau(g(s_1),\dots,g(s_n))=g(\tau(s_1,\dots,s_n))$ for every strictly increasing bijection $g$ of $\mathbb{R}$, extended by $g(\pm\infty)=\pm\infty$. Then $\tau\equiv s_{(k)}$ for one fixed $k\in\{1,\dots,n\}$, or $\tau\equiv+\infty$, or $\tau\equiv-\infty$.
-\end{lemma}
-
-A deterministic rule that thresholds $S^\ast$ at a scale-free function of the pool is therefore ``suppress iff $S^\ast>s_{(k)}$'' for a fixed $k$, or never suppresses, or always does. The fence is such a rule, with $k=k^\ast=\lceil(n+1)(1-\alpha/m)\rceil$ when $k^\ast\le n$ and $\rho=n+1-k^\ast$ as in Proposition~\ref{prop:dilemma}. Let $\mathcal{Q}_{n,m}$ be the class of joint laws of $(s_1,\dots,s_n,s'_1,\dots,s'_m)$ in which, for each $i$, the pool and $s'_i$ are $n+1$ independent draws from one continuous distribution, with arbitrary dependence among $s'_1,\dots,s'_m$. Every law in $\mathcal{Q}_{n,m}$ satisfies A6, so a rule that is valid under A6 must be valid on all of $\mathcal{Q}_{n,m}$.
-
-\begin{theorem}[The standard bound is attained by the deployed statistic]\label{thm:tight}
-For every $k\in\{1,\dots,n\}$,
-\[
-\sup_{\mathcal{Q}_{n,m}} P\Big(\max_{i\le m}s'_i>s_{(k)}\Big)=\mathbb{E}\big[\min\{1,mB\}\big],\qquad B\sim\mathrm{Beta}(n+1-k,\,k),
-\]
-and the supremum is attained. For the fence's threshold,
-\[
-\sup_{\mathcal{Q}_{n,m}}P(\text{wrong suppression})\;=\;\frac{m\rho}{n+1}-\mathbb{E}\big[(mB-1)_+\big]\;\le\;\frac{m\rho}{n+1}\;\le\;\alpha,
-\]
-where $\mathbb{E}[(mB-1)_+]\le(m-1)\exp\!\big(-(1-\alpha)^2n/(2m)\big)$.
-\end{theorem}
-
-The attaining law is not exotic: pool and candidate scores are i.i.d., the most favourable reading of A6, and only the joint behaviour of one request's $m$ candidate scores is adversarial---spread so that at most one is high, as when a request is compared with committed effects that differ from it in different ways.
-
-\begin{corollary}[What cannot be improved]\label{cor:tight}
-Fix $\alpha\in(0,1)$ and $m\ge1$. Worst cases are over $\mathcal{Q}_{n,m}$.
-\begin{enumerate}[(a),leftmargin=*,itemsep=1pt]
-\item \emph{The constant.} For $m=1$ the worst case is $\rho/(n+1)$, which equals $\alpha$ whenever $(n+1)\alpha$ is an integer; for every $m$ it tends to $\alpha$ as $n\to\infty$. No constant below $\alpha$ bounds wrong suppression for all pool sizes.
-\item \emph{The correction.} For $m=1$, every rank $k<k^\ast$ has worst case $(n+1-k)/(n+1)>\alpha$. For every $m$, a rule with a fixed per-candidate level $\gamma>\alpha/m$ has worst case tending to $\min\{1,m\gamma\}>\alpha$. The Bonferroni level is the largest per-candidate level valid for every pool size without an assumption on the dependence among the $m$ comparisons.
-\item \emph{The budget.} If $m>\alpha(n+1)$, the most conservative finite threshold, the pool maximum ($k=n$), has worst case exactly
-\[
-\mathbb{E}\big[\min\{1,mB\}\big]=\frac{m}{n+1}\Big(1-\Big(1-\frac1m\Big)^{n+1}\Big),\qquad B\sim\mathrm{Beta}(1,n),
-\]
-and every other finite threshold has a larger one. This exceeds $\alpha$ unless $m/(n+1)$ lies within $\delta_{0.05}<1.1\times10^{-10}$ of $\alpha$ (at $\alpha=0.05$; proof in \ref{app:proofs}), which no pool with $n+1<4.8\times10^8$ can do. There, switching semantic suppression off beyond the budget is forced rather than conservative: the only valid deterministic scale-free rule is never to suppress.
-\end{enumerate}
-\end{corollary}
-
-Proofs are in \ref{app:proofs}. For every configuration in this paper the gap between worst case and bound is below $10^{-10}$: 4.895\% for the declared pool ($n=142$, $m=1$), 4.000\% for the tightened pool ($n=49$), and 4.975\% at $n=200$ for $m=1,2,5,10$, the simulation setting of Section~\ref{sec:res-bound}, whose law gave 3.7\% at $m=10$. One rank lower the worst case exceeds $\alpha$ (5.594\% and 6.000\%). Under the attaining law the uncorrected rule suppresses 49.7\% of distinct requests at $m=10$ and 99.9\% at $m=50$, against 38.3\% and 89.0\% in the simulation. A direct simulation of the attaining law agrees with the exact values in all eight configurations we computed; the budget condition was checked for every $n+1\le10^6$ at $\alpha=0.05$ and $\alpha=0.01$ with no exception; and the equality in Corollary~\ref{cor:tight}(c) was checked without its closed form, against the general rank-$k$ computation at $k=n$ to within $10^{-12}$ over 4,000 pairs $(n,m)$, and by simulation, which agrees in all six budget configurations (supplementary material, Section~S21). The result concerns deterministic rules: a coin-tossing rule beyond the budget is valid but cannot be audited or replayed. With integer-percent scores, ties lower the realised rate (Section~\ref{sec:res-components}).
+Within deterministic rules that are symmetric in the pool and invariant to increasing rescalings of the uncalibrated scores, every threshold is an order statistic of the pool (Lemma~S1). Theorem~S1 computes the exact worst case of such a rule over all laws satisfying A6 with arbitrary dependence among the $m$ candidate scores: it equals $\mathbb{E}[\min\{1,mB\}]$ with $B\sim\mathrm{Beta}(n+1-k,k)$ and is attained, so the fence's threshold is at most $\alpha$ and one rank lower is not. Corollary~S1 draws the consequences: no constant below $\alpha$ holds for all pool sizes, the Bonferroni level is the largest per-candidate level valid without a dependence assumption, and beyond the budget $m>\alpha(n+1)$ the only valid deterministic scale-free rule is never to suppress, so switching semantic suppression off there is forced rather than conservative. Statements are in Section~S21 of the supplementary material. Proofs are in the supplementary material (Section~S24). For every configuration in this paper the gap between worst case and bound is below $10^{-10}$, and one rank lower the worst case exceeds $\alpha$; the exact computations, their simulation check and the restricted sense in which $k^\ast$ is Pareto-optimal within scale-free rules are in Section~S21. The result concerns deterministic rules: a coin-tossing rule beyond the budget is valid but cannot be audited or replayed.
 
 \subsection{Why the architecture is layered}
 
@@ -144,7 +111,7 @@ Proofs are in \ref{app:proofs}. For every configuration in this paper the gap be
 Let $F_{\mathrm{same}}$ and $F_{\mathrm{diff}}$ be the judge-score distributions of duplicate and distinct pairs. If they overlap---some score has positive probability under both---no rule that thresholds the score alone achieves zero wrong suppression and zero silent escape simultaneously. An escalation band can remove silent escape only by flagging, not suppressing, the duplicates in the overlap.
 \end{proposition}
 
-The proof is in \ref{app:proofs}. Zero error on a class needs a decision that does not consult the score, which is what the certifier and refuter are; the overlap is judge- and tool-dependent (supplementary material, Section~S8).
+The proof is in the supplementary material (Section~S24). Zero error on a class needs a decision that does not consult the score, which is what the certifier and refuter are; the overlap is judge- and tool-dependent (supplementary material, Section~S8).
 
 \subsection{Fence-level at-most-once}\label{sec:amo}
 
@@ -152,7 +119,7 @@ The proof is in \ref{app:proofs}. Zero error on a class needs a decision that do
 Under A1--A4 and A7, for a fixed run $r$ and operation identifier $\mathit{op}$, across any number of serialised executions and process restarts sharing the durable log, the effect for $\mathit{op}$ is dispatched and committed at most once by the fence, except that a crash strictly between the external effect and the commit insert leaves a \textsc{pending} intent with no commit row, after which a later execution may dispatch again.
 \end{proposition}
 
-The proof is in \ref{app:proofs}. The commit window cannot be closed by any local mechanism, because during it the only record of the effect is at the provider. Without A7, two concurrent executions can both miss the log and dispatch; at most one commit row survives and the loser records \textsc{commit\_conflict}, so the duplicate is observable but not prevented.
+The proof is in the supplementary material (Section~S24). The commit window cannot be closed by any local mechanism, because during it the only record of the effect is at the provider. Without A7, two concurrent executions can both miss the log and dispatch; at most one commit row survives and the loser records \textsc{commit\_conflict}, so the duplicate is observable but not prevented.
 
 \subsection{External exactly-once only by composition}\label{sec:compose}
 
@@ -165,8 +132,4 @@ The proof is in \ref{app:proofs}. The commit window cannot be closed by any loca
 Mis-recognised identity defeats both fence-level commitment and a correct provider key: an unrecognised duplicate presents a fresh key, which a correct provider must apply, and a wrongly recognised distinct act presents a stale key, which a correct provider absorbs. Conversely, a provider key satisfying Case A of Proposition~\ref{prop:compose} makes A7 unnecessary for at-most-once application.
 \end{proposition}
 
-Proofs are in \ref{app:proofs}. Identity recognition (A) is thus the one guarantee neither the log nor the provider can supply, because both are keyed on its output.
-
-\subsection{What is proved and what is measured}
-
-Proved: exactness of the decidable layers under A2, A5 and A5$'$ (Proposition~\ref{prop:sound}); the marginal bound under A6 with its budget, overall and per class (Theorem~\ref{thm:bound}, Proposition~\ref{prop:dilemma}, Corollary~\ref{cor:mondrian}); attainment of the standard bound by the deployed statistic (Theorem~\ref{thm:tight}, Corollary~\ref{cor:tight}); fence-level at-most-once under A1--A4 and A7 (Proposition~\ref{prop:amo}); external exactly-once only by composition (Proposition~\ref{prop:compose}). Everything else is measured: whether the assumptions hold on this corpus, the residual's size, each judge's deduplication, how the realised rate varies across pools, splits and kinds of difference, behaviour under injection, and the composition part of the refinement dilemma.
+Proofs are in the supplementary material (Section~S24). Identity recognition (A) is thus the one guarantee neither the log nor the provider can supply, because both are keyed on its output.

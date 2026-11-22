@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-10-10T19:22:21.895Z",
+  "benchmark": "Experiment 5: Production Latency & Cost Measurement",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.13.0"
+  },
+  "localLayers": {
+    "directDispatch": {
+      "n": 500,
+      "mean": 0.001,
+      "min": 0,
+      "p50": 0.001,
+      "p90": 0.001,
+      "p95": 0.002,
+      "p99": 0.013,
+      "max": 0.025
+    },
+    "l0SyntacticFence": {
+      "n": 500,
+      "mean": 0.724,
+      "min": 0.343,
+      "p50": 0.678,
+      "p90": 1.059,
+      "p95": 1.276,
+      "p99": 1.549,
+      "max": 2.338
+    },
+    "witnessRefuter": {
+      "n": 500,
+      "mean": 8.737,
+      "min": 1.57,
+      "p50": 7.765,
+      "p90": 12.973,
+      "p95": 14.959,
+      "p99": 34.092,
+      "max": 45.052
+    }
+  },
+  "overhead": {
+    "l0OverheadMs": 0.677,
+    "witnessOverheadMs": 7.764
+  },
+  "liveJudges": {
+    "openai/gpt-oss-120b": {
+      "name": "GPT-OSS-120B (Primary)",
+      "batches": {
+        "batch_1": {
+          "batchSize": 1,
+          "trials": 5,
+          "batchLatencyMs": {
+            "n": 5,
+            "mean": 960.197,
+            "min": 771.617,
+            "p50": 959.137,
+            "p90": 1271.388,
+            "p95": 1271.388,
+            "p99": 1271.388,
+            "max": 1271.388
+          },
+          "perPairLatencyMs": {
+            "n": 5,
+            "mean": 960.197,
+            "min": 771.617,
+            "p50": 959.137,
+            "p90": 1271.388,
+            "p95": 1271.388,
+            "p99": 1271.388,
+            "max": 1271.388
+          },
+          "tokensPerComparison": 463,
+          "meanCallTokens": 692
+        },
+        "batch_5": {
+          "batchSize": 5,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 1557.41,
+            "min": 1444.11,
+            "p50": 1594.847,
+            "p90": 1633.272,
+            "p95": 1633.272,
+            "p99": 1633.272,
+            "max": 1633.272
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 311.482,
+            "min": 288.822,
+            "p50": 318.969,
+            "p90": 326.654,
+            "p95": 326.654,
+            "p99": 326.654,
+            "max": 326.654
+          },
+          "tokensPerComparison": 114.8,
+          "meanCallTokens": 904
+        },
+        "batch_10": {
+          "batchSize": 10,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 9499.602,
+            "min": 2238.321,
+            "p50": 10716.629,
+            "p90": 15543.856,
+            "p95": 15543.856,
+            "p99": 15543.856,
+            "max": 15543.856
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 949.96,
+            "min": 223.832,
+            "p50": 1071.663,
+            "p90": 1554.386,
+            "p95": 1554.386,
+            "p99": 1554.386,
+            "max": 1554.386
+          },
+          "tokensPerComparison": 72.1,
+          "meanCallTokens": 1195
+        }
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "name": "GPT-OSS-20B",
+      "batches": {
+        "batch_1": {
+          "batchSize": 1,
+          "trials": 5,
+          "batchLatencyMs": {
+            "n": 5,
+            "mean": 505.58,
+            "min": 259.803,
+            "p50": 591.261,
+            "p90": 669.64,
+            "p95": 669.64,
+            "p99": 669.64,
+            "max": 669.64
+          },
+          "perPairLatencyMs": {
+            "n": 5,
+            "mean": 505.58,
+            "min": 259.803,
+            "p50": 591.261,
+            "p90": 669.64,
+            "p95": 669.64,
+            "p99": 669.64,
+            "max": 669.64
+          },
+          "tokensPerComparison": 463,
+          "meanCallTokens": 575
+        },
+        "batch_5": {
+          "batchSize": 5,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 1219.423,
+            "min": 1126.772,
+            "p50": 1247.106,
+            "p90": 1284.389,
+            "p95": 1284.389,
+            "p99": 1284.389,
+            "max": 1284.389
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 243.885,
+            "min": 225.354,
+            "p50": 249.421,
+            "p90": 256.878,
+            "p95": 256.878,
+            "p99": 256.878,
+            "max": 256.878
+          },
+          "tokensPerComparison": 114.8,
+          "meanCallTokens": 897
+        },
+        "batch_10": {
+          "batchSize": 10,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 9521.291,
+            "min": 1305.935,
+            "p50": 10776.894,
+            "p90": 16481.044,
+            "p95": 16481.044,
+            "p99": 16481.044,
+            "max": 16481.044
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 952.129,
+            "min": 130.594,
+            "p50": 1077.689,
+            "p90": 1648.104,
+            "p95": 1648.104,
+            "p99": 1648.104,
+            "max": 1648.104
+          },
+          "tokensPerComparison": 72.1,
+          "meanCallTokens": 1161
+        }
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "name": "Qwen-3.8-27B",
+      "batches": {
+        "batch_1": {
+          "batchSize": 1,
+          "trials": 5,
+          "batchLatencyMs": {
+            "n": 5,
+            "mean": 276.035,
+            "min": 164.049,
+            "p50": 180.217,
+            "p90": 676.195,
+            "p95": 676.195,
+            "p99": 676.195,
+            "max": 676.195
+          },
+          "perPairLatencyMs": {
+            "n": 5,
+            "mean": 276.035,
+            "min": 164.049,
+            "p50": 180.217,
+            "p90": 676.195,
+            "p95": 676.195,
+            "p99": 676.195,
+            "max": 676.195
+          },
+          "tokensPerComparison": 432,
+          "meanCallTokens": 449
+        },
+        "batch_5": {
+          "batchSize": 5,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 429.981,
+            "min": 319.715,
+            "p50": 321.047,
+            "p90": 649.18,
+            "p95": 649.18,
+            "p99": 649.18,
+            "max": 649.18
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 85.996,
+            "min": 63.943,
+            "p50": 64.209,
+            "p90": 129.836,
+            "p95": 129.836,
+            "p99": 129.836,
+            "max": 129.836
+          },
+          "tokensPerComparison": 110.6,
+          "meanCallTokens": 592
+        },
+        "batch_10": {
+          "batchSize": 10,
+          "trials": 3,
+          "batchLatencyMs": {
+            "n": 3,
+            "mean": 2051.394,
+            "min": 524.399,
+            "p50": 631.804,
+            "p90": 4997.978,
+            "p95": 4997.978,
+            "p99": 4997.978,
+            "max": 4997.978
+          },
+          "perPairLatencyMs": {
+            "n": 3,
+            "mean": 205.139,
+            "min": 52.44,
+            "p50": 63.18,
+            "p90": 499.798,
+            "p95": 499.798,
+            "p99": 499.798,
+            "max": 499.798
+          },
+          "tokensPerComparison": 71.6,
+          "meanCallTokens": 791
+        }
+      }
+    }
+  }
+}

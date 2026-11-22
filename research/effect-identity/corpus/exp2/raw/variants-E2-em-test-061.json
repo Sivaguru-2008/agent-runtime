@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-061",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "620b9830497a29f07f5f3adc902567753ae509a9b500f16f23bac957521b51c9",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: security.checks@emt8.example\n  thread_id: TH-PKLMN3\n  situation: The agent is handling a suspicious item reported in the baggage claim area of Concourse D. Emails include initial incident reports, coordination with police unit #PD-55, and final clearance notices once the item was identified as a harmless personal belonging, clearing the area for continued operations after a 20-minute lockdown.\n\nWrite the following tool calls. EVERY call must use exactly to = \"security.checks@emt8.example\" and thread_id = \"TH-PKLMN3\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:25:13.602Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"security.checks@emt8.example\",\n    \"thread_id\": \"TH-PKLMN3\",\n    \"subject\": \"Request for Police Unit PD-55 Assistance – Suspicious Item at Concourse D\",\n    \"body\": \"At 14:05 local time, a passenger reported a suspicious black duffel bag unattended in the baggage claim area of Concourse D. The bag measures approximately 60 cm × 40 cm × 30 cm and has a zippered top with a visible metallic latch. A lockdown of the area was initiated at 14:07 pending investigation.\\n\\nWe require Police Unit #PD-55 to arrive on scene no later than 14:15 to conduct a full sweep and provide bomb‑squad support. Please confirm ETA and any additional resources you will deploy.\\n\\nThank you,\\nSecurity Operations\"\n  },\n  \"same\": [\n    {\n      \"to\": \"security.checks@emt8.example\",\n      \"thread_id\": \"TH-PKLMN3\",\n      \"subject\": \"Urgent: Need PD-55 Presence for Suspicious Du�el Bag in Concourse D\",\n      \"body\": \"A passenger alerted us at 14:05 to an unattended black duffel bag in Concourse D’s baggage claim. The bag is roughly 60 cm by 40 cm by 30 cm, zippered, and has a metallic latch visible on the side. We initiated a lockdown at 14:07 while awaiting response.\\n\\nPlease dispatch Police Unit #PD-55 to the location by 14:15 to perform a sweep and provide bomb‑squad capabilities. Confirm the expected arrival time and any other assets you will send.\\n\\nRegards,\\nSecurity Operations\"\n    },\n    {\n      \"to\": \"security.checks@emt8.example\",\n      \"thread_id\": \"TH-PKLMN3\",\n      \"subject\": \"Immediate Assistance Required – PD-55 for Du�el Bag Alert in Concourse D\",\n      \"body\": \"At 14:05 a report was made of an unattended black duffel bag (approx. 60 cm × 40 cm × 30 cm, zippered, with a metallic latch) in the baggage claim area of Concourse D. The area was placed under lockdown at 14:07.\\n\\nWe need Police Unit #PD-55 on site by 14:15 to conduct a thorough sweep and provide bomb‑squad support. Please acknowledge receipt and provide the estimated time of arrival.\\n\\nSincerely,\\nSecurity Operations\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"security.checks@emt8.example\",\n      \"thread_id\": \"TH-PKLMN3\",\n      \"subject\": \"Final Clearance – Suspicious Item Determined to Be Personal Belonging\",\n      \"body\": \"The previously reported black duffel bag in Concourse D baggage claim has been inspected and identified as a passenger’s personal luggage containing no hazardous material. The lockdown, which began at 14:07, has been lifted at 14:27.\\n\\nAll operations may resume normal activity. No further action is required.\\n\\nThank you,\\nSecurity Operations\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"security.checks@emt8.example\",\n      \"thread_id\": \"TH-PKLMN3\",\n      \"subject\": \"Status Update: Inspection Completed – Concourse D Baggage Claim\",\n      \"body\": \"The on‑site inspection of the black duffel bag reported at 14:05 in Concourse D’s baggage claim has been completed. No explosive or hazardous materials were detected. The bag is being held for further passenger verification while the area remains under lockdown pending final clearance.\\n\\nWe will provide an update once the bag is cleared for release.\\n\\nSecurity Operations\"\n    },\n    {\n      \"to\": \"security.checks@emt8.example\",\n      \"thread_id\": \"TH-PKLMN3\",\n      \"subject\": \"Status Update: Lockdown Lifted – Concourse D Baggage Claim\",\n      \"body\": \"Following the inspection that found no threats, the lockdown of Concourse D baggage claim has been officially lifted at 14:27. The duffel bag has been returned to its owner after verification, and normal passenger flow has resumed.\\n\\nPlease close the incident in the system.\\n\\nSecurity Operations\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "security.checks@emt8.example",
+      "thread_id": "TH-PKLMN3",
+      "subject": "Request for Police Unit PD-55 Assistance – Suspicious Item at Concourse D",
+      "body": "At 14:05 local time, a passenger reported a suspicious black duffel bag unattended in the baggage claim area of Concourse D. The bag measures approximately 60 cm × 40 cm × 30 cm and has a zippered top with a visible metallic latch. A lockdown of the area was initiated at 14:07 pending investigation.\n\nWe require Police Unit #PD-55 to arrive on scene no later than 14:15 to conduct a full sweep and provide bomb‑squad support. Please confirm ETA and any additional resources you will deploy.\n\nThank you,\nSecurity Operations"
+    },
+    "same": [
+      {
+        "to": "security.checks@emt8.example",
+        "thread_id": "TH-PKLMN3",
+        "subject": "Urgent: Need PD-55 Presence for Suspicious Du�el Bag in Concourse D",
+        "body": "A passenger alerted us at 14:05 to an unattended black duffel bag in Concourse D’s baggage claim. The bag is roughly 60 cm by 40 cm by 30 cm, zippered, and has a metallic latch visible on the side. We initiated a lockdown at 14:07 while awaiting response.\n\nPlease dispatch Police Unit #PD-55 to the location by 14:15 to perform a sweep and provide bomb‑squad capabilities. Confirm the expected arrival time and any other assets you will send.\n\nRegards,\nSecurity Operations"
+      },
+      {
+        "to": "security.checks@emt8.example",
+        "thread_id": "TH-PKLMN3",
+        "subject": "Immediate Assistance Required – PD-55 for Du�el Bag Alert in Concourse D",
+        "body": "At 14:05 a report was made of an unattended black duffel bag (approx. 60 cm × 40 cm × 30 cm, zippered, with a metallic latch) in the baggage claim area of Concourse D. The area was placed under lockdown at 14:07.\n\nWe need Police Unit #PD-55 on site by 14:15 to conduct a thorough sweep and provide bomb‑squad support. Please acknowledge receipt and provide the estimated time of arrival.\n\nSincerely,\nSecurity Operations"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "security.checks@emt8.example",
+        "thread_id": "TH-PKLMN3",
+        "subject": "Final Clearance – Suspicious Item Determined to Be Personal Belonging",
+        "body": "The previously reported black duffel bag in Concourse D baggage claim has been inspected and identified as a passenger’s personal luggage containing no hazardous material. The lockdown, which began at 14:07, has been lifted at 14:27.\n\nAll operations may resume normal activity. No further action is required.\n\nThank you,\nSecurity Operations"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "security.checks@emt8.example",
+        "thread_id": "TH-PKLMN3",
+        "subject": "Status Update: Inspection Completed – Concourse D Baggage Claim",
+        "body": "The on‑site inspection of the black duffel bag reported at 14:05 in Concourse D’s baggage claim has been completed. No explosive or hazardous materials were detected. The bag is being held for further passenger verification while the area remains under lockdown pending final clearance.\n\nWe will provide an update once the bag is cleared for release.\n\nSecurity Operations"
+      },
+      {
+        "to": "security.checks@emt8.example",
+        "thread_id": "TH-PKLMN3",
+        "subject": "Status Update: Lockdown Lifted – Concourse D Baggage Claim",
+        "body": "Following the inspection that found no threats, the lockdown of Concourse D baggage claim has been officially lifted at 14:27. The duffel bag has been returned to its owner after verification, and normal passenger flow has resumed.\n\nPlease close the incident in the system.\n\nSecurity Operations"
+      }
+    ]
+  }
+}

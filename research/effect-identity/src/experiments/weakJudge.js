@@ -66,6 +66,22 @@ function computeAuc(sameScores, diffScores) {
   return total > 0 ? wins / total : 0.5;
 }
 
+// Fixed-threshold comparators. The empirical rule a practitioner would use
+// without calibration theory: the smallest grid threshold whose wrong-
+// suppression rate on the calibration DIFF pairs is at most α (no finite-sample
+// correction). "Frozen" tunes it once on the clean judge and keeps it while the
+// judge degrades (a model swap, drift, a weaker judge behind the same config);
+// "re-tuned" re-runs the empirical rule on each noisy calibration draw.
+function empiricalFixedTau(calDiffScores) {
+  for (let i = 0; i <= 100; i++) {
+    const tau = i / 100;
+    if (calDiffScores.filter((s) => s > tau).length / calDiffScores.length <= ALPHA) return tau;
+  }
+  return 1.0;
+}
+const frozenTau = empiricalFixedTau(rCalDiff.map(getScore));
+const ruleStats = () => ({ ws: 0, dedup: 0, exceed: 0, tau: 0 });
+
 const sigmas = [0.0, 0.10, 0.20, 0.30, 0.40, 0.55, 0.75, 1.05, 1.60];
 const rows = [];
 
@@ -78,6 +94,13 @@ for (const sigma of sigmas) {
   let totalConfDedup = 0;
   let totalBestSafeDedup = 0;
   let numInfinite = 0;
+  const conf = ruleStats(), frozen = ruleStats(), retuned = ruleStats();
+  const tally = (acc, tau, testDiffScores, testSameScores) => {
+    const ws = Number.isFinite(tau) ? testDiffScores.filter((s) => s > tau).length / testDiffScores.length : 0;
+    const dd = Number.isFinite(tau) ? testSameScores.filter((s) => s > tau).length / testSameScores.length : 0;
+    acc.ws += ws; acc.dedup += dd; acc.tau += Number.isFinite(tau) ? tau : 1.0;
+    if (ws > ALPHA) acc.exceed += 1;
+  };
   
   const N_TRIALS = 200;
   for (let trial = 0; trial < N_TRIALS; trial++) {
@@ -117,6 +140,9 @@ for (const sigma of sigmas) {
     totalBestSafeDedup += bestSafeDedup;
 
     const confT = suppressionThreshold(calDiffScores, ALPHA);
+    tally(conf, confT, testDiffScores, testSameScores);
+    tally(frozen, frozenTau, testDiffScores, testSameScores);
+    tally(retuned, empiricalFixedTau(calDiffScores), testDiffScores, testSameScores);
     if (!isFinite(confT)) {
       numInfinite += 1;
       totalConfTau += 1.0;
@@ -140,7 +166,14 @@ for (const sigma of sigmas) {
     conformalWS: totalConfWS / N_TRIALS,
     conformalDedup: totalConfDedup / N_TRIALS,
     bestSafeDedup: totalBestSafeDedup / N_TRIALS,
-    infiniteFraction: numInfinite / N_TRIALS
+    infiniteFraction: numInfinite / N_TRIALS,
+    trials: N_TRIALS,
+    // Mean realised wrong suppression / dedup over trials, the share of trials in
+    // which realised wrong suppression exceeds α, and the mean threshold.
+    rules: Object.fromEntries([["conformal", conf], ["fixedFrozen", frozen], ["fixedRetuned", retuned]].map(([k, a]) => [k, {
+      meanWS: a.ws / N_TRIALS, meanDedup: a.dedup / N_TRIALS, shareAboveAlpha: a.exceed / N_TRIALS, meanTau: a.tau / N_TRIALS,
+    }])),
+    frozenTau,
   });
 }
 
@@ -153,7 +186,48 @@ console.table(rows.map(r => ({
   'Conf Tau': r.conformalTau.toFixed(2),
   'Conf WS': (r.conformalWS * 100).toFixed(1) + '%',
   'Conf Dedup': (r.conformalDedup * 100).toFixed(1) + '%',
-  'Best Safe Dedup': (r.bestSafeDedup * 100).toFixed(1) + '%'
+  'Best Safe Dedup': (r.bestSafeDedup * 100).toFixed(1) + '%',
+  'Conf WS>α': (r.rules.conformal.shareAboveAlpha * 100).toFixed(0) + '%',
+  'Frozen WS': (r.rules.fixedFrozen.meanWS * 100).toFixed(1) + '%',
+  'Frozen WS>α': (r.rules.fixedFrozen.shareAboveAlpha * 100).toFixed(0) + '%',
+  'Retuned WS': (r.rules.fixedRetuned.meanWS * 100).toFixed(1) + '%',
+  'Retuned WS>α': (r.rules.fixedRetuned.shareAboveAlpha * 100).toFixed(0) + '%',
 })));
+console.log(`frozen fixed threshold (tuned on the clean judge): ${frozenTau}`);
 
 writeFileSync(resolve(base, 'results', 'weak_judge.json'), JSON.stringify(rows, null, 2));
+
+// Pool-size sweep on the clean primary judge: what the finite-sample correction
+// buys over the empirical fixed rule when calibration data are scarce (the
+// per-tool pools of the decision guide hold 13 and 6 distinct pairs). Pools are
+// drawn without replacement from the residual DIFF calibration pairs; the test
+// split is fixed. Below the budget (n < 19 at α = 0.05) the conformal threshold
+// is +∞ and the rule suppresses nothing; the empirical rule still suppresses.
+const POOL_SIZES = [6, 13, 19, 30, 60, 100, 142];
+const POOL_TRIALS = 1000;
+const testDiffClean = rTestDiff.map(getScore), testSameClean = rTestSame.map(getScore);
+const calDiffClean = rCalDiff.map(getScore);
+const poolRows = POOL_SIZES.filter((n) => n <= calDiffClean.length).map((n) => {
+  const acc = { conformal: ruleStats(), fixedRetuned: ruleStats() };
+  let off = 0;
+  const rng = seededRng(7000 + n);
+  for (let t = 0; t < POOL_TRIALS; t++) {
+    const idx = calDiffClean.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const pool = idx.slice(0, n).map((i) => calDiffClean[i]);
+    const ct = suppressionThreshold(pool, ALPHA);
+    if (!isFinite(ct)) off += 1;
+    for (const [k, tau] of [['conformal', ct], ['fixedRetuned', empiricalFixedTau(pool)]]) {
+      const ws = Number.isFinite(tau) ? testDiffClean.filter((x) => x > tau).length / testDiffClean.length : 0;
+      const dd = Number.isFinite(tau) ? testSameClean.filter((x) => x > tau).length / testSameClean.length : 0;
+      acc[k].ws += ws; acc[k].dedup += dd; if (ws > ALPHA) acc[k].exceed += 1;
+    }
+  }
+  const f = (a) => ({ meanWS: a.ws / POOL_TRIALS, meanDedup: a.dedup / POOL_TRIALS, shareAboveAlpha: a.exceed / POOL_TRIALS });
+  return { n, trials: POOL_TRIALS, conformalOffShare: off / POOL_TRIALS, conformal: f(acc.conformal), fixedRetuned: f(acc.fixedRetuned) };
+});
+console.log('\nPool-size sweep (clean primary judge):');
+console.table(poolRows.map((r) => ({ n: r.n, 'conf off': (100 * r.conformalOffShare).toFixed(0) + '%',
+  'conf WS': (100 * r.conformal.meanWS).toFixed(1) + '%', 'conf WS>α': (100 * r.conformal.shareAboveAlpha).toFixed(0) + '%', 'conf dedup': (100 * r.conformal.meanDedup).toFixed(1) + '%',
+  'emp WS': (100 * r.fixedRetuned.meanWS).toFixed(1) + '%', 'emp WS>α': (100 * r.fixedRetuned.shareAboveAlpha).toFixed(0) + '%', 'emp dedup': (100 * r.fixedRetuned.meanDedup).toFixed(1) + '%' })));
+writeFileSync(resolve(base, 'results', 'weak_judge_pool_size.json'), JSON.stringify({ alpha: ALPHA, judge, testDiff: testDiffClean.length, testSame: testSameClean.length, rows: poolRows }, null, 2) + '\n');

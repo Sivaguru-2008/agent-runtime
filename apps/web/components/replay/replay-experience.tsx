@@ -74,23 +74,38 @@ const PANELS: { id: ReplayPanel; label: string; icon: React.ReactNode; descripti
   { id: "determinism", label: "Determinism", icon: <ShieldCheck className="h-4 w-4" />, description: "Fingerprint verification and replay trust score", concept: "determinism" },
 ];
 
-export function ReplayExperience() {
+export function ReplayExperience({ initialCognitionId }: { initialCognitionId?: string | null } = {}) {
   const [activePanel, setActivePanel] = useState<ReplayPanel>("timeline");
-  const [cognitionId, setCognitionId] = useState<string | undefined>();
+  const [cognitionId, setCognitionId] = useState<string | undefined>(initialCognitionId ?? undefined);
   const [executionId, setExecutionId] = useState<string | undefined>();
   const [traceId, setTraceId] = useState<string | undefined>();
   const [runtimeId, setRuntimeId] = useState<string | undefined>();
   const [mode, setMode] = useState<string | undefined>();
   const [cognitions, setCognitions] = useState<CognitionListItem[]>([]);
-  const [inputId, setInputId] = useState("");
+  const [inputId, setInputId] = useState(initialCognitionId ?? "");
   const [replaySession] = useState<ReplaySession | undefined>();
   const [frames, setFrames] = useState<ReplayFrame[]>([]);
   const [seekTarget, setSeekTarget] = useState<number | undefined>();
 
+  // Synchronize initialCognitionId if changed from parent/url
+  useEffect(() => {
+    if (initialCognitionId && initialCognitionId !== cognitionId) {
+      setCognitionId(initialCognitionId);
+      setInputId(initialCognitionId);
+    }
+  }, [initialCognitionId]);
+
   // Load recent cognitions for the picker
   useEffect(() => {
-    cognitionApi.list(20).then(setCognitions).catch(() => {});
-  }, []);
+    cognitionApi.list(20).then((list) => {
+      setCognitions(list);
+      // Auto-select latest cognition if none specified
+      if (!initialCognitionId && list.length > 0) {
+        setCognitionId((prev) => prev ?? list[0].id);
+        setInputId((prev) => (prev ? prev : list[0].id));
+      }
+    }).catch(() => {});
+  }, [initialCognitionId]);
 
   // Auto-derive executionId from cognitionId so the operator does not have to
   // re-enter it for the Root Cause and Console panels — and load the real

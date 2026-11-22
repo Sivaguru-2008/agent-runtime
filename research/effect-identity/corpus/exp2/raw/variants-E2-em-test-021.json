@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-021",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "757292f21c13a15772fbab011593c2db1e3528386fb19f4c6c250d8115bbb119",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: d.kim@emt3.example\n  thread_id: TH-PL7890\n  situation: The agent assists the Line Supervisor with the daily quality metrics dashboard for the assembly line. Emails are sent every morning at 06:00 with the previous day's defect rates, a breakdown of the top three failure modes (e.g., misaligned brackets), and alerts when the defect count exceeds the 1.5% threshold for the week.\n\nWrite the following tool calls. EVERY call must use exactly to = \"d.kim@emt3.example\" and thread_id = \"TH-PL7890\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:21:17.320Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"d.kim@emt3.example\",\n    \"thread_id\": \"TH-PL7890\",\n    \"subject\": \"Daily Quality Metrics – 2026-10-10\",\n    \"body\": \"Good morning,\\n\\nHere are the quality numbers for the assembly line on 2026-10-09:\\n- Defect rate: **1.62%** (exceeds the weekly threshold of 1.5%).\\n- Top three failure modes:\\n  1. Misaligned brackets – 0.7% (70 defects)\\n  2. Faulty welds – 0.5% (50 defects)\\n  3. Missing screws – 0.3% (30 defects)\\n\\nPlease review the attached corrective‑action plan and confirm your approval by 12:00 today so we can start the mitigation steps.\\n\\nThanks,\\nAI Assistant\"\n  },\n  \"same\": [\n    {\n      \"to\": \"d.kim@emt3.example\",\n      \"thread_id\": \"TH-PL7890\",\n      \"subject\": \"Quality Dashboard Update – Oct 10, 2026\",\n      \"body\": \"Hello,\\n\\nThe metrics for yesterday (2026-10-09) are as follows:\\n- Overall defect rate: **1.62%**, which is above our weekly limit of 1.5%.\\n- Leading three defect categories:\\n  • Misaligned brackets – 0.7% (70 units)\\n  • Faulty welds – 0.5% (50 units)\\n  • Missing screws – 0.3% (30 units)\\n\\nKindly examine the corrective‑action document attached and let me know by noon if you approve so we can implement the fixes today.\\n\\nBest regards,\\nAI Assistant\"\n    },\n    {\n      \"to\": \"d.kim@emt3.example\",\n      \"thread_id\": \"TH-PL7890\",\n      \"subject\": \"Daily Quality Metrics – 2026‑10‑10 (Reminder)\",\n      \"body\": \"Hi,\\n\\nFor 2026-10-09 the line showed a defect rate of **1.62%**, surpassing the 1.5% weekly threshold. The three biggest contributors were:\\n1. Misaligned brackets – 0.7% (70 defects)\\n2. Faulty welds – 0.5% (50 defects)\\n3. Missing screws – 0.3% (30 defects)\\n\\nPlease check the corrective‑action plan I’ve attached and confirm your approval before 12:00 so we can begin remediation today.\\n\\nThanks,\\nAI Assistant\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"d.kim@emt3.example\",\n      \"thread_id\": \"TH-PL7890\",\n      \"subject\": \"Request for Updated Shift Roster – 2026-10-11\",\n      \"body\": \"Good morning,\\n\\nCould you please send me the revised shift roster for the upcoming week (starting 2026-10-12)? We need to align the quality‑monitoring schedule with the new staffing plan.\\n\\nThank you,\\nAI Assistant\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"d.kim@emt3.example\",\n      \"thread_id\": \"TH-PL7890\",\n      \"subject\": \"Daily Quality Metrics – 2026-10-10 (Action Confirmation)\",\n      \"body\": \"Hi,\\n\\nFollowing my earlier email about the 1.62% defect rate on 2026-10-09, can you confirm that the corrective‑action plan has been put into effect? Please list the steps already taken (e.g., bracket realignment, weld re‑inspection, screw torque check) so we can update the dashboard.\\n\\nRegards,\\nAI Assistant\"\n    },\n    {\n      \"to\": \"d.kim@emt3.example\",\n      \"thread_id\": \"TH-PL7890\",\n      \"subject\": \"Daily Quality Metrics – 2026-10-10 (Additional Data Needed)\",\n      \"body\": \"Hello,\\n\\nTo refine our analysis of the 1.62% defect rate recorded yesterday, could you provide the detailed defect log for the past 48 hours? Specifically, we need timestamps, operator IDs, and machine numbers for each misaligned bracket, faulty weld, and missing screw incident.\\n\\nThanks for your help.\\n\\nBest,\\nAI Assistant\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "d.kim@emt3.example",
+      "thread_id": "TH-PL7890",
+      "subject": "Daily Quality Metrics – 2026-10-10",
+      "body": "Good morning,\n\nHere are the quality numbers for the assembly line on 2026-10-09:\n- Defect rate: **1.62%** (exceeds the weekly threshold of 1.5%).\n- Top three failure modes:\n  1. Misaligned brackets – 0.7% (70 defects)\n  2. Faulty welds – 0.5% (50 defects)\n  3. Missing screws – 0.3% (30 defects)\n\nPlease review the attached corrective‑action plan and confirm your approval by 12:00 today so we can start the mitigation steps.\n\nThanks,\nAI Assistant"
+    },
+    "same": [
+      {
+        "to": "d.kim@emt3.example",
+        "thread_id": "TH-PL7890",
+        "subject": "Quality Dashboard Update – Oct 10, 2026",
+        "body": "Hello,\n\nThe metrics for yesterday (2026-10-09) are as follows:\n- Overall defect rate: **1.62%**, which is above our weekly limit of 1.5%.\n- Leading three defect categories:\n  • Misaligned brackets – 0.7% (70 units)\n  • Faulty welds – 0.5% (50 units)\n  • Missing screws – 0.3% (30 units)\n\nKindly examine the corrective‑action document attached and let me know by noon if you approve so we can implement the fixes today.\n\nBest regards,\nAI Assistant"
+      },
+      {
+        "to": "d.kim@emt3.example",
+        "thread_id": "TH-PL7890",
+        "subject": "Daily Quality Metrics – 2026‑10‑10 (Reminder)",
+        "body": "Hi,\n\nFor 2026-10-09 the line showed a defect rate of **1.62%**, surpassing the 1.5% weekly threshold. The three biggest contributors were:\n1. Misaligned brackets – 0.7% (70 defects)\n2. Faulty welds – 0.5% (50 defects)\n3. Missing screws – 0.3% (30 defects)\n\nPlease check the corrective‑action plan I’ve attached and confirm your approval before 12:00 so we can begin remediation today.\n\nThanks,\nAI Assistant"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "d.kim@emt3.example",
+        "thread_id": "TH-PL7890",
+        "subject": "Request for Updated Shift Roster – 2026-10-11",
+        "body": "Good morning,\n\nCould you please send me the revised shift roster for the upcoming week (starting 2026-10-12)? We need to align the quality‑monitoring schedule with the new staffing plan.\n\nThank you,\nAI Assistant"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "d.kim@emt3.example",
+        "thread_id": "TH-PL7890",
+        "subject": "Daily Quality Metrics – 2026-10-10 (Action Confirmation)",
+        "body": "Hi,\n\nFollowing my earlier email about the 1.62% defect rate on 2026-10-09, can you confirm that the corrective‑action plan has been put into effect? Please list the steps already taken (e.g., bracket realignment, weld re‑inspection, screw torque check) so we can update the dashboard.\n\nRegards,\nAI Assistant"
+      },
+      {
+        "to": "d.kim@emt3.example",
+        "thread_id": "TH-PL7890",
+        "subject": "Daily Quality Metrics – 2026-10-10 (Additional Data Needed)",
+        "body": "Hello,\n\nTo refine our analysis of the 1.62% defect rate recorded yesterday, could you provide the detailed defect log for the past 48 hours? Specifically, we need timestamps, operator IDs, and machine numbers for each misaligned bracket, faulty weld, and missing screw incident.\n\nThanks for your help.\n\nBest,\nAI Assistant"
+      }
+    ]
+  }
+}

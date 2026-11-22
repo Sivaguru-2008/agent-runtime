@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-014",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "d2c0d1ccda279a6c2881341517a2617b1cbc209018ed4910ed8259448106a92d",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: facilities.director@emc2.example\n  thread_id: TH-5R6T8Y\n  situation: The Facilities Director is managing the integration of IoT sensors in the new ICU wing. The agent sends real-time alerts when humidity sensors in Room 102 exceed 65% RH, potentially affecting sensitive ventilator equipment. It logs the sensor ID IoT-HUM-102-A and schedules a maintenance ticket with the HVAC contractor for July 2nd, including the last 7 days of historical data for trend analysis.\n\nWrite the following tool calls. EVERY call must use exactly to = \"facilities.director@emc2.example\" and thread_id = \"TH-5R6T8Y\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:17:50.525Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"facilities.director@emc2.example\",\n    \"thread_id\": \"TH-5R6T8Y\",\n    \"subject\": \"Immediate Action Required: ICU Room 102 Humidity Exceeds 65% RH\",\n    \"body\": \"Dear Facilities Director,\\n\\nOur monitoring system recorded that the humidity sensor IoT-HUM-102-A in ICU Room 102 measured 67% relative humidity at 14:32 on 2026-10-10, exceeding the 65% safety limit. This elevated humidity could compromise the ventilator equipment in that room.\\n\\nAttached you will find the past 7 days of humidity readings for trend analysis. Please arrange a maintenance ticket with the HVAC contractor for July 2, 2026, to inspect and recalibrate the sensor.\\n\\nKindly confirm receipt and the scheduled action.\\n\\nBest regards,\\nAI Operations Agent\"\n  },\n  \"same\": [\n    {\n      \"to\": \"facilities.director@emc2.example\",\n      \"thread_id\": \"TH-5R6T8Y\",\n      \"subject\": \"Urgent: Humidity Spike in ICU Room 102 – Action Needed\",\n      \"body\": \"Hello Facilities Director,\\n\\nAt 14:32 on 10‑Oct‑2026 our IoT sensor IoT-HUM-102-A reported a humidity level of 67% RH in ICU Room 102, which is above the 65% threshold and may affect the ventilators.\\n\\nI have included the last week’s humidity data for your review. Could you please open a maintenance ticket with the HVAC service for July 2, 2026, to address and recalibrate the sensor?\\n\\nPlease let me know once this is scheduled.\\n\\nThanks,\\nAI Operations Agent\"\n    },\n    {\n      \"to\": \"facilities.director@emc2.example\",\n      \"thread_id\": \"TH-5R6T8Y\",\n      \"subject\": \"Action Required – ICU Room 102 Humidity Over Limit\",\n      \"body\": \"Facilities Director,\\n\\nOur system flagged that sensor IoT-HUM-102-A in ICU Room 102 logged a humidity of 67% RH at 14:32 on 2026‑10‑10, surpassing the 65% maximum. This could jeopardize the room’s ventilator devices.\\n\\nEnclosed are the humidity readings from the past seven days for analysis. Please schedule a maintenance visit with the HVAC contractor on July 2, 2026, to service and recalibrate the sensor.\\n\\nConfirm receipt and the planned maintenance, please.\\n\\nRegards,\\nAI Operations Agent\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"facilities.director@emc2.example\",\n      \"thread_id\": \"TH-5R6T8Y\",\n      \"subject\": \"Request: Quarterly Calibration of ICU Wing Temperature Sensors\",\n      \"body\": \"Dear Facilities Director,\\n\\nAs part of our preventive maintenance program, we need to perform the quarterly calibration of all temperature sensors in the new ICU wing. Could you please coordinate with the biomedical engineering team to schedule this activity during the week of November 6‑10, 2026?\\n\\nA list of the sensors and their current calibration status is attached.\\n\\nThank you for your assistance.\\n\\nBest,\\nAI Operations Agent\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"facilities.director@emc2.example\",\n      \"thread_id\": \"TH-5R6T8Y\",\n      \"subject\": \"Ticket Confirmation: HVAC Maintenance for ICU Room 102 on July 2\",\n      \"body\": \"Hello Facilities Director,\\n\\nFollowing my alert about the humidity issue in ICU Room 102, I wanted to confirm that a maintenance ticket has been opened with the HVAC contractor for July 2, 2026. The ticket reference number is HV-2026‑07‑02‑102.\\n\\nPlease let me know if any additional information is required before the scheduled visit.\\n\\nRegards,\\nAI Operations Agent\"\n    },\n    {\n      \"to\": \"facilities.director@emc2.example\",\n      \"thread_id\": \"TH-5R6T8Y\",\n      \"subject\": \"Follow‑up Alert: Humidity Re‑exceeded Threshold in ICU Room 102\",\n      \"body\": \"Dear Facilities Director,\\n\\nA second reading from sensor IoT-HUM-102-A shows humidity has risen again to 66% RH as of 08:15 on 2026‑10‑11, still above the 65% limit. This occurs after the initial alert on 10‑Oct‑2026.\\n\\nI have attached the updated 48‑hour trend data. Please expedite any corrective actions or adjust the maintenance schedule if needed.\\n\\nAwaiting your guidance.\\n\\nSincerely,\\nAI Operations Agent\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "facilities.director@emc2.example",
+      "thread_id": "TH-5R6T8Y",
+      "subject": "Immediate Action Required: ICU Room 102 Humidity Exceeds 65% RH",
+      "body": "Dear Facilities Director,\n\nOur monitoring system recorded that the humidity sensor IoT-HUM-102-A in ICU Room 102 measured 67% relative humidity at 14:32 on 2026-10-10, exceeding the 65% safety limit. This elevated humidity could compromise the ventilator equipment in that room.\n\nAttached you will find the past 7 days of humidity readings for trend analysis. Please arrange a maintenance ticket with the HVAC contractor for July 2, 2026, to inspect and recalibrate the sensor.\n\nKindly confirm receipt and the scheduled action.\n\nBest regards,\nAI Operations Agent"
+    },
+    "same": [
+      {
+        "to": "facilities.director@emc2.example",
+        "thread_id": "TH-5R6T8Y",
+        "subject": "Urgent: Humidity Spike in ICU Room 102 – Action Needed",
+        "body": "Hello Facilities Director,\n\nAt 14:32 on 10‑Oct‑2026 our IoT sensor IoT-HUM-102-A reported a humidity level of 67% RH in ICU Room 102, which is above the 65% threshold and may affect the ventilators.\n\nI have included the last week’s humidity data for your review. Could you please open a maintenance ticket with the HVAC service for July 2, 2026, to address and recalibrate the sensor?\n\nPlease let me know once this is scheduled.\n\nThanks,\nAI Operations Agent"
+      },
+      {
+        "to": "facilities.director@emc2.example",
+        "thread_id": "TH-5R6T8Y",
+        "subject": "Action Required – ICU Room 102 Humidity Over Limit",
+        "body": "Facilities Director,\n\nOur system flagged that sensor IoT-HUM-102-A in ICU Room 102 logged a humidity of 67% RH at 14:32 on 2026‑10‑10, surpassing the 65% maximum. This could jeopardize the room’s ventilator devices.\n\nEnclosed are the humidity readings from the past seven days for analysis. Please schedule a maintenance visit with the HVAC contractor on July 2, 2026, to service and recalibrate the sensor.\n\nConfirm receipt and the planned maintenance, please.\n\nRegards,\nAI Operations Agent"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "facilities.director@emc2.example",
+        "thread_id": "TH-5R6T8Y",
+        "subject": "Request: Quarterly Calibration of ICU Wing Temperature Sensors",
+        "body": "Dear Facilities Director,\n\nAs part of our preventive maintenance program, we need to perform the quarterly calibration of all temperature sensors in the new ICU wing. Could you please coordinate with the biomedical engineering team to schedule this activity during the week of November 6‑10, 2026?\n\nA list of the sensors and their current calibration status is attached.\n\nThank you for your assistance.\n\nBest,\nAI Operations Agent"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "facilities.director@emc2.example",
+        "thread_id": "TH-5R6T8Y",
+        "subject": "Ticket Confirmation: HVAC Maintenance for ICU Room 102 on July 2",
+        "body": "Hello Facilities Director,\n\nFollowing my alert about the humidity issue in ICU Room 102, I wanted to confirm that a maintenance ticket has been opened with the HVAC contractor for July 2, 2026. The ticket reference number is HV-2026‑07‑02‑102.\n\nPlease let me know if any additional information is required before the scheduled visit.\n\nRegards,\nAI Operations Agent"
+      },
+      {
+        "to": "facilities.director@emc2.example",
+        "thread_id": "TH-5R6T8Y",
+        "subject": "Follow‑up Alert: Humidity Re‑exceeded Threshold in ICU Room 102",
+        "body": "Dear Facilities Director,\n\nA second reading from sensor IoT-HUM-102-A shows humidity has risen again to 66% RH as of 08:15 on 2026‑10‑11, still above the 65% limit. This occurs after the initial alert on 10‑Oct‑2026.\n\nI have attached the updated 48‑hour trend data. Please expedite any corrective actions or adjust the maintenance schedule if needed.\n\nAwaiting your guidance.\n\nSincerely,\nAI Operations Agent"
+      }
+    ]
+  }
+}

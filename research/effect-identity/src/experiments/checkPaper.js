@@ -39,15 +39,18 @@ const RESULT_FILES = [
   "human_annotation.json", "seed_split.json",
   // The panel analysis as originally published (commit 226a355), preserved
   // verbatim so the long-form manuscript's quotes of it stay traceable, and the
-  // analyses added in the AIJ revision.
-  "human_annotation.published-20260825.json", "aij_analyses.json",
+  // extended offline analyses.
+  "human_annotation.published-20260825.json", "offline_analyses.json",
   "authz_v1.json",
-  // AIJ revision, Phase 2: class-conditional validity (§8.10, Table S27).
+  // Revision Phase 2: class-conditional validity (§8.10, Table S27).
   "class_conditional.json",
-  // TMLR revision: scoring-context stability.
+  // Revision: scoring-context stability.
   "scoring_stability.json",
-  // Branch aij-revision-mclive: the multi-candidate experiment on an admitted judge.
+  // Multi-candidate experiment on an admitted judge.
   "multi_candidate_live.json",
+  // TMLR revision: post-hoc fourth judge from another lab and provider, and
+  // Experiment 3 (realistic payment schemas).
+  "cross_provider.json", "exp3_payment_schemas.json", "residual_calibration_exp2.json",
 ];
 const normaliseTex = (s) => s
   .replace(/\$\^?\{?\\dagger\}?\$/g, "†").replace(/\\dagger/g, "†")

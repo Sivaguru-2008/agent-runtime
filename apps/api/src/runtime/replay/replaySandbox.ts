@@ -176,6 +176,12 @@ export class SandboxedEventStore implements EventStore {
       .filter((e) => (e.sequence ?? 0) > afterSequence)
       .slice(0, limit) as any[];
   }
+
+  async listByTraceId(traceId: string): Promise<DomainEvent[]> {
+    // Sandbox isolation: a trace pivot only sees this child's own events,
+    // never the parent's, mirroring listRecent/listAfterSequence above.
+    return this.childEvents.filter((e) => e.metadata.traceId === traceId) as any[];
+  }
 }
 
 /**

@@ -21,22 +21,6 @@ Split-conformal prediction gives distribution-free finite-sample guarantees unde
 \paragraph{Schemas and types}
 Typed schemas have formal semantics~\cite{pezoa2016jsonschema} and provenance asks why and where a result came from~\cite{buneman2001provenance}; tool interfaces use schemas for syntactic validation, and we repurpose them as the carrier of the refuter (Proposition~\ref{prop:residual}).
 
-Table~\ref{tab:positioning} summarises the comparison. We know of no prior work that pairs a sound certifier with a sound refuter, judges only the remainder, and calibrates the deployed statistic on a jurisdiction-matched pool; we expect precedents for each component.
+Table~S0c of the supplementary material summarises the comparison. We know of no prior work that pairs a sound certifier with a sound refuter, judges only the remainder, and calibrates the deployed statistic on a jurisdiction-matched pool; we expect precedents for each component.
 
-\begin{table}[!tbp]
-\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
-\caption{Positioning. ``Not stated'' means we found no statement in the cited work, not that the property fails.}\label{tab:positioning}
-\begin{tabularx}{\linewidth}{@{}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
- & Idempotency key & Canonical hash & Raw LLM judge & ACRFence~/ CapLease & This work \\
-\midrule
-Survives non-deterministic control flow & no & yes & yes & yes & yes \\
-Recognises paraphrased arguments & no & no & yes & analyser LLM / canonical action & residual judge \\
-Error bound on suppression & exact on token & exact, incomplete & none & not stated & exact on decided pairs; $\le\alpha$ on residual under A6 \\
-Typed-field distinctions immune to injected text & n/a & n/a & no & not stated & yes (refuter) \\
-Multiple committed candidates analysed & n/a & n/a & no & not stated & yes, with budget \\
-Undecided cases & execute & execute & threshold & fork (ACRFence) & escalate: execute and flag \\
-Implemented and evaluated & yes & yes & --- & attacks evaluated; mitigation not implemented~\cite{zheng2026acrfence} / yes & yes \\
-\bottomrule
-\end{tabularx}
-\end{table}
+

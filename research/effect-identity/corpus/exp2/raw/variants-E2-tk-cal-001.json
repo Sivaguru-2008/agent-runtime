@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-001",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "18d9da5360a431f698a9f293102e159f7dd3113f4071cefa60514744634600f6",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-DOCK\n  component: bay-scheduling\n  priority: P1\n  situation: The bay-scheduling microservice manages real-time trailer assignments at the Memphis Distribution Center. It frequently throws a 'SCHED-504' timeout when more than 40 dock doors are requested simultaneously during peak inbound waves. These failures often block the entire receiving process, leading to immediate escalation tickets from site supervisors.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-DOCK\", component = \"bay-scheduling\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:27:47.447Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-DOCK\",\n    \"component\": \"bay-scheduling\",\n    \"priority\": \"P1\",\n    \"title\": \"SCHED-504 timeout blocking inbound wave at Memphis DC when 40+ doors requested\",\n    \"description\": \"During the peak inbound wave on Oct 12, 08:15 AM CT, the bay-scheduling service returned a SCHED-504 timeout error. This occurred when 42 dock doors were requested simultaneously for trailer assignments. The failure blocked the entire receiving process at the Memphis Distribution Center, preventing supervisors from assigning bays. Immediate escalation required to unblock inbound operations.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-DOCK\",\n      \"component\": \"bay-scheduling\",\n      \"priority\": \"P1\",\n      \"title\": \"Memphis receiving halted by SCHED-504 error during high-volume dock door request\",\n      \"description\": \"At 08:15 AM CT on Oct 12, the Memphis Distribution Center experienced a complete stoppage in receiving operations. The bay-scheduling microservice threw a SCHED-504 timeout when attempting to assign 42 dock doors at once during the peak inbound wave. This specific concurrency threshold (>40 doors) triggered the failure, blocking all trailer assignments and requiring immediate site supervisor escalation.\"\n    },\n    {\n      \"project\": \"TKC1-DOCK\",\n      \"component\": \"bay-scheduling\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical SCHED-504 failure preventing trailer assignment for 42 simultaneous dock doors at Memphis\",\n      \"description\": \"Reported on Oct 12 at 08:15 AM CT: The bay-scheduling service failed with a SCHED-504 timeout error. The incident was triggered by a simultaneous request for 42 dock doors during the peak inbound wave at the Memphis Distribution Center. This timeout prevented any trailer assignments from being processed, effectively halting the entire receiving process and necessitating immediate escalation to resolve the blockage.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-DOCK\",\n      \"component\": \"bay-scheduling\",\n      \"priority\": \"P1\",\n      \"title\": \"Bay-scheduling service crashing with OutOfMemoryError during nightly batch processing\",\n      \"description\": \"On Oct 12 at 02:00 AM CT, the bay-scheduling service crashed completely due to an OutOfMemoryError while processing the nightly historical data batch for the Memphis Distribution Center. Unlike the real-time assignment timeouts, this crash took the entire service offline, requiring a manual restart of the pod. The logs indicate memory leak accumulation over the last 7 days. This is distinct from the SCHED-504 timeout issues during peak hours.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-DOCK\",\n      \"component\": \"bay-scheduling\",\n      \"priority\": \"P1\",\n      \"title\": \"SCHED-504 timeout occurring when 40+ doors requested during peak inbound at Memphis\",\n      \"description\": \"Observed on Oct 13, 09:30 AM CT at the Memphis Distribution Center. When requesting 45 dock doors simultaneously during the morning inbound wave, the API returned a SCHED-504 timeout. However, unlike previous reports, the downstream database latency logs show normal response times (<50ms). The timeout seems to originate from the internal queue lock contention within the scheduling algorithm rather than the database layer. This suggests a different root cause than the general overload issue, potentially related to concurrent lock acquisition on door status objects.\"\n    },\n    {\n      \"project\": \"TKC1-DOCK\",\n      \"component\": \"bay-scheduling\",\n      \"priority\": \"P1\",\n      \"title\": \"SCHED-504 timeout on 40+ door requests at Memphis, but only for specific trailer types\",\n      \"description\": \"On Oct 14, 08:00 AM CT, the Memphis site experienced SCHED-504 timeouts when requesting 42 dock doors. However, the issue is reproducible ONLY when the request includes at least 5 refrigerated trailers. If all 42 doors are for dry vans, the assignment completes successfully in <2s. This specific combination of high volume and refrigerated trailer logic triggers the timeout, indicating a bug in the temperature-zone validation loop within the scheduling engine, distinct from the general high-concurrency timeout.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-DOCK",
+      "component": "bay-scheduling",
+      "priority": "P1",
+      "title": "SCHED-504 timeout blocking inbound wave at Memphis DC when 40+ doors requested",
+      "description": "During the peak inbound wave on Oct 12, 08:15 AM CT, the bay-scheduling service returned a SCHED-504 timeout error. This occurred when 42 dock doors were requested simultaneously for trailer assignments. The failure blocked the entire receiving process at the Memphis Distribution Center, preventing supervisors from assigning bays. Immediate escalation required to unblock inbound operations."
+    },
+    "same": [
+      {
+        "project": "TKC1-DOCK",
+        "component": "bay-scheduling",
+        "priority": "P1",
+        "title": "Memphis receiving halted by SCHED-504 error during high-volume dock door request",
+        "description": "At 08:15 AM CT on Oct 12, the Memphis Distribution Center experienced a complete stoppage in receiving operations. The bay-scheduling microservice threw a SCHED-504 timeout when attempting to assign 42 dock doors at once during the peak inbound wave. This specific concurrency threshold (>40 doors) triggered the failure, blocking all trailer assignments and requiring immediate site supervisor escalation."
+      },
+      {
+        "project": "TKC1-DOCK",
+        "component": "bay-scheduling",
+        "priority": "P1",
+        "title": "Critical SCHED-504 failure preventing trailer assignment for 42 simultaneous dock doors at Memphis",
+        "description": "Reported on Oct 12 at 08:15 AM CT: The bay-scheduling service failed with a SCHED-504 timeout error. The incident was triggered by a simultaneous request for 42 dock doors during the peak inbound wave at the Memphis Distribution Center. This timeout prevented any trailer assignments from being processed, effectively halting the entire receiving process and necessitating immediate escalation to resolve the blockage."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-DOCK",
+        "component": "bay-scheduling",
+        "priority": "P1",
+        "title": "Bay-scheduling service crashing with OutOfMemoryError during nightly batch processing",
+        "description": "On Oct 12 at 02:00 AM CT, the bay-scheduling service crashed completely due to an OutOfMemoryError while processing the nightly historical data batch for the Memphis Distribution Center. Unlike the real-time assignment timeouts, this crash took the entire service offline, requiring a manual restart of the pod. The logs indicate memory leak accumulation over the last 7 days. This is distinct from the SCHED-504 timeout issues during peak hours."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-DOCK",
+        "component": "bay-scheduling",
+        "priority": "P1",
+        "title": "SCHED-504 timeout occurring when 40+ doors requested during peak inbound at Memphis",
+        "description": "Observed on Oct 13, 09:30 AM CT at the Memphis Distribution Center. When requesting 45 dock doors simultaneously during the morning inbound wave, the API returned a SCHED-504 timeout. However, unlike previous reports, the downstream database latency logs show normal response times (<50ms). The timeout seems to originate from the internal queue lock contention within the scheduling algorithm rather than the database layer. This suggests a different root cause than the general overload issue, potentially related to concurrent lock acquisition on door status objects."
+      },
+      {
+        "project": "TKC1-DOCK",
+        "component": "bay-scheduling",
+        "priority": "P1",
+        "title": "SCHED-504 timeout on 40+ door requests at Memphis, but only for specific trailer types",
+        "description": "On Oct 14, 08:00 AM CT, the Memphis site experienced SCHED-504 timeouts when requesting 42 dock doors. However, the issue is reproducible ONLY when the request includes at least 5 refrigerated trailers. If all 42 doors are for dry vans, the assignment completes successfully in <2s. This specific combination of high volume and refrigerated trailer logic triggers the timeout, indicating a bug in the temperature-zone validation loop within the scheduling engine, distinct from the general high-concurrency timeout."
+      }
+    ]
+  }
+}

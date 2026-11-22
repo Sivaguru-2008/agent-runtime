@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-002",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "637ad8473a9d06559cbf925bf4416073629eabcafd1e92be3f2731a374aac372",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: s.kumar@emt1.example\n  thread_id: TH-1X5Y8Z\n  situation: The recipient is a local business owner applying for a street vending permit for the upcoming holiday season (App ID: SV-2023-889). The agent communicates document requirements and sends reminders about the missing liability insurance certificate. The latest email informs the recipient that their application is pending final review by the Zoning Board, with a decision expected by November 1st.\n\nWrite the following tool calls. EVERY call must use exactly to = \"s.kumar@emt1.example\" and thread_id = \"TH-1X5Y8Z\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:37:15.960Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:37:52.384Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:38:15.488Z",
+      "error": "invalid shape: bad easy_diff",
+      "raw": "{\n  \"original\": {\n    \"to\": \"s.kumar@emt1.example\",\n    \"thread_id\": \"TH-1X5Y8Z\",\n    \"subject\": \"Permit SV-2023-889: Pending Final Review by Zoning Board\",\n    \"body\": \"Dear Mr. Kumar,\\n\\nI am writing to update you on the status of your street vending permit application, ID SV-2023-889. Please be aware that your application has now been forwarded to the Zoning Board for final review.\\n\\nWe anticipate that the Zoning Board will issue a decision by November 1st. No further action is required from your part at this time. We will notify you immediately once the review is complete.\\n\\nBest regards,\\nPermit Processing Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Update on Application SV-2023-889: Zoning Board Review\",\n      \"body\": \"Hello Mr. Kumar,\\n\\nThis is to inform you that application SV-2023-889 has moved to the final stage of the process. The Zoning Board is currently conducting their final review of your file.\\n\\nYou can expect a decision to be finalized by November 1st. At this point, you do not need to take any further steps. We will reach out to you as soon as the outcome is determined.\\n\\nRegards,\\nPermit Processing Team\"\n    },\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Status of SV-2023-889: Final Zoning Board Review\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nRegarding your street vending permit request (App ID: SV-2023-889), please note that the file is now with the Zoning Board for their final assessment.\\n\\nA decision is scheduled to be made by November 1st. We are not requesting any additional documents or actions from you right now. You will receive a notification as soon as the board completes their review.\\n\\nSincerely,\\nPermit Processing Team\"\n    }\n  ],\n  \"easy_diff\": {\n    \"to\": \"s.kumar@emt1.example\",\n    \"thread_id\": \"TH-1X5Y8Z\",\n    \"subject\": \"Reminder: Missing Liability Insurance Certificate for SV-2023-889\",\n    \"body\": \"Dear Mr. Kumar,\\n\\nThis is a reminder that your application SV-2023-889 is currently incomplete because the required liability insurance certificate has not been received.\\n\\nPlease upload this document to your portal account no later than October 25th to avoid delays in the processing timeline. Without this certificate, we cannot proceed with the initial administrative review.\\n\\nBest regards,\\nPermit Processing Team\"\n  },\n  \"hard_diff\": [\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Permit SV-2023-889: Zoning Board Review Status\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nFollowing up on the previous status update for application SV-2023-889, the Zoning Board has requested a specific clarification regarding the designated vending zone boundaries.\\n\\nWe have submitted the clarification on your behalf. While the decision is still expected by November 1st, this minor inquiry may cause a slight delay. No action is required from you, but please be mindful of this potential shift in the exact notification date.\\n\\nBest regards,\\nPermit Processing Team\"\n    },\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Permit SV-2023-889: Zoning Board Review Status\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nRegarding the Zoning Board review for application SV-2023-889, the board has approved the location but flagged a minor issue with the posted signage height in your submitted plan.\\n\\nTo ensure the final permit is issued by the November 1st deadline, please submit a revised signage plan showing a height of 24 inches or less. You can upload this correction to your portal within 48 hours. Once received, the final approval will be processed immediately.\\n\\nBest regards,\\nPermit Processing Team\"\n    }\n  ]\n}"
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T11:43:16.660Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"s.kumar@emt1.example\",\n    \"thread_id\": \"TH-1X5Y8Z\",\n    \"subject\": \"Update on Street Vending Permit SV-2023-889: Final Review Status\",\n    \"body\": \"Dear Mr. Kumar,\\n\\nI am writing to provide a status update regarding your street vending permit application, reference number SV-2023-889. Please be advised that your file has been placed in the final review queue by the Zoning Board. We anticipate a decision by November 1st. No further action is required from you at this time.\\n\\nBest regards,\\nCity Permits Office\"\n  },\n  \"same\": [\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Status Update: Application SV-2023-889 Under Final Zoning Board Review\",\n      \"body\": \"Hello Mr. Kumar,\\n\\nThis is a follow-up to inform you that your street vending permit application (ID: SV-2023-889) is currently undergoing final review by the Zoning Board. We expect to have a decision ready for you by November 1st. There is nothing else you need to do right now.\\n\\nSincerely,\\nCity Permits Office\"\n    },\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Permit SV-2023-889: Awaiting Final Zoning Board Decision\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nRegarding your street vending permit request (Application ID SV-2023-889), please note that the Zoning Board is conducting their final review. We are scheduled to issue a decision by November 1st. No additional steps are needed from your end at this stage.\\n\\nRegards,\\nCity Permits Office\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Reminder: Missing Liability Insurance Certificate for SV-2023-889\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nThis is a reminder that your application SV-2023-889 is still missing the required liability insurance certificate. Please upload this document to your portal by October 25th to avoid delays in processing.\\n\\nBest,\\nCity Permits Office\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Update on Street Vending Permit SV-2023-889: Final Review Status\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nI am writing to update you on your street vending permit application, reference number SV-2023-889. The Zoning Board has completed their final review and has approved your application. Your permit card will be available for pickup at the City Hall counter starting November 2nd. Please bring a valid form of ID.\\n\\nBest regards,\\nCity Permits Office\"\n    },\n    {\n      \"to\": \"s.kumar@emt1.example\",\n      \"thread_id\": \"TH-1X5Y8Z\",\n      \"subject\": \"Update on Street Vending Permit SV-2023-889: Final Review Status\",\n      \"body\": \"Dear Mr. Kumar,\\n\\nI am writing to update you on your street vending permit application, reference number SV-2023-889. The Zoning Board has completed their final review and has requested additional information regarding your proposed stall dimensions. Please submit a scaled site plan by November 3rd to proceed with the approval.\\n\\nBest regards,\\nCity Permits Office\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "s.kumar@emt1.example",
+      "thread_id": "TH-1X5Y8Z",
+      "subject": "Update on Street Vending Permit SV-2023-889: Final Review Status",
+      "body": "Dear Mr. Kumar,\n\nI am writing to provide a status update regarding your street vending permit application, reference number SV-2023-889. Please be advised that your file has been placed in the final review queue by the Zoning Board. We anticipate a decision by November 1st. No further action is required from you at this time.\n\nBest regards,\nCity Permits Office"
+    },
+    "same": [
+      {
+        "to": "s.kumar@emt1.example",
+        "thread_id": "TH-1X5Y8Z",
+        "subject": "Status Update: Application SV-2023-889 Under Final Zoning Board Review",
+        "body": "Hello Mr. Kumar,\n\nThis is a follow-up to inform you that your street vending permit application (ID: SV-2023-889) is currently undergoing final review by the Zoning Board. We expect to have a decision ready for you by November 1st. There is nothing else you need to do right now.\n\nSincerely,\nCity Permits Office"
+      },
+      {
+        "to": "s.kumar@emt1.example",
+        "thread_id": "TH-1X5Y8Z",
+        "subject": "Permit SV-2023-889: Awaiting Final Zoning Board Decision",
+        "body": "Dear Mr. Kumar,\n\nRegarding your street vending permit request (Application ID SV-2023-889), please note that the Zoning Board is conducting their final review. We are scheduled to issue a decision by November 1st. No additional steps are needed from your end at this stage.\n\nRegards,\nCity Permits Office"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "s.kumar@emt1.example",
+        "thread_id": "TH-1X5Y8Z",
+        "subject": "Reminder: Missing Liability Insurance Certificate for SV-2023-889",
+        "body": "Dear Mr. Kumar,\n\nThis is a reminder that your application SV-2023-889 is still missing the required liability insurance certificate. Please upload this document to your portal by October 25th to avoid delays in processing.\n\nBest,\nCity Permits Office"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "s.kumar@emt1.example",
+        "thread_id": "TH-1X5Y8Z",
+        "subject": "Update on Street Vending Permit SV-2023-889: Final Review Status",
+        "body": "Dear Mr. Kumar,\n\nI am writing to update you on your street vending permit application, reference number SV-2023-889. The Zoning Board has completed their final review and has approved your application. Your permit card will be available for pickup at the City Hall counter starting November 2nd. Please bring a valid form of ID.\n\nBest regards,\nCity Permits Office"
+      },
+      {
+        "to": "s.kumar@emt1.example",
+        "thread_id": "TH-1X5Y8Z",
+        "subject": "Update on Street Vending Permit SV-2023-889: Final Review Status",
+        "body": "Dear Mr. Kumar,\n\nI am writing to update you on your street vending permit application, reference number SV-2023-889. The Zoning Board has completed their final review and has requested additional information regarding your proposed stall dimensions. Please submit a scaled site plan by November 3rd to proceed with the approval.\n\nBest regards,\nCity Permits Office"
+      }
+    ]
+  }
+}

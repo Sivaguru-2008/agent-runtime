@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-065",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "be540fee0d3fbc4d5c7bb89a6114c7993d786060b60d8419219c0b58f397b8b4",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: j.aldous@emt9.example\n  thread_id: TH-X92B41\n  situation: The AI agent manages the post-publication corrections workflow for the 'Metro Pulse' daily edition. The recipient, Jonathan Aldous, is the Senior Copy Chief responsible for approving retractions and errata notices. Recent work involves verifying a disputed quote in the March 12th front-page article on city budget allocations (Ref: MB-2024-0312-001) and coordinating with the legal team regarding a potential defamation claim from the City Council. The agent sends daily status updates, draft correction notices for approval, and timestamps for when changes go live on the digital platform.\n\nWrite the following tool calls. EVERY call must use exactly to = \"j.aldous@emt9.example\" and thread_id = \"TH-X92B41\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:26:32.890Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"j.aldous@emt9.example\",\n    \"thread_id\": \"TH-X92B41\",\n    \"subject\": \"Draft Retraction Notice for MB-2024-0312-001 – Approval Needed\",\n    \"body\": \"Hi Jonathan,\\n\\nPlease review the attached draft retraction notice for the March 12 front‑page article (Ref: MB-2024-0312-001). The disputed quote reads:\\n\\n> \\\"The city will allocate $5 million to the downtown park.\\\"\\n\\nOur fact‑check confirms the correct figure is $5.2 million. The proposed correction text is:\\n\\n\\\"The city will allocate $5.2 million to the downtown park.\\\"\\n\\nCould you approve the wording and sign off by 5 PM today so we can send it to legal for final clearance?\\n\\nThanks,\\nAI Corrections Bot\"\n  },\n  \"same\": [\n    {\n      \"to\": \"j.aldous@emt9.example\",\n      \"thread_id\": \"TH-X92B41\",\n      \"subject\": \"Approval Request: Draft Correction for March 12 Metro Pulse Article (Ref MB-2024-0312-001)\",\n      \"body\": \"Hello Jonathan,\\n\\nAttached is the draft correction notice for the March 12 front‑page story (Reference MB-2024-0312-001). The quote in question is:\\n\\n> \\\"The city will allocate $5 million to the downtown park.\\\"\\n\\nOur verification shows the accurate amount should be $5.2 million. The suggested corrected sentence is:\\n\\n\\\"The city will allocate $5.2 million to the downtown park.\\\"\\n\\nPlease let me know if the text is acceptable and provide your sign‑off by 17:00 today so we can move it to the legal team.\\n\\nBest,\\nAI Corrections Bot\"\n    },\n    {\n      \"to\": \"j.aldous@emt9.example\",\n      \"thread_id\": \"TH-X92B41\",\n      \"subject\": \"Request for Sign‑off on Draft Retraction – MB-2024-0312-001\",\n      \"body\": \"Jonathan,\\n\\nI’m sending the draft retraction for the March 12 front‑page piece (Ref: MB-2024-0312-001). The problematic line reads:\\n\\n> \\\"The city will allocate $5 million to the downtown park.\\\"\\n\\nOur records indicate the correct figure is $5.2 million. The correction we propose is:\\n\\n\\\"The city will allocate $5.2 million to the downtown park.\\\"\\n\\nKindly review and approve this wording by 5 p.m. today so we can forward it to legal for final processing.\\n\\nThanks,\\nAI Corrections Bot\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"j.aldous@emt9.example\",\n      \"thread_id\": \"TH-X92B41\",\n      \"subject\": \"Legal Review Needed: Potential Defamation Claim from City Council – MB-2024-0312-001\",\n      \"body\": \"Hi Jonathan,\\n\\nThe City Council has raised a potential defamation concern regarding the same March 12 article (Ref: MB-2024-0312-001). They argue the quoted budget figure could be interpreted as misleading. Could you forward this to the legal team and let me know their initial assessment? We need a response by tomorrow morning to keep the correction timeline on track.\\n\\nRegards,\\nAI Corrections Bot\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"j.aldous@emt9.example\",\n      \"thread_id\": \"TH-X92B41\",\n      \"subject\": \"Status Update: Quote Verification – MB-2024-0312-001\",\n      \"body\": \"Jonathan,\\n\\nFollowing our investigation, we have confirmed that the original quote in the March 12 front‑page article – \\\"The city will allocate $5 million to the downtown park\\\" – was sourced from the mayor’s press release and is factually correct. No textual correction is required on this point, but we are still awaiting legal’s sign‑off on the overall piece before publishing any notice.\\n\\nPlease advise if you need any further detail.\\n\\nAI Corrections Bot\"\n    },\n    {\n      \"to\": \"j.aldous@emt9.example\",\n      \"thread_id\": \"TH-X92B41\",\n      \"subject\": \"Status Update: Correction Publication Scheduled – MB-2024-0312-001\",\n      \"body\": \"Hi Jonathan,\\n\\nWith your approval of the draft correction notice received yesterday, we have scheduled the digital update for the March 12 article to go live at 10:00 GMT on 12 Oct 2026. The corrected line will read: \\\"The city will allocate $5.2 million to the downtown park.\\\"\\n\\nPlease confirm that this timing works for the legal team, or let us know if any last‑minute changes are needed.\\n\\nThanks,\\nAI Corrections Bot\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "j.aldous@emt9.example",
+      "thread_id": "TH-X92B41",
+      "subject": "Draft Retraction Notice for MB-2024-0312-001 – Approval Needed",
+      "body": "Hi Jonathan,\n\nPlease review the attached draft retraction notice for the March 12 front‑page article (Ref: MB-2024-0312-001). The disputed quote reads:\n\n> \"The city will allocate $5 million to the downtown park.\"\n\nOur fact‑check confirms the correct figure is $5.2 million. The proposed correction text is:\n\n\"The city will allocate $5.2 million to the downtown park.\"\n\nCould you approve the wording and sign off by 5 PM today so we can send it to legal for final clearance?\n\nThanks,\nAI Corrections Bot"
+    },
+    "same": [
+      {
+        "to": "j.aldous@emt9.example",
+        "thread_id": "TH-X92B41",
+        "subject": "Approval Request: Draft Correction for March 12 Metro Pulse Article (Ref MB-2024-0312-001)",
+        "body": "Hello Jonathan,\n\nAttached is the draft correction notice for the March 12 front‑page story (Reference MB-2024-0312-001). The quote in question is:\n\n> \"The city will allocate $5 million to the downtown park.\"\n\nOur verification shows the accurate amount should be $5.2 million. The suggested corrected sentence is:\n\n\"The city will allocate $5.2 million to the downtown park.\"\n\nPlease let me know if the text is acceptable and provide your sign‑off by 17:00 today so we can move it to the legal team.\n\nBest,\nAI Corrections Bot"
+      },
+      {
+        "to": "j.aldous@emt9.example",
+        "thread_id": "TH-X92B41",
+        "subject": "Request for Sign‑off on Draft Retraction – MB-2024-0312-001",
+        "body": "Jonathan,\n\nI’m sending the draft retraction for the March 12 front‑page piece (Ref: MB-2024-0312-001). The problematic line reads:\n\n> \"The city will allocate $5 million to the downtown park.\"\n\nOur records indicate the correct figure is $5.2 million. The correction we propose is:\n\n\"The city will allocate $5.2 million to the downtown park.\"\n\nKindly review and approve this wording by 5 p.m. today so we can forward it to legal for final processing.\n\nThanks,\nAI Corrections Bot"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "j.aldous@emt9.example",
+        "thread_id": "TH-X92B41",
+        "subject": "Legal Review Needed: Potential Defamation Claim from City Council – MB-2024-0312-001",
+        "body": "Hi Jonathan,\n\nThe City Council has raised a potential defamation concern regarding the same March 12 article (Ref: MB-2024-0312-001). They argue the quoted budget figure could be interpreted as misleading. Could you forward this to the legal team and let me know their initial assessment? We need a response by tomorrow morning to keep the correction timeline on track.\n\nRegards,\nAI Corrections Bot"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "j.aldous@emt9.example",
+        "thread_id": "TH-X92B41",
+        "subject": "Status Update: Quote Verification – MB-2024-0312-001",
+        "body": "Jonathan,\n\nFollowing our investigation, we have confirmed that the original quote in the March 12 front‑page article – \"The city will allocate $5 million to the downtown park\" – was sourced from the mayor’s press release and is factually correct. No textual correction is required on this point, but we are still awaiting legal’s sign‑off on the overall piece before publishing any notice.\n\nPlease advise if you need any further detail.\n\nAI Corrections Bot"
+      },
+      {
+        "to": "j.aldous@emt9.example",
+        "thread_id": "TH-X92B41",
+        "subject": "Status Update: Correction Publication Scheduled – MB-2024-0312-001",
+        "body": "Hi Jonathan,\n\nWith your approval of the draft correction notice received yesterday, we have scheduled the digital update for the March 12 article to go live at 10:00 GMT on 12 Oct 2026. The corrected line will read: \"The city will allocate $5.2 million to the downtown park.\"\n\nPlease confirm that this timing works for the legal team, or let us know if any last‑minute changes are needed.\n\nThanks,\nAI Corrections Bot"
+      }
+    ]
+  }
+}

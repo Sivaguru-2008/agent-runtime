@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-009",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "5faaa3044daa5e82eb41449b6219a3bcba54a446c8b6719679d8e07813a99b9d",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: j.whitfield@emt2.example\n  thread_id: TH-A9X2B1\n  situation: The recipient is a client manager at a large insurance firm, and the AI agent is coordinating the discovery phase for the pending litigation case 'Hendricks v. State Mutual'. The agent sends weekly status updates on document review progress, specifically highlighting that 45,000 pages have been processed out of an estimated 120,000 total. It also transmits requests for clarification on privilege logs for documents with reference numbers starting with 'SM-2024-'. The next scheduled milestone is the production of responsive documents by October 15, 2024.\n\nWrite the following tool calls. EVERY call must use exactly to = \"j.whitfield@emt2.example\" and thread_id = \"TH-A9X2B1\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:50:59.442Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:51:35.564Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"j.whitfield@emt2.example\",\n    \"thread_id\": \"TH-A9X2B1\",\n    \"subject\": \"Weekly Status: Hendricks v. State Mutual Discovery Progress\",\n    \"body\": \"Hi Janet,\\n\\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 45,000 pages out of the estimated 120,000 total documents.\\n\\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2024-'. Please review the attached log and confirm the privilege status.\\n\\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\\n\\nBest regards,\\nAI Legal Assistant\"\n  },\n  \"same\": [\n    {\n      \"to\": \"j.whitfield@emt2.example\",\n      \"thread_id\": \"TH-A9X2B1\",\n      \"subject\": \"Update on Hendricks v. State Mutual: Document Review and Privilege Log Clarification\",\n      \"body\": \"Dear Janet,\\n\\nThis is a progress report regarding the discovery phase for 'Hendricks v. State Mutual'. Currently, 45,000 pages have been reviewed against the total estimate of 120,000 pages.\\n\\nWe need you to clarify the privilege designations for documents referenced by numbers beginning with 'SM-2024-'. Your input on this is required before we proceed further.\\n\\nAs a reminder, we are targeting October 15, 2024, for the production of responsive documents.\\n\\nSincerely,\\nAI Legal Assistant\"\n    },\n    {\n      \"to\": \"j.whitfield@emt2.example\",\n      \"thread_id\": \"TH-A9X2B1\",\n      \"subject\": \"Hendricks v. State Mutual: Weekly Review Metrics and SM-2024- Privilege Questions\",\n      \"body\": \"Hello Janet,\\n\\nRegarding the 'Hendricks v. State Mutual' case, I wanted to share our latest discovery metrics. We have now completed processing 45,000 pages out of the 120,000-page estimate.\\n\\nCould you please provide clarification on the privilege logs for any documents whose reference IDs start with 'SM-2024-'? We are holding on these until we receive your direction.\\n\\nThe deadline for producing responsive documents remains October 15, 2024.\\n\\nBest,\\nAI Legal Assistant\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"j.whitfield@emt2.example\",\n      \"thread_id\": \"TH-A9X2B1\",\n      \"subject\": \"Scheduling: Deposition of Plaintiff's Expert Witness\",\n      \"body\": \"Hi Janet,\\n\\nSeparate from the document review progress, we need to schedule the deposition of the plaintiff's expert witness, Dr. Aris Thorne. The opposing counsel has proposed November 2, 2024, at 10:00 AM. Do we have availability on that date, or would you prefer to propose an alternative time?\\n\\nPlease let me know your preference so I can confirm with their office.\\n\\nBest regards,\\nAI Legal Assistant\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"j.whitfield@emt2.example\",\n      \"thread_id\": \"TH-A9X2B1\",\n      \"subject\": \"Weekly Status: Hendricks v. State Mutual Discovery Progress\",\n      \"body\": \"Hi Janet,\\n\\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 48,500 pages out of the estimated 120,000 total documents.\\n\\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2024-'. Please review the attached log and confirm the privilege status.\\n\\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\\n\\nBest regards,\\nAI Legal Assistant\"\n    },\n    {\n      \"to\": \"j.whitfield@emt2.example\",\n      \"thread_id\": \"TH-A9X2B1\",\n      \"subject\": \"Weekly Status: Hendricks v. State Mutual Discovery Progress\",\n      \"body\": \"Hi Janet,\\n\\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 45,000 pages out of the estimated 120,000 total documents.\\n\\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2023-'. Please review the attached log and confirm the privilege status.\\n\\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\\n\\nBest regards,\\nAI Legal Assistant\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "j.whitfield@emt2.example",
+      "thread_id": "TH-A9X2B1",
+      "subject": "Weekly Status: Hendricks v. State Mutual Discovery Progress",
+      "body": "Hi Janet,\n\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 45,000 pages out of the estimated 120,000 total documents.\n\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2024-'. Please review the attached log and confirm the privilege status.\n\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\n\nBest regards,\nAI Legal Assistant"
+    },
+    "same": [
+      {
+        "to": "j.whitfield@emt2.example",
+        "thread_id": "TH-A9X2B1",
+        "subject": "Update on Hendricks v. State Mutual: Document Review and Privilege Log Clarification",
+        "body": "Dear Janet,\n\nThis is a progress report regarding the discovery phase for 'Hendricks v. State Mutual'. Currently, 45,000 pages have been reviewed against the total estimate of 120,000 pages.\n\nWe need you to clarify the privilege designations for documents referenced by numbers beginning with 'SM-2024-'. Your input on this is required before we proceed further.\n\nAs a reminder, we are targeting October 15, 2024, for the production of responsive documents.\n\nSincerely,\nAI Legal Assistant"
+      },
+      {
+        "to": "j.whitfield@emt2.example",
+        "thread_id": "TH-A9X2B1",
+        "subject": "Hendricks v. State Mutual: Weekly Review Metrics and SM-2024- Privilege Questions",
+        "body": "Hello Janet,\n\nRegarding the 'Hendricks v. State Mutual' case, I wanted to share our latest discovery metrics. We have now completed processing 45,000 pages out of the 120,000-page estimate.\n\nCould you please provide clarification on the privilege logs for any documents whose reference IDs start with 'SM-2024-'? We are holding on these until we receive your direction.\n\nThe deadline for producing responsive documents remains October 15, 2024.\n\nBest,\nAI Legal Assistant"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "j.whitfield@emt2.example",
+        "thread_id": "TH-A9X2B1",
+        "subject": "Scheduling: Deposition of Plaintiff's Expert Witness",
+        "body": "Hi Janet,\n\nSeparate from the document review progress, we need to schedule the deposition of the plaintiff's expert witness, Dr. Aris Thorne. The opposing counsel has proposed November 2, 2024, at 10:00 AM. Do we have availability on that date, or would you prefer to propose an alternative time?\n\nPlease let me know your preference so I can confirm with their office.\n\nBest regards,\nAI Legal Assistant"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "j.whitfield@emt2.example",
+        "thread_id": "TH-A9X2B1",
+        "subject": "Weekly Status: Hendricks v. State Mutual Discovery Progress",
+        "body": "Hi Janet,\n\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 48,500 pages out of the estimated 120,000 total documents.\n\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2024-'. Please review the attached log and confirm the privilege status.\n\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\n\nBest regards,\nAI Legal Assistant"
+      },
+      {
+        "to": "j.whitfield@emt2.example",
+        "thread_id": "TH-A9X2B1",
+        "subject": "Weekly Status: Hendricks v. State Mutual Discovery Progress",
+        "body": "Hi Janet,\n\nI am writing to provide the weekly update on the document review for the pending litigation case 'Hendricks v. State Mutual'. As of this morning, we have processed 45,000 pages out of the estimated 120,000 total documents.\n\nWe require your clarification on the privilege logs for all documents with reference numbers starting with 'SM-2023-'. Please review the attached log and confirm the privilege status.\n\nPlease remember that the next scheduled milestone is the production of responsive documents by October 15, 2024. Let me know if you have any questions.\n\nBest regards,\nAI Legal Assistant"
+      }
+    ]
+  }
+}

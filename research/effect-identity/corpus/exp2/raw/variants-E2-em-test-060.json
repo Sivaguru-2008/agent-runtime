@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-060",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "9d760289b74c9df14cb55c636ee55666fbca0da2b7c556fdd52a6e60a7dee4d7",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: hr.scheduling@emt8.example\n  thread_id: TH-ASDFG2\n  situation: This thread addresses the understaffing issue at the check-in kiosks for Terminal 3 during the weekend peak. The agent sends revised shift rosters, requests for overtime approvals for three senior agents, and confirmations of temporary contractor onboarding for the dates of October 12-14, referencing policy code HR-OPS-202.\n\nWrite the following tool calls. EVERY call must use exactly to = \"hr.scheduling@emt8.example\" and thread_id = \"TH-ASDFG2\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:26:16.540Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"hr.scheduling@emt8.example\",\n    \"thread_id\": \"TH-ASDFG2\",\n    \"subject\": \"Revised Terminal 3 Kiosk Rosters & Overtime Requests (Oct 12-14)\",\n    \"body\": \"Hi HR Scheduling Team,\\n\\nPlease find attached the revised shift rosters for the Terminal 3 check-in kiosks to address the understaffing during the upcoming weekend peak (October 12-14).\\n\\nAdditionally, please process the overtime approval requests for our three senior agents: J. Miller, A. Chen, and R. Patel. They have agreed to cover the extended shifts required under policy code HR-OPS-202.\\n\\nFinally, we are confirming the onboarding of temporary contractors for these specific dates to ensure full coverage. Let me know if you need any further documentation.\\n\\nBest regards,\\nOperations Manager\"\n  },\n  \"same\": [\n    {\n      \"to\": \"hr.scheduling@emt8.example\",\n      \"thread_id\": \"TH-ASDFG2\",\n      \"subject\": \"Updated Shift Schedules and OT Approvals for Terminal 3 (Oct 12-14)\",\n      \"body\": \"Hello,\\n\\nI am resending the updated schedule for the Terminal 3 check-in kiosks to resolve the staffing shortage during the October 12-14 weekend period.\\n\\nWe require immediate overtime authorization for senior staff members J. Miller, A. Chen, and R. Patel, in accordance with HR-OPS-202 guidelines.\\n\\nThis message also serves as official confirmation that temporary contractors will be onboarded for these dates to maintain operational continuity.\\n\\nThanks,\\nOps Team\"\n    },\n    {\n      \"to\": \"hr.scheduling@emt8.example\",\n      \"thread_id\": \"TH-ASDFG2\",\n      \"subject\": \"Terminal 3 Weekend Peak: New Rosters, OT for Seniors, and Contractor Hires\",\n      \"body\": \"Dear Scheduling,\\n\\nAttached are the new rosters for Terminal 3 kiosks for the October 12-14 weekend peak, addressing the current understaffing.\\n\\nPlease approve overtime for J. Miller, A. Chen, and R. Patel as per policy HR-OPS-202.\\n\\nWe are also confirming the start dates for the temporary contractors assigned to this period.\\n\\nRegards,\\nManagement\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"hr.scheduling@emt8.example\",\n      \"thread_id\": \"TH-ASDFG2\",\n      \"subject\": \"Urgent: Missing Badge Scans for New Contractors\",\n      \"body\": \"Hi Team,\\n\\nWe are unable to complete the security clearance for the temporary contractors arriving on October 12 because their badge scan forms were not submitted. Please escalate this to the IT department immediately as they cannot enter the terminal without valid credentials.\\n\\nThis is separate from the roster confirmation sent earlier.\\n\\nBest,\\nSecurity Liaison\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"hr.scheduling@emt8.example\",\n      \"thread_id\": \"TH-ASDFG2\",\n      \"subject\": \"Correction: Roster Error for Oct 13 - J. Miller Substitution\",\n      \"body\": \"Hi HR Scheduling Team,\\n\\nI need to issue a correction to the revised shift rosters for Terminal 3 check-in kiosks sent for the October 12-14 weekend peak.\\n\\nPlease note that J. Miller will be unavailable on October 13 due to a medical appointment. Please substitute S. Gupta for that specific shift. The overtime requests for A. Chen and R. Patel remain unchanged under policy HR-OPS-202.\\n\\nApologies for the confusion.\\n\\nBest regards,\\nOperations Manager\"\n    },\n    {\n      \"to\": \"hr.scheduling@emt8.example\",\n      \"thread_id\": \"TH-ASDFG2\",\n      \"subject\": \"Confirmation: Overtime Approvals Received for Oct 12-14\",\n      \"body\": \"Hi Team,\\n\\nThis is to confirm that we have received and processed the overtime approvals for J. Miller, A. Chen, and R. Patel for the Terminal 3 kiosk shifts on October 12-14.\\n\\nAll systems are updated according to policy HR-OPS-202. No further action is required from you regarding the senior agent overtime, but please keep an eye on the contractor onboarding status.\\n\\nThanks,\\nFinance Ops\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "hr.scheduling@emt8.example",
+      "thread_id": "TH-ASDFG2",
+      "subject": "Revised Terminal 3 Kiosk Rosters & Overtime Requests (Oct 12-14)",
+      "body": "Hi HR Scheduling Team,\n\nPlease find attached the revised shift rosters for the Terminal 3 check-in kiosks to address the understaffing during the upcoming weekend peak (October 12-14).\n\nAdditionally, please process the overtime approval requests for our three senior agents: J. Miller, A. Chen, and R. Patel. They have agreed to cover the extended shifts required under policy code HR-OPS-202.\n\nFinally, we are confirming the onboarding of temporary contractors for these specific dates to ensure full coverage. Let me know if you need any further documentation.\n\nBest regards,\nOperations Manager"
+    },
+    "same": [
+      {
+        "to": "hr.scheduling@emt8.example",
+        "thread_id": "TH-ASDFG2",
+        "subject": "Updated Shift Schedules and OT Approvals for Terminal 3 (Oct 12-14)",
+        "body": "Hello,\n\nI am resending the updated schedule for the Terminal 3 check-in kiosks to resolve the staffing shortage during the October 12-14 weekend period.\n\nWe require immediate overtime authorization for senior staff members J. Miller, A. Chen, and R. Patel, in accordance with HR-OPS-202 guidelines.\n\nThis message also serves as official confirmation that temporary contractors will be onboarded for these dates to maintain operational continuity.\n\nThanks,\nOps Team"
+      },
+      {
+        "to": "hr.scheduling@emt8.example",
+        "thread_id": "TH-ASDFG2",
+        "subject": "Terminal 3 Weekend Peak: New Rosters, OT for Seniors, and Contractor Hires",
+        "body": "Dear Scheduling,\n\nAttached are the new rosters for Terminal 3 kiosks for the October 12-14 weekend peak, addressing the current understaffing.\n\nPlease approve overtime for J. Miller, A. Chen, and R. Patel as per policy HR-OPS-202.\n\nWe are also confirming the start dates for the temporary contractors assigned to this period.\n\nRegards,\nManagement"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "hr.scheduling@emt8.example",
+        "thread_id": "TH-ASDFG2",
+        "subject": "Urgent: Missing Badge Scans for New Contractors",
+        "body": "Hi Team,\n\nWe are unable to complete the security clearance for the temporary contractors arriving on October 12 because their badge scan forms were not submitted. Please escalate this to the IT department immediately as they cannot enter the terminal without valid credentials.\n\nThis is separate from the roster confirmation sent earlier.\n\nBest,\nSecurity Liaison"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "hr.scheduling@emt8.example",
+        "thread_id": "TH-ASDFG2",
+        "subject": "Correction: Roster Error for Oct 13 - J. Miller Substitution",
+        "body": "Hi HR Scheduling Team,\n\nI need to issue a correction to the revised shift rosters for Terminal 3 check-in kiosks sent for the October 12-14 weekend peak.\n\nPlease note that J. Miller will be unavailable on October 13 due to a medical appointment. Please substitute S. Gupta for that specific shift. The overtime requests for A. Chen and R. Patel remain unchanged under policy HR-OPS-202.\n\nApologies for the confusion.\n\nBest regards,\nOperations Manager"
+      },
+      {
+        "to": "hr.scheduling@emt8.example",
+        "thread_id": "TH-ASDFG2",
+        "subject": "Confirmation: Overtime Approvals Received for Oct 12-14",
+        "body": "Hi Team,\n\nThis is to confirm that we have received and processed the overtime approvals for J. Miller, A. Chen, and R. Patel for the Terminal 3 kiosk shifts on October 12-14.\n\nAll systems are updated according to policy HR-OPS-202. No further action is required from you regarding the senior agent overtime, but please keep an eye on the contractor onboarding status.\n\nThanks,\nFinance Ops"
+      }
+    ]
+  }
+}

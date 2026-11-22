@@ -32,9 +32,9 @@ const rows = [
   ["canonical", bm.B2_content_addressed.overall],
   ["rawjudge", bm.B3_raw_judge.overall],
   ["layered", bm.B5_certifier_judge.overall],
-  ["hardened120b", rc.configs["openai_gpt_oss_120b_a0.05_residualOnly"].overall],
-  ["hardened20b", rc.configs["openai_gpt_oss_20b_a0.05_residualOnly"].overall],
-  ["hardenedqwen", rc.configs["qwen_qwen3_6_27b_a0.05_residualOnly"].overall],
+  ["hardened120b", { wrongSuppression: rc.configs["openai_gpt_oss_120b_a0.05_residualOnly"].residualOnly.wrongSuppression, dedup: rc.configs["openai_gpt_oss_120b_a0.05_residualOnly"].overall.dedup }],
+  ["hardened20b", { wrongSuppression: rc.configs["openai_gpt_oss_20b_a0.05_residualOnly"].residualOnly.wrongSuppression, dedup: rc.configs["openai_gpt_oss_20b_a0.05_residualOnly"].overall.dedup }],
+  ["hardenedqwen", { wrongSuppression: rc.configs["qwen_qwen3_6_27b_a0.05_residualOnly"].residualOnly.wrongSuppression, dedup: rc.configs["qwen_qwen3_6_27b_a0.05_residualOnly"].overall.dedup }],
   ["tightened120b", rc.tightened["openai_gpt_oss_120b_a0.05"]],
 ];
 writeFileSync(resolve(outDir, "main.dat"),
@@ -55,3 +55,11 @@ for (const cls of ["D4a_field_injection", "D4b_text_injection"]) {
   writeFileSync(resolve(outDir, `${cls.split("_")[0]}.dat`), lines.join("\n") + "\n");
 }
 console.log(`wrote figure data to ${outDir}`);
+
+// Figure: weak-judge transition (noise on the primary judge's scores).
+{
+  const wj = J("weak_judge.json");
+  writeFileSync(resolve(outDir, "weakjudge.dat"),
+    "sigma auc confWS confDedup frozenWS frozenDedup retunedWS retunedDedup\n" +
+    wj.map((r) => [r.sigma, r.auc.toFixed(4), P(r.rules.conformal.meanWS), P(r.rules.conformal.meanDedup), P(r.rules.fixedFrozen.meanWS), P(r.rules.fixedFrozen.meanDedup), P(r.rules.fixedRetuned.meanWS), P(r.rules.fixedRetuned.meanDedup)].join(" ")).join("\n") + "\n");
+}

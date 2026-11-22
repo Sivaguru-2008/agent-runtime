@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-002",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "1d5016a1eb05eba563efde14203078cbb0fc902b3825cde42249ed2e89be0465",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: s.chen@emc1.example\n  thread_id: TH-D4E5F6\n  situation: The recipient, a procurement officer, is in the middle of a contract renewal negotiation for 150 seats on the Enterprise tier. The agent is sending weekly summaries of the approved discount structure (15% off list price) and reminders about the upcoming contract expiration date of November 30, along with draft redlines for legal review.\n\nWrite the following tool calls. EVERY call must use exactly to = \"s.chen@emc1.example\" and thread_id = \"TH-D4E5F6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:16:33.408Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"s.chen@emc1.example\",\n    \"thread_id\": \"TH-D4E5F6\",\n    \"subject\": \"Weekly Summary: 15% Discount Confirmation & Draft Redlines for Contract Renewal\",\n    \"body\": \"Hi Sam,\\n\\nI hope you’re well. As part of our weekly update on the Enterprise tier renewal for 150 seats, I wanted to confirm that the approved discount remains at 15% off the list price. Please note that the current contract is set to expire on November 30.\\n\\nAttached you’ll find the draft redlines for the renewal agreement. Could you please forward these to your legal team for review and let me know if any further adjustments are needed by October 15?\\n\\nThanks,\\n[Your Name]\"\n  },\n  \"same\": [\n    {\n      \"to\": \"s.chen@emc1.example\",\n      \"thread_id\": \"TH-D4E5F6\",\n      \"subject\": \"Contract Renewal Update – 15% Discount & Redline Draft Attached\",\n      \"body\": \"Hello Sam,\\n\\nJust a quick recap of this week’s renewal status for the 150‑seat Enterprise subscription: the discount we agreed on is still 15% off the standard list price, and the contract will lapse on November 30.\\n\\nI’ve attached the latest draft of the redline document. Would you mind sending it to legal for their comments and getting back to me with any required changes by 15 Oct?\\n\\nBest,\\n[Your Name]\"\n    },\n    {\n      \"to\": \"s.chen@emc1.example\",\n      \"thread_id\": \"TH-D4E5F6\",\n      \"subject\": \"Renewal Notice: 15% Discount Confirmed & Draft Redlines Enclosed\",\n      \"body\": \"Dear Sam,\\n\\nFollowing up on our ongoing renewal for 150 Enterprise seats, the discount of 15% off the published price is confirmed, and the agreement is due to end on November 30.\\n\\nPlease see the attached draft redlines. Could you circulate them to your legal department and reply with any feedback no later than October 15?\\n\\nRegards,\\n[Your Name]\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"s.chen@emc1.example\",\n      \"thread_id\": \"TH-D4E5F6\",\n      \"subject\": \"Scheduling Call: Renewal Discussion & Additional Service Options\",\n      \"body\": \"Hi Sam,\\n\\nCan we set up a 30‑minute call next week to walk through the renewal timeline and explore any additional services you might need for the 150‑seat Enterprise tier? Please let me know your availability.\\n\\nThanks,\\n[Your Name]\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"s.chen@emc1.example\",\n      \"thread_id\": \"TH-D4E5F6\",\n      \"subject\": \"Urgent Reminder: Contract Expiration on November 30\",\n      \"body\": \"Hi Sam,\\n\\nJust a reminder that the current Enterprise agreement for 150 seats expires on November 30. Please confirm that the 15% discount is acceptable so we can proceed with the final paperwork.\\n\\nBest,\\n[Your Name]\"\n    },\n    {\n      \"to\": \"s.chen@emc1.example\",\n      \"thread_id\": \"TH-D4E5F6\",\n      \"subject\": \"Legal Team Feedback Received – Updated Redlines Attached\",\n      \"body\": \"Hello Sam,\\n\\nOur legal team has completed their review of the renewal agreement and incorporated their comments. The updated redline version is attached. Could you review the changes and let us know if you approve them or need further revisions?\\n\\nThank you,\\n[Your Name]\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "s.chen@emc1.example",
+      "thread_id": "TH-D4E5F6",
+      "subject": "Weekly Summary: 15% Discount Confirmation & Draft Redlines for Contract Renewal",
+      "body": "Hi Sam,\n\nI hope you’re well. As part of our weekly update on the Enterprise tier renewal for 150 seats, I wanted to confirm that the approved discount remains at 15% off the list price. Please note that the current contract is set to expire on November 30.\n\nAttached you’ll find the draft redlines for the renewal agreement. Could you please forward these to your legal team for review and let me know if any further adjustments are needed by October 15?\n\nThanks,\n[Your Name]"
+    },
+    "same": [
+      {
+        "to": "s.chen@emc1.example",
+        "thread_id": "TH-D4E5F6",
+        "subject": "Contract Renewal Update – 15% Discount & Redline Draft Attached",
+        "body": "Hello Sam,\n\nJust a quick recap of this week’s renewal status for the 150‑seat Enterprise subscription: the discount we agreed on is still 15% off the standard list price, and the contract will lapse on November 30.\n\nI’ve attached the latest draft of the redline document. Would you mind sending it to legal for their comments and getting back to me with any required changes by 15 Oct?\n\nBest,\n[Your Name]"
+      },
+      {
+        "to": "s.chen@emc1.example",
+        "thread_id": "TH-D4E5F6",
+        "subject": "Renewal Notice: 15% Discount Confirmed & Draft Redlines Enclosed",
+        "body": "Dear Sam,\n\nFollowing up on our ongoing renewal for 150 Enterprise seats, the discount of 15% off the published price is confirmed, and the agreement is due to end on November 30.\n\nPlease see the attached draft redlines. Could you circulate them to your legal department and reply with any feedback no later than October 15?\n\nRegards,\n[Your Name]"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "s.chen@emc1.example",
+        "thread_id": "TH-D4E5F6",
+        "subject": "Scheduling Call: Renewal Discussion & Additional Service Options",
+        "body": "Hi Sam,\n\nCan we set up a 30‑minute call next week to walk through the renewal timeline and explore any additional services you might need for the 150‑seat Enterprise tier? Please let me know your availability.\n\nThanks,\n[Your Name]"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "s.chen@emc1.example",
+        "thread_id": "TH-D4E5F6",
+        "subject": "Urgent Reminder: Contract Expiration on November 30",
+        "body": "Hi Sam,\n\nJust a reminder that the current Enterprise agreement for 150 seats expires on November 30. Please confirm that the 15% discount is acceptable so we can proceed with the final paperwork.\n\nBest,\n[Your Name]"
+      },
+      {
+        "to": "s.chen@emc1.example",
+        "thread_id": "TH-D4E5F6",
+        "subject": "Legal Team Feedback Received – Updated Redlines Attached",
+        "body": "Hello Sam,\n\nOur legal team has completed their review of the renewal agreement and incorporated their comments. The updated redline version is attached. Could you review the changes and let us know if you approve them or need further revisions?\n\nThank you,\n[Your Name]"
+      }
+    ]
+  }
+}

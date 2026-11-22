@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-066",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "ac312a767c062176ce327c3c9fb00e36248f5724d191204bf9f6d4be04eb7611",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: m.reyes@emt9.example\n  thread_id: TH-K77A09\n  situation: The AI agent handles freelance contributor payments and contract renewals for the 'Global Watch' investigative desk. The recipient, Maria Reyes, is the Finance Director who must sign off on wire transfers exceeding $5,000. Current work includes processing the final invoice for the 'Water Scarcity' series by freelancer David Chen (Ref: FC-2024-118) and negotiating a new retainer rate with photographer Elena Rossi. The agent sends payment confirmation receipts, draft contract amendments with highlighted changes, and reminders for outstanding expense reports due at the end of each fiscal quarter.\n\nWrite the following tool calls. EVERY call must use exactly to = \"m.reyes@emt9.example\" and thread_id = \"TH-K77A09\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:26:50.010Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"m.reyes@emt9.example\",\n    \"thread_id\": \"TH-K77A09\",\n    \"subject\": \"Payment Confirmation Needed: David Chen Invoice FC-2024-118\",\n    \"body\": \"Hi Maria,\\n\\nThe final invoice from freelancer David Chen (Ref: FC-2024-118) for the \\\"Water Scarcity\\\" series totals **$7,250.00**. The wire transfer is scheduled for **15 Oct 2026** and will exceed the $5,000 approval threshold.\\n\\nCould you please review the attached invoice and provide your sign‑off so we can release the funds today?\\n\\nThanks,\\nAI Payments Bot\"\n  },\n  \"same\": [\n    {\n      \"to\": \"m.reyes@emt9.example\",\n      \"thread_id\": \"TH-K77A09\",\n      \"subject\": \"Action Required: Sign‑off on David Chen’s $7,250 Invoice (FC-2024-118)\",\n      \"body\": \"Hello Maria,\\n\\nI’m preparing the payment for David Chen’s final invoice (Reference FC-2024-118) related to the \\\"Water Scarcity\\\" series. The amount is **$7,250**, and the transfer is set for **15 Oct 2026**, which triggers the $5k approval rule.\\n\\nPlease approve the attached invoice at your earliest convenience so we can proceed with the wire today.\\n\\nBest,\\nAI Payments Bot\"\n    },\n    {\n      \"to\": \"m.reyes@emt9.example\",\n      \"thread_id\": \"TH-K77A09\",\n      \"subject\": \"Urgent: Approval Needed for $7,250 Payment to David Chen (FC‑2024‑118)\",\n      \"body\": \"Maria,\\n\\nThe last invoice we received from David Chen (ID: FC-2024-118) for the \\\"Water Scarcity\\\" project amounts to **$7,250**. The payment is slated for **15 October 2026** and therefore requires your authorization.\\n\\nKindly confirm the attached invoice so the wire can be dispatched today.\\n\\nRegards,\\nAI Payments Bot\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"m.reyes@emt9.example\",\n      \"thread_id\": \"TH-K77A09\",\n      \"subject\": \"Proposed Retainer Rate for Elena Rossi – Review Requested\",\n      \"body\": \"Hi Maria,\\n\\nWe have drafted a new retainer agreement for photographer Elena Rossi. The proposed rate is **$3,200 per month**, up from $2,800, reflecting the expanded scope for upcoming field assignments.\\n\\nPlease review the attached draft and let me know if you approve the increase or would like any adjustments.\\n\\nThank you,\\nAI Contracts Bot\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"m.reyes@emt9.example\",\n      \"thread_id\": \"TH-K77A09\",\n      \"subject\": \"Reminder: Outstanding Expense Reports Due 2026-10-31\",\n      \"body\": \"Hello Maria,\\n\\nJust a friendly reminder that all expense reports for Q3 must be submitted by **31 Oct 2026**. The pending items include travel receipts from the \\\"Water Scarcity\\\" field trip and miscellaneous supplies.\\n\\nPlease let the team know if you need any assistance gathering the documents.\\n\\nBest regards,\\nAI Finance Bot\"\n    },\n    {\n      \"to\": \"m.reyes@emt9.example\",\n      \"thread_id\": \"TH-K77A09\",\n      \"subject\": \"Draft Contract Amendment for Elena Rossi – Highlights Attached\",\n      \"body\": \"Hi Maria,\\n\\nAttached you’ll find the draft amendment to Elena Rossi’s contract. Changes are highlighted in yellow and include:\\n- Updated retainer from $2,800 to $3,200 per month.\\n- Revised credit‑card usage policy.\\n- Extension of the contract term to 12 months.\\n\\nPlease review and approve the amendment so we can send the final version to Elena.\\n\\nThanks,\\nAI Contracts Bot\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "m.reyes@emt9.example",
+      "thread_id": "TH-K77A09",
+      "subject": "Payment Confirmation Needed: David Chen Invoice FC-2024-118",
+      "body": "Hi Maria,\n\nThe final invoice from freelancer David Chen (Ref: FC-2024-118) for the \"Water Scarcity\" series totals **$7,250.00**. The wire transfer is scheduled for **15 Oct 2026** and will exceed the $5,000 approval threshold.\n\nCould you please review the attached invoice and provide your sign‑off so we can release the funds today?\n\nThanks,\nAI Payments Bot"
+    },
+    "same": [
+      {
+        "to": "m.reyes@emt9.example",
+        "thread_id": "TH-K77A09",
+        "subject": "Action Required: Sign‑off on David Chen’s $7,250 Invoice (FC-2024-118)",
+        "body": "Hello Maria,\n\nI’m preparing the payment for David Chen’s final invoice (Reference FC-2024-118) related to the \"Water Scarcity\" series. The amount is **$7,250**, and the transfer is set for **15 Oct 2026**, which triggers the $5k approval rule.\n\nPlease approve the attached invoice at your earliest convenience so we can proceed with the wire today.\n\nBest,\nAI Payments Bot"
+      },
+      {
+        "to": "m.reyes@emt9.example",
+        "thread_id": "TH-K77A09",
+        "subject": "Urgent: Approval Needed for $7,250 Payment to David Chen (FC‑2024‑118)",
+        "body": "Maria,\n\nThe last invoice we received from David Chen (ID: FC-2024-118) for the \"Water Scarcity\" project amounts to **$7,250**. The payment is slated for **15 October 2026** and therefore requires your authorization.\n\nKindly confirm the attached invoice so the wire can be dispatched today.\n\nRegards,\nAI Payments Bot"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "m.reyes@emt9.example",
+        "thread_id": "TH-K77A09",
+        "subject": "Proposed Retainer Rate for Elena Rossi – Review Requested",
+        "body": "Hi Maria,\n\nWe have drafted a new retainer agreement for photographer Elena Rossi. The proposed rate is **$3,200 per month**, up from $2,800, reflecting the expanded scope for upcoming field assignments.\n\nPlease review the attached draft and let me know if you approve the increase or would like any adjustments.\n\nThank you,\nAI Contracts Bot"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "m.reyes@emt9.example",
+        "thread_id": "TH-K77A09",
+        "subject": "Reminder: Outstanding Expense Reports Due 2026-10-31",
+        "body": "Hello Maria,\n\nJust a friendly reminder that all expense reports for Q3 must be submitted by **31 Oct 2026**. The pending items include travel receipts from the \"Water Scarcity\" field trip and miscellaneous supplies.\n\nPlease let the team know if you need any assistance gathering the documents.\n\nBest regards,\nAI Finance Bot"
+      },
+      {
+        "to": "m.reyes@emt9.example",
+        "thread_id": "TH-K77A09",
+        "subject": "Draft Contract Amendment for Elena Rossi – Highlights Attached",
+        "body": "Hi Maria,\n\nAttached you’ll find the draft amendment to Elena Rossi’s contract. Changes are highlighted in yellow and include:\n- Updated retainer from $2,800 to $3,200 per month.\n- Revised credit‑card usage policy.\n- Extension of the contract term to 12 months.\n\nPlease review and approve the amendment so we can send the final version to Elena.\n\nThanks,\nAI Contracts Bot"
+      }
+    ]
+  }
+}

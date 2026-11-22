@@ -42,15 +42,15 @@ const CLAIMS = [
   ["SAME count", String(pairs.filter((p) => p.label === "SAME").length), ["sections/method.tex"]],
   ["DIFF count", String(pairs.filter((p) => p.label === "DIFF").length), ["sections/method.tex"]],
   ["dedup, proposed, primary", pct1(cfg(G).overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex", "sections/discussion.tex"]],
-  ["WS, proposed, primary", pct1(cfg(G).overall.wrongSuppression.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex"]],
+  ["WS, proposed, primary", pct1(cfg(G).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex", "sections/conclusion.tex"]],
   ["dedup, canonical key", pct1(bm.configs.B2_content_addressed.overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex"]],
   ["dedup, 20B", pct1(cfg(S).overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/discussion.tex"]],
   ["dedup, Qwen", pct1(cfg(Q).overall.dedup.value), ["sections/introduction.tex"]],
-  ["WS, 20B", pct1(cfg(S).overall.wrongSuppression.value), ["sections/introduction.tex", "sections/discussion.tex"]],
-  ["WS, Qwen", pct1(cfg(Q).overall.wrongSuppression.value), ["sections/introduction.tex", "sections/discussion.tex"]],
+  ["WS, 20B", pct1(cfg(S).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex"]],
+  ["WS, Qwen", pct1(cfg(Q).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex"]],
   ["Monte-Carlo uncorrected at m=50", pct1(ca.monteCarlo.find((r) => r.m === 50).uncorrected), ["sections/introduction.tex", "figures/fig-multiplicity.tex"]],
   ["D4a raw primary", pct1(am.declared[G].byClass.D4a_field_injection.rawJudgeFailure.value), ["sections/introduction.tex"]],
-  ["D4b hardened primary", pct1(am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value), ["sections/introduction.tex", "sections/limitations.tex"]],
+  ["D4b hardened primary", pct1(am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value), ["sections/introduction.tex", "sections/results.tex"]],
   ["D4b hardened primary (abstract, rounded)", `${Math.round(100 * am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value)}%`, ["sections/abstract.tex"]],
   ["tightened dedup primary", pct1(rc.tightened[`${G}_a0.05`].dedup.value), ["sections/introduction.tex", "sections/discussion.tex"]],
   ["tightened dedup 20B", pct1(rc.tightened[`${S}_a0.05`].dedup.value), ["sections/introduction.tex", "sections/discussion.tex"]],
@@ -63,14 +63,14 @@ const CLAIMS = [
   ["relabel S4 WS", pct1(sens.labelSensitivity.s4AsDiff.wrongSuppression.value), ["sections/discussion.tex"]],
   ["relabel S4 dedup", pct1(sens.labelSensitivity.s4AsDiff.dedup.value), ["sections/discussion.tex"]],
   ["seed provenance sharing", pct1(ca.seedProvenanceSharing.value), ["sections/theory.tex"]],
-  ["judge jurisdiction", pct1(rc.jurisdiction.test.residual.value), ["sections/limitations.tex"]],
-  ["alpha=0.01 dedup primary", pct1(cfg(G, "0.01").overall.dedup.value), ["sections/limitations.tex"]],
-  ["alpha=0.01 flagged primary", pct1(cfg(G, "0.01").overall.flaggedEscape.value), ["sections/limitations.tex"]],
+  ["judge jurisdiction", pct1(rc.jurisdiction.test.residual.value), ["sections/results.tex"]],
+  ["alpha=0.01 dedup primary", pct1(cfg(G, "0.01").overall.dedup.value), ["sections/results.tex"]],
+  ["alpha=0.01 flagged primary", pct1(cfg(G, "0.01").overall.flaggedEscape.value), ["sections/results.tex"]],
   ["declared pool primary", `n=${aa.A5_refinement[G].declared.poolN}`, ["sections/theory.tex"]],
   ["tightened pool primary", `n=${aa.A5_refinement[G].tightened.poolN}`, ["sections/theory.tex"]],
   ["declared rank from top", `${aa.A5_refinement[G].declared.rankFromTop}th largest`, ["sections/theory.tex"]],
   ["tightened rank from top", `${aa.A5_refinement[G].tightened.rankFromTop}nd largest`, ["sections/theory.tex"]],
-  ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/limitations.tex"]],
+  ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/results.tex"]],
   ["Qwen coverage", pct1(cf.missingness.overall.covered / cf.missingness.overall.n), ["sections/method.tex"]],
   // §8.3 class-conditional validity (results/class_conditional.json).
   ...(() => {
@@ -78,12 +78,12 @@ const CLAIMS = [
     const pools = cc.diffCategories.map((c) => r.perCategory[c].poolN);
     const d3 = r.perCategory.D3_semantic_diff;
     return [
-      ["class pools primary", `${pools.slice(0, -1).join(", ")} and ${pools.at(-1)} scores`, ["sections/results.tex"]],
-      ["class: D3 Mondrian threshold", `largest score, ${Number(d3.mondrianTHi).toFixed(2)}`, ["sections/results.tex"]],
-      ["class: observed D3 residual share", `observed D3 share (${pct1(r.reweighting.naturalD3Share)})`, ["sections/results.tex"]],
-      ["class: tools below budget", `${["zero", "one", "two", "three", "four", "five", "six"][r.toolMondrian.toolsBelowBudget.length]} of six tools below`, ["sections/results.tex"]],
-      ["class: marginal certifiable m", `certifiable $m\\le${r.marginal.certifiableM}$`, ["sections/results.tex"]],
-      ["class: only D2 beyond m=1", cc.diffCategories.filter((c) => r.perCategory[c].certifiableM > 1).join() === "D2_legit_repeat" ? "but only D2 beyond it" : "CLASS BUDGET CLAIM FALSE", ["sections/results.tex"]],
+      ["class pools primary", `${pools.slice(0, -1).join(", ")} and ${pools.at(-1)} scores`, ["supplement.tex"]],
+      ["class: D3 Mondrian threshold", `largest score, ${Number(d3.mondrianTHi).toFixed(2)}`, ["supplement.tex"]],
+      ["class: observed D3 residual share", `observed D3 share (${pct1(r.reweighting.naturalD3Share)})`, ["supplement.tex"]],
+      ["class: tools below budget", `${["zero", "one", "two", "three", "four", "five", "six"][r.toolMondrian.toolsBelowBudget.length]} of six tools below`, ["supplement.tex"]],
+      ["class: marginal certifiable m", `certifiable $m\\le${r.marginal.certifiableM}$`, ["supplement.tex"]],
+      ["class: only D2 beyond m=1", cc.diffCategories.filter((c) => r.perCategory[c].certifiableM > 1).join() === "D2_legit_repeat" ? "but only D2 beyond it" : "CLASS BUDGET CLAIM FALSE", ["supplement.tex"]],
     ];
   })(),
   // Theorem 2 / Corollary 1: exact worst cases quoted in theory.tex.
@@ -96,22 +96,22 @@ const CLAIMS = [
     const gapsBelow = tg.configs.filter((c) => c.k !== null).every((c) => Math.abs(c.gap) < 1e-10);
     const grid = tg.budgetGrid;
     return [
-      ["tightness: declared pool worst case", pct3(byLabel("declared pool, primary judge").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: tightened pool worst case", pct3(byLabel("tightened pool, primary judge").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: n=200 worst case", pct3(byLabel("simulation setting, m=10").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: declared pool next rank", pct3(byLabel("declared pool, primary judge").nextLowerThresholdSupQ), ["sections/theory.tex"]],
-      ["tightness: tightened pool next rank", pct3(byLabel("tightened pool, primary judge").nextLowerThresholdSupQ), ["sections/theory.tex"]],
-      ["tightness: uncorrected m=10 under coupling", pct1(unc(10)), ["sections/theory.tex"]],
-      ["tightness: uncorrected m=50 under coupling", pct1(unc(50)), ["sections/theory.tex"]],
-      ["tightness: simulation corrected m=10", pct1(sim10.corrected), ["sections/theory.tex"]],
-      ["tightness: simulation uncorrected m=10", pct1(sim10.uncorrected), ["sections/theory.tex"]],
-      ["tightness: every gap below 1e-10", gapsBelow ? "below $10^{-10}$" : "GAP CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: Monte-Carlo agreement", tg.mcOk ? "agrees with the exact values in all eight" : "MC CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: grid exceptions", grid.every((g) => g.failures === 0 && g.maxNPlus1 >= 1e6) ? "with no exception" : "GRID CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: k=n equality grid", `over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs`, ["sections/theory.tex"]],
-      ["tightness: k=n equality precision", tg.poolMaxEquality.maxAbsDiff < 1e-12 ? "to within $10^{-12}$" : "EQUALITY PRECISION CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: k=n simulation", tg.poolMaxEquality.simulationOk && tg.poolMaxEquality.simulated.length === 6 ? "agrees in all six budget configurations" : "EQUALITY SIMULATION CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: delta 0.05",tg.budgetBand.find((b) => b.alpha === 0.05).delta < 1.1e-10 ? "delta_{0.05}<1.1" : "DELTA CLAIM FALSE", ["sections/theory.tex"]],
+      ["tightness: declared pool worst case", pct3(byLabel("declared pool, primary judge").attainedSupQ), ["supplement.tex"]],
+      ["tightness: tightened pool worst case", pct3(byLabel("tightened pool, primary judge").attainedSupQ), ["supplement.tex"]],
+      ["tightness: n=200 worst case", pct3(byLabel("simulation setting, m=10").attainedSupQ), ["supplement.tex"]],
+      ["tightness: declared pool next rank", pct3(byLabel("declared pool, primary judge").nextLowerThresholdSupQ), ["supplement.tex"]],
+      ["tightness: tightened pool next rank", pct3(byLabel("tightened pool, primary judge").nextLowerThresholdSupQ), ["supplement.tex"]],
+      ["tightness: uncorrected m=10 under coupling", pct1(unc(10)), ["supplement.tex"]],
+      ["tightness: uncorrected m=50 under coupling", pct1(unc(50)), ["supplement.tex"]],
+      ["tightness: simulation corrected m=10", pct1(sim10.corrected), ["supplement.tex"]],
+      ["tightness: simulation uncorrected m=10", pct1(sim10.uncorrected), ["supplement.tex"]],
+      ["tightness: every gap below 1e-10", gapsBelow ? "below $10^{-10}$" : "GAP CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: Monte-Carlo agreement", tg.mcOk ? "agrees with the exact values in all eight" : "MC CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: grid exceptions", grid.every((g) => g.failures === 0 && g.maxNPlus1 >= 1e6) ? "with no exception" : "GRID CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: k=n equality grid", `over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs`, ["supplement.tex"]],
+      ["tightness: k=n equality precision", tg.poolMaxEquality.maxAbsDiff < 1e-12 ? "to within $10^{-12}$" : "EQUALITY PRECISION CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: k=n simulation", tg.poolMaxEquality.simulationOk && tg.poolMaxEquality.simulated.length === 6 ? "agrees in all six budget configurations" : "EQUALITY SIMULATION CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: delta 0.05",tg.budgetBand.find((b) => b.alpha === 0.05).delta < 1.1e-10 ? "delta_{0.05}<1.1" : "DELTA CLAIM FALSE", ["supplement.tex"]],
     ];
   })(),
 ];
@@ -177,6 +177,17 @@ for (const f of allFiles) {
     return "";
   });
   for (const [re, why] of STALE) if (re.test(text)) failures.push(`stale string in ${f}: ${why}`);
+  if (f === "sections/abstract.tex" || f === "sections/conclusion.tex") {
+    // 1.7% in abstract and conclusion MUST be qualified by "whole-split"
+    const m17 = text.match(/\b1\.7\s*%/g);
+    if (m17) {
+      for (const match of text.matchAll(/([^.\n]*?\b1\.7\s*%[^.\n]*)/g)) {
+        if (!match[0].includes("whole-split")) {
+          failures.push(`unqualified 1.7% in ${f}: "${match[0].trim()}" (must be qualified as whole-split; primary headline must be residual 2.8%)`);
+        }
+      }
+    }
+  }
 }
 
 // The main text cites supplement sections by number ("Section~S21"), because
@@ -187,9 +198,10 @@ if (TMLR) {
   for (const f of allFiles) for (const m of read(f).matchAll(/Sections? S(\d+)|Tables? S\d+/g)) failures.push(`${f}: leftover supplement reference "${m[0]}" (TMLR has one document)`);
 } else {
   const SUPP_TOPIC = {
-    2: /corpus construction/i, 3: /parser defect/i, 4: /judge coverage/i, 8: /score distributions/i,
+    2: /corpus construction/i, 3: /parser (defect|validation)/i, 4: /judge coverage/i, 8: /score distributions/i,
     10: /multiple committed candidates/i, 11: /resampling/i, 13: /schema-richness ladder/i, 15: /crash/i, 17: /cost/i,
     16: /model panel/i, 20: /artifact contents/i, 21: /tightness/i, 22: /authorisation/i, 23: /class-conditional/i,
+    24: /proofs/i, 25: /ablations/i,
   };
   const titles = [...readFileSync(resolve(aij, "supplement.tex"), "utf8").matchAll(/^\\section\{(.*)\}/gm)].map((m) => m[1]);
   for (const f of allFiles.filter((x) => x.startsWith("sections/") || x === "manuscript.tex")) {

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-7",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "560dfd92396c5346679c62679606c3a948d1f9209edbace645d398414d217e82",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: newsroom and media publishing, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT7-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:58:28.844Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens ",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:00:19.354Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:00:38.323Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT7-NEWS\",\n    \"component\": \"cms-editor\",\n    \"priority\": \"P1\",\n    \"situation\": \"The CMS editor is the primary interface for journalists to draft and format articles, supporting rich text and media embedding. Frequent crashes occur when saving drafts over 50KB, often returning a 500 Internal Server Error from the backend API. The Current version 4.2.1 has a known bug where the 'Save' button becomes unresponsive after 30 seconds of inactivity, impacting the Miami and Chicago bureaus.\"\n  },\n  {\n    \"project\": \"TKT7-PUB\",\n    \"component\": \"print-queue\",\n    \"priority\": \"P2\",\n    \"situation\": \"This component manages the spooler for the daily print edition, converting digital layouts into PDF/PDF/A formats for the press. Jobs frequently stall in the 'Rendering' state when pages contain more than 20 high-resolution images, leading to missed deadlines. The RISO 9200 printer at the New York facility often rejects files due to incorrect DPI settings, requiring manual intervention by the night shift operations team.\"\n  },\n  {\n    \"project\": \"TKT7-DIST\",\n    \"component\": \"cdn-cache\",\n    \"priority\": \"P1\",\n    \"situation\": \"The Content Delivery Network cache ensures fast loading of articles and media assets for global readers. Stale content issues arise when cache invalidation signals are lost, causing users in Europe to see outdated headlines for up to 15 minutes after publication. Recent spikes in 404 errors during high-traffic events have been traced to misconfigured TTL values in the CloudFront distribution for the /assets/video endpoint.\"\n  },\n  {\n    \"project\": \"TKT7-AUTH\",\n    \"component\": \"sso-provider\",\n    \"priority\": \"P2\",\n    \"situation\": \"This service handles Single Sign-On authentication for staff, editors, and external contributors via SAML and OAuth2 protocols. Intermittent login failures generate error code AUTH_401_INVALID_TOKEN, particularly affecting users accessing the system via the mobile app on iOS 17.4. The token refresh interval is set to 15 minutes, but some users report being logged out prematurely, disrupting their workflow during breaking news cycles.\"\n  },\n  {\n    \"project\": \"TKT7-ADS\",\n    \"component\": \"ad-server\",\n    \"priority\": \"P3\",\n    \"situation\": \"The ad server integrates with third-party DSPs to serve display and video advertisements within article pages. Click-through rates drop significantly when the ad slot timeout exceeds 800ms, as defined in the QoS policy. Recent updates to the Google Ad Manager API have caused compatibility issues with the legacy banner code, resulting in empty ad slots on the sports section of the website.\"\n  },\n  {\n    \"project\": \"TKT7-MET\",\n    \"component\": \"analytics-collector\",\n    \"priority\": \"P4\",\n    \"situation\": \"This component collects user engagement metrics, including page views, time on page, and scroll depth, and sends them to the data warehouse. Data ingestion failures are common during peak hours, leading to gaps in the real-time dashboard for the business team. The Kafka topic 'user-events' occasionally lags by more than 5 minutes, causing discrepancies between the live analytics view and the final daily report for the previous night's traffic.\"\n  },\n  {\n    \"project\": \"TKT7-SEAR\",\n    \"component\": \"elastic-index\",\n    \"priority\": \"P2\",\n    \"situation\": \"The search engine index powers the site's article search functionality, allowing users to find content by keywords, tags, or author. Indexing delays of up to 10 minutes are observed when bulk updates are triggered by the nightly archive job. Users have reported that recently published articles from the weekend do not appear in search results until Monday morning, reducing discoverability for time-sensitive stories.\"\n  },\n  {\n    \"project\": \"TKT7-NOTF\",\n    \"component\": \"push-service\",\n    \"priority\": \"P3\",\n    \"situation\": \"This service manages push notifications to the mobile app and email digests for subscribers. Delivery rates to iOS devices have dropped by 15% since the last SDK update, with error logs showing APNS 503 Service Unavailable responses. The email digest generator occasionally includes duplicate stories when the deduplication logic fails to process the hash collision, leading to user complaints about redundant content in their morning inbox.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT7-NEWS",
+      "component": "cms-editor",
+      "priority": "P1",
+      "situation": "The CMS editor is the primary interface for journalists to draft and format articles, supporting rich text and media embedding. Frequent crashes occur when saving drafts over 50KB, often returning a 500 Internal Server Error from the backend API. The Current version 4.2.1 has a known bug where the 'Save' button becomes unresponsive after 30 seconds of inactivity, impacting the Miami and Chicago bureaus."
+    },
+    {
+      "project": "TKT7-PUB",
+      "component": "print-queue",
+      "priority": "P2",
+      "situation": "This component manages the spooler for the daily print edition, converting digital layouts into PDF/PDF/A formats for the press. Jobs frequently stall in the 'Rendering' state when pages contain more than 20 high-resolution images, leading to missed deadlines. The RISO 9200 printer at the New York facility often rejects files due to incorrect DPI settings, requiring manual intervention by the night shift operations team."
+    },
+    {
+      "project": "TKT7-DIST",
+      "component": "cdn-cache",
+      "priority": "P1",
+      "situation": "The Content Delivery Network cache ensures fast loading of articles and media assets for global readers. Stale content issues arise when cache invalidation signals are lost, causing users in Europe to see outdated headlines for up to 15 minutes after publication. Recent spikes in 404 errors during high-traffic events have been traced to misconfigured TTL values in the CloudFront distribution for the /assets/video endpoint."
+    },
+    {
+      "project": "TKT7-AUTH",
+      "component": "sso-provider",
+      "priority": "P2",
+      "situation": "This service handles Single Sign-On authentication for staff, editors, and external contributors via SAML and OAuth2 protocols. Intermittent login failures generate error code AUTH_401_INVALID_TOKEN, particularly affecting users accessing the system via the mobile app on iOS 17.4. The token refresh interval is set to 15 minutes, but some users report being logged out prematurely, disrupting their workflow during breaking news cycles."
+    },
+    {
+      "project": "TKT7-ADS",
+      "component": "ad-server",
+      "priority": "P3",
+      "situation": "The ad server integrates with third-party DSPs to serve display and video advertisements within article pages. Click-through rates drop significantly when the ad slot timeout exceeds 800ms, as defined in the QoS policy. Recent updates to the Google Ad Manager API have caused compatibility issues with the legacy banner code, resulting in empty ad slots on the sports section of the website."
+    },
+    {
+      "project": "TKT7-MET",
+      "component": "analytics-collector",
+      "priority": "P4",
+      "situation": "This component collects user engagement metrics, including page views, time on page, and scroll depth, and sends them to the data warehouse. Data ingestion failures are common during peak hours, leading to gaps in the real-time dashboard for the business team. The Kafka topic 'user-events' occasionally lags by more than 5 minutes, causing discrepancies between the live analytics view and the final daily report for the previous night's traffic."
+    },
+    {
+      "project": "TKT7-SEAR",
+      "component": "elastic-index",
+      "priority": "P2",
+      "situation": "The search engine index powers the site's article search functionality, allowing users to find content by keywords, tags, or author. Indexing delays of up to 10 minutes are observed when bulk updates are triggered by the nightly archive job. Users have reported that recently published articles from the weekend do not appear in search results until Monday morning, reducing discoverability for time-sensitive stories."
+    },
+    {
+      "project": "TKT7-NOTF",
+      "component": "push-service",
+      "priority": "P3",
+      "situation": "This service manages push notifications to the mobile app and email digests for subscribers. Delivery rates to iOS devices have dropped by 15% since the last SDK update, with error logs showing APNS 503 Service Unavailable responses. The email digest generator occasionally includes duplicate stories when the deduplication logic fails to process the hash collision, leading to user complaints about redundant content in their morning inbox."
+    }
+  ]
+}

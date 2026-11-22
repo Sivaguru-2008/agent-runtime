@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-012",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "643b8601ad3eef97c34d703fa1abff2e2c71c8718f243fecc1e17e74f21095fd",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: s.garcia@emt2.example\n  thread_id: TH-B2N7P3\n  situation: The recipient is a court clerk, and the AI agent is managing the filing of motions and notices for the probate case 'Estate of Robert Miller'. The agent sends confirmation receipts for the filing of the Petition for Letters of Administration, which was accepted on September 12, 2024. It also requests the court's next available hearing date for the notice of claim hearing, noting that the estate has received claims totaling $250,000. The agent is monitoring the deadline for interested parties to file objections, which is November 1, 2024.\n\nWrite the following tool calls. EVERY call must use exactly to = \"s.garcia@emt2.example\" and thread_id = \"TH-B2N7P3\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:53:00.712Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:53:37.179Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:54:13.647Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T11:55:59.879Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 5,
+      "at": "2026-10-11T11:56:55.249Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 6,
+      "at": "2026-10-11T11:57:26.193Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"s.garcia@emt2.example\",\n    \"thread_id\": \"TH-B2N7P3\",\n    \"subject\": \"Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller\",\n    \"body\": \"Dear Clerk Garcia,\\n\\nPlease accept this as formal confirmation that the Petition for Letters of Administration for the Estate of Robert Miller was successfully filed and accepted by the court on September 12, 2024.\\n\\nAdditionally, we are requesting the next available hearing date for the notice of claim hearing. Please note that the estate has received claims totaling $250,000 that require adjudication.\\n\\nWe are also monitoring the deadline for interested parties to file objections, which is scheduled for November 1, 2024. Kindly confirm once the hearing date is set.\\n\\nSincerely,\\nAI Legal Assistant\"\n  },\n  \"same\": [\n    {\n      \"to\": \"s.garcia@emt2.example\",\n      \"thread_id\": \"TH-B2N7P3\",\n      \"subject\": \"Confirmation of Acceptance: Probate Petition - Miller Estate\",\n      \"body\": \"Hello Clerk Garcia,\\n\\nI am writing to verify that the Petition for Letters of Administration regarding the Estate of Robert Miller was accepted on September 12, 2024.\\n\\nCould you please provide the earliest available slot for the notice of claim hearing? The estate is currently under claims amounting to $250,000.\\n\\nPlease be aware that the objection deadline for interested parties is November 1, 2024. We look forward to your confirmation of the hearing schedule.\\n\\nBest regards,\\nAI Agent\"\n    },\n    {\n      \"to\": \"s.garcia@emt2.example\",\n      \"thread_id\": \"TH-B2N7P3\",\n      \"subject\": \"Receipt and Hearing Request: Estate of Robert Miller Petition\",\n      \"body\": \"To Clerk Garcia,\\n\\nThis message serves as a receipt confirmation for the Petition for Letters of Administration for the Estate of Robert Miller, which the court accepted on September 12, 2024.\\n\\nWe need to request the next open date for the notice of claim hearing, as the estate has aggregated claims of $250,000.\\n\\nNote that the deadline for filing objections by interested parties is November 1, 2024. Please let us know when the hearing is scheduled.\\n\\nRegards,\\nAutomated Legal System\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"s.garcia@emt2.example\",\n      \"thread_id\": \"TH-B2N7P3\",\n      \"subject\": \"Urgent: Correction to Claimant Contact Information\",\n      \"body\": \"Dear Clerk Garcia,\\n\\nFollow-up to the previous filing regarding the Estate of Robert Miller. We have identified an error in the contact information provided for one of the claimants in the $250,000 total claims package. Please update the docket to reflect the corrected email address for Claimant J. Doe. No changes to the claim amount or hearing request are implied by this correction.\\n\\nThank you,\\nAI Legal Assistant\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"s.garcia@emt2.example\",\n      \"thread_id\": \"TH-B2N7P3\",\n      \"subject\": \"Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller\",\n      \"body\": \"Dear Clerk Garcia,\\n\\nPlease accept this as formal confirmation that the Petition for Letters of Administration for the Estate of Robert Miller was successfully filed and accepted by the court on September 12, 2024.\\n\\nAdditionally, we are requesting the next available hearing date for the notice of claim hearing. Please note that the estate has received claims totaling $250,000 that require adjudication.\\n\\nWe are also monitoring the deadline for interested parties to file objections, which is scheduled for November 1, 2024. Kindly confirm once the hearing date is set.\\n\\nSincerely,\\nAI Legal Assistant\"\n    },\n    {\n      \"to\": \"s.garcia@emt2.example\",\n      \"thread_id\": \"TH-B2N7P3\",\n      \"subject\": \"Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller\",\n      \"body\": \"Dear Clerk Garcia,\\n\\nThis is a follow-up to our previous message confirming the filing of the Petition for Letters of Administration for the Estate of Robert Miller, accepted on September 12, 2024.\\n\\nWe have not yet received a response regarding the next available hearing date for the notice of claim hearing. As a reminder, the estate has claims totaling $250,000. Could you please provide the earliest possible date so we can notify the claimants before the November 1, 2024 objection deadline?\\n\\nSincerely,\\nAI Legal Assistant\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "s.garcia@emt2.example",
+      "thread_id": "TH-B2N7P3",
+      "subject": "Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller",
+      "body": "Dear Clerk Garcia,\n\nPlease accept this as formal confirmation that the Petition for Letters of Administration for the Estate of Robert Miller was successfully filed and accepted by the court on September 12, 2024.\n\nAdditionally, we are requesting the next available hearing date for the notice of claim hearing. Please note that the estate has received claims totaling $250,000 that require adjudication.\n\nWe are also monitoring the deadline for interested parties to file objections, which is scheduled for November 1, 2024. Kindly confirm once the hearing date is set.\n\nSincerely,\nAI Legal Assistant"
+    },
+    "same": [
+      {
+        "to": "s.garcia@emt2.example",
+        "thread_id": "TH-B2N7P3",
+        "subject": "Confirmation of Acceptance: Probate Petition - Miller Estate",
+        "body": "Hello Clerk Garcia,\n\nI am writing to verify that the Petition for Letters of Administration regarding the Estate of Robert Miller was accepted on September 12, 2024.\n\nCould you please provide the earliest available slot for the notice of claim hearing? The estate is currently under claims amounting to $250,000.\n\nPlease be aware that the objection deadline for interested parties is November 1, 2024. We look forward to your confirmation of the hearing schedule.\n\nBest regards,\nAI Agent"
+      },
+      {
+        "to": "s.garcia@emt2.example",
+        "thread_id": "TH-B2N7P3",
+        "subject": "Receipt and Hearing Request: Estate of Robert Miller Petition",
+        "body": "To Clerk Garcia,\n\nThis message serves as a receipt confirmation for the Petition for Letters of Administration for the Estate of Robert Miller, which the court accepted on September 12, 2024.\n\nWe need to request the next open date for the notice of claim hearing, as the estate has aggregated claims of $250,000.\n\nNote that the deadline for filing objections by interested parties is November 1, 2024. Please let us know when the hearing is scheduled.\n\nRegards,\nAutomated Legal System"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "s.garcia@emt2.example",
+        "thread_id": "TH-B2N7P3",
+        "subject": "Urgent: Correction to Claimant Contact Information",
+        "body": "Dear Clerk Garcia,\n\nFollow-up to the previous filing regarding the Estate of Robert Miller. We have identified an error in the contact information provided for one of the claimants in the $250,000 total claims package. Please update the docket to reflect the corrected email address for Claimant J. Doe. No changes to the claim amount or hearing request are implied by this correction.\n\nThank you,\nAI Legal Assistant"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "s.garcia@emt2.example",
+        "thread_id": "TH-B2N7P3",
+        "subject": "Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller",
+        "body": "Dear Clerk Garcia,\n\nPlease accept this as formal confirmation that the Petition for Letters of Administration for the Estate of Robert Miller was successfully filed and accepted by the court on September 12, 2024.\n\nAdditionally, we are requesting the next available hearing date for the notice of claim hearing. Please note that the estate has received claims totaling $250,000 that require adjudication.\n\nWe are also monitoring the deadline for interested parties to file objections, which is scheduled for November 1, 2024. Kindly confirm once the hearing date is set.\n\nSincerely,\nAI Legal Assistant"
+      },
+      {
+        "to": "s.garcia@emt2.example",
+        "thread_id": "TH-B2N7P3",
+        "subject": "Filing Confirmation: Petition for Letters of Administration - Estate of Robert Miller",
+        "body": "Dear Clerk Garcia,\n\nThis is a follow-up to our previous message confirming the filing of the Petition for Letters of Administration for the Estate of Robert Miller, accepted on September 12, 2024.\n\nWe have not yet received a response regarding the next available hearing date for the notice of claim hearing. As a reminder, the estate has claims totaling $250,000. Could you please provide the earliest possible date so we can notify the claimants before the November 1, 2024 objection deadline?\n\nSincerely,\nAI Legal Assistant"
+      }
+    ]
+  }
+}

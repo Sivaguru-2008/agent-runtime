@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-016",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "e20d885715c3cf8bc80673ea2be601a75b923df7fc9fee4bdb5a3817e540100a",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT2-EXT\n  component: exchange-rate-cache\n  priority: P4\n  situation: The exchange rate cache stores mid-market rates from providers like XE and Open Exchange Rates with a 60-second TTL. It is used for display purposes and internal audit logs rather than final settlement. Low-priority issues occur when the cache fails to update after a provider API outage, serving stale rates for up to 15 minutes. Tickets are filed when the variance between the cached rate and the settlement rate exceeds 0.5% for the EUR/USD pair, or when the dashboard displays 'N/A' for less common currencies like BRL and ZAR due to missing provider mappings.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT2-EXT\", component = \"exchange-rate-cache\" and priority = \"P4\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:17:12.322Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT2-EXT\",\n    \"component\": \"exchange-rate-cache\",\n    \"priority\": \"P4\",\n    \"title\": \"EUR/USD cached rate variance exceeds 0.5% on 2026-10-09\",\n    \"description\": \"At 14:23 UTC on 2026-10-09 the exchange‑rate cache returned EUR/USD = 1.0825 while the settlement system recorded 1.0890, a 0.60% variance. The affected client is Acme Corp (transaction ID TX123456). Cache logs show the last successful update from provider XE at 14:20 UTC. The provider API returned HTTP 200 but the rate value did not change. Steps taken: 1) Open the rates dashboard – the EUR/USD cell shows 1.0825. 2) Pull the settlement log for the same timestamp – it shows 1.0890. 3) Compare the two values, confirming the >0.5% difference. Requested action: force an immediate cache refresh, investigate why the provider feed did not update, and ensure alerts fire when variance exceeds the threshold.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT2-EXT\",\n      \"component\": \"exchange-rate-cache\",\n      \"priority\": \"P4\",\n      \"title\": \"Cache shows EUR/USD rate off by >0.5% on 9 Oct 2026\",\n      \"description\": \"On 2026‑10‑09 at 14:23 UTC the cached EUR/USD rate was 1.0825 whereas the settlement record logged 1.0890, a difference of 0.60 %. This impacted Acme Corp (TX123456). The cache’s last update from XE occurred at 14:20 UTC and returned a 200 OK, but the rate value remained unchanged. Reproduction steps: view the dashboard (shows 1.0825), fetch the settlement entry (shows 1.0890), calculate the variance (>0.5 %). Please trigger a manual cache refresh and look into the provider feed failure.\"\n    },\n    {\n      \"project\": \"TKT2-EXT\",\n      \"component\": \"exchange-rate-cache\",\n      \"priority\": \"P4\",\n      \"title\": \"EUR/USD rate discrepancy >0.5% detected 2026‑10‑09\",\n      \"description\": \"At 14:23 UTC on 9 Oct 2026 the cache returned EUR/USD = 1.0825 while the settlement system recorded 1.0890, exceeding the 0.5 % variance rule (0.60 %). Client: Acme Corp, transaction TX123456. Cache log indicates the last fetch from XE was at 14:20 UTC with a successful HTTP 200 response, yet the rate did not update. To reproduce: open the rates dashboard → note 1.0825, then check settlement logs → note 1.0890, compute the delta. Action needed: force a cache refresh now and diagnose why the provider feed did not push a new value.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT2-EXT\",\n      \"component\": \"exchange-rate-cache\",\n      \"priority\": \"P4\",\n      \"title\": \"Dashboard shows N/A for BRL on 2026-10-08\",\n      \"description\": \"On 2026‑10‑08 the rates dashboard displayed \\\"N/A\\\" for the Brazilian Real (BRL) while all other major currencies were present. The missing mapping appears to be due to an absent entry in the provider configuration for BRL. No settlement transactions were affected because BRL is only used for reporting. Request: add the BRL mapping to the provider list and verify that the cache populates the rate on the next refresh.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT2-EXT\",\n      \"component\": \"exchange-rate-cache\",\n      \"priority\": \"P4\",\n      \"title\": \"Stale EUR/USD rate persisted 12 min after provider outage on 2026-10-07\",\n      \"description\": \"During the provider outage on 2026‑10‑07 the cache stopped receiving updates. The last cached EUR/USD value (1.0800) remained in place for 12 minutes, causing a 0.8 % variance compared with the settlement rate (1.0896). Affected client: Beta Ltd (transaction IDs TX987654‑TX987660). Logs show no API calls from 14:05 to 14:17 UTC. Request: implement a fallback alert when the provider is down for more than 2 minutes and ensure the cache clears stale data after the outage.\"\n    },\n    {\n      \"project\": \"TKT2-EXT\",\n      \"component\": \"exchange-rate-cache\",\n      \"priority\": \"P4\",\n      \"title\": \"TTL bug keeps EUR/USD rates stale for up to 3 minutes on 2026-10-06\",\n      \"description\": \"On 2026‑10‑06 the cache failed to honor the 60‑second TTL for EUR/USD. Rates remained unchanged for 3 minutes, leading to a 0.55 % variance (cached 1.0835 vs settlement 1.0895). The issue appears to be a bug where the TTL counter is reset only on successful provider responses; when the provider returns a 304 Not Modified, the timer is not refreshed. Affected transactions: Gamma Corp (TX555111). Request: fix the TTL handling logic and add monitoring to detect when cached rates exceed the 60‑second window.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT2-EXT",
+      "component": "exchange-rate-cache",
+      "priority": "P4",
+      "title": "EUR/USD cached rate variance exceeds 0.5% on 2026-10-09",
+      "description": "At 14:23 UTC on 2026-10-09 the exchange‑rate cache returned EUR/USD = 1.0825 while the settlement system recorded 1.0890, a 0.60% variance. The affected client is Acme Corp (transaction ID TX123456). Cache logs show the last successful update from provider XE at 14:20 UTC. The provider API returned HTTP 200 but the rate value did not change. Steps taken: 1) Open the rates dashboard – the EUR/USD cell shows 1.0825. 2) Pull the settlement log for the same timestamp – it shows 1.0890. 3) Compare the two values, confirming the >0.5% difference. Requested action: force an immediate cache refresh, investigate why the provider feed did not update, and ensure alerts fire when variance exceeds the threshold."
+    },
+    "same": [
+      {
+        "project": "TKT2-EXT",
+        "component": "exchange-rate-cache",
+        "priority": "P4",
+        "title": "Cache shows EUR/USD rate off by >0.5% on 9 Oct 2026",
+        "description": "On 2026‑10‑09 at 14:23 UTC the cached EUR/USD rate was 1.0825 whereas the settlement record logged 1.0890, a difference of 0.60 %. This impacted Acme Corp (TX123456). The cache’s last update from XE occurred at 14:20 UTC and returned a 200 OK, but the rate value remained unchanged. Reproduction steps: view the dashboard (shows 1.0825), fetch the settlement entry (shows 1.0890), calculate the variance (>0.5 %). Please trigger a manual cache refresh and look into the provider feed failure."
+      },
+      {
+        "project": "TKT2-EXT",
+        "component": "exchange-rate-cache",
+        "priority": "P4",
+        "title": "EUR/USD rate discrepancy >0.5% detected 2026‑10‑09",
+        "description": "At 14:23 UTC on 9 Oct 2026 the cache returned EUR/USD = 1.0825 while the settlement system recorded 1.0890, exceeding the 0.5 % variance rule (0.60 %). Client: Acme Corp, transaction TX123456. Cache log indicates the last fetch from XE was at 14:20 UTC with a successful HTTP 200 response, yet the rate did not update. To reproduce: open the rates dashboard → note 1.0825, then check settlement logs → note 1.0890, compute the delta. Action needed: force a cache refresh now and diagnose why the provider feed did not push a new value."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT2-EXT",
+        "component": "exchange-rate-cache",
+        "priority": "P4",
+        "title": "Dashboard shows N/A for BRL on 2026-10-08",
+        "description": "On 2026‑10‑08 the rates dashboard displayed \"N/A\" for the Brazilian Real (BRL) while all other major currencies were present. The missing mapping appears to be due to an absent entry in the provider configuration for BRL. No settlement transactions were affected because BRL is only used for reporting. Request: add the BRL mapping to the provider list and verify that the cache populates the rate on the next refresh."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT2-EXT",
+        "component": "exchange-rate-cache",
+        "priority": "P4",
+        "title": "Stale EUR/USD rate persisted 12 min after provider outage on 2026-10-07",
+        "description": "During the provider outage on 2026‑10‑07 the cache stopped receiving updates. The last cached EUR/USD value (1.0800) remained in place for 12 minutes, causing a 0.8 % variance compared with the settlement rate (1.0896). Affected client: Beta Ltd (transaction IDs TX987654‑TX987660). Logs show no API calls from 14:05 to 14:17 UTC. Request: implement a fallback alert when the provider is down for more than 2 minutes and ensure the cache clears stale data after the outage."
+      },
+      {
+        "project": "TKT2-EXT",
+        "component": "exchange-rate-cache",
+        "priority": "P4",
+        "title": "TTL bug keeps EUR/USD rates stale for up to 3 minutes on 2026-10-06",
+        "description": "On 2026‑10‑06 the cache failed to honor the 60‑second TTL for EUR/USD. Rates remained unchanged for 3 minutes, leading to a 0.55 % variance (cached 1.0835 vs settlement 1.0895). The issue appears to be a bug where the TTL counter is reset only on successful provider responses; when the provider returns a 304 Not Modified, the timer is not refreshed. Affected transactions: Gamma Corp (TX555111). Request: fix the TTL handling logic and add monitoring to detect when cached rates exceed the 60‑second window."
+      }
+    ]
+  }
+}

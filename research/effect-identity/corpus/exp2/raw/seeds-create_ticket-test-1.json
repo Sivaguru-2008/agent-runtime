@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-1",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "1d4137337fc04da0f88996367387853d8c0cb7af26c0151ee9e644c0cc12b116",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: manufacturing quality control, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT1-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:50:13.369Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:51:24.978Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T10:53:21.317Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT1-QC\",\n    \"component\": \"vision-inspection\",\n    \"priority\": \"P1\",\n    \"situation\": \"This component drives the high-speed camera array on Line 4 to detect surface defects on aluminum housings. It frequently throws a 'CONV_LAY_2_TIMEOUT' error when the frame rate exceeds 120 fps, causing the system to flag good parts as rejects. Tickets are often filed by the shift lead when false-positive rates spike above 5% during Tuesday night shifts.\"\n  },\n  {\n    \"project\": \"TKT1-LAB\",\n    \"component\": \"spectrometer-calib\",\n    \"priority\": \"P2\",\n    \"situation\": \"Manages the daily auto-calibration routine for the FTIR spectrometer in the materials lab. Users report that the drift correction algorithm fails to converge if ambient humidity exceeds 65%, leading to invalid batch certifications. The issue tracker sees requests to extend the calibration window or adjust the baseline subtraction parameters for new resin types.\"\n  },\n  {\n    \"project\": \"TKT1-HMI\",\n    \"component\": \"alarm-management\",\n    \"priority\": \"P2\",\n    \"situation\": \"Handles the prioritization and routing of quality alerts from the SCADA system to the operator workstations. A common ticket involves alarms being suppressed incorrectly when two defects are detected within 500ms, violating the IEC 62682 standard. Operators file bugs when critical 'Stop Line' alerts are buried under minor informational notifications during peak production hours.\"\n  },\n  {\n    \"project\": \"TKT1-DB\",\n    \"component\": \"traceability-db\",\n    \"priority\": \"P1\",\n    \"situation\": \"Stores the immutable genealogy data linking raw material lots to finished serial numbers. Performance degrades significantly during end-of-month audits when query latency exceeds 4 seconds for batch lookups spanning more than 50,000 records. Tickets are filed by QA managers when the database fails to handle concurrent writes from multiple stations, resulting in orphaned trace records.\"\n  },\n  {\n    \"project\": \"TKT1-PLC\",\n    \"component\": \"reject-actuator\",\n    \"priority\": \"P3\",\n    \"situation\": \"Controls the pneumatic pusher that diverts non-conforming items to the scrap chute after visual inspection. Issues typically arise when the air pressure drops below 60 PSI, causing the actuator to misfire or fail to engage fully. Maintenance teams log tickets when the position sensor returns a stale 'JAM' status code, requiring a manual reset of the PLC logic block.\"\n  },\n  {\n    \"project\": \"TKT1-APP\",\n    \"component\": \"mobile-audit\",\n    \"priority\": \"P3\",\n    \"situation\": \"A tablet-based application used by auditors to capture photos and sign off on quality checks in the field. The app often loses sync with the central server when moving from the warehouse to the assembly floor due to Wi-Fi dead zones. Users request features to cache audit data locally and resume uploads automatically once connectivity is restored, especially during weekend deep cleans.\"\n  },\n  {\n    \"project\": \"TKT1-REP\",\n    \"component\": \"spc-charting\",\n    \"priority\": \"P4\",\n    \"situation\": \"Generates Statistical Process Control charts to monitor dimensional stability over time. The charting engine occasionally miscalculates the moving range (MR) when data points contain null values, leading to incorrect control limits. Analysts file low-priority tickets to adjust the color scheme or export format for weekly management review decks, ensuring consistency with corporate branding guidelines.\"\n  },\n  {\n    \"project\": \"TKT1-API\",\n    \"component\": \"erp-integration\",\n    \"priority\": \"P2\",\n    \"situation\": \"Facilitates the two-way data exchange between the quality system and the SAP ERP instance for material blocking/unblocking. Frequent failures occur when the ERP system is undergoing maintenance windows, causing the integration to hang and lock inventory items. Tickets are filed by supply chain coordinators when the API returns a 503 error, preventing the release of finished goods despite passing all quality gates.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT1-QC",
+      "component": "vision-inspection",
+      "priority": "P1",
+      "situation": "This component drives the high-speed camera array on Line 4 to detect surface defects on aluminum housings. It frequently throws a 'CONV_LAY_2_TIMEOUT' error when the frame rate exceeds 120 fps, causing the system to flag good parts as rejects. Tickets are often filed by the shift lead when false-positive rates spike above 5% during Tuesday night shifts."
+    },
+    {
+      "project": "TKT1-LAB",
+      "component": "spectrometer-calib",
+      "priority": "P2",
+      "situation": "Manages the daily auto-calibration routine for the FTIR spectrometer in the materials lab. Users report that the drift correction algorithm fails to converge if ambient humidity exceeds 65%, leading to invalid batch certifications. The issue tracker sees requests to extend the calibration window or adjust the baseline subtraction parameters for new resin types."
+    },
+    {
+      "project": "TKT1-HMI",
+      "component": "alarm-management",
+      "priority": "P2",
+      "situation": "Handles the prioritization and routing of quality alerts from the SCADA system to the operator workstations. A common ticket involves alarms being suppressed incorrectly when two defects are detected within 500ms, violating the IEC 62682 standard. Operators file bugs when critical 'Stop Line' alerts are buried under minor informational notifications during peak production hours."
+    },
+    {
+      "project": "TKT1-DB",
+      "component": "traceability-db",
+      "priority": "P1",
+      "situation": "Stores the immutable genealogy data linking raw material lots to finished serial numbers. Performance degrades significantly during end-of-month audits when query latency exceeds 4 seconds for batch lookups spanning more than 50,000 records. Tickets are filed by QA managers when the database fails to handle concurrent writes from multiple stations, resulting in orphaned trace records."
+    },
+    {
+      "project": "TKT1-PLC",
+      "component": "reject-actuator",
+      "priority": "P3",
+      "situation": "Controls the pneumatic pusher that diverts non-conforming items to the scrap chute after visual inspection. Issues typically arise when the air pressure drops below 60 PSI, causing the actuator to misfire or fail to engage fully. Maintenance teams log tickets when the position sensor returns a stale 'JAM' status code, requiring a manual reset of the PLC logic block."
+    },
+    {
+      "project": "TKT1-APP",
+      "component": "mobile-audit",
+      "priority": "P3",
+      "situation": "A tablet-based application used by auditors to capture photos and sign off on quality checks in the field. The app often loses sync with the central server when moving from the warehouse to the assembly floor due to Wi-Fi dead zones. Users request features to cache audit data locally and resume uploads automatically once connectivity is restored, especially during weekend deep cleans."
+    },
+    {
+      "project": "TKT1-REP",
+      "component": "spc-charting",
+      "priority": "P4",
+      "situation": "Generates Statistical Process Control charts to monitor dimensional stability over time. The charting engine occasionally miscalculates the moving range (MR) when data points contain null values, leading to incorrect control limits. Analysts file low-priority tickets to adjust the color scheme or export format for weekly management review decks, ensuring consistency with corporate branding guidelines."
+    },
+    {
+      "project": "TKT1-API",
+      "component": "erp-integration",
+      "priority": "P2",
+      "situation": "Facilitates the two-way data exchange between the quality system and the SAP ERP instance for material blocking/unblocking. Frequent failures occur when the ERP system is undergoing maintenance windows, causing the integration to hang and lock inventory items. Tickets are filed by supply chain coordinators when the API returns a 503 error, preventing the release of finished goods despite passing all quality gates."
+    }
+  ]
+}

@@ -90,6 +90,13 @@ export class InMemoryEventStore implements EventStore {
     return result;
   }
 
+  async listByTraceId(traceId: string): Promise<DomainEvent[]> {
+    // events[] is appended in sequence order, so the filtered slice is already
+    // ascending — no extra sort needed. Direct match on metadata.traceId, the
+    // same value the event factory stamps on every event.
+    return this.events.filter((e) => e.metadata.traceId === traceId);
+  }
+
   private indexEvent(event: DomainEvent): void {
     const aggregateBucket = this.byAggregate.get(aggregateKey(event.aggregateType, event.aggregateId)) ?? [];
     aggregateBucket.push(event);

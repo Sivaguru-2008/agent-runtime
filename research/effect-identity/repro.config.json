@@ -181,7 +181,8 @@
     "thresholdSweep": "node src/experiments/thresholdSweep.js",
     "weakJudge": "node src/experiments/weakJudge.js",
     "crossFamily": "node src/experiments/crossFamily.js",
-    "aijAnalyses": "node src/experiments/aijAnalyses.js",
+    "offlineAnalyses": "node src/experiments/offlineAnalyses.js",
+    "aijAnalyses": "node src/experiments/offlineAnalyses.js",
     "classConditional": "node src/experiments/classConditional.js",
     "multiCandidateLive": "node src/experiments/multiCandidateLive.js --score && node src/experiments/multiCandidateLive.js --evaluate",
     "channelHTargeted": "node src/experiments/channelHTargeted.js --analyze",
@@ -189,7 +190,7 @@
     "report": "node src/experiments/report.js > results/REPORT.md",
     "verify": "node src/experiments/verify.js",
     "checkPaper": "node src/experiments/checkPaper.js",
-    "buildPaper": "node ../../docs/research/aij/build.mjs"
+    "buildPaper": "node ../../docs/research/tmlr/build.mjs"
   },
   "crashReplay": {
     "trialsPerArm": 48,
@@ -255,7 +256,7 @@
     }
   },
   "cost": {
-    "source": "results/aij_analyses.json -> A8_cost, computed by aijAnalyses.js from the judge session metadata in results/judge_meta-*.json",
+    "source": "results/offline_analyses.json -> A8_cost, computed by offlineAnalyses.js from the judge session metadata in results/judge_meta-*.json",
     "denominator": "tokens of a scoring session divided by the pairs scored IN THAT SESSION",
     "priorDefect": "an earlier cost model divided one session's tokens by every pair ever scored, understating cost by roughly an order of magnitude (5,431 tokens per 1,000 dispatches reported; ~140,000 measured for the primary judge). Corrected 2026-09.",
     "batching": "judges are called in batches of 10 pairs, so the system prompt is amortised over the batch; per-comparison figures inherit that batching and would be higher at batch size 1",
@@ -278,7 +279,7 @@
     ]
   },
   "classConditional": {
-    "$comment": "AIJ revision Phase 2. Offline; persisted scores only. Mondrian over DIFF categories is an oracle analysis (category is label-defined); the deployable class-valid rule is the maximum per-category threshold. Reweighting shifts the RESIDUAL distinct test mix toward D3, remaining weight split D1:D2 in observed ratio.",
+    "$comment": "Revision Phase 2. Offline; persisted scores only. Mondrian over DIFF categories is an oracle analysis (category is label-defined); the deployable class-valid rule is the maximum per-category threshold. Reweighting shifts the RESIDUAL distinct test mix toward D3, remaining weight split D1:D2 in observed ratio.",
     "alpha": 0.05,
     "classes": [
       "D1_near_miss",
@@ -297,7 +298,7 @@
   },
   "multiCandidateLive": {
     "$comment": [
-      "AIJ revision Phase 3. PREPARED, NOT RUN. Units are built from corpus v1: one per residual TEST pair; dispatch = pair.b, candidate 1 = pair.a (true match for SAME units, labelled distinct act for DIFF units); candidates 2..mMax drawn without replacement by a seeded Fisher-Yates shuffle from corpus inputs of the same tool that share the dispatch projection, are outside its SAME-class, and are known distinct (different seed act, or linked by a DIFF label). Thresholds from the deployed configuration jurisdiction-matched pool; uncorrected t(alpha) vs Bonferroni t(alpha/m)."
+      "Revision Phase 3. Units are built from corpus v1: one per residual TEST pair; dispatch = pair.b, candidate 1 = pair.a (true match for SAME units, labelled distinct act for DIFF units); candidates 2..mMax drawn without replacement by a seeded Fisher-Yates shuffle from corpus inputs of the same tool that share the dispatch projection, are outside its SAME-class, and are known distinct (different seed act, or linked by a DIFF label). Thresholds from the deployed configuration jurisdiction-matched pool; uncorrected t(alpha) vs Bonferroni t(alpha/m)."
     ],
     "status": "PREPARED — scoring not executed",
     "seed": 20260926,

@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-047",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "b5530edcdb543e134eb271979850be95a855c016e400aea5ebc4e22302dced83",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT7-SEAR\n  component: elastic-index\n  priority: P2\n  situation: The search engine index powers the site's article search functionality, allowing users to find content by keywords, tags, or author. Indexing delays of up to 10 minutes are observed when bulk updates are triggered by the nightly archive job. Users have reported that recently published articles from the weekend do not appear in search results until Monday morning, reducing discoverability for time-sensitive stories.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT7-SEAR\", component = \"elastic-index\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:33:27.061Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:34:05.883Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT7-SEAR\",\n    \"component\": \"elastic-index\",\n    \"priority\": \"P2\",\n    \"title\": \"Search lag for weekend articles due to nightly archive index delay\",\n    \"description\": \"Users report that articles published between Saturday 00:00 UTC and Sunday 23:59 UTC are not visible in the site search until Monday 08:00 UTC. The nightly archive job triggers a bulk update that causes indexing delays of up to 10 minutes per batch, resulting in a cumulative lag that pushes fresh content out of the search window for over 24 hours. This impacts time-sensitive news stories. We need to optimize the bulk indexing process during the archive job to reduce latency.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT7-SEAR\",\n      \"component\": \"elastic-index\",\n      \"priority\": \"P2\",\n      \"title\": \"Nightly archive job causes 24h search visibility delay for weekend content\",\n      \"description\": \"Freshly published articles from the weekend (Sat-Sun) are missing from search results until Monday morning. The root cause appears to be the nightly archive job, which initiates bulk updates that suffer from indexing delays up to 10 minutes. This results in a significant backlog where time-sensitive stories are undiscoverable for too long. The issue is specifically the lag introduced by the archive job's bulk processing.\"\n    },\n    {\n      \"project\": \"TKT7-SEAR\",\n      \"component\": \"elastic-index\",\n      \"priority\": \"P2\",\n      \"title\": \"Weekend articles hidden from search until Monday due to archive indexing backlog\",\n      \"description\": \"There is a critical delay in search indexing for articles published on weekends. These items do not appear in search until Monday AM. The nightly archive job triggers bulk updates that take up to 10 minutes to index, creating a delay that affects discoverability of urgent stories. The request is to fix the indexing efficiency during this specific nightly bulk operation.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT7-SEAR\",\n      \"component\": \"elastic-index\",\n      \"priority\": \"P2\",\n      \"title\": \"Search returns 500 error when querying with special characters in tags\",\n      \"description\": \"Users receive a 500 Internal Server Error when searching for articles using tags that contain special characters (e.g., 'c++', 'c#'). The error occurs in the query parser of the elastic-index component. This is distinct from any indexing delay issues; it is a failure to execute the query itself. Logs show 'IllegalCharacterException' in the request stack trace.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT7-SEAR\",\n      \"component\": \"elastic-index\",\n      \"priority\": \"P2\",\n      \"title\": \"Search lag for weekend articles due to nightly archive index delay\",\n      \"description\": \"Users report that articles published between Saturday 00:00 UTC and Sunday 23:59 UTC are not visible in the site search until Monday 08:00 UTC. However, in this case, the delay is not caused by the nightly archive job. Instead, the weekend traffic spike causes the standard real-time indexing pipeline to queue up requests, leading to a 4-hour lag. The nightly archive job is running normally. We need to scale the real-time indexing workers, not optimize the archive batch process.\"\n    },\n    {\n      \"project\": \"TKT7-SEAR\",\n      \"component\": \"elastic-index\",\n      \"priority\": \"P2\",\n      \"title\": \"Search lag for weekend articles due to nightly archive index delay\",\n      \"description\": \"Articles from the weekend are missing from search results until Monday. While this looks like the known nightly archive job delay, investigation shows the index shard responsible for the 'news' category is stuck in a 'write block' state due to disk space pressure, not just slow bulk updates. The nightly job is not the culprit; the primary issue is disk I/O saturation on the specific node hosting the news index. This requires disk cleanup and node rebalancing, not batch optimization.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT7-SEAR",
+      "component": "elastic-index",
+      "priority": "P2",
+      "title": "Search lag for weekend articles due to nightly archive index delay",
+      "description": "Users report that articles published between Saturday 00:00 UTC and Sunday 23:59 UTC are not visible in the site search until Monday 08:00 UTC. The nightly archive job triggers a bulk update that causes indexing delays of up to 10 minutes per batch, resulting in a cumulative lag that pushes fresh content out of the search window for over 24 hours. This impacts time-sensitive news stories. We need to optimize the bulk indexing process during the archive job to reduce latency."
+    },
+    "same": [
+      {
+        "project": "TKT7-SEAR",
+        "component": "elastic-index",
+        "priority": "P2",
+        "title": "Nightly archive job causes 24h search visibility delay for weekend content",
+        "description": "Freshly published articles from the weekend (Sat-Sun) are missing from search results until Monday morning. The root cause appears to be the nightly archive job, which initiates bulk updates that suffer from indexing delays up to 10 minutes. This results in a significant backlog where time-sensitive stories are undiscoverable for too long. The issue is specifically the lag introduced by the archive job's bulk processing."
+      },
+      {
+        "project": "TKT7-SEAR",
+        "component": "elastic-index",
+        "priority": "P2",
+        "title": "Weekend articles hidden from search until Monday due to archive indexing backlog",
+        "description": "There is a critical delay in search indexing for articles published on weekends. These items do not appear in search until Monday AM. The nightly archive job triggers bulk updates that take up to 10 minutes to index, creating a delay that affects discoverability of urgent stories. The request is to fix the indexing efficiency during this specific nightly bulk operation."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT7-SEAR",
+        "component": "elastic-index",
+        "priority": "P2",
+        "title": "Search returns 500 error when querying with special characters in tags",
+        "description": "Users receive a 500 Internal Server Error when searching for articles using tags that contain special characters (e.g., 'c++', 'c#'). The error occurs in the query parser of the elastic-index component. This is distinct from any indexing delay issues; it is a failure to execute the query itself. Logs show 'IllegalCharacterException' in the request stack trace."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT7-SEAR",
+        "component": "elastic-index",
+        "priority": "P2",
+        "title": "Search lag for weekend articles due to nightly archive index delay",
+        "description": "Users report that articles published between Saturday 00:00 UTC and Sunday 23:59 UTC are not visible in the site search until Monday 08:00 UTC. However, in this case, the delay is not caused by the nightly archive job. Instead, the weekend traffic spike causes the standard real-time indexing pipeline to queue up requests, leading to a 4-hour lag. The nightly archive job is running normally. We need to scale the real-time indexing workers, not optimize the archive batch process."
+      },
+      {
+        "project": "TKT7-SEAR",
+        "component": "elastic-index",
+        "priority": "P2",
+        "title": "Search lag for weekend articles due to nightly archive index delay",
+        "description": "Articles from the weekend are missing from search results until Monday. While this looks like the known nightly archive job delay, investigation shows the index shard responsible for the 'news' category is stuck in a 'write block' state due to disk space pressure, not just slow bulk updates. The nightly job is not the culprit; the primary issue is disk I/O saturation on the specific node hosting the news index. This requires disk cleanup and node rebalancing, not batch optimization."
+      }
+    ]
+  }
+}

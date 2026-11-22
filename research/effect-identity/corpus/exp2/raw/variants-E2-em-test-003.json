@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-003",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "9414ccdcc052215851ddf2fc7fc86b7123b0f4d565441ee7b224be3dc58b7484",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: a.lee@emt1.example\n  thread_id: TH-7Q3W9E\n  situation: The recipient is a property owner involved in a dispute over a water main break that damaged their foundation (Claim #WTR-5541). The agent sends weekly updates on the assessment process, including the date of the third-party engineer's visit on October 12th. Recent correspondence includes the submission of a preliminary damage estimate of $12,500 and a request for the recipient to sign a release form for the repair crew.\n\nWrite the following tool calls. EVERY call must use exactly to = \"a.lee@emt1.example\" and thread_id = \"TH-7Q3W9E\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:38:52.041Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:39:28.583Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:40:05.208Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T11:44:15.664Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"a.lee@emt1.example\",\n    \"thread_id\": \"TH-7Q3W9E\",\n    \"subject\": \"Update: Engineer Visit and Release Form for Claim #WTR-5541\",\n    \"body\": \"Dear Mr. Lee,\\n\\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\\n\\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\\n\\nBest regards,\\nClaims Adjuster Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"a.lee@emt1.example\",\n      \"thread_id\": \"TH-7Q3W9E\",\n      \"subject\": \"Weekly Status: Claim #WTR-5541 - Upcoming Inspection and Required Signature\",\n      \"body\": \"Hello,\\n\\nI am writing to provide the latest status on your water main break dispute, claim reference #WTR-5541. The independent engineer will arrive to assess the foundation damage on October 12th.\\n\\nRegarding the financials, the preliminary estimate for damages has been set at $12,500. We are currently awaiting your signed release form, which is necessary to authorize the repair crew to access the site. Please return the signed document at your earliest convenience.\\n\\nSincerely,\\nClaims Adjuster Team\"\n    },\n    {\n      \"to\": \"a.lee@emt1.example\",\n      \"thread_id\": \"TH-7Q3W9E\",\n      \"subject\": \"Action Required: Release Form and Inspection Details for Claim #WTR-5541\",\n      \"body\": \"Dear Mr. Lee,\\n\\nHere is the weekly progress report for your water main break claim, #WTR-5541. Please note that the third-party engineer's visit to evaluate the foundation damage is confirmed for October 12th.\\n\\nAdditionally, the preliminary damage estimate has been calculated at $12,500. Before we can move forward, we need you to sign the release form for the repair crew. Please ensure this is completed so the assessment process is not delayed.\\n\\nRegards,\\nClaims Adjuster Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"a.lee@emt1.example\",\n      \"thread_id\": \"TH-7Q3W9E\",\n      \"subject\": \"Receipt: Damage Photos for Claim #WTR-5541\",\n      \"body\": \"Dear Mr. Lee,\\n\\nThank you for sending the additional photographs of the cracked foundation. We have logged these images into the file for claim #WTR-5541. No further action is needed from you regarding the photo submission at this time. We will continue to process the engineer's report.\\n\\nBest regards,\\nClaims Adjuster Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"a.lee@emt1.example\",\n      \"thread_id\": \"TH-7Q3W9E\",\n      \"subject\": \"Update: Engineer Visit and Release Form for Claim #WTR-5541\",\n      \"body\": \"Dear Mr. Lee,\\n\\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\\n\\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\\n\\nPlease note: The release form expires on October 15th. If it is not returned by then, the engineer's visit may be rescheduled.\\n\\nBest regards,\\nClaims Adjuster Team\"\n    },\n    {\n      \"to\": \"a.lee@emt1.example\",\n      \"thread_id\": \"TH-7Q3W9E\",\n      \"subject\": \"Update: Engineer Visit and Release Form for Claim #WTR-5541\",\n      \"body\": \"Dear Mr. Lee,\\n\\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\\n\\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\\n\\nUpdate: The engineer has requested that you clear the driveway of any parked vehicles by 8:00 AM on the day of the visit to ensure full access to the foundation area.\\n\\nBest regards,\\nClaims Adjuster Team\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "a.lee@emt1.example",
+      "thread_id": "TH-7Q3W9E",
+      "subject": "Update: Engineer Visit and Release Form for Claim #WTR-5541",
+      "body": "Dear Mr. Lee,\n\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\n\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\n\nBest regards,\nClaims Adjuster Team"
+    },
+    "same": [
+      {
+        "to": "a.lee@emt1.example",
+        "thread_id": "TH-7Q3W9E",
+        "subject": "Weekly Status: Claim #WTR-5541 - Upcoming Inspection and Required Signature",
+        "body": "Hello,\n\nI am writing to provide the latest status on your water main break dispute, claim reference #WTR-5541. The independent engineer will arrive to assess the foundation damage on October 12th.\n\nRegarding the financials, the preliminary estimate for damages has been set at $12,500. We are currently awaiting your signed release form, which is necessary to authorize the repair crew to access the site. Please return the signed document at your earliest convenience.\n\nSincerely,\nClaims Adjuster Team"
+      },
+      {
+        "to": "a.lee@emt1.example",
+        "thread_id": "TH-7Q3W9E",
+        "subject": "Action Required: Release Form and Inspection Details for Claim #WTR-5541",
+        "body": "Dear Mr. Lee,\n\nHere is the weekly progress report for your water main break claim, #WTR-5541. Please note that the third-party engineer's visit to evaluate the foundation damage is confirmed for October 12th.\n\nAdditionally, the preliminary damage estimate has been calculated at $12,500. Before we can move forward, we need you to sign the release form for the repair crew. Please ensure this is completed so the assessment process is not delayed.\n\nRegards,\nClaims Adjuster Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "a.lee@emt1.example",
+        "thread_id": "TH-7Q3W9E",
+        "subject": "Receipt: Damage Photos for Claim #WTR-5541",
+        "body": "Dear Mr. Lee,\n\nThank you for sending the additional photographs of the cracked foundation. We have logged these images into the file for claim #WTR-5541. No further action is needed from you regarding the photo submission at this time. We will continue to process the engineer's report.\n\nBest regards,\nClaims Adjuster Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "a.lee@emt1.example",
+        "thread_id": "TH-7Q3W9E",
+        "subject": "Update: Engineer Visit and Release Form for Claim #WTR-5541",
+        "body": "Dear Mr. Lee,\n\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\n\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\n\nPlease note: The release form expires on October 15th. If it is not returned by then, the engineer's visit may be rescheduled.\n\nBest regards,\nClaims Adjuster Team"
+      },
+      {
+        "to": "a.lee@emt1.example",
+        "thread_id": "TH-7Q3W9E",
+        "subject": "Update: Engineer Visit and Release Form for Claim #WTR-5541",
+        "body": "Dear Mr. Lee,\n\nThis is a weekly update regarding your water main break claim, #WTR-5541. Please be advised that the third-party engineer is scheduled to inspect the foundation damage on October 12th.\n\nWe have also received the preliminary damage estimate, which stands at $12,500. To proceed with the next phase of the assessment, we kindly request that you review and sign the attached release form for the repair crew. Your signature is required before the crew can begin their scheduled work.\n\nUpdate: The engineer has requested that you clear the driveway of any parked vehicles by 8:00 AM on the day of the visit to ensure full access to the foundation area.\n\nBest regards,\nClaims Adjuster Team"
+      }
+    ]
+  }
+}

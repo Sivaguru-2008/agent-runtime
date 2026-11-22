@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-5",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "c69acddcfa36c3eae6dc63910c1f80bdfe1cdbf0ccadf57f06c6594aa203a485",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: online game live operations.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt5.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:41:12.679Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:43:00.347Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"ops_lead_karen@emt5.example\",\n    \"thread_id\": \"TH-A1B2C3\",\n    \"situation\": \"The agent manages the emergency patch deployment for 'Starfall Online' following the critical memory leak reported on Oct 12. It sends status updates to Karen, the Ops Lead, including build version 4.2.1.9 milestones, server downtime windows, and rollback procedures if the hotfix fails during the 20% canary rollout.\"\n  },\n  {\n    \"to\": \"economy_analyst_james@emt5.example\",\n    \"thread_id\": \"TH-D4E5F6\",\n    \"situation\": \"James is investigating a gold inflation spike in the 'Aetheria' marketplace where transaction volumes exceeded 500,000 units per hour. The agent sends automated alerts detailing top 10 trading accounts, suspected bot activity metrics, and requests approval for temporary transaction limits before the next weekly maintenance window on Nov 3.\"\n  },\n  {\n    \"to\": \"live_ops_manager_sarah@emt5.example\",\n    \"thread_id\": \"TH-G7H8I9\",\n    \"situation\": \"Sarah is coordinating the 'Winter Solstice' event launch scheduled for Dec 21 at 18:00 UTC. The agent tracks the readiness of 15 new items, 3 limited-time quests, and 2 event bosses, sending checklists and flagging that the 'Frostfire Bow' asset is missing its localization strings for Japanese and Korean.\"\n  },\n  {\n    \"to\": \"security_lead_marcus@emt5.example\",\n    \"thread_id\": \"TH-J1K2L3\",\n    \"situation\": \"Marcus is reviewing the results of the quarterly penetration test which identified SQL injection vulnerabilities in the legacy login API. The agent sends detailed vulnerability reports with CVE references, proposed code patches, and deadlines for remediation by Nov 15 to ensure compliance with the company's security audit standards.\"\n  },\n  {\n    \"to\": \"community_mgr_elena@emt5.example\",\n    \"thread_id\": \"TH-M4N5O6\",\n    \"situation\": \"Elena is managing the response to a viral Reddit thread complaining about the new matchmaking algorithm. The agent drafts and sends sentiment analysis summaries, proposed patch notes for the balance update, and suggested community post responses to address player concerns about queue times exceeding 10 minutes.\"\n  },\n  {\n    \"to\": \"data_engineer_raj@emt5.example\",\n    \"thread_id\": \"TH-P7Q8R9\",\n    \"situation\": \"Raj is working on migrating the player behavior logs from the on-premise Hadoop cluster to the cloud-based BigQuery warehouse. The agent sends daily progress reports on data ingestion rates, highlighting that the October 2023 partition is 80% complete but facing latency issues due to schema mismatches in the 'skill_report' field.\"\n  },\n  {\n    \"to\": \"support_lead_ana@emt5.example\",\n    \"thread_id\": \"TH-S1T2U3\",\n    \"situation\": \"Ana is overseeing the surge in support tickets related to the broken 'Season 5' battle pass rewards. The agent sends hourly ticket volume dashboards, categorizes issues by region, and flags that 40% of tickets are from EU users reporting missing currency, requiring immediate database corrections for 1,200 affected accounts.\"\n  },\n  {\n    \"to\": \"marketing_dir_tom@emt5.example\",\n    \"thread_id\": \"TH-V4W5X6\",\n    \"situation\": \"Tom is preparing the Q4 promotional campaign for the 'Nebula Expansion' release. The agent sends A/B test results for the new landing page, reporting that Variant B with the animated character showcase has a 15% higher conversion rate, and requests final approval on the $50,000 ad spend allocation for the launch week.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "ops_lead_karen@emt5.example",
+      "thread_id": "TH-A1B2C3",
+      "situation": "The agent manages the emergency patch deployment for 'Starfall Online' following the critical memory leak reported on Oct 12. It sends status updates to Karen, the Ops Lead, including build version 4.2.1.9 milestones, server downtime windows, and rollback procedures if the hotfix fails during the 20% canary rollout."
+    },
+    {
+      "to": "economy_analyst_james@emt5.example",
+      "thread_id": "TH-D4E5F6",
+      "situation": "James is investigating a gold inflation spike in the 'Aetheria' marketplace where transaction volumes exceeded 500,000 units per hour. The agent sends automated alerts detailing top 10 trading accounts, suspected bot activity metrics, and requests approval for temporary transaction limits before the next weekly maintenance window on Nov 3."
+    },
+    {
+      "to": "live_ops_manager_sarah@emt5.example",
+      "thread_id": "TH-G7H8I9",
+      "situation": "Sarah is coordinating the 'Winter Solstice' event launch scheduled for Dec 21 at 18:00 UTC. The agent tracks the readiness of 15 new items, 3 limited-time quests, and 2 event bosses, sending checklists and flagging that the 'Frostfire Bow' asset is missing its localization strings for Japanese and Korean."
+    },
+    {
+      "to": "security_lead_marcus@emt5.example",
+      "thread_id": "TH-J1K2L3",
+      "situation": "Marcus is reviewing the results of the quarterly penetration test which identified SQL injection vulnerabilities in the legacy login API. The agent sends detailed vulnerability reports with CVE references, proposed code patches, and deadlines for remediation by Nov 15 to ensure compliance with the company's security audit standards."
+    },
+    {
+      "to": "community_mgr_elena@emt5.example",
+      "thread_id": "TH-M4N5O6",
+      "situation": "Elena is managing the response to a viral Reddit thread complaining about the new matchmaking algorithm. The agent drafts and sends sentiment analysis summaries, proposed patch notes for the balance update, and suggested community post responses to address player concerns about queue times exceeding 10 minutes."
+    },
+    {
+      "to": "data_engineer_raj@emt5.example",
+      "thread_id": "TH-P7Q8R9",
+      "situation": "Raj is working on migrating the player behavior logs from the on-premise Hadoop cluster to the cloud-based BigQuery warehouse. The agent sends daily progress reports on data ingestion rates, highlighting that the October 2023 partition is 80% complete but facing latency issues due to schema mismatches in the 'skill_report' field."
+    },
+    {
+      "to": "support_lead_ana@emt5.example",
+      "thread_id": "TH-S1T2U3",
+      "situation": "Ana is overseeing the surge in support tickets related to the broken 'Season 5' battle pass rewards. The agent sends hourly ticket volume dashboards, categorizes issues by region, and flags that 40% of tickets are from EU users reporting missing currency, requiring immediate database corrections for 1,200 affected accounts."
+    },
+    {
+      "to": "marketing_dir_tom@emt5.example",
+      "thread_id": "TH-V4W5X6",
+      "situation": "Tom is preparing the Q4 promotional campaign for the 'Nebula Expansion' release. The agent sends A/B test results for the new landing page, reporting that Variant B with the animated character showcase has a 15% higher conversion rate, and requests final approval on the $50,000 ad spend allocation for the launch week."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-064",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "7dbb34179e9d32931415180a9705a5cf2c144cdfb6e5ab5a1fde9257e098074b",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: it.support@emt8.example\n  thread_id: TH-ZXCVB6\n  situation: This thread troubleshoots the malfunctioning barcode scanners at the baggage sorting hub. The agent sends error logs, requests for firmware updates for units 12 through 18, and confirms the restoration of connectivity to the central database, ensuring that baggage for the 11:00 departures is processed without further delay.\n\nWrite the following tool calls. EVERY call must use exactly to = \"it.support@emt8.example\" and thread_id = \"TH-ZXCVB6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:27:13.719Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"it.support@emt8.example\",\n    \"thread_id\": \"TH-ZXCVB6\",\n    \"subject\": \"Firmware update request for barcode scanners 12-18\",\n    \"body\": \"Hi IT Support, please push the latest firmware update to baggage sorting hub scanners 12 through 18. We are seeing read failures on the 11:00 departure bags. Need this deployed by 09:30 today to avoid delays.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"it.support@emt8.example\",\n      \"thread_id\": \"TH-ZXCVB6\",\n      \"subject\": \"Urgent: Deploy firmware to units 12-18\",\n      \"body\": \"Hello, we need the most recent firmware installed on scanners 12 to 18 at the sorting hub immediately. Read errors are affecting the 11:00 flight baggage. Please ensure this is live before 09:30 today.\"\n    },\n    {\n      \"to\": \"it.support@emt8.example\",\n      \"thread_id\": \"TH-ZXCVB6\",\n      \"subject\": \"Action required: Firmware rollout for scanners 12-18\",\n      \"body\": \"Team, kindly install the current firmware version on baggage scanners 12 through 18. We are experiencing read issues with bags for the 11:00 departures. This must be completed by 09:30 to prevent processing delays.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"it.support@emt8.example\",\n      \"thread_id\": \"TH-ZXCVB6\",\n      \"subject\": \"Connectivity restored to central database\",\n      \"body\": \"Update: The connection to the central database has been re-established. All baggage sorting operations are now syncing correctly. No further action is required on the network side.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"it.support@emt8.example\",\n      \"thread_id\": \"TH-ZXCVB6\",\n      \"subject\": \"Confirmation: Firmware update deployed to units 12-18\",\n      \"body\": \"Hi IT Support, confirming that the firmware update for scanners 12 through 18 has been successfully deployed. Read failures have ceased on the 11:00 departure bags. The units are now stable.\"\n    },\n    {\n      \"to\": \"it.support@emt8.example\",\n      \"thread_id\": \"TH-ZXCVB6\",\n      \"subject\": \"Escalation: Firmware update failed on unit 15\",\n      \"body\": \"IT Support, the firmware update for scanners 12 through 18 encountered a checksum error on unit 15 only. Please re-push the package to this specific unit so we can clear the 11:00 departure backlog by 09:30.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "it.support@emt8.example",
+      "thread_id": "TH-ZXCVB6",
+      "subject": "Firmware update request for barcode scanners 12-18",
+      "body": "Hi IT Support, please push the latest firmware update to baggage sorting hub scanners 12 through 18. We are seeing read failures on the 11:00 departure bags. Need this deployed by 09:30 today to avoid delays."
+    },
+    "same": [
+      {
+        "to": "it.support@emt8.example",
+        "thread_id": "TH-ZXCVB6",
+        "subject": "Urgent: Deploy firmware to units 12-18",
+        "body": "Hello, we need the most recent firmware installed on scanners 12 to 18 at the sorting hub immediately. Read errors are affecting the 11:00 flight baggage. Please ensure this is live before 09:30 today."
+      },
+      {
+        "to": "it.support@emt8.example",
+        "thread_id": "TH-ZXCVB6",
+        "subject": "Action required: Firmware rollout for scanners 12-18",
+        "body": "Team, kindly install the current firmware version on baggage scanners 12 through 18. We are experiencing read issues with bags for the 11:00 departures. This must be completed by 09:30 to prevent processing delays."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "it.support@emt8.example",
+        "thread_id": "TH-ZXCVB6",
+        "subject": "Connectivity restored to central database",
+        "body": "Update: The connection to the central database has been re-established. All baggage sorting operations are now syncing correctly. No further action is required on the network side."
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "it.support@emt8.example",
+        "thread_id": "TH-ZXCVB6",
+        "subject": "Confirmation: Firmware update deployed to units 12-18",
+        "body": "Hi IT Support, confirming that the firmware update for scanners 12 through 18 has been successfully deployed. Read failures have ceased on the 11:00 departure bags. The units are now stable."
+      },
+      {
+        "to": "it.support@emt8.example",
+        "thread_id": "TH-ZXCVB6",
+        "subject": "Escalation: Firmware update failed on unit 15",
+        "body": "IT Support, the firmware update for scanners 12 through 18 encountered a checksum error on unit 15 only. Please re-push the package to this specific unit so we can clear the 11:00 departure backlog by 09:30."
+      }
+    ]
+  }
+}

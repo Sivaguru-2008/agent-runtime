@@ -361,9 +361,16 @@ export function ExecutionDrilldown({ executionId }: Props) {
 }
 
 // Re-export a wrapper that adds an execution ID input field for standalone use
-export function ExecutionDrilldownWithInput() {
-  const [inputId, setInputId] = useState("");
-  const [activeId, setActiveId] = useState<string | null>(null);
+export function ExecutionDrilldownWithInput({ initialExecutionId }: { initialExecutionId?: string | null } = {}) {
+  const [inputId, setInputId] = useState(initialExecutionId ?? "");
+  const [activeId, setActiveId] = useState<string | null>(initialExecutionId ?? null);
+
+  useEffect(() => {
+    if (initialExecutionId && initialExecutionId !== activeId) {
+      setActiveId(initialExecutionId);
+      setInputId(initialExecutionId);
+    }
+  }, [initialExecutionId]);
 
   return (
     <div className="space-y-4">

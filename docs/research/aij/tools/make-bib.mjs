@@ -53,7 +53,8 @@ const FIXED = String.raw`
 @book{vovk2005alrw,
   author = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
   title = {{Algorithmic Learning in a Random World}},
-  publisher = {Springer}, address = {New York}, year = {2005}
+  publisher = {Springer}, address = {New York}, year = {2005},
+  doi = {10.1007/b106715}
 }
 @article{angelopoulos2023gentle,
   author = {Angelopoulos, Anastasios N. and Bates, Stephen},
@@ -193,7 +194,7 @@ const FIXED = String.raw`
 @book{galambos1996bonferroni,
   author = {Galambos, J{\'a}nos and Simonelli, Italo},
   title = {{Bonferroni-type Inequalities with Applications}},
-  publisher = {Springer}, address = {New York}, year = {1996}, isbn = {0387947780}
+  publisher = {Springer}, address = {New York}, year = {1996}, isbn = {0387947760}
 }
 @article{vovk2020averaging,
   author = {Vovk, Vladimir and Wang, Ruodu},
@@ -224,7 +225,8 @@ const FIXED = String.raw`
   title = {{Language Models with Conformal Factuality Guarantees}},
   booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)}, series = {Proceedings of Machine Learning Research},
   volume = {235}, pages = {36029--36047}, publisher = {PMLR}, year = {2024},
-  url = {https://proceedings.mlr.press/v235/mohri24a.html}
+  url = {https://proceedings.mlr.press/v235/mohri24a.html},
+  note = {arXiv:2402.10978}
 }
 @inproceedings{wang2023fair,
   author = {Wang, Peiyi and Li, Lei and Chen, Liang and Cai, Zefan and Zhu, Dawei and Lin, Binghuai and Cao, Yunbo and Kong, Lingpeng and Liu, Qi and Liu, Tianyu and Sui, Zhifang},

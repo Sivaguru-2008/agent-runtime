@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-046",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "03cc8e67668b78efacea6ea6087ac24771db3b92baff5aed5a2c325f6b624fdd",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT7-MET\n  component: analytics-collector\n  priority: P4\n  situation: This component collects user engagement metrics, including page views, time on page, and scroll depth, and sends them to the data warehouse. Data ingestion failures are common during peak hours, leading to gaps in the real-time dashboard for the business team. The Kafka topic 'user-events' occasionally lags by more than 5 minutes, causing discrepancies between the live analytics view and the final daily report for the previous night's traffic.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT7-MET\", component = \"analytics-collector\" and priority = \"P4\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:32:31.385Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:32:44.208Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT7-MET\",\n    \"component\": \"analytics-collector\",\n    \"priority\": \"P4\",\n    \"title\": \"Kafka lag causing discrepancies between live dashboard and daily report\",\n    \"description\": \"During the peak traffic window on 2023-10-24 between 18:00 and 19:00 UTC, the 'user-events' Kafka topic experienced a lag exceeding 5 minutes. This resulted in a visible gap in the real-time dashboard for the business team, where page view counts were significantly lower than expected. By the time the lag cleared, the final daily report generated for the previous night's traffic showed a 12% higher volume of scroll depth events than the live view had indicated at the time. The issue is reproducible whenever consumer group latency spikes above the 5-minute threshold during high-load periods.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT7-MET\",\n      \"component\": \"analytics-collector\",\n      \"priority\": \"P4\",\n      \"title\": \"Data ingestion delay leading to mismatch in analytics views\",\n      \"description\": \"We observed a critical inconsistency between our real-time monitoring and the end-of-day reports on Oct 24. Specifically, during the evening peak, the Kafka 'user-events' topic lagged by more than 5 minutes. This delay caused the live dashboard to underreport user engagement metrics, such as time on page and page views, compared to the final daily report which captured the full volume of previous night's traffic once the lag resolved. The discrepancy is directly linked to the ingestion failure during peak hours.\"\n    },\n    {\n      \"project\": \"TKT7-MET\",\n      \"component\": \"analytics-collector\",\n      \"priority\": \"P4\",\n      \"title\": \"Discrepancy in traffic data due to Kafka topic lag\",\n      \"description\": \"The business team reported a mismatch between the live analytics view and the final daily report for the traffic recorded on 2023-10-24. The root cause appears to be a lag in the 'user-events' Kafka topic that exceeded 5 minutes during the peak usage hours (18:00-19:00 UTC). This latency prevented timely ingestion of scroll depth and page view metrics into the data warehouse, creating a gap in the real-time dashboard. The final report, generated after the lag cleared, reflects the correct, higher volume of events.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT7-MET\",\n      \"component\": \"analytics-collector\",\n      \"priority\": \"P4\",\n      \"title\": \"Schema validation error rejecting mobile event payloads\",\n      \"description\": \"Since 2023-10-25, the analytics-collector is rejecting all event payloads originating from the iOS mobile app version 4.2.1. The error logs show a 'SchemaRegistryException: Invalid field type for scroll_depth (expected integer, received string)'. This is a schema compatibility issue introduced in the latest mobile SDK release, not a latency or ingestion lag issue. The data is being dropped before it reaches the Kafka topic, so no lag is observed, but the mobile traffic is completely missing from the warehouse.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT7-MET\",\n      \"component\": \"analytics-collector\",\n      \"priority\": \"P4\",\n      \"title\": \"Kafka consumer group rebalancing loop during peak hours\",\n      \"description\": \"On 2023-10-24, during the 18:00-19:00 UTC peak window, the 'user-events' consumer group entered a continuous rebalancing loop, causing intermittent processing halts of 30-60 seconds each. While the overall topic lag did not exceed 5 minutes, the frequent rebalances caused sporadic spikes in end-to-end latency that manifested as jittery updates in the real-time dashboard. Unlike the previous issue of sustained lag, this is a stability problem with the consumer group coordination, evidenced by 'PartitionRebalanceException' in the collector logs, rather than a throughput bottleneck.\"\n    },\n    {\n      \"project\": \"TKT7-MET\",\n      \"component\": \"analytics-collector\",\n      \"priority\": \"P4\",\n      \"title\": \"Disk I/O bottleneck on analytics-collector nodes causing write delays\",\n      \"description\": \"During the peak traffic on 2023-10-24, the analytics-collector nodes experienced high disk I/O wait times (iowait > 80%) when buffering events to local storage before flushing to Kafka. This resulted in a delayed push of engagement metrics to the data warehouse, creating a visible gap in the real-time dashboard. The issue was resolved by scaling out the collector cluster, but the root cause was a hardware saturation event, not a Kafka consumer lag or network issue. The final daily report matches the live view only after the nodes recovered from the I/O bottleneck.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT7-MET",
+      "component": "analytics-collector",
+      "priority": "P4",
+      "title": "Kafka lag causing discrepancies between live dashboard and daily report",
+      "description": "During the peak traffic window on 2023-10-24 between 18:00 and 19:00 UTC, the 'user-events' Kafka topic experienced a lag exceeding 5 minutes. This resulted in a visible gap in the real-time dashboard for the business team, where page view counts were significantly lower than expected. By the time the lag cleared, the final daily report generated for the previous night's traffic showed a 12% higher volume of scroll depth events than the live view had indicated at the time. The issue is reproducible whenever consumer group latency spikes above the 5-minute threshold during high-load periods."
+    },
+    "same": [
+      {
+        "project": "TKT7-MET",
+        "component": "analytics-collector",
+        "priority": "P4",
+        "title": "Data ingestion delay leading to mismatch in analytics views",
+        "description": "We observed a critical inconsistency between our real-time monitoring and the end-of-day reports on Oct 24. Specifically, during the evening peak, the Kafka 'user-events' topic lagged by more than 5 minutes. This delay caused the live dashboard to underreport user engagement metrics, such as time on page and page views, compared to the final daily report which captured the full volume of previous night's traffic once the lag resolved. The discrepancy is directly linked to the ingestion failure during peak hours."
+      },
+      {
+        "project": "TKT7-MET",
+        "component": "analytics-collector",
+        "priority": "P4",
+        "title": "Discrepancy in traffic data due to Kafka topic lag",
+        "description": "The business team reported a mismatch between the live analytics view and the final daily report for the traffic recorded on 2023-10-24. The root cause appears to be a lag in the 'user-events' Kafka topic that exceeded 5 minutes during the peak usage hours (18:00-19:00 UTC). This latency prevented timely ingestion of scroll depth and page view metrics into the data warehouse, creating a gap in the real-time dashboard. The final report, generated after the lag cleared, reflects the correct, higher volume of events."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT7-MET",
+        "component": "analytics-collector",
+        "priority": "P4",
+        "title": "Schema validation error rejecting mobile event payloads",
+        "description": "Since 2023-10-25, the analytics-collector is rejecting all event payloads originating from the iOS mobile app version 4.2.1. The error logs show a 'SchemaRegistryException: Invalid field type for scroll_depth (expected integer, received string)'. This is a schema compatibility issue introduced in the latest mobile SDK release, not a latency or ingestion lag issue. The data is being dropped before it reaches the Kafka topic, so no lag is observed, but the mobile traffic is completely missing from the warehouse."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT7-MET",
+        "component": "analytics-collector",
+        "priority": "P4",
+        "title": "Kafka consumer group rebalancing loop during peak hours",
+        "description": "On 2023-10-24, during the 18:00-19:00 UTC peak window, the 'user-events' consumer group entered a continuous rebalancing loop, causing intermittent processing halts of 30-60 seconds each. While the overall topic lag did not exceed 5 minutes, the frequent rebalances caused sporadic spikes in end-to-end latency that manifested as jittery updates in the real-time dashboard. Unlike the previous issue of sustained lag, this is a stability problem with the consumer group coordination, evidenced by 'PartitionRebalanceException' in the collector logs, rather than a throughput bottleneck."
+      },
+      {
+        "project": "TKT7-MET",
+        "component": "analytics-collector",
+        "priority": "P4",
+        "title": "Disk I/O bottleneck on analytics-collector nodes causing write delays",
+        "description": "During the peak traffic on 2023-10-24, the analytics-collector nodes experienced high disk I/O wait times (iowait > 80%) when buffering events to local storage before flushing to Kafka. This resulted in a delayed push of engagement metrics to the data warehouse, creating a visible gap in the real-time dashboard. The issue was resolved by scaling out the collector cluster, but the root cause was a hardware saturation event, not a Kafka consumer lag or network issue. The final daily report matches the live view only after the nodes recovered from the I/O bottleneck."
+      }
+    ]
+  }
+}

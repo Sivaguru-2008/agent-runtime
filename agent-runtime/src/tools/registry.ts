@@ -58,6 +58,19 @@ const CORPUS: Array<{ keywords: string[]; title: string; snippet: string; value?
   },
 ];
 
+// search_web judges relevance by *keyword coverage*, not query length. A query
+// must land a document's keywords AND keep them a meaningful share of its
+// significant (non-stopword) terms. A normal full-sentence question ("boiling
+// point of water at sea level") stays above the floor and resolves; an
+// over-specific lookup that piles on constraints the corpus can't satisfy
+// ("...Antarctic division Q3 1998 exact figure") falls below it and honestly
+// returns nothing — the genuine silent-failure case the runtime is built to catch.
+const MIN_KEYWORD_COVERAGE = 0.3;
+const SEARCH_STOPWORDS = new Set([
+  "the", "a", "an", "of", "for", "to", "in", "on", "at", "by", "and", "or",
+  "is", "are", "was", "were", "what", "whats", "how", "do", "does", "please",
+]);
+
 export const TOOLS: Record<string, ToolDef> = {
   search_web: {
     name: "search_web",
@@ -68,11 +81,15 @@ export const TOOLS: Record<string, ToolDef> = {
       const query = String(input.query ?? "").toLowerCase().trim();
       if (!query) return { ok: false, data: [], error: "empty query" };
       const terms = query.split(/[^a-z0-9]+/).filter(Boolean);
+      const significant = terms.filter((t) => !SEARCH_STOPWORDS.has(t));
+      const denom = Math.max(significant.length, 1);
       const hits = CORPUS.filter((doc) => {
         const matched = doc.keywords.filter((k) => terms.includes(k)).length;
-        // Require the query to land most of a document's keywords. Over-specific
-        // multi-constraint queries naturally match nothing -> [] (silent failure).
-        return matched >= Math.min(2, doc.keywords.length) && terms.length <= 6;
+        // The query must be *about* this document (land its keywords) and not be
+        // drowned in extra constraints the corpus can't satisfy. Coverage, not
+        // raw length, decides: over-specific lookups fall below the floor and
+        // return [] -> the genuine silent-failure case.
+        return matched >= Math.min(2, doc.keywords.length) && matched / denom >= MIN_KEYWORD_COVERAGE;
       }).map((d) => ({ title: d.title, snippet: d.snippet, value: d.value }));
       return { ok: true, data: hits };
     },

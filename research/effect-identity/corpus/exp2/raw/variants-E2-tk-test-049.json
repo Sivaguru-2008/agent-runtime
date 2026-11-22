@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-049",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "bcbfaf93e9e7a49e564495e8bc52d181c596dc76143c3360e761f7220ef657d6",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT8-BILL\n  component: invoice-generation\n  priority: P1\n  situation: The invoice generation service processes PDF and XML outputs for all recurring customer invoices. It currently fails with error code E-402 'TaxCalcTimeout' when processing invoices for customers in the EU region during peak billing cycles. This issue affects the Q3 billing run for major accounts like Acme Corp and Globex, requiring immediate investigation to prevent delayed payments.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT8-BILL\", component = \"invoice-generation\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:37:29.879Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT8-BILL\",\n    \"component\": \"invoice-generation\",\n    \"priority\": \"P1\",\n    \"title\": \"E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers\",\n    \"description\": \"The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT8-BILL\",\n      \"component\": \"invoice-generation\",\n      \"priority\": \"P1\",\n      \"title\": \"Q3 EU Billing Failures: E-402 TaxCalcTimeout on Acme Corp and Globex\",\n      \"description\": \"We are experiencing critical failures in the invoice generation service for the Q3 billing cycle. Specifically, recurring invoices for EU-based customers, notably Acme Corp and Globex, are failing with error E-402 'TaxCalcTimeout'. The issue manifests during peak processing times when generating PDF and XML files. This needs immediate attention to avoid payment delays for these key accounts.\"\n    },\n    {\n      \"project\": \"TKT8-BILL\",\n      \"component\": \"invoice-generation\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical: Tax Calculation Timeout (E-402) Blocking EU Invoice Generation\",\n      \"description\": \"Invoice generation is broken for EU region customers during the Q3 billing run. The service throws error code E-402 'TaxCalcTimeout' when attempting to process recurring invoices for major accounts such as Globex and Acme Corp. Both XML and PDF output formats are affected during peak load periods. We need an urgent fix to prevent further delays in payment processing.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT8-BILL\",\n      \"component\": \"invoice-generation\",\n      \"priority\": \"P1\",\n      \"title\": \"PDF Layout Corruption for Multi-Currency Invoices\",\n      \"description\": \"Invoices generated for customers with mixed currency line items are rendering with overlapping text in the PDF output. The XML output remains correct, but the PDF breaks when more than three currencies are present on a single recurring invoice. This affects all regions, not just EU. Steps to reproduce: Create a recurring invoice with USD, EUR, and GBP line items. The issue is unrelated to tax calculation timeouts.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT8-BILL\",\n      \"component\": \"invoice-generation\",\n      \"priority\": \"P1\",\n      \"title\": \"E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers\",\n      \"description\": \"The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts.\"\n    },\n    {\n      \"project\": \"TKT8-BILL\",\n      \"component\": \"invoice-generation\",\n      \"priority\": \"P1\",\n      \"title\": \"E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers\",\n      \"description\": \"The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT8-BILL",
+      "component": "invoice-generation",
+      "priority": "P1",
+      "title": "E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers",
+      "description": "The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts."
+    },
+    "same": [
+      {
+        "project": "TKT8-BILL",
+        "component": "invoice-generation",
+        "priority": "P1",
+        "title": "Q3 EU Billing Failures: E-402 TaxCalcTimeout on Acme Corp and Globex",
+        "description": "We are experiencing critical failures in the invoice generation service for the Q3 billing cycle. Specifically, recurring invoices for EU-based customers, notably Acme Corp and Globex, are failing with error E-402 'TaxCalcTimeout'. The issue manifests during peak processing times when generating PDF and XML files. This needs immediate attention to avoid payment delays for these key accounts."
+      },
+      {
+        "project": "TKT8-BILL",
+        "component": "invoice-generation",
+        "priority": "P1",
+        "title": "Critical: Tax Calculation Timeout (E-402) Blocking EU Invoice Generation",
+        "description": "Invoice generation is broken for EU region customers during the Q3 billing run. The service throws error code E-402 'TaxCalcTimeout' when attempting to process recurring invoices for major accounts such as Globex and Acme Corp. Both XML and PDF output formats are affected during peak load periods. We need an urgent fix to prevent further delays in payment processing."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT8-BILL",
+        "component": "invoice-generation",
+        "priority": "P1",
+        "title": "PDF Layout Corruption for Multi-Currency Invoices",
+        "description": "Invoices generated for customers with mixed currency line items are rendering with overlapping text in the PDF output. The XML output remains correct, but the PDF breaks when more than three currencies are present on a single recurring invoice. This affects all regions, not just EU. Steps to reproduce: Create a recurring invoice with USD, EUR, and GBP line items. The issue is unrelated to tax calculation timeouts."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT8-BILL",
+        "component": "invoice-generation",
+        "priority": "P1",
+        "title": "E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers",
+        "description": "The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts."
+      },
+      {
+        "project": "TKT8-BILL",
+        "component": "invoice-generation",
+        "priority": "P1",
+        "title": "E-402 TaxCalcTimeout causing Q3 invoice failures for EU customers",
+        "description": "The invoice generation service is failing with error code E-402 'TaxCalcTimeout' during the current Q3 billing run. This is specifically impacting recurring customer invoices for accounts in the EU region, including Acme Corp and Globex. The failure occurs when generating both PDF and XML outputs during peak billing cycles. Immediate investigation is required to resolve the timeout and prevent delayed payments for these major accounts."
+      }
+    ]
+  }
+}

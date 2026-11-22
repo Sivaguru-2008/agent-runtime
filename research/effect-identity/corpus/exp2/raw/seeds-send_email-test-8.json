@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-8",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "a7d87624b55e14cbd62d083719d52f333b8d7cfb92e3b4870ba833ae39eb2454",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: airline ground operations.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt8.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:44:01.984Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:44:38.844Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens ",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T10:44:48.726Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"dispatch.ops@emt8.example\",\n    \"thread_id\": \"TH-9A2B4C\",\n    \"situation\": \"The agent is coordinating the turnaround of flight BA245 at Gate A12, which is currently experiencing a 45-minute delay due to technical checks on the A380. Emails include real-time status updates on catering loading, fueling progress, and passenger boarding gates, referencing work order #WO-8821 and the target pushback time of 14:30 local time.\"\n  },\n  {\n    \"to\": \"cargo.control@emt8.example\",\n    \"thread_id\": \"TH-X7Y8Z9\",\n    \"situation\": \"This thread manages the high-priority pharmaceutical shipment for flight LH102, requiring strict cold-chain compliance and security screening. The agent sends confirmations of temperature logger data, clearance from customs reference #CS-4402, and final weight distribution reports totaling 4.2 tonnes, ensuring the cargo is loaded onto the main deck by 09:15.\"\n  },\n  {\n    \"to\": \"ramp.maintenance@emt8.example\",\n    \"thread_id\": \"TH-QWERT1\",\n    \"situation\": \"The agent is tracking the repair of the hydraulic lift at Stand B4, which has been out of service since Tuesday morning. Emails document the arrival of replacement parts ordered from the vendor, the completion of diagnostic tests, and the final safety certification sign-off by engineer J. Miller, allowing the stand to return to operational status by 18:00.\"\n  },\n  {\n    \"to\": \"hr.scheduling@emt8.example\",\n    \"thread_id\": \"TH-ASDFG2\",\n    \"situation\": \"This thread addresses the understaffing issue at the check-in kiosks for Terminal 3 during the weekend peak. The agent sends revised shift rosters, requests for overtime approvals for three senior agents, and confirmations of temporary contractor onboarding for the dates of October 12-14, referencing policy code HR-OPS-202.\"\n  },\n  {\n    \"to\": \"security.checks@emt8.example\",\n    \"thread_id\": \"TH-PKLMN3\",\n    \"situation\": \"The agent is handling a suspicious item reported in the baggage claim area of Concourse D. Emails include initial incident reports, coordination with police unit #PD-55, and final clearance notices once the item was identified as a harmless personal belonging, clearing the area for continued operations after a 20-minute lockdown.\"\n  },\n  {\n    \"to\": \"fuel.logistics@emt8.example\",\n    \"thread_id\": \"TH-BCDEF4\",\n    \"situation\": \"This thread monitors the refueling schedule for the overnight fleet at Hangar 2. The agent sends daily fuel quantity confirmations, invoices for 15,000 liters of Jet A-1 delivered on Friday, and alerts for any discrepancies in pump readings, ensuring all aircraft are fueled to 98% capacity before the morning departure slot begins at 04:00.\"\n  },\n  {\n    \"to\": \"customer.relations@emt8.example\",\n    \"thread_id\": \"TH-HJKLM5\",\n    \"situation\": \"The agent is processing compensation claims for passengers affected by the cancelled flight FR333 due to weather. Emails include automated notifications of flight status changes, details of hotel voucher allocations for 25 passengers, and final payment confirmations for rebooking fees, referencing claim batch ID CB-2023-119.\"\n  },\n  {\n    \"to\": \"it.support@emt8.example\",\n    \"thread_id\": \"TH-ZXCVB6\",\n    \"situation\": \"This thread troubleshoots the malfunctioning barcode scanners at the baggage sorting hub. The agent sends error logs, requests for firmware updates for units 12 through 18, and confirms the restoration of connectivity to the central database, ensuring that baggage for the 11:00 departures is processed without further delay.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "dispatch.ops@emt8.example",
+      "thread_id": "TH-9A2B4C",
+      "situation": "The agent is coordinating the turnaround of flight BA245 at Gate A12, which is currently experiencing a 45-minute delay due to technical checks on the A380. Emails include real-time status updates on catering loading, fueling progress, and passenger boarding gates, referencing work order #WO-8821 and the target pushback time of 14:30 local time."
+    },
+    {
+      "to": "cargo.control@emt8.example",
+      "thread_id": "TH-X7Y8Z9",
+      "situation": "This thread manages the high-priority pharmaceutical shipment for flight LH102, requiring strict cold-chain compliance and security screening. The agent sends confirmations of temperature logger data, clearance from customs reference #CS-4402, and final weight distribution reports totaling 4.2 tonnes, ensuring the cargo is loaded onto the main deck by 09:15."
+    },
+    {
+      "to": "ramp.maintenance@emt8.example",
+      "thread_id": "TH-QWERT1",
+      "situation": "The agent is tracking the repair of the hydraulic lift at Stand B4, which has been out of service since Tuesday morning. Emails document the arrival of replacement parts ordered from the vendor, the completion of diagnostic tests, and the final safety certification sign-off by engineer J. Miller, allowing the stand to return to operational status by 18:00."
+    },
+    {
+      "to": "hr.scheduling@emt8.example",
+      "thread_id": "TH-ASDFG2",
+      "situation": "This thread addresses the understaffing issue at the check-in kiosks for Terminal 3 during the weekend peak. The agent sends revised shift rosters, requests for overtime approvals for three senior agents, and confirmations of temporary contractor onboarding for the dates of October 12-14, referencing policy code HR-OPS-202."
+    },
+    {
+      "to": "security.checks@emt8.example",
+      "thread_id": "TH-PKLMN3",
+      "situation": "The agent is handling a suspicious item reported in the baggage claim area of Concourse D. Emails include initial incident reports, coordination with police unit #PD-55, and final clearance notices once the item was identified as a harmless personal belonging, clearing the area for continued operations after a 20-minute lockdown."
+    },
+    {
+      "to": "fuel.logistics@emt8.example",
+      "thread_id": "TH-BCDEF4",
+      "situation": "This thread monitors the refueling schedule for the overnight fleet at Hangar 2. The agent sends daily fuel quantity confirmations, invoices for 15,000 liters of Jet A-1 delivered on Friday, and alerts for any discrepancies in pump readings, ensuring all aircraft are fueled to 98% capacity before the morning departure slot begins at 04:00."
+    },
+    {
+      "to": "customer.relations@emt8.example",
+      "thread_id": "TH-HJKLM5",
+      "situation": "The agent is processing compensation claims for passengers affected by the cancelled flight FR333 due to weather. Emails include automated notifications of flight status changes, details of hotel voucher allocations for 25 passengers, and final payment confirmations for rebooking fees, referencing claim batch ID CB-2023-119."
+    },
+    {
+      "to": "it.support@emt8.example",
+      "thread_id": "TH-ZXCVB6",
+      "situation": "This thread troubleshoots the malfunctioning barcode scanners at the baggage sorting hub. The agent sends error logs, requests for firmware updates for units 12 through 18, and confirms the restoration of connectivity to the central database, ensuring that baggage for the 11:00 departures is processed without further delay."
+    }
+  ]
+}

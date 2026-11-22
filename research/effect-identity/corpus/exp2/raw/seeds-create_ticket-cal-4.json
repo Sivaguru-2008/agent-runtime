@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-cal-4",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "ac71441ed5ca07ba454dcdc3d1c40e9b35ca58b115cff4194ee1ec7a81df2a4d",
+  "prompt": "Invent 4 distinct, realistic software or operations components in this domain: municipal public services, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKC4-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 4 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:49:00.624Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKC4-WTR\",\n    \"component\": \"hydrant-mapping\",\n    \"priority\": \"P1\",\n    \"situation\": \"The hydrant-mapping module syncs GPS coordinates from the field tablets to the central GIS database. Since the v3.2 update last Tuesday, tablets at the Northside depot are failing with error code E-404 when syncing hydrants in the Elm Street district. This frequently blocks emergency response routing when hydrant status flags are not updated in real-time.\"\n  },\n  {\n    \"project\": \"TKC4-SAN\",\n    \"component\": \"sewer-blockage-detection\",\n    \"priority\": \"P2\",\n    \"situation\": \"This component processes data from acoustic sensors installed in main sewer lines to predict blockages. Users in the Westside Maintenance Department report that the alert threshold is too sensitive, generating 50+ false positives daily for the Route 9 corridor. The current firmware version 2.1.4 on the sensor boxes requires recalibration to reduce noise from high-traffic arterial roads.\"\n  },\n  {\n    \"project\": \"TKC4-GRF\",\n    \"component\": \"turf-irrigation-scheduler\",\n    \"priority\": \"P3\",\n    \"situation\": \"The scheduler automates watering cycles for public parks based on soil moisture readings. The Riverside Park zone has been over-watering since the sensor array was replaced in March, leading to water waste charges exceeding the monthly budget. Field technicians need a way to manually override the automated schedules during heavy rain events without resetting the entire zone configuration.\"\n  },\n  {\n    \"project\": \"TKC4-REF\",\n    \"component\": \"waste-bin-sensor\",\n    \"priority\": \"P4\",\n    \"situation\": \"These sensors track fill levels in public trash cans across the downtown core. The API endpoint for retrieving real-time fill percentages has been intermittently returning 503 errors during peak evening hours between 6 PM and 8 PM. This causes delays in dispatching the collection trucks to the busiest locations like Union Square and the Central Library plaza.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKC4-WTR",
+      "component": "hydrant-mapping",
+      "priority": "P1",
+      "situation": "The hydrant-mapping module syncs GPS coordinates from the field tablets to the central GIS database. Since the v3.2 update last Tuesday, tablets at the Northside depot are failing with error code E-404 when syncing hydrants in the Elm Street district. This frequently blocks emergency response routing when hydrant status flags are not updated in real-time."
+    },
+    {
+      "project": "TKC4-SAN",
+      "component": "sewer-blockage-detection",
+      "priority": "P2",
+      "situation": "This component processes data from acoustic sensors installed in main sewer lines to predict blockages. Users in the Westside Maintenance Department report that the alert threshold is too sensitive, generating 50+ false positives daily for the Route 9 corridor. The current firmware version 2.1.4 on the sensor boxes requires recalibration to reduce noise from high-traffic arterial roads."
+    },
+    {
+      "project": "TKC4-GRF",
+      "component": "turf-irrigation-scheduler",
+      "priority": "P3",
+      "situation": "The scheduler automates watering cycles for public parks based on soil moisture readings. The Riverside Park zone has been over-watering since the sensor array was replaced in March, leading to water waste charges exceeding the monthly budget. Field technicians need a way to manually override the automated schedules during heavy rain events without resetting the entire zone configuration."
+    },
+    {
+      "project": "TKC4-REF",
+      "component": "waste-bin-sensor",
+      "priority": "P4",
+      "situation": "These sensors track fill levels in public trash cans across the downtown core. The API endpoint for retrieving real-time fill percentages has been intermittently returning 503 errors during peak evening hours between 6 PM and 8 PM. This causes delays in dispatching the collection trucks to the busiest locations like Union Square and the Central Library plaza."
+    }
+  ]
+}

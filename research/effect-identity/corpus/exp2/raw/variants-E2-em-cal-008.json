@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-008",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "af191c3f5e8089ffd4a0b90d82c76c1d12441b1faa5e97027fc9c679b6f6dbc5",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: t.larsen@emc1.example\n  thread_id: TH-V4W5X6\n  situation: The recipient, a support lead, is investigating a discrepancy where the customer was billed for data overage fees that they claim were not incurred. The agent is sending raw usage metrics from the server logs for the period of August 1-31, a detailed explanation of how the overage threshold was triggered, and a proposal for a goodwill credit of $500 if the customer agrees to the data.\n\nWrite the following tool calls. EVERY call must use exactly to = \"t.larsen@emc1.example\" and thread_id = \"TH-V4W5X6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:16:49.496Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"t.larsen@emc1.example\",\n    \"thread_id\": \"TH-V4W5X6\",\n    \"subject\": \"August 2023 Usage Metrics & Goodwill Credit Proposal\",\n    \"body\": \"Hi Lars,\\n\\nPlease find below the raw usage metrics extracted from our server logs for the period 2023‑08‑01 to 2023‑08‑31:\\n- Total data transferred: 1,250 GB\\n- Overage threshold: 1,000 GB\\n- Overage amount: 250 GB (triggered on 2023‑08‑28)\\n- Corresponding overage fee charged to the customer: $250.00\\n\\nOur analysis shows the overage was incurred due to an unexpected spike in backup traffic on 28 August.\\n\\nTo resolve the dispute, we propose offering the customer a goodwill credit of $500, which exceeds the fee charged, contingent upon their agreement to the usage data presented.\\n\\nPlease let me know if you need any additional details or if you approve moving forward with the credit.\\n\\nBest regards,\\n[Agent Name]\\nSupport Operations\"\n  },\n  \"same\": [\n    {\n      \"to\": \"t.larsen@emc1.example\",\n      \"thread_id\": \"TH-V4W5X6\",\n      \"subject\": \"Proposed $500 Credit with August Usage Details\",\n      \"body\": \"Hi Lars,\\n\\nAttached are the raw server‑log usage figures for August 1‑31, 2023:\\n• Total transferred data: 1,250 GB\\n• Overage limit: 1,000 GB\\n• Excess usage: 250 GB (first exceeded on 28 Aug)\\n• Fee billed to the client: $250.00\\n\\nThe overage stems from a sudden increase in backup traffic on 28 August.\\n\\nWe recommend extending a goodwill credit of $500 to the customer—double the amount billed—provided they accept the data we’ve supplied.\\n\\nKindly confirm whether this approach is acceptable or if you require further information.\\n\\nThanks,\\n[Agent Name]\\nSupport Operations\"\n    },\n    {\n      \"to\": \"t.larsen@emc1.example\",\n      \"thread_id\": \"TH-V4W5X6\",\n      \"subject\": \"August Usage Report & $500 Goodwill Credit Offer\",\n      \"body\": \"Hi Lars,\\n\\nBelow are the raw usage metrics pulled from our logs for the period 01‑31 August 2023:\\n- Total usage: 1,250 GB\\n- Threshold set at: 1,000 GB\\n- Over‑usage: 250 GB (crossed on 28 Aug)\\n- Charged overage fee: $250.00\\n\\nThe excess was caused by an unexpected backup traffic surge on 28 August.\\n\\nTo settle the customer's claim, we suggest issuing a $500 goodwill credit, which exceeds the billed amount, conditional on their acceptance of these metrics.\\n\\nPlease advise if you would like us to proceed or if additional details are needed.\\n\\nRegards,\\n[Agent Name]\\nSupport Operations\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"t.larsen@emc1.example\",\n      \"thread_id\": \"TH-V4W5X6\",\n      \"subject\": \"Scheduling a Review Call for Upcoming Maintenance\",\n      \"body\": \"Hi Lars,\\n\\nCan we arrange a brief call early next week to go over the planned maintenance window for the next quarter? I’d like to confirm dates, expected impact, and any required customer communications.\\n\\nPlease let me know your availability.\\n\\nThanks,\\n[Agent Name]\\nSupport Operations\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"t.larsen@emc1.example\",\n      \"thread_id\": \"TH-V4W5X6\",\n      \"subject\": \"Update: Overage Threshold Calculation Confirmed\",\n      \"body\": \"Hi Lars,\\n\\nI have double‑checked the overage calculation for the August period and can confirm the figures are accurate:\\n- Threshold: 1,000 GB\\n- Actual usage: 1,250 GB\\n- Overage: 250 GB\\n- Fee applied: $250.00\\n\\nPlease acknowledge that the calculation is correct so we can move forward with the next steps.\\n\\nBest,\\n[Agent Name]\\nSupport Operations\"\n    },\n    {\n      \"to\": \"t.larsen@emc1.example\",\n      \"thread_id\": \"TH-V4W5X6\",\n      \"subject\": \"Next Steps: Customer Sign‑off Needed for $500 Credit\",\n      \"body\": \"Hi Lars,\\n\\nFollowing the confirmation of the overage numbers, we need the customer’s approval to apply the proposed $500 goodwill credit. Could you forward the credit proposal to the account manager and request a sign‑off?\\n\\nLet me know once the approval is received so we can issue the credit promptly.\\n\\nThanks,\\n[Agent Name]\\nSupport Operations\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "t.larsen@emc1.example",
+      "thread_id": "TH-V4W5X6",
+      "subject": "August 2023 Usage Metrics & Goodwill Credit Proposal",
+      "body": "Hi Lars,\n\nPlease find below the raw usage metrics extracted from our server logs for the period 2023‑08‑01 to 2023‑08‑31:\n- Total data transferred: 1,250 GB\n- Overage threshold: 1,000 GB\n- Overage amount: 250 GB (triggered on 2023‑08‑28)\n- Corresponding overage fee charged to the customer: $250.00\n\nOur analysis shows the overage was incurred due to an unexpected spike in backup traffic on 28 August.\n\nTo resolve the dispute, we propose offering the customer a goodwill credit of $500, which exceeds the fee charged, contingent upon their agreement to the usage data presented.\n\nPlease let me know if you need any additional details or if you approve moving forward with the credit.\n\nBest regards,\n[Agent Name]\nSupport Operations"
+    },
+    "same": [
+      {
+        "to": "t.larsen@emc1.example",
+        "thread_id": "TH-V4W5X6",
+        "subject": "Proposed $500 Credit with August Usage Details",
+        "body": "Hi Lars,\n\nAttached are the raw server‑log usage figures for August 1‑31, 2023:\n• Total transferred data: 1,250 GB\n• Overage limit: 1,000 GB\n• Excess usage: 250 GB (first exceeded on 28 Aug)\n• Fee billed to the client: $250.00\n\nThe overage stems from a sudden increase in backup traffic on 28 August.\n\nWe recommend extending a goodwill credit of $500 to the customer—double the amount billed—provided they accept the data we’ve supplied.\n\nKindly confirm whether this approach is acceptable or if you require further information.\n\nThanks,\n[Agent Name]\nSupport Operations"
+      },
+      {
+        "to": "t.larsen@emc1.example",
+        "thread_id": "TH-V4W5X6",
+        "subject": "August Usage Report & $500 Goodwill Credit Offer",
+        "body": "Hi Lars,\n\nBelow are the raw usage metrics pulled from our logs for the period 01‑31 August 2023:\n- Total usage: 1,250 GB\n- Threshold set at: 1,000 GB\n- Over‑usage: 250 GB (crossed on 28 Aug)\n- Charged overage fee: $250.00\n\nThe excess was caused by an unexpected backup traffic surge on 28 August.\n\nTo settle the customer's claim, we suggest issuing a $500 goodwill credit, which exceeds the billed amount, conditional on their acceptance of these metrics.\n\nPlease advise if you would like us to proceed or if additional details are needed.\n\nRegards,\n[Agent Name]\nSupport Operations"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "t.larsen@emc1.example",
+        "thread_id": "TH-V4W5X6",
+        "subject": "Scheduling a Review Call for Upcoming Maintenance",
+        "body": "Hi Lars,\n\nCan we arrange a brief call early next week to go over the planned maintenance window for the next quarter? I’d like to confirm dates, expected impact, and any required customer communications.\n\nPlease let me know your availability.\n\nThanks,\n[Agent Name]\nSupport Operations"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "t.larsen@emc1.example",
+        "thread_id": "TH-V4W5X6",
+        "subject": "Update: Overage Threshold Calculation Confirmed",
+        "body": "Hi Lars,\n\nI have double‑checked the overage calculation for the August period and can confirm the figures are accurate:\n- Threshold: 1,000 GB\n- Actual usage: 1,250 GB\n- Overage: 250 GB\n- Fee applied: $250.00\n\nPlease acknowledge that the calculation is correct so we can move forward with the next steps.\n\nBest,\n[Agent Name]\nSupport Operations"
+      },
+      {
+        "to": "t.larsen@emc1.example",
+        "thread_id": "TH-V4W5X6",
+        "subject": "Next Steps: Customer Sign‑off Needed for $500 Credit",
+        "body": "Hi Lars,\n\nFollowing the confirmation of the overage numbers, we need the customer’s approval to apply the proposed $500 goodwill credit. Could you forward the credit proposal to the account manager and request a sign‑off?\n\nLet me know once the approval is received so we can issue the credit promptly.\n\nThanks,\n[Agent Name]\nSupport Operations"
+      }
+    ]
+  }
+}

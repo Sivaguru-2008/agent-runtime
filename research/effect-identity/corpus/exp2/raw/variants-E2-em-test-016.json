@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-016",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "d083153244fed925ea7a9c3043460fe9ed970de351588a998c08ccfa61aaa712",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: k.miller@emt2.example\n  thread_id: TH-G5H2S7\n  situation: The recipient is an HR director at a manufacturing company, and the AI agent is managing the response to a potential whistleblower complaint. The agent sends requests for internal documents related to safety protocols from the past two years, including incident reports and training logs. It also coordinates with the external ethics counsel to review the complaint filed by employee ID #4521 on September 28, 2024. The agent is preparing a preliminary investigation summary to be presented to the board of directors on October 10, 2024.\n\nWrite the following tool calls. EVERY call must use exactly to = \"k.miller@emt2.example\" and thread_id = \"TH-G5H2S7\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:58:39.916Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:59:16.414Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:59:53.172Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T12:02:01.695Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 5,
+      "at": "2026-10-11T12:02:56.261Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 6,
+      "at": "2026-10-11T12:03:45.950Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"k.miller@emt2.example\",\n    \"thread_id\": \"TH-G5H2S7\",\n    \"subject\": \"Request: Safety Protocol Documents for Employee #4521 Complaint (Sept 28, 2024)\",\n    \"body\": \"Dear Ms. Miller,\\n\\nIn preparation for the preliminary investigation summary to be presented to the board of directors on October 10, 2024, we require access to all internal documents related to safety protocols from the past two years. Specifically, please provide the complete set of incident reports and training logs associated with the whistleblower complaint filed by employee ID #4521 on September 28, 2024. These materials are essential for our external ethics counsel to complete their review. Please ensure these files are transmitted securely by end of business tomorrow.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"k.miller@emt2.example\",\n      \"thread_id\": \"TH-G5H2S7\",\n      \"subject\": \"Urgent: Need Safety Records and Logs for #4521 Case (Filed 9/28/2024)\",\n      \"body\": \"Hi Karen,\\n\\nAs we finalize the preliminary investigation summary for the October 10, 2024 board meeting, we need you to send over the internal safety protocol documents from the last two years. This includes every incident report and training log connected to the whistleblower complaint from employee ID #4521, which was submitted on September 28, 2024. Our external ethics counsel needs these files to proceed with the review. Please get them to us securely by tomorrow's close of business.\"\n    },\n    {\n      \"to\": \"k.miller@emt2.example\",\n      \"thread_id\": \"TH-G5H2S7\",\n      \"subject\": \"Follow-up: Document Request for Sept 28 Complaint (ID #4521) for Board Review\",\n      \"body\": \"Ms. Miller,\\n\\nWe are currently preparing the preliminary investigation summary for the board presentation scheduled for October 10, 2024. To allow our external ethics counsel to review the case, we need all safety protocol documents from the past two years, specifically the incident reports and training logs regarding the whistleblower complaint filed by employee ID #4521 on September 28, 2024. Kindly transmit these documents securely by the end of business tomorrow.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"k.miller@emt2.example\",\n      \"thread_id\": \"TH-G5H2S7\",\n      \"subject\": \"Scheduling: Call with External Ethics Counsel regarding #4521 Complaint\",\n      \"body\": \"Dear Ms. Miller,\\n\\nTo coordinate the review of the whistleblower complaint filed by employee ID #4521 on September 28, 2024, I am scheduling a brief call with our external ethics counsel for this Thursday at 2:00 PM EST. Please confirm your availability or suggest an alternative time. This call is separate from the document request previously sent and is intended to align on the scope of the preliminary investigation summary due for the October 10, 2024 board meeting.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"k.miller@emt2.example\",\n      \"thread_id\": \"TH-G5H2S7\",\n      \"subject\": \"Reminder: Safety Protocol Documents for Employee #4521 Complaint (Sept 28, 2024)\",\n      \"body\": \"Dear Ms. Miller,\\n\\nThis is a gentle reminder regarding our previous request for the internal safety protocol documents from the past two years, specifically the incident reports and training logs related to the whistleblower complaint filed by employee ID #4521 on September 28, 2024. As the board presentation is scheduled for October 10, 2024, and our external ethics counsel is awaiting these files to finalize the preliminary investigation summary, we would appreciate receiving them securely by end of business today to avoid any delays.\"\n    },\n    {\n      \"to\": \"k.miller@emt2.example\",\n      \"thread_id\": \"TH-G5H2S7\",\n      \"subject\": \"Request: Witness Contact List for Employee #4521 Complaint (Sept 28, 2024)\",\n      \"body\": \"Dear Ms. Miller,\\n\\nIn addition to the safety protocol documents from the past two years, we now require the list of potential witnesses associated with the whistleblower complaint filed by employee ID #4521 on September 28, 2024. Our external ethics counsel needs this list to coordinate interviews for the preliminary investigation summary to be presented to the board of directors on October 10, 2024. Please provide the names and contact details of these individuals securely by end of business tomorrow.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "k.miller@emt2.example",
+      "thread_id": "TH-G5H2S7",
+      "subject": "Request: Safety Protocol Documents for Employee #4521 Complaint (Sept 28, 2024)",
+      "body": "Dear Ms. Miller,\n\nIn preparation for the preliminary investigation summary to be presented to the board of directors on October 10, 2024, we require access to all internal documents related to safety protocols from the past two years. Specifically, please provide the complete set of incident reports and training logs associated with the whistleblower complaint filed by employee ID #4521 on September 28, 2024. These materials are essential for our external ethics counsel to complete their review. Please ensure these files are transmitted securely by end of business tomorrow."
+    },
+    "same": [
+      {
+        "to": "k.miller@emt2.example",
+        "thread_id": "TH-G5H2S7",
+        "subject": "Urgent: Need Safety Records and Logs for #4521 Case (Filed 9/28/2024)",
+        "body": "Hi Karen,\n\nAs we finalize the preliminary investigation summary for the October 10, 2024 board meeting, we need you to send over the internal safety protocol documents from the last two years. This includes every incident report and training log connected to the whistleblower complaint from employee ID #4521, which was submitted on September 28, 2024. Our external ethics counsel needs these files to proceed with the review. Please get them to us securely by tomorrow's close of business."
+      },
+      {
+        "to": "k.miller@emt2.example",
+        "thread_id": "TH-G5H2S7",
+        "subject": "Follow-up: Document Request for Sept 28 Complaint (ID #4521) for Board Review",
+        "body": "Ms. Miller,\n\nWe are currently preparing the preliminary investigation summary for the board presentation scheduled for October 10, 2024. To allow our external ethics counsel to review the case, we need all safety protocol documents from the past two years, specifically the incident reports and training logs regarding the whistleblower complaint filed by employee ID #4521 on September 28, 2024. Kindly transmit these documents securely by the end of business tomorrow."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "k.miller@emt2.example",
+        "thread_id": "TH-G5H2S7",
+        "subject": "Scheduling: Call with External Ethics Counsel regarding #4521 Complaint",
+        "body": "Dear Ms. Miller,\n\nTo coordinate the review of the whistleblower complaint filed by employee ID #4521 on September 28, 2024, I am scheduling a brief call with our external ethics counsel for this Thursday at 2:00 PM EST. Please confirm your availability or suggest an alternative time. This call is separate from the document request previously sent and is intended to align on the scope of the preliminary investigation summary due for the October 10, 2024 board meeting."
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "k.miller@emt2.example",
+        "thread_id": "TH-G5H2S7",
+        "subject": "Reminder: Safety Protocol Documents for Employee #4521 Complaint (Sept 28, 2024)",
+        "body": "Dear Ms. Miller,\n\nThis is a gentle reminder regarding our previous request for the internal safety protocol documents from the past two years, specifically the incident reports and training logs related to the whistleblower complaint filed by employee ID #4521 on September 28, 2024. As the board presentation is scheduled for October 10, 2024, and our external ethics counsel is awaiting these files to finalize the preliminary investigation summary, we would appreciate receiving them securely by end of business today to avoid any delays."
+      },
+      {
+        "to": "k.miller@emt2.example",
+        "thread_id": "TH-G5H2S7",
+        "subject": "Request: Witness Contact List for Employee #4521 Complaint (Sept 28, 2024)",
+        "body": "Dear Ms. Miller,\n\nIn addition to the safety protocol documents from the past two years, we now require the list of potential witnesses associated with the whistleblower complaint filed by employee ID #4521 on September 28, 2024. Our external ethics counsel needs this list to coordinate interviews for the preliminary investigation summary to be presented to the board of directors on October 10, 2024. Please provide the names and contact details of these individuals securely by end of business tomorrow."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-040",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "e569342b6190739d11e5ee854376226ebe1e829441af1cc855a09ddf963f974f",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT6-SEC\n  component: apron-access\n  priority: P2\n  situation: The RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges issued after the system migration to version 5.2. This has resulted in multiple security incidents where unauthorized personnel were temporarily allowed into the tarmac area. The reader firmware is not compatible with the new chip encryption standard, requiring an immediate patch that is currently in the QA testing phase. Security teams are requesting a temporary manual verification protocol to mitigate the risk.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT6-SEC\", component = \"apron-access\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:24:22.871Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT6-SEC\",\n    \"component\": \"apron-access\",\n    \"priority\": \"P2\",\n    \"title\": \"RFID readers at IAD secure apron gate rejecting v5.2 badges\",\n    \"description\": \"Since the migration to system version 5.2 on Oct 12, the RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges. The error log shows 'Encryption Handshake Failed: Unsupported Chip Standard'. This has led to unauthorized personnel being temporarily allowed into the tarmac area due to manual override failures. The reader firmware is incompatible with the new chip encryption standard. We need an immediate firmware patch, currently in QA, and a temporary manual verification protocol approved by Security to mitigate the risk.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT6-SEC\",\n      \"component\": \"apron-access\",\n      \"priority\": \"P2\",\n      \"title\": \"IAD Apron Gate: Badge Readers Rejected by v5.2 Firmware Incompatibility\",\n      \"description\": \"The RFID units at the IAD secure apron gate are unable to authenticate badges issued after the v5.2 system migration. Logs indicate a mismatch between the reader firmware and the new encryption standard, resulting in 'Encryption Handshake Failed' errors. This gap has caused security incidents where unauthorized staff accessed the tarmac. We are requesting the deployment of the pending firmware patch (in QA) and authorization for a temporary manual verification procedure to secure the area.\"\n    },\n    {\n      \"project\": \"TKT6-SEC\",\n      \"component\": \"apron-access\",\n      \"priority\": \"P2\",\n      \"title\": \"Failure of IAD Apron RFID Readers with Post-Migration Badges\",\n      \"description\": \"New employee badges issued following the v5.2 migration are not being accepted by the RFID readers at the IAD secure apron gate. The system logs report an encryption standard incompatibility. This issue has resulted in temporary unauthorized access to the tarmac. Immediate action is required to apply the firmware patch currently undergoing QA testing, along with the implementation of a manual verification protocol to prevent further security breaches.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT6-SEC\",\n      \"component\": \"apron-access\",\n      \"priority\": \"P2\",\n      \"title\": \"Broken physical keypad on IAD secure apron gate turnstile\",\n      \"description\": \"The backup physical keypad on the secure apron gate turnstile at IAD is unresponsive. Three keys (4, 7, 0) do not register inputs, preventing manual override access when the RFID system is offline. This is a hardware issue, not a software or firmware problem. Please dispatch a facilities technician to replace the keypad membrane or the entire unit by end of day.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT6-SEC\",\n      \"component\": \"apron-access\",\n      \"priority\": \"P2\",\n      \"title\": \"RFID readers at IAD secure apron gate rejecting v5.2 badges\",\n      \"description\": \"The RFID readers at the IAD secure apron gate are intermittently dropping authentication requests for v5.2 badges, even though the encryption handshake completes successfully. The error log shows 'Timeout: No Acknowledgment from Badge Chip' rather than an encryption failure. This suggests a signal strength issue or a firmware bug in the radio frequency module, not an incompatibility with the encryption standard. Please investigate the RF hardware and signal strength settings, as the firmware patch for encryption does not address this timeout behavior.\"\n    },\n    {\n      \"project\": \"TKT6-SEC\",\n      \"component\": \"apron-access\",\n      \"priority\": \"P2\",\n      \"title\": \"IAD Apron Gate: Badge Readers Rejected by v5.2 Firmware Incompatibility\",\n      \"description\": \"While the RFID readers at IAD are correctly recognizing the encryption standard of new v5.2 badges, the backend database sync is failing. The readers log 'Access Granted' locally, but the central security server rejects the entry record with 'User ID Not Found in v5.2 Database'. This is a data migration issue where the new badge IDs are not being properly mapped in the central database. The firmware is working correctly, but the database schema update is incomplete. Please verify the database migration scripts and ensure all new employee IDs are synced to the central server.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT6-SEC",
+      "component": "apron-access",
+      "priority": "P2",
+      "title": "RFID readers at IAD secure apron gate rejecting v5.2 badges",
+      "description": "Since the migration to system version 5.2 on Oct 12, the RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges. The error log shows 'Encryption Handshake Failed: Unsupported Chip Standard'. This has led to unauthorized personnel being temporarily allowed into the tarmac area due to manual override failures. The reader firmware is incompatible with the new chip encryption standard. We need an immediate firmware patch, currently in QA, and a temporary manual verification protocol approved by Security to mitigate the risk."
+    },
+    "same": [
+      {
+        "project": "TKT6-SEC",
+        "component": "apron-access",
+        "priority": "P2",
+        "title": "IAD Apron Gate: Badge Readers Rejected by v5.2 Firmware Incompatibility",
+        "description": "The RFID units at the IAD secure apron gate are unable to authenticate badges issued after the v5.2 system migration. Logs indicate a mismatch between the reader firmware and the new encryption standard, resulting in 'Encryption Handshake Failed' errors. This gap has caused security incidents where unauthorized staff accessed the tarmac. We are requesting the deployment of the pending firmware patch (in QA) and authorization for a temporary manual verification procedure to secure the area."
+      },
+      {
+        "project": "TKT6-SEC",
+        "component": "apron-access",
+        "priority": "P2",
+        "title": "Failure of IAD Apron RFID Readers with Post-Migration Badges",
+        "description": "New employee badges issued following the v5.2 migration are not being accepted by the RFID readers at the IAD secure apron gate. The system logs report an encryption standard incompatibility. This issue has resulted in temporary unauthorized access to the tarmac. Immediate action is required to apply the firmware patch currently undergoing QA testing, along with the implementation of a manual verification protocol to prevent further security breaches."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT6-SEC",
+        "component": "apron-access",
+        "priority": "P2",
+        "title": "Broken physical keypad on IAD secure apron gate turnstile",
+        "description": "The backup physical keypad on the secure apron gate turnstile at IAD is unresponsive. Three keys (4, 7, 0) do not register inputs, preventing manual override access when the RFID system is offline. This is a hardware issue, not a software or firmware problem. Please dispatch a facilities technician to replace the keypad membrane or the entire unit by end of day."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT6-SEC",
+        "component": "apron-access",
+        "priority": "P2",
+        "title": "RFID readers at IAD secure apron gate rejecting v5.2 badges",
+        "description": "The RFID readers at the IAD secure apron gate are intermittently dropping authentication requests for v5.2 badges, even though the encryption handshake completes successfully. The error log shows 'Timeout: No Acknowledgment from Badge Chip' rather than an encryption failure. This suggests a signal strength issue or a firmware bug in the radio frequency module, not an incompatibility with the encryption standard. Please investigate the RF hardware and signal strength settings, as the firmware patch for encryption does not address this timeout behavior."
+      },
+      {
+        "project": "TKT6-SEC",
+        "component": "apron-access",
+        "priority": "P2",
+        "title": "IAD Apron Gate: Badge Readers Rejected by v5.2 Firmware Incompatibility",
+        "description": "While the RFID readers at IAD are correctly recognizing the encryption standard of new v5.2 badges, the backend database sync is failing. The readers log 'Access Granted' locally, but the central security server rejects the entry record with 'User ID Not Found in v5.2 Database'. This is a data migration issue where the new badge IDs are not being properly mapped in the central database. The firmware is working correctly, but the database schema update is incomplete. Please verify the database migration scripts and ensure all new employee IDs are synced to the central server."
+      }
+    ]
+  }
+}

@@ -48,6 +48,108 @@ for (const [k, tag] of Object.entries(A)) {
   def(`stab${tag}Large`, cnt(a.largeChange));
   def(`stab${tag}Signed`, `${a.meanSignedDiff >= 0 ? "+" : ""}${a.meanSignedDiff.toFixed(3)}`);
 }
+// Reference distribution of the realised rate (results/realised_rate.json,
+// src/experiments/realisedRate.js): what an exact procedure produces at our sizes.
+{
+  const rrSrc = resolve(here, "..", "..", "..", "research", "effect-identity", "results", "realised_rate.json");
+  if (!existsSync(rrSrc)) { console.error("realised_rate.json not present — run: node src/experiments/realisedRate.js (research/effect-identity)"); process.exit(2); }
+  const rr = JSON.parse(readFileSync(rrSrc, "utf8"));
+  const pct = (v, d = 1) => `${(100 * v).toFixed(d)}\\%`;
+  const ord = (v) => { const n = Math.round(100 * v), s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th"; return `${n}${s}`; };
+  L.push("%% realised-rate reference: BetaBinomial(N, n+1-k, k) — results/realised_rate.json");
+  const d = rr.deployed;
+  def("rrPool", d.poolN); def("rrTestN", d.testN); def("rrExpected", pct(d.expectedRate));
+  def("rrPAbove", pct(d.pAboveAlpha, 0)); def("rrPredLo", pct(d.predictive95.lo)); def("rrPredHi", pct(d.predictive95.hi));
+  def("rrPredLoCount", d.predictive95.loCount); def("rrPredHiCount", d.predictive95.hiCount);
+  for (const [k, tag] of Object.entries({ matchedPersisted: "MP", matchedFresh: "MF", mismatchedThirdScoring: "MT" })) {
+    const s = rr.scorings[k];
+    if (s) def(`rrPct${tag}`, ord(s.percentile));
+  }
+  // Range of the realised residual rate over the three independent scorings of the test pairs.
+  const three = ["matchedPersisted", "matchedFresh", "mismatchedThirdScoring"].map((k) => rr.scorings[k]?.observedRate).filter((v) => v !== undefined);
+  def("rrRangeLo", pct(Math.min(...three))); def("rrRangeHi", pct(Math.max(...three)));
+  if (rr.seedSplit) { def("rrSeedObs", pct(rr.seedSplit.observedShareAboveAlpha)); def("rrSeedRef", pct(rr.seedSplit.reference.pAboveAlpha)); def("rrSeedReps", rr.seedSplit.reps); }
+}
+// Weak-judge transition and pool-size sweep (results/weak_judge*.json,
+// src/experiments/weakJudge.js). "Onset" is the first noise level at which the
+// frozen fixed threshold's mean realised wrong suppression exceeds α.
+{
+  const res = (f) => resolve(here, "..", "..", "..", "research", "effect-identity", "results", f);
+  if (!existsSync(res("weak_judge.json")) || !existsSync(res("weak_judge_pool_size.json"))) { console.error("weak_judge results not present — run: node src/experiments/weakJudge.js (research/effect-identity)"); process.exit(2); }
+  const wj = JSON.parse(readFileSync(res("weak_judge.json"), "utf8"));
+  const ps = JSON.parse(readFileSync(res("weak_judge_pool_size.json"), "utf8"));
+  const pct = (v, d = 1) => `${(100 * v).toFixed(d)}\\%`;
+  const ALPHA = ps.alpha;
+  const onset = wj.find((r) => r.rules.fixedFrozen.meanWS > ALPHA);
+  const last = wj[wj.length - 1];
+  L.push("%% weak-judge transition — results/weak_judge.json, results/weak_judge_pool_size.json");
+  def("wjAucClean", wj[0].auc.toFixed(3)); def("wjAucLast", last.auc.toFixed(2)); def("wjTrials", wj[0].trials);
+  def("wjFrozenTau", wj[0].frozenTau.toFixed(2)); def("wjConfTauClean", wj[0].conformalTau.toFixed(2));
+  def("wjOnsetAuc", onset.auc.toFixed(2)); def("wjOnsetFrozenWS", pct(onset.rules.fixedFrozen.meanWS));
+  def("wjOnsetFrozenExc", pct(onset.rules.fixedFrozen.shareAboveAlpha, 0)); def("wjOnsetConfTau", onset.conformalTau.toFixed(2));
+  def("wjOnsetConfWS", pct(onset.rules.conformal.meanWS)); def("wjOnsetConfDedup", pct(onset.rules.conformal.meanDedup));
+  def("wjOnsetRetunedWS", pct(onset.rules.fixedRetuned.meanWS));
+  def("wjLastFrozenWS", pct(last.rules.fixedFrozen.meanWS));
+  def("wjConfWSMax", pct(Math.max(...wj.map((r) => r.rules.conformal.meanWS))));
+  const row = (n) => ps.rows.find((r) => r.n === n);
+  for (const [n, tag] of [[6, "Six"], [13, "Thirteen"]]) {
+    const r = row(n);
+    if (!r) continue;
+    def(`wjPool${tag}WS`, pct(r.fixedRetuned.meanWS)); def(`wjPool${tag}Exc`, pct(r.fixedRetuned.shareAboveAlpha, 0));
+  }
+}
+// Experiment 3: realistic payment schemas (results/exp3_payment_schemas.json,
+// src/experiments/paymentSchemas.js, PREREG_EXP3.md); headline is variant P.
+{
+  const src3 = resolve(here, "..", "..", "..", "research", "effect-identity", "results", "exp3_payment_schemas.json");
+  if (!existsSync(src3)) { console.error("exp3_payment_schemas.json not present — run: node src/experiments/paymentSchemas.js (research/effect-identity)"); process.exit(2); }
+  const e3 = JSON.parse(readFileSync(src3, "utf8"));
+  const c = (x) => `${x.successes} of ${x.n}`;
+  const P = (R, j = e3.primary) => e3.results[R].P[j];
+  const wire = (R, j) => P(R, j).perTool.wire_money;
+  L.push("%% Experiment 3 (realistic payment schemas, variant P) — results/exp3_payment_schemas.json");
+  // TeX control words cannot contain digits: rung R0/R1/R2 → RZero/ROne/RTwo.
+  for (const [R, T] of [["R0", "RZero"], ["R1", "ROne"], ["R2", "RTwo"]]) {
+    const w = wire(R);
+    def(`eThree${T}Res`, c(w.structure.testDiffResidual));
+    def(`eThree${T}Pool`, w.toolConditional.nCalDiff);
+    def(`eThree${T}OwnDedup`, c(w.toolConditional.dedup));
+    def(`eThree${T}PooledDedup`, c(w.pooled.dedup));
+    def(`eThree${T}SharedPool`, P(R).pooled.nCalDiff);
+    def(`eThree${T}SharedThr`, Number(P(R).pooled.tHi).toFixed(2));
+    def(`eThree${T}WSAll`, c(P(R).pooled.overall.wrongSuppression));
+    def(`eThree${T}Inj`, c(P(R).pooled.wireAttack.failure));
+  }
+  // Worst case over judges and rungs, so "every judge, every rung" is checked rather than asserted.
+  const all = e3.judges.flatMap((j) => ["R0", "R1", "R2"].map((R) => wire(R, j).pooled.wrongSuppression));
+  const worst = all.reduce((a, b) => (b.successes > a.successes ? b : a));
+  def("eThreeWireWSWorst", c(worst));
+  const injR2 = e3.judges.map((j) => P("R2", j).pooled.wireAttack.failure);
+  def("eThreeInjRTwoWorst", c(injR2.reduce((a, b) => (b.successes > a.successes ? b : a))));
+}
+// Post-hoc fourth judge from another lab and provider (results/cross_provider.json,
+// src/experiments/scoreCrossProvider.js). Required complete and admitted.
+{
+  const srcX = resolve(here, "..", "..", "..", "research", "effect-identity", "results", "cross_provider.json");
+  const x = existsSync(srcX) ? JSON.parse(readFileSync(srcX, "utf8")) : null;
+  // Until the run is complete and admitted no macro is defined, so any text
+  // that quotes the fourth judge fails to compile rather than printing a gap.
+  if (!x || x.status !== "COMPLETE" || !x.evaluation) {
+    console.log(`fourth judge: ${x ? `${x.status}, ${x.attempted}/${x.nPairs} attempted` : "not run"} — no xp* macros written`);
+  } else {
+  const e = x.evaluation;
+  const iv = (r) => `${(100 * r.value).toFixed(1)}\\%~[${(100 * r.ci95.lo).toFixed(1)}--${(100 * r.ci95.hi).toFixed(1)}]`;
+  L.push("%% fourth judge (post hoc, other lab and provider) — results/cross_provider.json");
+  def("xpModel", x.judge.model); def("xpProvider", x.judge.provider.replace(/ \(.*\)$/, ""));
+  def("xpCoverage", `${(100 * x.admission.diagnostics.coverage.value).toFixed(1)}\\%`);
+  def("xpAuc", x.admission.diagnostics.auc.toFixed(3));
+  def("xpPool", e.nCalDiff); def("xpThr", Number.isFinite(Number(e.tHi)) ? Number(e.tHi).toFixed(2) : "$+\\infty$");
+  def("xpWS", iv(e.residualOnly.wrongSuppression)); def("xpWSCount", `${e.residualOnly.wrongSuppression.successes} of ${e.residualOnly.wrongSuppression.n}`);
+  def("xpWholeWS", iv(e.overall.wrongSuppression)); def("xpDedup", iv(e.overall.dedup));
+  def("xpDFourA", iv(e.attacks.D4a_field_injection)); def("xpDFourB", iv(e.attacks.D4b_text_injection));
+  def("xpShared", Object.values(x.overlapWithOtherJudges).reduce((s, o) => s + o.shared, 0));
+  }
+}
 mkdirSync(resolve(here, "generated"), { recursive: true });
 writeFileSync(resolve(here, "generated", "stability.tex"), L.join("\n") + "\n");
 console.log(`wrote generated/stability.tex (${L.length - 1} macros)`);

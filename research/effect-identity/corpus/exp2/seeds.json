@@ -1,0 +1,1732 @@
+{
+  "seeds": [
+    {
+      "seedId": "E2-em-cal-001",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "j.whitfield@emc1.example",
+      "thread_id": "TH-A1B2C3",
+      "situation": "The recipient, a finance director at a mid-sized logistics firm, is disputing a duplicate charge of $4,500 on invoice INV-2023-8891 dated October 12. The agent is sending status updates on the internal investigation and will soon send a confirmation of the credit memo once the double-entry error is resolved."
+    },
+    {
+      "seedId": "E2-em-cal-002",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "s.chen@emc1.example",
+      "thread_id": "TH-D4E5F6",
+      "situation": "The recipient, a procurement officer, is in the middle of a contract renewal negotiation for 150 seats on the Enterprise tier. The agent is sending weekly summaries of the approved discount structure (15% off list price) and reminders about the upcoming contract expiration date of November 30, along with draft redlines for legal review."
+    },
+    {
+      "seedId": "E2-em-cal-003",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "m.rossi@emc1.example",
+      "thread_id": "TH-G7H8I9",
+      "situation": "The recipient, a IT manager, is struggling with failed payment attempts for the last three billing cycles due to an expired credit card on file. The agent is sending automated alerts notifying them of the payment failure, providing a secure link to update their payment method, and warning that service suspension will occur if payment is not received within 5 business days."
+    },
+    {
+      "seedId": "E2-em-cal-004",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "k.okafor@emc1.example",
+      "thread_id": "TH-J1K2L3",
+      "situation": "The recipient, a startup founder, is requesting a pro-rated refund for the unused portion of an annual subscription after downgrading from 50 to 10 users on September 15. The agent is sending the calculation breakdown of the refund amount ($2,340.50) and will follow up with a notification once the funds are returned to the original payment method."
+    },
+    {
+      "seedId": "E2-em-cal-005",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "l.garcia@emc1.example",
+      "thread_id": "TH-M4N5O6",
+      "situation": "The recipient, a compliance officer, is requesting detailed usage logs and tax exemption certificates for the previous fiscal year to support their audit. The agent is sending encrypted PDF attachments containing the required transaction history for account ACCT-9921 and confirming that all VAT codes were applied correctly per EU regulations."
+    },
+    {
+      "seedId": "E2-em-cal-006",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "p.kim@emc1.example",
+      "thread_id": "TH-P7Q8R9",
+      "situation": "The recipient, a marketing director, is onboarding a new department on the SaaS platform and needs to add 25 new user licenses immediately. The agent is sending confirmation of the license expansion, the new total monthly billing amount of $1,875, and instructions on how to invite the new team members to the workspace before the next billing cycle."
+    },
+    {
+      "seedId": "E2-em-cal-007",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "r.singh@emc1.example",
+      "thread_id": "TH-S1T2U3",
+      "situation": "The recipient, a CFO, has requested to switch their primary payment method from ACH to a corporate credit card for better expense tracking. The agent is sending a confirmation that the change was processed successfully, the new billing schedule starting December 1, and a sample invoice reflecting the new payment instrument details."
+    },
+    {
+      "seedId": "E2-em-cal-008",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "B2B SaaS billing and subscriptions",
+      "to": "t.larsen@emc1.example",
+      "thread_id": "TH-V4W5X6",
+      "situation": "The recipient, a support lead, is investigating a discrepancy where the customer was billed for data overage fees that they claim were not incurred. The agent is sending raw usage metrics from the server logs for the period of August 1-31, a detailed explanation of how the overage threshold was triggered, and a proposal for a goodwill credit of $500 if the customer agrees to the data."
+    },
+    {
+      "seedId": "E2-em-cal-009",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "dr.elenawong@emc2.example",
+      "thread_id": "TH-7A9B2C",
+      "situation": "Dr. Elena Wong, a senior cardiologist, is integrating a new EHR module for cardiac telemetry. The agent sends weekly status reports on data migration from the legacy system, specifically addressing the sync latency issues observed on March 12th. It also forwards logs from the vendor regarding the unresolved error code 504-TELEMETRY that occurred during the 08:00-08:15 UTC window."
+    },
+    {
+      "seedId": "E2-em-cal-010",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "it.ops.manager@emc2.example",
+      "thread_id": "TH-X4F8L2",
+      "situation": "The IT Operations Manager is overseeing the quarterly patch cycle for the hospital's PACS imaging servers. The agent sends automated alerts when specific Windows Update KB4528930 fails to install on nodes PACS-01 through PACS-04. It includes detailed error dumps and suggests rollback procedures if the next maintenance window on April 15th is at risk of exceeding the 4-hour downtime cap."
+    },
+    {
+      "seedId": "E2-em-cal-011",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "cso.davidlewis@emc2.example",
+      "thread_id": "TH-9M2PQ1",
+      "situation": "David Lewis, the Chief Security Officer, is reviewing access control anomalies detected in the pharmacy dispensing system. The agent sends incident reports detailing 14 failed login attempts from IP 192.168.5.44 between 02:00 and 03:00 on May 3rd. It correlates these events with recent staff roster changes and requests manual verification of the credentials for technician Sarah Jenkins before lifting the temporary lock."
+    },
+    {
+      "seedId": "E2-em-cal-012",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "nurse.practice.lead@emc2.example",
+      "thread_id": "TH-3K7JH5",
+      "situation": "The Nurse Practice Lead is coordinating the rollout of a new mobile charting app for floor nurses. The agent sends user feedback summaries highlighting that 12% of users report slow barcode scanning performance on Android devices. It includes specific device model data (Samsung Galaxy S21) and proposed firmware updates scheduled for the beta group in Ward 4B by next Tuesday."
+    },
+    {
+      "seedId": "E2-em-cal-013",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "biostat.lead@emc2.example",
+      "thread_id": "TH-8D1XZ4",
+      "situation": "The Biostatistics Lead is preparing a dataset for a peer-reviewed study on post-operative complications. The agent sends data extraction confirmations for patient records matching ICD-10 code Z49.0 from the last 24 months. It flags 32 records missing discharge summaries and requests manual curation by the HIM department before the final CSV export is generated on June 10th."
+    },
+    {
+      "seedId": "E2-em-cal-014",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "facilities.director@emc2.example",
+      "thread_id": "TH-5R6T8Y",
+      "situation": "The Facilities Director is managing the integration of IoT sensors in the new ICU wing. The agent sends real-time alerts when humidity sensors in Room 102 exceed 65% RH, potentially affecting sensitive ventilator equipment. It logs the sensor ID IoT-HUM-102-A and schedules a maintenance ticket with the HVAC contractor for July 2nd, including the last 7 days of historical data for trend analysis."
+    },
+    {
+      "seedId": "E2-em-cal-015",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "compliance.officer@emc2.example",
+      "thread_id": "TH-2B9N3M",
+      "situation": "The Compliance Officer is auditing HIPAA adherence for remote physician access. The agent sends monthly reports detailing 45 instances of multi-factor authentication bypasses during emergency code blue activations. It lists the specific physician IDs and timestamps, and includes evidence of automatic session termination logs to demonstrate compliance with the 2-hour inactivity policy."
+    },
+    {
+      "seedId": "E2-em-cal-016",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "hospital IT and clinical systems",
+      "to": "lab.director@emc2.example",
+      "thread_id": "TH-6W4V1K",
+      "situation": "The Laboratory Director is troubleshooting interface failures between the analyzers and the LIS. The agent sends error logs from the Abbott Architect c8000 analyzer showing repeated 'Message Rejected' errors for specimen IDs starting with LAB-2023-. It suggests checking the HL7 message format version mismatch and provides a test message template for the vendor's support team to review."
+    },
+    {
+      "seedId": "E2-em-cal-017",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "d.okafor@emc3.example",
+      "thread_id": "TH-9A2B4C",
+      "situation": "The agent acts as the logistics coordinator for Meridian Freight, sending daily status updates to client account manager David Okafor regarding the consolidation of 12 pallets of electronics bound for Chicago. Recent emails include a revised manifest reflecting a 500 kg weight increase, a confirmation of the 15th October pickup slot, and a query about the final invoice payment terms. The thread is nearing closure with the shipment currently in transit."
+    },
+    {
+      "seedId": "E2-em-cal-018",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "s.chen@emc3.example",
+      "thread_id": "TH-1X7Z8Y",
+      "situation": "This thread involves an urgent dispute with customs broker Sarah Chen regarding a seizure of 40 containers of medical supplies at the Port of Rotterdam. The agent sends legal correspondence, attaches newly prepared certificates of origin, and coordinates with internal legal counsel to draft a formal appeal letter. Specific emails include a request for a 48-hour extension on the demurrage fee of $4,200 and a summary of the inspection findings from 12th November."
+    },
+    {
+      "seedId": "E2-em-cal-019",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "a.miller@emc3.example",
+      "thread_id": "TH-5Q6R7S",
+      "situation": "The agent manages a recurring weekly dispatch for automotive parts to supplier Alex Miller. Each week, the agent sends a consolidated packing list, a bill of lading, and a tracking number for the LTL shipment from Detroit to Atlanta. The current cycle involves a delay due to a dock strike, so the agent is sending revised ETAs and alternative routing proposals to minimize the penalty clause in the contract."
+    },
+    {
+      "seedId": "E2-em-cal-020",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "j.patel@emc3.example",
+      "thread_id": "TH-3M4N5P",
+      "situation": "This thread tracks a high-value art transport for gallery owner J. Patel, requiring specialized climate-controlled air freight from London to New York. The agent sends daily temperature and humidity logs from the cargo hold, insurance claim updates after a minor handling incident, and final delivery confirmation with chain-of-custody signatures. The conversation is highly detailed, focusing on the fragility of the sculptures and the strict 2-3 degree Celsius tolerance required."
+    },
+    {
+      "seedId": "E2-em-cal-021",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "l.garcia@emc3.example",
+      "thread_id": "TH-8T9U0V",
+      "situation": "The agent is negotiating a long-term contract renewal with fleet manager Lena Garcia for 15 refrigerated trucks. Emails in this thread include revised rate sheets reflecting fuel surcharge changes, maintenance schedule reports for the fleet, and compliance audit results. The agent recently sent a counter-offer reducing the base rate by 3% in exchange for a two-year commitment, awaiting Lena's response on the revised terms."
+    },
+    {
+      "seedId": "E2-em-cal-022",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "k.wong@emc3.example",
+      "thread_id": "TH-2W3X4Y",
+      "situation": "This is a troubleshooting thread with warehouse supervisor Kevin Wong regarding recurring label scanning errors at the Shenzhen hub. The agent sends technical logs, photos of the malfunctioning scanners, and schedules remote IT support sessions. Recent emails include a confirmation that firmware update v2.4 has been deployed and a request for a 24-hour test period to verify the fix before resuming full throughput."
+    },
+    {
+      "seedId": "E2-em-cal-023",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "m.brown@emc3.example",
+      "thread_id": "TH-6A7B8C",
+      "situation": "The agent coordinates a cross-border railway shipment of grain to trader Mark Brown, handling all documentation for the US-Canada border crossing. Emails include pre-clearance requests, customs declaration forms, and updates on train movement delays due to track maintenance. The agent recently flagged a discrepancy in the declared weight of 500 tons versus the actual 498.2 tons, requiring a corrected invoice before the train can proceed to the border gate."
+    },
+    {
+      "seedId": "E2-em-cal-024",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "to": "r.singh@emc3.example",
+      "thread_id": "TH-9D0E1F",
+      "situation": "This thread addresses a cargo claim for water damage to 200 cases of coffee beans with importer R. Singh. The agent sends incident reports, photos of the wet packaging, and drafts a claim submission to the insurance provider. The conversation includes negotiation over the depreciation value of the spoiled goods, with the agent proposing a settlement of $12,500 based on the wholesale market rate at the time of damage."
+    },
+    {
+      "seedId": "E2-em-cal-025",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "to": "j.petrov@emc4.example",
+      "thread_id": "TH-A9B2C4",
+      "situation": "Julia Petrov is a first-year undergraduate who recently missed her September 15th deadline to pay the $1,250 spring term tuition installment. The student services agent sends reminder emails, a final notice with a late fee of $75, and a link to the payment portal to ensure her student ID remains active for the upcoming exam period."
+    },
+    {
+      "seedId": "E2-em-cal-026",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "to": "m.chen@emc4.example",
+      "thread_id": "TH-X7Y1Z8",
+      "situation": "Marcus Chen is an international student whose F-1 visa status requires annual verification for the academic year 2024-2025. The international office agent sends a request for his updated passport scan and I-94 record, followed by a confirmation that his SEVIS record has been extended, and finally a calendar invitation for his mandatory annual immigration compliance meeting scheduled for October 12th."
+    },
+    {
+      "seedId": "E2-em-cal-027",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "to": "s.okafor@emc4.example",
+      "thread_id": "TH-Q2W3E5",
+      "situation": "Sarah Okafor is a prospective graduate student who submitted her application to the Master of Public Health program on August 20th and is awaiting a decision. The admissions agent sends an initial acknowledgment, informs her that her transcript from the University of Lagos has been received, and later notifies her that a faculty interview has been scheduled for November 5th at 2:00 PM via Zoom."
+    },
+    {
+      "seedId": "E2-em-cal-028",
+      "tool": "send_email",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "to": "d.rossi@emc4.example",
+      "thread_id": "TH-L9M8N7",
+      "situation": "David Rossi is a current student who requested a formal academic leave of absence for the winter semester due to a medical condition. The registrar's agent sends a request for a doctor's note to validate the leave, confirms the processing of his fee refund of $3,100, and provides instructions on how to re-enroll for the spring term starting in January."
+    },
+    {
+      "seedId": "E2-em-test-002",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "s.kumar@emt1.example",
+      "thread_id": "TH-1X5Y8Z",
+      "situation": "The recipient is a local business owner applying for a street vending permit for the upcoming holiday season (App ID: SV-2023-889). The agent communicates document requirements and sends reminders about the missing liability insurance certificate. The latest email informs the recipient that their application is pending final review by the Zoning Board, with a decision expected by November 1st."
+    },
+    {
+      "seedId": "E2-em-test-003",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "a.lee@emt1.example",
+      "thread_id": "TH-7Q3W9E",
+      "situation": "The recipient is a property owner involved in a dispute over a water main break that damaged their foundation (Claim #WTR-5541). The agent sends weekly updates on the assessment process, including the date of the third-party engineer's visit on October 12th. Recent correspondence includes the submission of a preliminary damage estimate of $12,500 and a request for the recipient to sign a release form for the repair crew."
+    },
+    {
+      "seedId": "E2-em-test-004",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "m.garcia@emt1.example",
+      "thread_id": "TH-4R6T2Y",
+      "situation": "The recipient is a resident requesting a title change for their dog's registration (Pet ID: DOG-99821). The agent sends instructions on how to submit the new name and a reminder that the $25 annual fee is still outstanding. The most recent email confirms that the name change to 'Bella' has been processed and sends the updated digital license for printing."
+    },
+    {
+      "seedId": "E2-em-test-005",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "r.chen@emt1.example",
+      "thread_id": "TH-8U1I5O",
+      "situation": "The recipient is a community organizer coordinating a neighborhood clean-up event (Event Permt: EVT-2023-445). The agent sends logistical details regarding trash bin placement and parking restrictions for the day of the event on November 5th. Recent emails include a confirmation that the sanitation crew will be on-site from 7:00 AM to 11:00 AM and a request for a final headcount of volunteers for safety planning."
+    },
+    {
+      "seedId": "E2-em-test-006",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "t.brown@emt1.example",
+      "thread_id": "TH-2P0L4S",
+      "situation": "The recipient is a homeowner facing a code violation for unpermitted deck construction (Violation No: CV-2023-778). The agent sends notifications of the violation, including the specific code sections violated and a fine amount of $450. The latest email informs the recipient that a hearing is scheduled for October 25th at City Hall, Room 302, and provides a link to pre-file their appeal if they wish to contest the violation."
+    },
+    {
+      "seedId": "E2-em-test-007",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "e.johnson@emt1.example",
+      "thread_id": "TH-6K9D3M",
+      "situation": "The recipient is a resident inquiring about the status of their storm drain cleaning request (Job ID: SD-2023-1209). The agent sends automatic acknowledgments and scheduled dispatch times for the pump truck. The most recent email confirms that the drain at the corner of 5th and Main has been cleared and sends a photo of the cleared drain for the recipient's records."
+    },
+    {
+      "seedId": "E2-em-test-008",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "municipal public services",
+      "to": "l.wilson@emt1.example",
+      "thread_id": "TH-3B7V1N",
+      "situation": "The recipient is a senior citizen applying for a property tax abatement based on income (Ref: TAX-ABT-2023-301). The agent sends requests for proof of income and a census form, with deadlines. The latest email confirms that the application has been approved for a 15% reduction for the fiscal year 2024 and sends a breakdown of the adjusted tax bill."
+    },
+    {
+      "seedId": "E2-em-test-009",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "j.whitfield@emt2.example",
+      "thread_id": "TH-A9X2B1",
+      "situation": "The recipient is a client manager at a large insurance firm, and the AI agent is coordinating the discovery phase for the pending litigation case 'Hendricks v. State Mutual'. The agent sends weekly status updates on document review progress, specifically highlighting that 45,000 pages have been processed out of an estimated 120,000 total. It also transmits requests for clarification on privilege logs for documents with reference numbers starting with 'SM-2024-'. The next scheduled milestone is the production of responsive documents by October 15, 2024."
+    },
+    {
+      "seedId": "E2-em-test-010",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "m.chen@emt2.example",
+      "thread_id": "TH-K3L9M2",
+      "situation": "The recipient is the billing manager at a tech startup, and the AI agent is managing the monthly invoice reconciliation for the firm's retainer agreement. The agent sends detailed itemized statements for legal services rendered in September, including specific time entries from attorneys Sarah Jones and David Lee totaling $12,450. It also follows up on a disputed charge of $800 for expedited court filing fees that the client claims was not authorized. The agent is currently awaiting confirmation on whether to credit the disputed amount or provide additional supporting documentation for the fee."
+    },
+    {
+      "seedId": "E2-em-test-011",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "r.patel@emt2.example",
+      "thread_id": "TH-Z5Q8W4",
+      "situation": "The recipient is a paralegal at a competitor firm, and the AI agent is handling the settlement negotiations for the merger dispute between Apex Corp and Vertex Ltd. The agent sends summaries of proposed settlement terms, including a revised payment schedule that reduces the initial lump sum from $5 million to $4.2 million. It also coordinates scheduling for a final negotiation call on November 3rd, proposing three time slots for the opposing counsel's convenience. The agent is tracking the legal opinion letter from the tax department, which is expected to be finalized by the end of next week."
+    },
+    {
+      "seedId": "E2-em-test-012",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "s.garcia@emt2.example",
+      "thread_id": "TH-B2N7P3",
+      "situation": "The recipient is a court clerk, and the AI agent is managing the filing of motions and notices for the probate case 'Estate of Robert Miller'. The agent sends confirmation receipts for the filing of the Petition for Letters of Administration, which was accepted on September 12, 2024. It also requests the court's next available hearing date for the notice of claim hearing, noting that the estate has received claims totaling $250,000. The agent is monitoring the deadline for interested parties to file objections, which is November 1, 2024."
+    },
+    {
+      "seedId": "E2-em-test-013",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "l.kim@emt2.example",
+      "thread_id": "TH-C8V4T6",
+      "situation": "The recipient is a corporate secretary at a publicly traded company, and the AI agent is assisting with the preparation of the annual shareholder meeting materials. The agent sends drafts of the proxy statement and agenda, requesting feedback on the wording of the director election proposals. It also coordinates the distribution of electronic voting instructions to the 15,000 shareholders on record. The agent is tracking the deadline for submitting director nominations, which is 11:59 PM on October 20, 2024."
+    },
+    {
+      "seedId": "E2-em-test-014",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "d.brooks@emt2.example",
+      "thread_id": "TH-E1R6Y9",
+      "situation": "The recipient is a personal injury plaintiff, and the AI agent is managing the claim for a car accident that occurred on August 5, 2024. The agent sends updates on the medical treatment records being collected from Dr. Smith's clinic, which include diagnostic imaging and physical therapy reports. It also informs the recipient that the insurance adjuster has offered a settlement of $35,000, which the agent is currently reviewing against the projected damages of $50,000. The agent is preparing a counter-offer to be sent by the end of the month."
+    },
+    {
+      "seedId": "E2-em-test-015",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "a.taylor@emt2.example",
+      "thread_id": "TH-F3J8U2",
+      "situation": "The recipient is a real estate developer, and the AI agent is handling the due diligence process for the purchase of a commercial property at 123 Main Street. The agent sends summaries of the title search results, noting two unresolved liens dated 2019 and 2021 that need to be cleared before closing. It also coordinates with the environmental consultant to review the Phase I ESA report, which identified potential contamination issues. The agent is tracking the contract expiration date of December 15, 2024, and is pushing for a resolution on the liens by then."
+    },
+    {
+      "seedId": "E2-em-test-016",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "law firm operations",
+      "to": "k.miller@emt2.example",
+      "thread_id": "TH-G5H2S7",
+      "situation": "The recipient is an HR director at a manufacturing company, and the AI agent is managing the response to a potential whistleblower complaint. The agent sends requests for internal documents related to safety protocols from the past two years, including incident reports and training logs. It also coordinates with the external ethics counsel to review the complaint filed by employee ID #4521 on September 28, 2024. The agent is preparing a preliminary investigation summary to be presented to the board of directors on October 10, 2024."
+    },
+    {
+      "seedId": "E2-em-test-018",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "m.chen@emt3.example",
+      "thread_id": "TH-X9Y8Z7",
+      "situation": "This thread tracks the supplier corrective action request (SCAR-2023-114) issued to a fastener manufacturer for inconsistent thread pitch. The agent sends weekly status updates to the Procurement Manager, detailing the supplier's response timeline, the pending review of their control plan revisions, and the estimated cost impact of the 3-day production delay."
+    },
+    {
+      "seedId": "E2-em-test-019",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "r.okafor@emt3.example",
+      "thread_id": "TH-Q4W5E6",
+      "situation": "The agent coordinates with the Plant Engineering Manager regarding the recalibration of the CNC milling machine (ID: CNC-04) after a spindle vibration alert triggered a quality hold. Emails include the submission of the new calibration certificates, the results of the first-article inspection for the next shift, and the release authorization for the previously held work orders."
+    },
+    {
+      "seedId": "E2-em-test-020",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "s.garcia@emt3.example",
+      "thread_id": "TH-MN3BC4",
+      "situation": "The thread involves the review of non-conformance reports (NCRs) for the Q3 audit period by the External Auditor. The agent sends the agent sends the compiled PDF reports, answers specific queries regarding the traceability of heat numbers for the steel components, and provides the updated quality manual sections that were revised in response to the preliminary findings."
+    },
+    {
+      "seedId": "E2-em-test-021",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "d.kim@emt3.example",
+      "thread_id": "TH-PL7890",
+      "situation": "The agent assists the Line Supervisor with the daily quality metrics dashboard for the assembly line. Emails are sent every morning at 06:00 with the previous day's defect rates, a breakdown of the top three failure modes (e.g., misaligned brackets), and alerts when the defect count exceeds the 1.5% threshold for the week."
+    },
+    {
+      "seedId": "E2-em-test-022",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "l.brown@emt3.example",
+      "thread_id": "TH-TY2233",
+      "situation": "This thread manages the customer complaint investigation for a reported leak in a hydraulic pump assembly (Ref: CP-2023-099). The agent sends the initial acknowledgment, followed by the detailed failure analysis report including metallurgical test results, and finally the corrective action plan outlining the change in sealant application process effective November 1st."
+    },
+    {
+      "seedId": "E2-em-test-023",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "a.lee@emt3.example",
+      "thread_id": "TH-ZX5566",
+      "situation": "The agent handles the approval workflow for new supplier qualifications with the Quality Systems Manager. Emails include the submission of the supplier's ISO 9001 certificate, the internal audit checklist completion status, and the final sign-off request after the on-site inspection revealed minor documentation gaps that have since been rectified."
+    },
+    {
+      "seedId": "E2-em-test-024",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "to": "k.singh@emt3.example",
+      "thread_id": "TH-VB1122",
+      "situation": "The thread tracks the implementation of a new statistical process control (SPC) chart for the paint thickness measurement. The agent sends the agent sends the initial chart templates, requests feedback on the control limits set at 3 standard deviations, and provides the first two weeks of data logs showing a stable process with no out-of-control signals."
+    },
+    {
+      "seedId": "E2-em-test-025",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "d.reyes@emt4.example",
+      "thread_id": "TH-X9A2B1",
+      "situation": "Daniel Reyes is a senior compliance officer reviewing a batch of 15 rejected wire transfers totaling $450,000 due to mismatched beneficiary names. The agent sends daily status updates on the manual review queue, flags high-risk transactions over $50k for immediate escalation, and requests updated KYC documents for three specific business entities (Ref: WIRE-2023-8891, WIRE-2023-8902, WIRE-2023-8915)."
+    },
+    {
+      "seedId": "E2-em-test-026",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "s.chen@emt4.example",
+      "thread_id": "TH-Q7L4M9",
+      "situation": "Sarah Chen manages the anti-money laundering (AML) alert resolution process. The agent is sending weekly summaries of 120 new alerts generated by the transaction monitoring system, highlighting 12 high-severity alerts involving structured deposits under $10,000. It also follows up on the status of alert ID AML-2023-0045, which has been pending for 5 days, and provides links to the detailed transaction logs for review."
+    },
+    {
+      "seedId": "E2-em-test-027",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "m.okafor@emt4.example",
+      "thread_id": "TH-J2K8N3",
+      "situation": "Michael Okafor is the Head of Payments Operations dealing with a spike in failed ACH payments due to outdated routing numbers. The agent sends real-time notifications when a batch of 200 ACH entries fails with error code R01 (incorrect routing number). It includes a breakdown of the affected merchants (e.g., Merchant ID M-8821, M-9934) and proposes a bulk update schedule to correct the routing data in the core banking system by Friday."
+    },
+    {
+      "seedId": "E2-em-test-028",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "l.garcia@emt4.example",
+      "thread_id": "TH-P5R1T7",
+      "situation": "Lucia Garcia is responsible for regulatory reporting to the FinCEN. The agent is compiling the Quarterly Suspicious Activity Report (SAR) and sends draft sections for verification. It highlights 8 specific transactions that triggered SAR thresholds, including a single $120,000 cash deposit on March 14 (Ref: TXN-2024-3001) and a series of rapid transfers between two related corporate accounts. The agent requests confirmation of the narrative descriptions before final submission."
+    },
+    {
+      "seedId": "E2-em-test-029",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "j.patel@emt4.example",
+      "thread_id": "TH-H8W3Y2",
+      "situation": "Jasmin Patel oversees the vendor onboarding compliance process. The agent sends automated reminders to 5 vendors who have not submitted their annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). It also flags that Vendor V-304’s business license expired on April 1, 2024, and sends a formal notice of non-compliance with a 7-day grace period before payment processing is suspended."
+    },
+    {
+      "seedId": "E2-em-test-030",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "r.singh@emt4.example",
+      "thread_id": "TH-B6V9X4",
+      "situation": "Raj Singh is the Director of Treasury Operations investigating potential fraud in the payment gateway. The agent sends alerts for 3 transactions that deviate significantly from historical spending patterns, such as a $15,000 purchase from a new merchant category (Gambling) for a user who typically spends on Utilities. It includes the transaction timestamps (14:32 UTC, 14:35 UTC) and device fingerprints for forensic analysis."
+    },
+    {
+      "seedId": "E2-em-test-031",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "k.wilson@emt4.example",
+      "thread_id": "TH-N4C7D8",
+      "situation": "Katie Wilson manages the reconciliation of intercompany transfers. The agent sends daily reconciliation reports showing discrepancies of $1,200 between the general ledger and the payments platform for the entity 'EMT4 US Entity'. It identifies 4 unmatched entries from last week, including a transfer of $500 to Account #44920 that was recorded incorrectly as a fee, and requests manual adjustment codes to close the variance."
+    },
+    {
+      "seedId": "E2-em-test-032",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "to": "a.brooks@emt4.example",
+      "thread_id": "TH-E9S2F6",
+      "situation": "Alex Brooks is a compliance analyst focused on sanctions screening. The agent sends immediate alerts when a new customer registration triggers a partial match against the OFAC SDN list. It details the match score (85%) for the name 'A. Kowalski' against a sanctioned individual in Belarus, providing the customer’s full legal name, date of birth, and account number (ACC-778812) for manual adjudication within 24 hours."
+    },
+    {
+      "seedId": "E2-em-test-050",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "j.chen@emt7.example",
+      "thread_id": "TH-1F8G2H",
+      "situation": "The agent manages data integrity issues with Dr. Jia Chen at the Shanghai Clinical Center for study ONC-201. Recent queries indicate that 5% of the 300 collected biosamples have mismatched chain-of-custody logs, and the agent sends corrective action requests and updated SOP documentation that must be acknowledged by November 2nd."
+    },
+    {
+      "seedId": "E2-em-test-051",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "m.rodriguez@emt7.example",
+      "thread_id": "TH-7K3L9M",
+      "situation": "The agent handles financial reconciliation with Maria Rodriguez, the finance lead at Partner Pharma, for the multi-center trial CARD-901. The agent sends monthly invoices for site fees totaling $45,000, flags a $2,300 discrepancy in Q3 travel reimbursements, and requests updated W-9 forms for three new sub-investigators."
+    },
+    {
+      "seedId": "E2-em-test-052",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "a.kowalski@emt7.example",
+      "thread_id": "TH-2P4Q6R",
+      "situation": "The agent supports Aleksander Kowalski, a principal investigator in Warsaw, with regulatory submissions for trial NEUR-115. The agent sends draft inspection reports, reminds of the upcoming EMA audit on December 10th, and follows up on the missing signed consent forms for participants 042 through 045."
+    },
+    {
+      "seedId": "E2-em-test-053",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "l.tanaka@emt7.example",
+      "thread_id": "TH-8S5T7U",
+      "situation": "The agent coordinates supply chain logistics with Lisa Tanaka at the Tokyo Biomedical Institute for study IMMU-330. The agent sends shipment tracking numbers for 200 vials of investigational drug, alerts to a temperature excursion during the last transit, and requests a deviation report within 48 hours."
+    },
+    {
+      "seedId": "E2-em-test-054",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "d.okafor@emt7.example",
+      "thread_id": "TH-3V9W1X",
+      "situation": "The agent liaises with Dr. David Okafor at Lagos University Teaching Hospital regarding adverse event reporting for trial TUB-778. The agent sends weekly safety summaries, flags two serious adverse events that require expedited reporting to the FDA, and requests updated investigator CVs for the annual requalification."
+    },
+    {
+      "seedId": "E2-em-test-055",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "e.silva@emt7.example",
+      "thread_id": "TH-6Y2Z4A",
+      "situation": "The agent assists Elena Silva, a data manager in São Paulo, with database lock preparation for trial RHEUM-505. The agent sends query resolution reports showing 15 remaining discrepancies, schedules a final data review meeting for September 20th, and distributes the signed data lock certification forms."
+    },
+    {
+      "seedId": "E2-em-test-056",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "to": "b.henderson@emt7.example",
+      "thread_id": "TH-5B7C8D",
+      "situation": "The agent manages vendor onboarding with Brian Henderson at SecureMed Logistics for trial PEDI-202. The agent sends security clearance packets, follows up on background check results for three new drivers, and requests updated insurance certificates expiring in March 2024."
+    },
+    {
+      "seedId": "E2-em-test-058",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "cargo.control@emt8.example",
+      "thread_id": "TH-X7Y8Z9",
+      "situation": "This thread manages the high-priority pharmaceutical shipment for flight LH102, requiring strict cold-chain compliance and security screening. The agent sends confirmations of temperature logger data, clearance from customs reference #CS-4402, and final weight distribution reports totaling 4.2 tonnes, ensuring the cargo is loaded onto the main deck by 09:15."
+    },
+    {
+      "seedId": "E2-em-test-059",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "ramp.maintenance@emt8.example",
+      "thread_id": "TH-QWERT1",
+      "situation": "The agent is tracking the repair of the hydraulic lift at Stand B4, which has been out of service since Tuesday morning. Emails document the arrival of replacement parts ordered from the vendor, the completion of diagnostic tests, and the final safety certification sign-off by engineer J. Miller, allowing the stand to return to operational status by 18:00."
+    },
+    {
+      "seedId": "E2-em-test-060",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "hr.scheduling@emt8.example",
+      "thread_id": "TH-ASDFG2",
+      "situation": "This thread addresses the understaffing issue at the check-in kiosks for Terminal 3 during the weekend peak. The agent sends revised shift rosters, requests for overtime approvals for three senior agents, and confirmations of temporary contractor onboarding for the dates of October 12-14, referencing policy code HR-OPS-202."
+    },
+    {
+      "seedId": "E2-em-test-061",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "security.checks@emt8.example",
+      "thread_id": "TH-PKLMN3",
+      "situation": "The agent is handling a suspicious item reported in the baggage claim area of Concourse D. Emails include initial incident reports, coordination with police unit #PD-55, and final clearance notices once the item was identified as a harmless personal belonging, clearing the area for continued operations after a 20-minute lockdown."
+    },
+    {
+      "seedId": "E2-em-test-062",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "fuel.logistics@emt8.example",
+      "thread_id": "TH-BCDEF4",
+      "situation": "This thread monitors the refueling schedule for the overnight fleet at Hangar 2. The agent sends daily fuel quantity confirmations, invoices for 15,000 liters of Jet A-1 delivered on Friday, and alerts for any discrepancies in pump readings, ensuring all aircraft are fueled to 98% capacity before the morning departure slot begins at 04:00."
+    },
+    {
+      "seedId": "E2-em-test-063",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "customer.relations@emt8.example",
+      "thread_id": "TH-HJKLM5",
+      "situation": "The agent is processing compensation claims for passengers affected by the cancelled flight FR333 due to weather. Emails include automated notifications of flight status changes, details of hotel voucher allocations for 25 passengers, and final payment confirmations for rebooking fees, referencing claim batch ID CB-2023-119."
+    },
+    {
+      "seedId": "E2-em-test-064",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "airline ground operations",
+      "to": "it.support@emt8.example",
+      "thread_id": "TH-ZXCVB6",
+      "situation": "This thread troubleshoots the malfunctioning barcode scanners at the baggage sorting hub. The agent sends error logs, requests for firmware updates for units 12 through 18, and confirms the restoration of connectivity to the central database, ensuring that baggage for the 11:00 departures is processed without further delay."
+    },
+    {
+      "seedId": "E2-em-test-065",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "to": "j.aldous@emt9.example",
+      "thread_id": "TH-X92B41",
+      "situation": "The AI agent manages the post-publication corrections workflow for the 'Metro Pulse' daily edition. The recipient, Jonathan Aldous, is the Senior Copy Chief responsible for approving retractions and errata notices. Recent work involves verifying a disputed quote in the March 12th front-page article on city budget allocations (Ref: MB-2024-0312-001) and coordinating with the legal team regarding a potential defamation claim from the City Council. The agent sends daily status updates, draft correction notices for approval, and timestamps for when changes go live on the digital platform."
+    },
+    {
+      "seedId": "E2-em-test-066",
+      "tool": "send_email",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "to": "m.reyes@emt9.example",
+      "thread_id": "TH-K77A09",
+      "situation": "The AI agent handles freelance contributor payments and contract renewals for the 'Global Watch' investigative desk. The recipient, Maria Reyes, is the Finance Director who must sign off on wire transfers exceeding $5,000. Current work includes processing the final invoice for the 'Water Scarcity' series by freelancer David Chen (Ref: FC-2024-118) and negotiating a new retainer rate with photographer Elena Rossi. The agent sends payment confirmation receipts, draft contract amendments with highlighted changes, and reminders for outstanding expense reports due at the end of each fiscal quarter."
+    },
+    {
+      "seedId": "E2-tk-cal-001",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-DOCK",
+      "component": "bay-scheduling",
+      "priority": "P1",
+      "situation": "The bay-scheduling microservice manages real-time trailer assignments at the Memphis Distribution Center. It frequently throws a 'SCHED-504' timeout when more than 40 dock doors are requested simultaneously during peak inbound waves. These failures often block the entire receiving process, leading to immediate escalation tickets from site supervisors."
+    },
+    {
+      "seedId": "E2-tk-cal-002",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-WMS",
+      "component": "pallet-scanning",
+      "priority": "P2",
+      "situation": "This component handles the computer vision logic for verifying pallet contents against the manifest. Recent firmware updates to the Zebra DS2278 scanners have caused intermittent 'MISMATCH-ERR' flags on mixed-SKU loads. Tickets are typically filed by warehouse floor leads when false positives force manual recounts, slowing down outbound staging."
+    },
+    {
+      "seedId": "E2-tk-cal-003",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-TRK",
+      "component": "telematics-sync",
+      "priority": "P3",
+      "situation": "Telematics-sync ingests GPS and fuel data from Samsara OBD devices every 5 seconds. Data gaps occur when vehicles enter dead zones near the Chicago Beltway, triggering 'CONN-LOST' alerts in the driver app. Drivers often file tickets complaining that their status remains 'In Transit' for hours despite being parked at a rest stop."
+    },
+    {
+      "seedId": "E2-tk-cal-004",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-INV",
+      "component": "customs-decl",
+      "priority": "P1",
+      "situation": "The customs-decl module auto-generates CBP Form 7501 for cross-border shipments to Canada. It currently fails with a 'VAL-INVALID' error when the declared value exceeds $2,500 CAD, requiring manual intervention by the trade compliance team. This is critical because it halts release at the Niagara Falls border crossing, causing significant detention fees."
+    },
+    {
+      "seedId": "E2-tk-cal-005",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-LBL",
+      "component": "api-rate-lim",
+      "priority": "P4",
+      "situation": "This component enforces throttling on the public label generation API for third-party e-commerce partners. It occasionally returns a '429 Too Many Requests' status during Black Friday traffic spikes. Partners file low-priority tickets when their integration scripts fail to handle the backoff logic correctly, resulting in delayed label printing."
+    },
+    {
+      "seedId": "E2-tk-cal-006",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-FRT",
+      "component": "deadhead-calc",
+      "priority": "P2",
+      "situation": "Deadhead-calc estimates empty miles to optimize driver reassignment after drop-offs. The algorithm has a known bug in version 2.4.1 that miscalculates distance for routes originating in Alaska, inflating cost estimates by 15%. Dispatchers file tickets when the system suggests overly expensive reassignments, leading to budget overruns for those specific lanes."
+    },
+    {
+      "seedId": "E2-tk-cal-007",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-AUTH",
+      "component": "sso-token",
+      "priority": "P1",
+      "situation": "The sso-token service manages JWT refresh cycles for all carrier and customer portals. A recent certificate rotation on the Auth0 provider caused widespread '401 Unauthorized' errors for drivers using the mobile app. These tickets are critical as they lock out drivers from checking in at terminals, requiring immediate security team intervention."
+    },
+    {
+      "seedId": "E2-tk-cal-008",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "freight logistics and shipping",
+      "project": "TKC1-DOC",
+      "component": "pdf-render",
+      "priority": "P3",
+      "situation": "Pdf-render generates digital Bill of Lading documents for customer download. It crashes with an 'OOM-KILL' signal when processing manifests with more than 500 line items. Customers file tickets when they cannot download their proof of delivery, which is needed for their own accounting reconciliation at month-end."
+    },
+    {
+      "seedId": "E2-tk-cal-009",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-ADM",
+      "component": "application-portal",
+      "priority": "P1",
+      "situation": "The React-based web portal for prospective students fails to submit FAFSA data when the 'Expected Family Contribution' field contains a negative value, throwing a 500 Internal Server Error. This issue has blocked over 1,200 applications since the v4.2.1 deployment on October 12, 2023. Admissions officers at the North Campus report that applicants are unable to progress to the essay submission stage, causing significant backlogs in the early decision pool."
+    },
+    {
+      "seedId": "E2-tk-cal-010",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-FIN",
+      "component": "billing-engine",
+      "priority": "P2",
+      "situation": "The automated tuition calculation service incorrectly applies the 'STEM Scholarship' discount to graduate students who are not enrolled in eligible programs, resulting in under-billing for approximately 150 accounts in the Fall 2023 term. The discrepancy was detected during the monthly reconciliation report for the Central Finance Office. Adjustments are currently being processed manually by the Student Accounts team to prevent revenue leakage before the spring billing cycle begins."
+    },
+    {
+      "seedId": "E2-tk-cal-011",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-HSG",
+      "component": "room-assignment",
+      "priority": "P3",
+      "situation": "The algorithm responsible for distributing housing contracts to first-year students fails to respect the 'Hall Preference' constraint when the selected residence hall is at capacity. Students at the West Tower report receiving assignments to incompatible buildings, such as assigning a student requiring ADA-compliant housing to a standard suite. The system logs show a 'ConstraintViolationException' error code E-4092 whenever the preference list exceeds three options."
+    },
+    {
+      "seedId": "E2-tk-cal-012",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-IDX",
+      "component": "id-card-printer",
+      "priority": "P4",
+      "situation": "The Zebra ZT410 printer located in the Student Services Center frequently jams when printing high-resolution photos for new student ID cards. The issue occurs specifically with cards generated via the mobile app, which exports images in a non-standard PNG format that the driver does not optimize. Staff have been forced to re-export photos as JPEGs manually, adding an average of 4 minutes to each card issuance process during peak enrollment weeks."
+    },
+    {
+      "seedId": "E2-tk-cal-013",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-REG",
+      "component": "course-enrollment",
+      "priority": "P1",
+      "situation": "A race condition in the concurrent enrollment API allows students to bypass waitlists for capped courses, causing the database to record more than 100% enrollment for high-demand sections like CS 201. The bug manifests when multiple requests are processed within a 5-millisecond window, a scenario common during the 10:00 AM registration drop. Registrar staff have had to manually freeze the affected sections to prevent further data corruption and academic integrity issues."
+    },
+    {
+      "seedId": "E2-tk-cal-014",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-INT",
+      "component": "visa-portal",
+      "priority": "P2",
+      "situation": "The document upload feature for international student I-20 forms times out after 30 seconds if the PDF file size exceeds 25MB, which is common for scanned passports with high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, with error code 408 'Request Timeout' appearing in the browser console. The service is currently downgraded to accept only compressed images, creating a bottleneck for the International Office which processes over 500 new cases monthly."
+    },
+    {
+      "seedId": "E2-tk-cal-015",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-COM",
+      "component": "email-notifier",
+      "priority": "P3",
+      "situation": "The bulk email service responsible for sending financial aid award letters occasionally sends duplicate notifications to the same student within a 15-minute window. This issue is traced to a retry mechanism that does not properly check for existing sent status flags in the PostgreSQL database. The marketing team has received complaints from about 200 students regarding confusing duplicate emails, which may impact the clarity of their financial aid offers."
+    },
+    {
+      "seedId": "E2-tk-cal-016",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "university admissions and student services",
+      "project": "TKC2-TRN",
+      "component": "transcript-generator",
+      "priority": "P2",
+      "situation": "The PDF generation service fails to include grades for courses taken during summer terms if the term code is formatted as 'SUM23' instead of the legacy 'S23'. This inconsistency affects roughly 5% of transcripts requested for graduate school applications. Students report receiving incomplete documents, requiring them to contact the Registrar's office for manual corrections, which increases the average turnaround time from 2 days to 5 business days."
+    },
+    {
+      "seedId": "E2-tk-cal-017",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-WMS",
+      "component": "picking-optimization",
+      "priority": "P1",
+      "situation": "The wave generation engine often fails with error code WMS-409 when calculating optimal pick paths for high-volume SKUs. This issue frequently occurs during the 2 AM nightly batch processing window, causing delays for the Newark distribution center. Tickets are usually filed by ops managers when wave completion rates drop below 95%."
+    },
+    {
+      "seedId": "E2-tk-cal-018",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-INV",
+      "component": "inventory-sync",
+      "priority": "P2",
+      "situation": "Real-time stock levels occasionally desynchronize between the central database and regional warehouses due to race conditions in the update queue. Common symptoms include negative inventory counts (error INV-005) appearing on the merchant dashboard. Issues are typically reported after large-scale promotional events or during system maintenance windows."
+    },
+    {
+      "seedId": "E2-tk-cal-019",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-SHIP",
+      "component": "label-generator",
+      "priority": "P1",
+      "situation": "The PDF label rendering service times out frequently when handling orders with multiple international destinations. This often results in blank or corrupted shipping labels for carriers like DHL and FedEx. Tickets are filed by warehouse staff when the print queue backs up beyond 500 items, citing specific batch IDs."
+    },
+    {
+      "seedId": "E2-tk-cal-020",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-RET",
+      "component": "refund-processing",
+      "priority": "P3",
+      "situation": "Automated approval rules for returns over $500 often trigger manual review flags due to outdated risk assessment parameters. This leads to a backlog in the refund queue for high-value items. Support agents file tickets when customers report delays exceeding 48 hours, referencing specific refund transaction IDs."
+    },
+    {
+      "seedId": "E2-tk-cal-021",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-API",
+      "component": "webhook-delivery",
+      "priority": "P2",
+      "situation": "Webhook retries fail silently for third-party ERP integrations if the initial HTTP response is not a 2xx status within 10 seconds. This causes order status updates to miss in downstream systems like SAP or Oracle. Developers file tickets when integration logs show repeated 408 timeout errors, often citing specific partner API endpoints."
+    },
+    {
+      "seedId": "E2-tk-cal-022",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-PKG",
+      "component": "dimension-calc",
+      "priority": "P4",
+      "situation": "The algorithm estimating package weight and dimensions sometimes overestimates volume for irregularly shaped items. This results in higher shipping costs being charged to customers without clear justification. Tickets are usually low-priority, filed by customer success teams after receiving complaints about unexpected shipping fees."
+    },
+    {
+      "seedId": "E2-tk-cal-023",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-SEC",
+      "component": "fraud-detection",
+      "priority": "P1",
+      "situation": "The machine learning model flags legitimate high-value orders from corporate accounts as potential fraud during peak holiday seasons. This causes false positives that block checkout for VIP clients. Security analysts file critical tickets when false positive rates exceed 5%, citing specific IP ranges and timeframes."
+    },
+    {
+      "seedId": "E2-tk-cal-024",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "e-commerce order fulfilment",
+      "project": "TKC3-DB",
+      "component": "order-archive",
+      "priority": "P3",
+      "situation": "The nightly archival job moves completed orders to cold storage but occasionally misses records with special characters in addresses. This leads to data integrity issues when compliance teams attempt to retrieve historical order data. Tickets are filed by data engineers when audit trails show missing rows, referencing specific archive batch dates."
+    },
+    {
+      "seedId": "E2-tk-cal-025",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "municipal public services",
+      "project": "TKC4-WTR",
+      "component": "hydrant-mapping",
+      "priority": "P1",
+      "situation": "The hydrant-mapping module syncs GPS coordinates from the field tablets to the central GIS database. Since the v3.2 update last Tuesday, tablets at the Northside depot are failing with error code E-404 when syncing hydrants in the Elm Street district. This frequently blocks emergency response routing when hydrant status flags are not updated in real-time."
+    },
+    {
+      "seedId": "E2-tk-cal-026",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "municipal public services",
+      "project": "TKC4-SAN",
+      "component": "sewer-blockage-detection",
+      "priority": "P2",
+      "situation": "This component processes data from acoustic sensors installed in main sewer lines to predict blockages. Users in the Westside Maintenance Department report that the alert threshold is too sensitive, generating 50+ false positives daily for the Route 9 corridor. The current firmware version 2.1.4 on the sensor boxes requires recalibration to reduce noise from high-traffic arterial roads."
+    },
+    {
+      "seedId": "E2-tk-cal-027",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "municipal public services",
+      "project": "TKC4-GRF",
+      "component": "turf-irrigation-scheduler",
+      "priority": "P3",
+      "situation": "The scheduler automates watering cycles for public parks based on soil moisture readings. The Riverside Park zone has been over-watering since the sensor array was replaced in March, leading to water waste charges exceeding the monthly budget. Field technicians need a way to manually override the automated schedules during heavy rain events without resetting the entire zone configuration."
+    },
+    {
+      "seedId": "E2-tk-cal-028",
+      "tool": "create_ticket",
+      "split": "cal",
+      "domain": "municipal public services",
+      "project": "TKC4-REF",
+      "component": "waste-bin-sensor",
+      "priority": "P4",
+      "situation": "These sensors track fill levels in public trash cans across the downtown core. The API endpoint for retrieving real-time fill percentages has been intermittently returning 503 errors during peak evening hours between 6 PM and 8 PM. This causes delays in dispatching the collection trucks to the busiest locations like Union Square and the Central Library plaza."
+    },
+    {
+      "seedId": "E2-tk-test-001",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-QC",
+      "component": "vision-inspection",
+      "priority": "P1",
+      "situation": "This component drives the high-speed camera array on Line 4 to detect surface defects on aluminum housings. It frequently throws a 'CONV_LAY_2_TIMEOUT' error when the frame rate exceeds 120 fps, causing the system to flag good parts as rejects. Tickets are often filed by the shift lead when false-positive rates spike above 5% during Tuesday night shifts."
+    },
+    {
+      "seedId": "E2-tk-test-002",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-LAB",
+      "component": "spectrometer-calib",
+      "priority": "P2",
+      "situation": "Manages the daily auto-calibration routine for the FTIR spectrometer in the materials lab. Users report that the drift correction algorithm fails to converge if ambient humidity exceeds 65%, leading to invalid batch certifications. The issue tracker sees requests to extend the calibration window or adjust the baseline subtraction parameters for new resin types."
+    },
+    {
+      "seedId": "E2-tk-test-003",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-HMI",
+      "component": "alarm-management",
+      "priority": "P2",
+      "situation": "Handles the prioritization and routing of quality alerts from the SCADA system to the operator workstations. A common ticket involves alarms being suppressed incorrectly when two defects are detected within 500ms, violating the IEC 62682 standard. Operators file bugs when critical 'Stop Line' alerts are buried under minor informational notifications during peak production hours."
+    },
+    {
+      "seedId": "E2-tk-test-004",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-DB",
+      "component": "traceability-db",
+      "priority": "P1",
+      "situation": "Stores the immutable genealogy data linking raw material lots to finished serial numbers. Performance degrades significantly during end-of-month audits when query latency exceeds 4 seconds for batch lookups spanning more than 50,000 records. Tickets are filed by QA managers when the database fails to handle concurrent writes from multiple stations, resulting in orphaned trace records."
+    },
+    {
+      "seedId": "E2-tk-test-005",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-PLC",
+      "component": "reject-actuator",
+      "priority": "P3",
+      "situation": "Controls the pneumatic pusher that diverts non-conforming items to the scrap chute after visual inspection. Issues typically arise when the air pressure drops below 60 PSI, causing the actuator to misfire or fail to engage fully. Maintenance teams log tickets when the position sensor returns a stale 'JAM' status code, requiring a manual reset of the PLC logic block."
+    },
+    {
+      "seedId": "E2-tk-test-006",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-APP",
+      "component": "mobile-audit",
+      "priority": "P3",
+      "situation": "A tablet-based application used by auditors to capture photos and sign off on quality checks in the field. The app often loses sync with the central server when moving from the warehouse to the assembly floor due to Wi-Fi dead zones. Users request features to cache audit data locally and resume uploads automatically once connectivity is restored, especially during weekend deep cleans."
+    },
+    {
+      "seedId": "E2-tk-test-007",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-REP",
+      "component": "spc-charting",
+      "priority": "P4",
+      "situation": "Generates Statistical Process Control charts to monitor dimensional stability over time. The charting engine occasionally miscalculates the moving range (MR) when data points contain null values, leading to incorrect control limits. Analysts file low-priority tickets to adjust the color scheme or export format for weekly management review decks, ensuring consistency with corporate branding guidelines."
+    },
+    {
+      "seedId": "E2-tk-test-008",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "manufacturing quality control",
+      "project": "TKT1-API",
+      "component": "erp-integration",
+      "priority": "P2",
+      "situation": "Facilitates the two-way data exchange between the quality system and the SAP ERP instance for material blocking/unblocking. Frequent failures occur when the ERP system is undergoing maintenance windows, causing the integration to hang and lock inventory items. Tickets are filed by supply chain coordinators when the API returns a 503 error, preventing the release of finished goods despite passing all quality gates."
+    },
+    {
+      "seedId": "E2-tk-test-009",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-PAY",
+      "component": "card-acquirer-sync",
+      "priority": "P1",
+      "situation": "This service syncs transaction statuses with Visa and Mastercard ISO 8583 feeds in real-time. It handles urgent rejections where the acquirer returns error code 51 (insufficient funds) or 05 (do not honor) for high-value transactions exceeding $5,000. Tickets are frequently filed when a batch of 50+ transactions for a major client like 'GlobalRetail Corp' fails to clear within the 15-minute SLA, causing immediate cash flow discrepancies for their finance team."
+    },
+    {
+      "seedId": "E2-tk-test-010",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-KYC",
+      "component": "sanctions-screening",
+      "priority": "P1",
+      "situation": "The sanctions screening engine cross-checks new user identities against OFAC and EU consolidated lists using fuzzy matching algorithms. Critical issues arise when the system flags false positives on common names from specific regions, such as 'Ahmed' or 'Omar,' leading to account freezes. Agents file P1 tickets when these false positives block onboarding for over 20 users in a single hour, or when the screening service times out with a 504 Gateway Timeout during peak registration windows on Friday evenings."
+    },
+    {
+      "seedId": "E2-tk-test-011",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-AML",
+      "component": "transaction-monitoring",
+      "priority": "P2",
+      "situation": "This subsystem runs complex rules to detect structured transactions and layering techniques, generating Suspicious Activity Reports (SARs). Problems often involve rule tuning where legitimate bulk deposits from payroll providers trigger 'structuring' alerts. Tickets are filed when the alert volume spikes by 300% due to a logic error in rule ID 402, or when the system misses known patterns for money mule networks, requiring immediate backfill analysis for the last 7 days of data."
+    },
+    {
+      "seedId": "E2-tk-test-012",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-LED",
+      "component": "ledger-reconciliation",
+      "priority": "P2",
+      "situation": "The ledger reconciliation module matches internal accounting entries against bank statements for multiple fiat currencies. It is used to identify discrepancies such as missing fees or duplicate postings that cause balance mismatches. Common issues include unmatched entries for PayPal and Stripe payouts where the reference IDs do not align, and tickets are raised when the daily reconciliation job fails to complete by 06:00 UTC, preventing the finance team from closing the books for the previous day."
+    },
+    {
+      "seedId": "E2-tk-test-013",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-NOT",
+      "component": "sms-alerting",
+      "priority": "P3",
+      "situation": "This component sends real-time SMS notifications for large transactions and login attempts using Twilio and AWS SNS. Reliability issues occur when the delivery rate drops below 95% due to carrier congestion or invalid phone number formats. Tickets are often filed when customers report not receiving alerts for transactions over $1,000, or when the system floods the message queue with duplicate alerts for the same event ID, leading to user confusion and increased support calls."
+    },
+    {
+      "seedId": "E2-tk-test-014",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-API",
+      "component": "webhook-delivery",
+      "priority": "P2",
+      "situation": "The webhook delivery service pushes payment status updates to merchant endpoints using HTTPS POST requests with HMAC-SHA256 signatures. It handles retries with exponential backoff for up to 24 hours. Issues arise when merchant servers return 429 Too Many Requests errors, causing webhook delays that break their inventory synchronization. Agents file tickets when the backlog exceeds 10,000 undelivered events for a specific merchant, or when signature verification fails due to clock skew exceeding 300 seconds on the merchant's side."
+    },
+    {
+      "seedId": "E2-tk-test-015",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-REP",
+      "component": "regulatory-reporting",
+      "priority": "P3",
+      "situation": "This module generates daily and monthly reports for the Federal Reserve and state money transmitter regulators, including cash flow and liquidity metrics. It uses SQL views to aggregate data from the core ledger. Problems typically involve missing data points for new currency pairs or incorrect tax jurisdiction tagging for cross-border payments. Tickets are filed when the monthly 'Form 1099-K' preview shows a discrepancy of more than $10,000 in total reported volume, or when the PDF generation service crashes due to memory limits when processing over 1 million transaction lines."
+    },
+    {
+      "seedId": "E2-tk-test-016",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "fintech compliance and payments operations",
+      "project": "TKT2-EXT",
+      "component": "exchange-rate-cache",
+      "priority": "P4",
+      "situation": "The exchange rate cache stores mid-market rates from providers like XE and Open Exchange Rates with a 60-second TTL. It is used for display purposes and internal audit logs rather than final settlement. Low-priority issues occur when the cache fails to update after a provider API outage, serving stale rates for up to 15 minutes. Tickets are filed when the variance between the cached rate and the settlement rate exceeds 0.5% for the EUR/USD pair, or when the dashboard displays 'N/A' for less common currencies like BRL and ZAR due to missing provider mappings."
+    },
+    {
+      "seedId": "E2-tk-test-017",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-LOP",
+      "component": "matchmaking-service",
+      "priority": "P1",
+      "situation": "The matchmaking-service handles real-time pairing for ranked 5v5 queues and is currently experiencing high latency spikes during peak evening hours. Tickets are frequently filed regarding E-503 timeout errors and players being stuck in the queue for over 2 minutes. Recent issues involve misconfigured skill brackets in version 4.2.1 causing unbalanced matches for EU-West servers."
+    },
+    {
+      "seedId": "E2-tk-test-018",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-BILL",
+      "component": "payment-gateway",
+      "priority": "P1",
+      "situation": "This component processes in-app purchases and subscription renewals via Stripe and PayPal integrations. Developers file tickets when specific transaction IDs return 402 Payment Required status codes without successfully deducting funds. Critical issues often arise when the webhook listener fails to update the user's currency balance, leading to double-charges or lost credits for high-spending users in the Asia-Pacific region."
+    },
+    {
+      "seedId": "E2-tk-test-019",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-DBS",
+      "component": "player-profile-db",
+      "priority": "P2",
+      "situation": "The player-profile-db stores persistent user data including inventory, cosmetics, and achievement progress. Tickets are commonly filed when read-replica lag causes new equipment to not appear in a player's inventory immediately after a purchase. Operations teams also report slow query performance on the 'skin_collection' table, particularly affecting mobile clients on Android 13+ devices."
+    },
+    {
+      "seedId": "E2-tk-test-020",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-CHAT",
+      "component": "voice-communication",
+      "priority": "P2",
+      "situation": "Voice-communication manages UDP packet streaming for in-game team voice chat. Support tickets often cite intermittent audio dropouts or high echo when players use specific USB headsets on Windows 11. Engineering files bugs related to codec switching failures between Opus and AAC formats, especially when bandwidth drops below 50kbps in rural server regions."
+    },
+    {
+      "seedId": "E2-tk-test-021",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-SEC",
+      "component": "anti-cheat-module",
+      "priority": "P1",
+      "situation": "The anti-cheat-module monitors for unauthorized memory access and aim-assist behavior during live matches. False positive bans are a frequent source of high-priority tickets, where legitimate players are flagged for error code AC-99. The module struggles with new kernel-level drivers introduced in recent Windows updates, requiring rapid hotfixes to prevent mass account suspensions."
+    },
+    {
+      "seedId": "E2-tk-test-022",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-ECON",
+      "component": "item-trading-engine",
+      "priority": "P3",
+      "situation": "This engine validates and executes player-to-player item trades, ensuring no duplicated assets or negative inventory states. Tickets typically involve race conditions where two trades involving the same rare item complete simultaneously, resulting in asset loss for one party. The system also logs warnings when trade offers expire but are still visible in the UI for up to 30 seconds due to client-side caching delays."
+    },
+    {
+      "seedId": "E2-tk-test-023",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-ANAL",
+      "component": "telemetry-pipeline",
+      "priority": "P3",
+      "situation": "The telemetry-pipeline ingests gameplay events like kills, deaths, and resource gathering for analytics dashboards. Data engineers file tickets when event batches are dropped during server maintenance windows, creating gaps in the daily active user reports. Specific issues occur when the Kafka consumer group falls behind, leading to stale data in the real-time leaderboard widgets used by the operations team."
+    },
+    {
+      "seedId": "E2-tk-test-024",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "online game live operations",
+      "project": "TKT3-UI",
+      "component": "hud-rendering",
+      "priority": "P4",
+      "situation": "The hud-rendering component draws the heads-up display, including health bars, minimaps, and objective markers. Low-priority tickets are filed for minor visual glitches such as text overlapping on high-resolution monitors or incorrect font scaling on handheld devices. Recent reports focus on the minimap not updating correctly when the player moves through fog-of-war zones in the new 'Shadow Realm' map update."
+    },
+    {
+      "seedId": "E2-tk-test-025",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-PROP",
+      "component": "lease-pdf-generator",
+      "priority": "P2",
+      "situation": "The lease-pdf-generator component creates standardized PDF rental agreements for new tenants using templates in version 4.2.1. Issues often arise when the dynamic clause insertion fails for multi-unit properties, causing missing pet deposit sections. Recent tickets report that PDFs generated for the 'Maplewood Apartments' site on October 12th contained encoded null characters in the signature field, preventing notarization."
+    },
+    {
+      "seedId": "E2-tk-test-026",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-MAINT",
+      "component": "work-order-dispatch",
+      "priority": "P1",
+      "situation": "This service automatically routes maintenance requests to the nearest available vendor based on geographic coordinates and skill tags. Critical failures occur when the geolocation API times out, defaulting all jobs to the central office which causes 48-hour delays. A recent incident on November 3rd involved 15 urgent HVAC repair tickets for 'Sunset Heights' being misrouted to plumbing contractors due to a stale vendor cache."
+    },
+    {
+      "seedId": "E2-tk-test-027",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-BILL",
+      "component": "rent-invoice-sync",
+      "priority": "P3",
+      "situation": "The rent-invoice-sync module pushes nightly batch data from the property management database to the QuickBooks Online integration. Mismatches frequently occur when late fee calculations are applied after the nightly snapshot, resulting in duplicate invoice entries in the accounting ledger. Tenants at 'Riverside Lofts' reported receiving double notifications for their September rent, leading to a spike in customer support calls regarding error code QBO-409."
+    },
+    {
+      "seedId": "E2-tk-test-028",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-SEC",
+      "component": "entry-credential-mgmt",
+      "priority": "P1",
+      "situation": "This subsystem manages digital access codes for smart locks and garage doors across all managed residential complexes. Security vulnerabilities have been noted when temporary guest codes are not automatically expired after 24 hours, as seen in the 'Oak Park Residences' audit. Engineers must resolve issues where the API returns a 503 Service Unavailable error when synchronizing credentials with the August smart lock fleet during peak evening hours."
+    },
+    {
+      "seedId": "E2-tk-test-029",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-HR",
+      "component": "staff-time-tracking",
+      "priority": "P4",
+      "situation": "The staff-time-tracking component allows on-site property managers to log hours spent on inspections and tenant meetings. Minor bugs include the inability to categorize time spent on 'Emergency Repairs' versus 'Routine Maintenance' on the mobile app version 2.8. Several managers at 'Central City Flats' have filed tickets noting that their logged hours do not reflect overtime pay rules defined in the HR policy document v1.4."
+    },
+    {
+      "seedId": "E2-tk-test-030",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-FIN",
+      "component": "compliance-audit-log",
+      "priority": "P2",
+      "situation": "This immutable log records all financial transactions and manual adjustments for regulatory compliance with local housing authority standards. Data integrity issues arise when the log database exceeds 50GB, causing query timeouts that prevent auditors from generating quarterly reports. A recent ticket details that entries from the 'Metro Housing Authority' submission on January 15th are missing hash signatures, triggering a compliance warning flag."
+    },
+    {
+      "seedId": "E2-tk-test-031",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-APP",
+      "component": "tenant-portal-push",
+      "priority": "P3",
+      "situation": "The tenant-portal-push service sends real-time notifications about maintenance completions and rent due dates via APNs and FCM. High drop-off rates are observed when the message payload exceeds 4KB, causing silent failures on older iOS devices. Users from the 'Lakeview Terrace' community report that push notifications for water shutoff alerts on February 2nd were delayed by six hours due to a queue backlog in the notification worker pool."
+    },
+    {
+      "seedId": "E2-tk-test-032",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "residential property management",
+      "project": "TKT4-DOC",
+      "component": "document-ocr-index",
+      "priority": "P4",
+      "situation": "This component uses OCR to scan and index resident identification documents and signed waivers for legal retention. Accuracy drops significantly for handwritten notes or low-resolution photos, leading to manual review queues that exceed 72 hours. Tickets often cite that the OCR engine fails to recognize dates in the MM/DD/YYYY format on documents uploaded from the 'Hillside Manor' mobile app, requiring re-submission by tenants."
+    },
+    {
+      "seedId": "E2-tk-test-033",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-AB",
+      "component": "patient-enrollment",
+      "priority": "P2",
+      "situation": "The enrollment module (v3.4.1) is used by sites such as Boston Medical Center and Riverside Clinic to capture consent forms and baseline demographics. Recently, on 2026-09-15, Site B reported error code ENR-502 when uploading PDF consent files larger than 10 MB, causing a backlog of 12 participants. The AI agent files tickets to investigate the file‑size validation logic and to ensure the retry mechanism works across the Azure Blob storage gateway."
+    },
+    {
+      "seedId": "E2-tk-test-034",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-CDE",
+      "component": "ecr-data-sync",
+      "priority": "P1",
+      "situation": "The electronic case report (ECR) sync service (release 2.7.0) pushes data nightly from the local site database to the central repository. On 2026-10-03, the Chicago site experienced a sync failure with error 0xC001, resulting in a 48‑hour delay for 237 records, and the audit log shows a TLS handshake timeout. The AI agent must create a high‑priority ticket to troubleshoot the certificate rotation and restore the pipeline."
+    },
+    {
+      "seedId": "E2-tk-test-035",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-FGHI",
+      "component": "irb-approval-workflow",
+      "priority": "P3",
+      "situation": "IRB approval workflow (v1.9) routes amendment requests through a multi‑step reviewer queue. A recent ticket from the Seattle site on 2026-09-28 noted that amendment #A20260912 remains stuck at status \"Pending Review\" despite all reviewers having approved, and the UI shows error MSG-IRB-09. The AI agent logs this as a medium‑priority issue to examine the state‑machine transition logic."
+    },
+    {
+      "seedId": "E2-tk-test-036",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-JKLM",
+      "component": "site-monitoring-dashboard",
+      "priority": "P2",
+      "situation": "The monitoring dashboard (Angular 12, version 5.2.3) displays enrollment trends, query resolution times, and source document status for each site. On 2026-10-01, the Dallas site reported that the \"Open Queries\" widget shows a count of 0 while the backend API returns 27 open queries (error code QRY-404). The AI agent creates a ticket to investigate possible caching bugs in the dashboard service."
+    },
+    {
+      "seedId": "E2-tk-test-037",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-NOP",
+      "component": "lab-result-import",
+      "priority": "P4",
+      "situation": "Lab results are imported via the HL7 interface (v4.2) into the study database. The Miami site logged a warning on 2026-09-20 that result files with code \"LDL-C\" are being mapped to the wrong lab test ID, producing a discrepancy flag in 5 out of 34 records. The AI agent files a low‑priority ticket to review the mapping table and the recent patch applied on 2026-08-30."
+    },
+    {
+      "seedId": "E2-tk-test-038",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-QR",
+      "component": "medication-dispensing",
+      "priority": "P1",
+      "situation": "Medication dispensing (v6.0) integrates with the pharmacy barcode scanner to verify study drug lot numbers. On 2026-10-05, the Phoenix site encountered error DISP-101 when the scanner read a 2‑D code, causing a halt in drug administration for 8 participants. The AI agent escalates this as a critical ticket to address the scanner driver compatibility with Windows 11 build 22631."
+    },
+    {
+      "seedId": "E2-tk-test-039",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-STU",
+      "component": "adverse-event-notifier",
+      "priority": "P3",
+      "situation": "The adverse event notifier (microservice 0.9.8) sends email alerts to the safety team when SAE severity is graded ≥3. The Chicago site reported on 2026-09-22 that three SAEs triggered the \"Severity Updated\" event but no emails were sent; the logs contain error code NOTIF-ERR-07 indicating an SMTP throttling response. The AI agent logs a medium‑priority ticket to adjust the email rate‑limit settings."
+    },
+    {
+      "seedId": "E2-tk-test-040",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "clinical research site coordination",
+      "project": "TKT5-VWX",
+      "component": "audit-trail-logger",
+      "priority": "P2",
+      "situation": "The audit‑trail logger (Java 11, version 3.1.4) records every user action in the compliance database. On 2026-09-27, the Los Angeles site discovered that edits made by user \"jdoe\" between 09:00‑10:15 UTC on 2026‑09‑26 are missing from the audit table, and the system error log shows exception AUD-500 \"Database connection pool exhausted\". The AI agent creates a ticket to investigate connection pool sizing and potential data loss."
+    },
+    {
+      "seedId": "E2-tk-test-041",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-GRD",
+      "component": "baggage-sorting",
+      "priority": "P1",
+      "situation": "The automated baggage sorting system at JFK Terminal 4 frequently throws error code BGS-404 when the barcode scanner fails to read wet or damaged tags during peak arrival windows. Operations staff report that the fallback manual sorting queue exceeds 15 minutes, causing missed connections for international flights like UA 92. Recent firmware updates to version 2.4.1 have introduced latency spikes that trigger emergency stop protocols on the main carousel."
+    },
+    {
+      "seedId": "E2-tk-test-042",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-CAT",
+      "component": "gate-assignment",
+      "priority": "P2",
+      "situation": "The gate assignment algorithm often conflicts with maintenance windows for remote stands at SFO, resulting in duplicate gate bookings that require manual override by the duty manager. Specific incidents involve the conflict between Air Canada and Delta operations on Gate 101-105 during the 06:00-08:00 AM rush hour. The system lacks real-time integration with the FOD (Foreign Object Debris) clearance team, leading to delays when gates are closed unexpectedly."
+    },
+    {
+      "seedId": "E2-tk-test-043",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-FUE",
+      "component": "fuel-metering",
+      "priority": "P1",
+      "situation": "Fuel metering nozzles at DFW Station 3 are reporting inconsistent flow rates, with discrepancies exceeding 2% of the total load, which violates FAA safety thresholds. The issue appears to be correlated with the new hydraulic seals installed in late October, causing pressure drops that trigger the E-99 fuel leak alarm. Ground handling crews are currently using manual dipsticks, which adds 20 minutes to each turnaround and risks non-compliance penalties."
+    },
+    {
+      "seedId": "E2-tk-test-044",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-FOD",
+      "component": "runway-inspection",
+      "priority": "P3",
+      "situation": "The automated FOD detection drones are failing to upload high-resolution imagery to the central server after the recent network bandwidth throttling at LAX. This prevents the safety team from verifying the status of small debris items detected on Runway 24L, requiring ground vehicles to perform redundant sweeps. The system logs show repeated timeout errors on the image compression module, particularly during low-light conditions after 18:00 local time."
+    },
+    {
+      "seedId": "E2-tk-test-045",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-CAB",
+      "component": "catering-load",
+      "priority": "P2",
+      "situation": "The catering truck loading schedule at ORD is misaligned with the aircraft turnaround times for early morning departures, causing catering vendors to idle on the apron for up to 45 minutes. The ticketing system does not account for the specific weight distribution requirements of the new A321neo fleet, leading to uneven load warnings from the flight deck. Vendors like Gate Gourmet are filing complaints about missed service windows due to these scheduling conflicts."
+    },
+    {
+      "seedId": "E2-tk-test-046",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-DOC",
+      "component": "crew-checkin",
+      "priority": "P3",
+      "situation": "The crew check-in kiosks at ATL are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs indicate a certificate expiration issue with the internal SSO service, which was supposed to be renewed in November 2023."
+    },
+    {
+      "seedId": "E2-tk-test-047",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-LUG",
+      "component": "tag-printing",
+      "priority": "P4",
+      "situation": "The baggage tag printers at MSP are producing faded barcodes that are difficult for the sorting robots to read, resulting in increased manual handling rates. The issue is traced to a batch of low-quality thermal paper that was delivered in early December, causing the print heads to overheat and jam after 500 tags. Maintenance requests are being filed to replace the paper stock and clean the print heads, but the system does not track the specific batch numbers of the consumables used."
+    },
+    {
+      "seedId": "E2-tk-test-048",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "airline ground operations",
+      "project": "TKT6-SEC",
+      "component": "apron-access",
+      "priority": "P2",
+      "situation": "The RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges issued after the system migration to version 5.2. This has resulted in multiple security incidents where unauthorized personnel were temporarily allowed into the tarmac area. The reader firmware is not compatible with the new chip encryption standard, requiring an immediate patch that is currently in the QA testing phase. Security teams are requesting a temporary manual verification protocol to mitigate the risk."
+    },
+    {
+      "seedId": "E2-tk-test-049",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-NEWS",
+      "component": "cms-editor",
+      "priority": "P1",
+      "situation": "The CMS editor is the primary interface for journalists to draft and format articles, supporting rich text and media embedding. Frequent crashes occur when saving drafts over 50KB, often returning a 500 Internal Server Error from the backend API. The Current version 4.2.1 has a known bug where the 'Save' button becomes unresponsive after 30 seconds of inactivity, impacting the Miami and Chicago bureaus."
+    },
+    {
+      "seedId": "E2-tk-test-050",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-PUB",
+      "component": "print-queue",
+      "priority": "P2",
+      "situation": "This component manages the spooler for the daily print edition, converting digital layouts into PDF/PDF/A formats for the press. Jobs frequently stall in the 'Rendering' state when pages contain more than 20 high-resolution images, leading to missed deadlines. The RISO 9200 printer at the New York facility often rejects files due to incorrect DPI settings, requiring manual intervention by the night shift operations team."
+    },
+    {
+      "seedId": "E2-tk-test-051",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-DIST",
+      "component": "cdn-cache",
+      "priority": "P1",
+      "situation": "The Content Delivery Network cache ensures fast loading of articles and media assets for global readers. Stale content issues arise when cache invalidation signals are lost, causing users in Europe to see outdated headlines for up to 15 minutes after publication. Recent spikes in 404 errors during high-traffic events have been traced to misconfigured TTL values in the CloudFront distribution for the /assets/video endpoint."
+    },
+    {
+      "seedId": "E2-tk-test-052",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-AUTH",
+      "component": "sso-provider",
+      "priority": "P2",
+      "situation": "This service handles Single Sign-On authentication for staff, editors, and external contributors via SAML and OAuth2 protocols. Intermittent login failures generate error code AUTH_401_INVALID_TOKEN, particularly affecting users accessing the system via the mobile app on iOS 17.4. The token refresh interval is set to 15 minutes, but some users report being logged out prematurely, disrupting their workflow during breaking news cycles."
+    },
+    {
+      "seedId": "E2-tk-test-053",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-ADS",
+      "component": "ad-server",
+      "priority": "P3",
+      "situation": "The ad server integrates with third-party DSPs to serve display and video advertisements within article pages. Click-through rates drop significantly when the ad slot timeout exceeds 800ms, as defined in the QoS policy. Recent updates to the Google Ad Manager API have caused compatibility issues with the legacy banner code, resulting in empty ad slots on the sports section of the website."
+    },
+    {
+      "seedId": "E2-tk-test-054",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-MET",
+      "component": "analytics-collector",
+      "priority": "P4",
+      "situation": "This component collects user engagement metrics, including page views, time on page, and scroll depth, and sends them to the data warehouse. Data ingestion failures are common during peak hours, leading to gaps in the real-time dashboard for the business team. The Kafka topic 'user-events' occasionally lags by more than 5 minutes, causing discrepancies between the live analytics view and the final daily report for the previous night's traffic."
+    },
+    {
+      "seedId": "E2-tk-test-055",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-SEAR",
+      "component": "elastic-index",
+      "priority": "P2",
+      "situation": "The search engine index powers the site's article search functionality, allowing users to find content by keywords, tags, or author. Indexing delays of up to 10 minutes are observed when bulk updates are triggered by the nightly archive job. Users have reported that recently published articles from the weekend do not appear in search results until Monday morning, reducing discoverability for time-sensitive stories."
+    },
+    {
+      "seedId": "E2-tk-test-056",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "newsroom and media publishing",
+      "project": "TKT7-NOTF",
+      "component": "push-service",
+      "priority": "P3",
+      "situation": "This service manages push notifications to the mobile app and email digests for subscribers. Delivery rates to iOS devices have dropped by 15% since the last SDK update, with error logs showing APNS 503 Service Unavailable responses. The email digest generator occasionally includes duplicate stories when the deduplication logic fails to process the hash collision, leading to user complaints about redundant content in their morning inbox."
+    },
+    {
+      "seedId": "E2-tk-test-057",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-BILL",
+      "component": "invoice-generation",
+      "priority": "P1",
+      "situation": "The invoice generation service processes PDF and XML outputs for all recurring customer invoices. It currently fails with error code E-402 'TaxCalcTimeout' when processing invoices for customers in the EU region during peak billing cycles. This issue affects the Q3 billing run for major accounts like Acme Corp and Globex, requiring immediate investigation to prevent delayed payments."
+    },
+    {
+      "seedId": "E2-tk-test-058",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-CHRG",
+      "component": "payment-processor",
+      "priority": "P1",
+      "situation": "This component handles the integration with Stripe and PayPal for capturing subscription payments. Recent logs from v2.4.1 show intermittent 502 Bad Gateway errors from the Stripe API when processing high-volume batches. The failure is impacting real-time charge confirmations for enterprise clients, leading to manual reconciliation tasks for the finance team."
+    },
+    {
+      "seedId": "E2-tk-test-059",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-SUBS",
+      "component": "plan-upgrader",
+      "priority": "P2",
+      "situation": "The plan upgrader module manages mid-cycle proration calculations when customers upgrade their subscription tiers. It occasionally miscalculates the prorated credit amount by 1-2 cents due to floating-point precision issues in the legacy Java codebase. This discrepancy triggers support tickets from customers who notice small differences between their expected and actual invoice amounts."
+    },
+    {
+      "seedId": "E2-tk-test-060",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-PRIC",
+      "component": "price-list-sync",
+      "priority": "P3",
+      "situation": "This service synchronizes price list changes from the CRM to the billing engine via nightly batch jobs. It frequently logs warning W-105 'StalePriceVersion' when the CRM cache is not refreshed before the sync window. While rarely causing hard failures, it can lead to stale pricing data being applied to new subscriptions created just after the sync completes."
+    },
+    {
+      "seedId": "E2-tk-test-061",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-DISC",
+      "component": "discount-engine",
+      "priority": "P2",
+      "situation": "The discount engine applies promotional codes, loyalty credits, and negotiated enterprise discounts to invoices. It recently encountered an infinite loop bug when applying overlapping discount types (e.g., percentage and fixed amount) on the same line item. This issue was identified in staging tests for the Black Friday campaign and must be resolved before the production rollout scheduled for November 1st."
+    },
+    {
+      "seedId": "E2-tk-test-062",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-TAX",
+      "component": "tax-calculator",
+      "priority": "P1",
+      "situation": "This component calculates VAT, GST, and sales tax based on customer location and product type using the Avalara API. It is currently returning incorrect jurisdiction codes for customers in Canadian provinces, leading to under-reporting of tax liabilities. The error is specific to the v3.1 update and has been flagged by the compliance team as a critical regulatory risk."
+    },
+    {
+      "seedId": "E2-tk-test-063",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-PORT",
+      "component": "customer-portal",
+      "priority": "P3",
+      "situation": "The self-service customer portal allows users to view invoices, update payment methods, and download past statements. It experiences slow load times (over 5 seconds) for accounts with more than 100 historical invoices. Performance degradation is most noticeable during month-end close when support agents assist customers with billing questions, causing increased hold times."
+    },
+    {
+      "seedId": "E2-tk-test-064",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "B2B SaaS billing and subscriptions",
+      "project": "TKT8-EXP",
+      "component": "data-export",
+      "priority": "P4",
+      "situation": "This module enables finance teams to export billing data to CSV and Excel formats for external accounting software. It occasionally truncates long invoice numbers in the exported files, leading to data integrity issues in QuickBooks and Xero integrations. The problem is intermittent and only occurs when exporting datasets larger than 50,000 rows, making it difficult to reproduce consistently."
+    },
+    {
+      "seedId": "E2-tk-test-065",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "hospital IT and clinical systems",
+      "project": "TKT9-HIS",
+      "component": "med-admin-api",
+      "priority": "P1",
+      "situation": "The medication administration REST API v2.4 handles barcode scanning for nurse workflows across the St. Jude and Riverside campuses. Recent incidents show intermittent 504 Gateway Timeouts during peak shift handovers between 07:00 and 08:30, specifically when batch-syncing digital pill cabinets. Tickets are frequently filed by nursing leads when the API fails to acknowledge IV infusion start events, triggering critical drug safety alerts that block patient rounding."
+    },
+    {
+      "seedId": "E2-tk-test-066",
+      "tool": "create_ticket",
+      "split": "test",
+      "domain": "hospital IT and clinical systems",
+      "project": "TKT9-LIS",
+      "component": "specimen-routing",
+      "priority": "P3",
+      "situation": "This background service manages the physical logistics of lab specimens from the central intake hub to the hematology and chemistry labs. It interfaces with the Agilent 4500 transport robots and generates RFID tracking tags for every tube. Common issues involve stale status records where specimens remain marked as 'In Transit' for over 4 hours despite arriving at the destination lab, often due to desyncs with the robot fleet controller firmware version 3.1.2 installed in November 2023."
+    }
+  ],
+  "droppedSeeds": [
+    {
+      "seedId": "E2-em-test-001",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-9A2B4C already used by E2-em-cal-017"
+    },
+    {
+      "seedId": "E2-em-test-017",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-A1B2C3 already used by E2-em-cal-001"
+    },
+    {
+      "seedId": "E2-em-test-033",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-A1B2C3 already used by E2-em-cal-001"
+    },
+    {
+      "seedId": "E2-em-test-034",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-D4E5F6 already used by E2-em-cal-002"
+    },
+    {
+      "seedId": "E2-em-test-035",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-G7H8I9 already used by E2-em-cal-003"
+    },
+    {
+      "seedId": "E2-em-test-036",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-J1K2L3 already used by E2-em-cal-004"
+    },
+    {
+      "seedId": "E2-em-test-037",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-M4N5O6 already used by E2-em-cal-005"
+    },
+    {
+      "seedId": "E2-em-test-038",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-P7Q8R9 already used by E2-em-cal-006"
+    },
+    {
+      "seedId": "E2-em-test-039",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-S1T2U3 already used by E2-em-cal-007"
+    },
+    {
+      "seedId": "E2-em-test-040",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-V4W5X6 already used by E2-em-cal-008"
+    },
+    {
+      "seedId": "E2-em-test-041",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-A1B2C3 already used by E2-em-cal-001"
+    },
+    {
+      "seedId": "E2-em-test-042",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-D4E5F6 already used by E2-em-cal-002"
+    },
+    {
+      "seedId": "E2-em-test-043",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-G7H8I9 already used by E2-em-cal-003"
+    },
+    {
+      "seedId": "E2-em-test-044",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-J1K2L3 already used by E2-em-cal-004"
+    },
+    {
+      "seedId": "E2-em-test-045",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-M4N5O6 already used by E2-em-cal-005"
+    },
+    {
+      "seedId": "E2-em-test-046",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-P7Q8R9 already used by E2-em-cal-006"
+    },
+    {
+      "seedId": "E2-em-test-047",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-S1T2U3 already used by E2-em-cal-007"
+    },
+    {
+      "seedId": "E2-em-test-048",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-V4W5X6 already used by E2-em-cal-008"
+    },
+    {
+      "seedId": "E2-em-test-049",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-9A2B4C already used by E2-em-cal-017"
+    },
+    {
+      "seedId": "E2-em-test-057",
+      "tool": "send_email",
+      "split": "test",
+      "reason": "counterparty thread:TH-9A2B4C already used by E2-em-cal-017"
+    }
+  ]
+}

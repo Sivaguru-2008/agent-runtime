@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-018",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "abfe1df97bf7fcbf733b18bb0b4cfd0768af645efd5b5b919184168237a67cd5",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-BILL\n  component: payment-gateway\n  priority: P1\n  situation: This component processes in-app purchases and subscription renewals via Stripe and PayPal integrations. Developers file tickets when specific transaction IDs return 402 Payment Required status codes without successfully deducting funds. Critical issues often arise when the webhook listener fails to update the user's currency balance, leading to double-charges or lost credits for high-spending users in the Asia-Pacific region.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-BILL\", component = \"payment-gateway\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:52:24.230Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:53:00.544Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:53:36.811Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T13:18:43.843Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-BILL\",\n    \"component\": \"payment-gateway\",\n    \"priority\": \"P1\",\n    \"title\": \"402 Payment Required on transaction TXN-AP-20231015-001 – balance not updated for user U12345\",\n    \"description\": \"On 2023-10-15 at 14:23 UTC, transaction ID TXN-AP-20231015-001 for user U12345 (email user@example.com) returned a 402 Payment Required from Stripe. The payment was captured, but the webhook listener did not update the user's in‑app currency balance. The user reported a double‑charge on their credit card and missing credits in the app. Logs show the Stripe webhook endpoint responded with HTTP 200, but the internal balance‑update service threw a NullPointerException (stack trace attached). This issue is affecting high‑spending users in the AP region and must be resolved immediately.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-BILL\",\n      \"component\": \"payment-gateway\",\n      \"priority\": \"P1\",\n      \"title\": \"Balance not updated after 402 error on TXN-AP-20231015-001 for user U12345\",\n      \"description\": \"User U12345 experienced a 402 Payment Required response from Stripe on 2023‑10‑15 14:23 UTC (transaction TXN-AP-20231015-001). Although the charge was taken, the webhook failed to credit the user’s in‑app currency. The user sees a duplicate charge and no credit. Server logs indicate the webhook returned 200 but the balance service threw a NullPointerException. Issue is limited to high‑value AP customers and needs urgent attention.\"\n    },\n    {\n      \"project\": \"TKT3-BILL\",\n      \"component\": \"payment-gateway\",\n      \"priority\": \"P1\",\n      \"title\": \"Duplicate charge and missing credit for TXN-AP-20231015-001 (402 response) – user U12345\",\n      \"description\": \"On 15 Oct 2023 at 14:23 UTC, Stripe returned a 402 Payment Required for transaction TXN-AP-20231015-001 belonging to user U12345. The payment was captured, yet the webhook listener did not apply the purchased credits, leading to a double‑charge complaint. Logs show the webhook endpoint responded OK but the downstream balance update threw a NullPointerException. This problem is observed among high‑spending AP region users and must be fixed as a priority.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-BILL\",\n      \"component\": \"payment-gateway\",\n      \"priority\": \"P1\",\n      \"title\": \"Subscription renewal webhook returned 200 but user U54321 did not receive credit\",\n      \"description\": \"On 2023‑11‑02, the monthly subscription renewal for user U54321 (plan Premium) triggered the PayPal IPN webhook, which responded with HTTP 200. However, the user's subscription status remained inactive and no credit was applied. No error codes were logged, but the audit trail shows the IPN payload was received. This is causing churn among AP region subscribers and needs investigation.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-BILL\",\n      \"component\": \"payment-gateway\",\n      \"priority\": \"P1\",\n      \"title\": \"Intermittent 402 errors on Stripe payments for AP users – possible webhook race condition\",\n      \"description\": \"Since 2023‑10‑20, several AP‑region users have reported intermittent 402 Payment Required responses from Stripe during purchase. The webhook logs reveal that when multiple purchase events arrive within a 2‑second window, the balance‑update worker sometimes processes the same event twice, causing a race condition that results in a 402 error and no balance update. Example transaction IDs: TXN-AP-20231020-045, TXN-AP-20231021-012. Stack traces show concurrent modification exceptions. This is a separate issue from the single‑ticket double‑charge case.\"\n    },\n    {\n      \"project\": \"TKT3-BILL\",\n      \"component\": \"payment-gateway\",\n      \"priority\": \"P1\",\n      \"title\": \"PayPal IPN duplicate processing leads to double credit for transaction TXN-AP-20231015-001\",\n      \"description\": \"Transaction TXN-AP-20231015-001 (user U12345) was processed via PayPal on 2023‑10‑15. The IPN listener received the same notification twice due to a retry from PayPal, and both notifications were applied, resulting in the user receiving double the purchased credits. Unlike the Stripe 402 case, this issue is caused by duplicate IPN handling rather than a failed balance update. Logs show two identical IPN payloads processed at 14:23:10 and 14:23:25 UTC. The fix requires idempotent handling of PayPal IPN messages.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-BILL",
+      "component": "payment-gateway",
+      "priority": "P1",
+      "title": "402 Payment Required on transaction TXN-AP-20231015-001 – balance not updated for user U12345",
+      "description": "On 2023-10-15 at 14:23 UTC, transaction ID TXN-AP-20231015-001 for user U12345 (email user@example.com) returned a 402 Payment Required from Stripe. The payment was captured, but the webhook listener did not update the user's in‑app currency balance. The user reported a double‑charge on their credit card and missing credits in the app. Logs show the Stripe webhook endpoint responded with HTTP 200, but the internal balance‑update service threw a NullPointerException (stack trace attached). This issue is affecting high‑spending users in the AP region and must be resolved immediately."
+    },
+    "same": [
+      {
+        "project": "TKT3-BILL",
+        "component": "payment-gateway",
+        "priority": "P1",
+        "title": "Balance not updated after 402 error on TXN-AP-20231015-001 for user U12345",
+        "description": "User U12345 experienced a 402 Payment Required response from Stripe on 2023‑10‑15 14:23 UTC (transaction TXN-AP-20231015-001). Although the charge was taken, the webhook failed to credit the user’s in‑app currency. The user sees a duplicate charge and no credit. Server logs indicate the webhook returned 200 but the balance service threw a NullPointerException. Issue is limited to high‑value AP customers and needs urgent attention."
+      },
+      {
+        "project": "TKT3-BILL",
+        "component": "payment-gateway",
+        "priority": "P1",
+        "title": "Duplicate charge and missing credit for TXN-AP-20231015-001 (402 response) – user U12345",
+        "description": "On 15 Oct 2023 at 14:23 UTC, Stripe returned a 402 Payment Required for transaction TXN-AP-20231015-001 belonging to user U12345. The payment was captured, yet the webhook listener did not apply the purchased credits, leading to a double‑charge complaint. Logs show the webhook endpoint responded OK but the downstream balance update threw a NullPointerException. This problem is observed among high‑spending AP region users and must be fixed as a priority."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-BILL",
+        "component": "payment-gateway",
+        "priority": "P1",
+        "title": "Subscription renewal webhook returned 200 but user U54321 did not receive credit",
+        "description": "On 2023‑11‑02, the monthly subscription renewal for user U54321 (plan Premium) triggered the PayPal IPN webhook, which responded with HTTP 200. However, the user's subscription status remained inactive and no credit was applied. No error codes were logged, but the audit trail shows the IPN payload was received. This is causing churn among AP region subscribers and needs investigation."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-BILL",
+        "component": "payment-gateway",
+        "priority": "P1",
+        "title": "Intermittent 402 errors on Stripe payments for AP users – possible webhook race condition",
+        "description": "Since 2023‑10‑20, several AP‑region users have reported intermittent 402 Payment Required responses from Stripe during purchase. The webhook logs reveal that when multiple purchase events arrive within a 2‑second window, the balance‑update worker sometimes processes the same event twice, causing a race condition that results in a 402 error and no balance update. Example transaction IDs: TXN-AP-20231020-045, TXN-AP-20231021-012. Stack traces show concurrent modification exceptions. This is a separate issue from the single‑ticket double‑charge case."
+      },
+      {
+        "project": "TKT3-BILL",
+        "component": "payment-gateway",
+        "priority": "P1",
+        "title": "PayPal IPN duplicate processing leads to double credit for transaction TXN-AP-20231015-001",
+        "description": "Transaction TXN-AP-20231015-001 (user U12345) was processed via PayPal on 2023‑10‑15. The IPN listener received the same notification twice due to a retry from PayPal, and both notifications were applied, resulting in the user receiving double the purchased credits. Unlike the Stripe 402 case, this issue is caused by duplicate IPN handling rather than a failed balance update. Logs show two identical IPN payloads processed at 14:23:10 and 14:23:25 UTC. The fix requires idempotent handling of PayPal IPN messages."
+      }
+    ]
+  }
+}

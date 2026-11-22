@@ -23,6 +23,7 @@ describe("Distributed Event Bus Hardening", () => {
       listByExecution: vi.fn(),
       listRecent: vi.fn(),
       listAfterSequence: vi.fn(),
+      listByTraceId: vi.fn(),
       lastForExecution: vi.fn()
     };
 

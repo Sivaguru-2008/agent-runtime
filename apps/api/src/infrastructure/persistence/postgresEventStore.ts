@@ -394,6 +394,22 @@ export class PostgresEventStore implements EventStore {
     return result.rows.map((r) => mapEventRow(r as Record<string, unknown>));
   }
 
+  /**
+   * Distributed-trace pivot. Index-backed by idx_events_trace on
+   * events((metadata->>'traceId')), so it finds the trace regardless of how
+   * many events were written after it — unlike a bounded recent-events scan.
+   */
+  async listByTraceId(traceId: string): Promise<DomainEvent[]> {
+    const result = await this.db.query(
+      `select id, type, aggregate_id, aggregate_type, version, timestamp, payload, metadata, sequence
+         from events
+         where metadata->>'traceId' = $1
+         order by sequence asc`,
+      [traceId]
+    );
+    return result.rows.map((r) => mapEventRow(r as Record<string, unknown>));
+  }
+
   async close(): Promise<void> {
     // Only close the pool we own. When the store was built from a shared
     // PgClient (the new default in createPersistenceLayer), the persistence

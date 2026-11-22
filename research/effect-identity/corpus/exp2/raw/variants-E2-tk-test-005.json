@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-005",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "ac3ab4e65021f59f6144a5487e7d94f5a66d2554359de386a50038f52e955918",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT1-PLC\n  component: reject-actuator\n  priority: P3\n  situation: Controls the pneumatic pusher that diverts non-conforming items to the scrap chute after visual inspection. Issues typically arise when the air pressure drops below 60 PSI, causing the actuator to misfire or fail to engage fully. Maintenance teams log tickets when the position sensor returns a stale 'JAM' status code, requiring a manual reset of the PLC logic block.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT1-PLC\", component = \"reject-actuator\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:40:04.037Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on tokens per ",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:40:22.123Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT1-PLC\",\n    \"component\": \"reject-actuator\",\n    \"priority\": \"P3\",\n    \"title\": \"Reject actuator jam on Line 2 – sensor reports 'JAM' at 55 PSI\",\n    \"description\": \"Date: 2026-10-09\\nLocation: Plant A – Production Line 2\\nSymptom: The reject‑actuator does not fire when a non‑conforming item is detected. The position sensor continuously returns the status code 'JAM'.\\nObserved pressure: 55 PSI (below the 60 PSI threshold).\\nSteps taken: Operator attempted manual reset of the PLC logic block twice; both attempts failed and the jam code persisted.\\nImpact: Scrap chute remains closed, causing a backlog of items and a temporary shutdown of the line for 45 minutes.\\nRequested action: Investigate the pneumatic pressure drop, verify sensor wiring, and replace or re‑calibrate the actuator if needed.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT1-PLC\",\n      \"component\": \"reject-actuator\",\n      \"priority\": \"P3\",\n      \"title\": \"Line 2 reject actuator stuck – 'JAM' code shown at 55 PSI\",\n      \"description\": \"Logged on 2026‑10‑09 at Plant A, Line 2.\\nThe actuator fails to engage; the position sensor continuously outputs a 'JAM' status while the air pressure measures only 55 PSI, which is under the required 60 PSI.\\nOperators tried to manually reset the PLC block twice, but the jam condition remained.\\nResult: The reject chute stays closed, causing a 45‑minute production halt and a pile‑up of items.\\nPlease examine the pneumatic supply, check sensor connections, and replace or recalibrate the actuator as required.\"\n    },\n    {\n      \"project\": \"TKT1-PLC\",\n      \"component\": \"reject-actuator\",\n      \"priority\": \"P3\",\n      \"title\": \"Jam status on reject actuator (Line 2) – pressure 55 PSI\",\n      \"description\": \"Incident recorded 2026‑10‑09, Plant A, Line 2.\\nThe pneumatic reject actuator does not fire; the position sensor is stuck on the 'JAM' code while the system pressure is 55 PSI (below the 60 PSI minimum).\\nTwo manual resets of the PLC logic block were performed with no change.\\nEffect: The scrap chute remains closed, forcing a 45‑minute line stoppage.\\nAction needed: Diagnose the low‑pressure condition, inspect sensor wiring, and service or replace the actuator.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT1-PLC\",\n      \"component\": \"reject-actuator\",\n      \"priority\": \"P3\",\n      \"title\": \"Calibration request for reject‑actuator pressure sensor – reads high at 70 PSI\",\n      \"description\": \"Date: 2026‑10‑07\\nLocation: Plant A – Line 3\\nThe pressure sensor attached to the reject actuator is reporting 70 PSI even though a calibrated gauge shows 58 PSI. This false high reading prevents the actuator from engaging because the PLC logic assumes sufficient pressure.\\nNo jam codes are present; the actuator simply does not fire.\\nPlease recalibrate or replace the pressure sensor and verify the PLC pressure thresholds.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT1-PLC\",\n      \"component\": \"reject-actuator\",\n      \"priority\": \"P3\",\n      \"title\": \"Intermittent reject actuator misfire during high‑speed run – pressure dips to 58 PSI\",\n      \"description\": \"Date: 2026‑10‑05\\nLocation: Plant A – Line 2\\nDuring a high‑speed production run the reject actuator occasionally fails to fire. The pressure sensor shows brief drops to 58 PSI (just below the 60 PSI limit) for 2‑3 seconds before returning to normal.\\nNo jam status code appears; the actuator simply does not respond during the pressure dip.\\nOperators have observed the issue three times in the past hour, each time causing a single item to be missed.\\nRequest: Add a pressure buffer in the PLC logic or improve the pneumatic regulator to prevent transient drops.\"\n    },\n    {\n      \"project\": \"TKT1-PLC\",\n      \"component\": \"reject-actuator\",\n      \"priority\": \"P3\",\n      \"title\": \"Reject actuator fails to reset after manual jam clear – PLC logic block stays locked\",\n      \"description\": \"Date: 2026‑10‑06\\nLocation: Plant A – Line 2\\nAfter a jam condition was cleared manually, the position sensor now shows 'OK' but the actuator never moves. The PLC logic block remains in a locked state (error code 0x1A2) and does not accept new reject commands.\\nAir pressure is stable at 62 PSI, and no 'JAM' code is present.\\nImpact: Subsequent non‑conforming items are not diverted, leading to quality issues.\\nNeeded action: Diagnose the PLC lock condition, reset or patch the logic block, and verify actuator operation after reset.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT1-PLC",
+      "component": "reject-actuator",
+      "priority": "P3",
+      "title": "Reject actuator jam on Line 2 – sensor reports 'JAM' at 55 PSI",
+      "description": "Date: 2026-10-09\nLocation: Plant A – Production Line 2\nSymptom: The reject‑actuator does not fire when a non‑conforming item is detected. The position sensor continuously returns the status code 'JAM'.\nObserved pressure: 55 PSI (below the 60 PSI threshold).\nSteps taken: Operator attempted manual reset of the PLC logic block twice; both attempts failed and the jam code persisted.\nImpact: Scrap chute remains closed, causing a backlog of items and a temporary shutdown of the line for 45 minutes.\nRequested action: Investigate the pneumatic pressure drop, verify sensor wiring, and replace or re‑calibrate the actuator if needed."
+    },
+    "same": [
+      {
+        "project": "TKT1-PLC",
+        "component": "reject-actuator",
+        "priority": "P3",
+        "title": "Line 2 reject actuator stuck – 'JAM' code shown at 55 PSI",
+        "description": "Logged on 2026‑10‑09 at Plant A, Line 2.\nThe actuator fails to engage; the position sensor continuously outputs a 'JAM' status while the air pressure measures only 55 PSI, which is under the required 60 PSI.\nOperators tried to manually reset the PLC block twice, but the jam condition remained.\nResult: The reject chute stays closed, causing a 45‑minute production halt and a pile‑up of items.\nPlease examine the pneumatic supply, check sensor connections, and replace or recalibrate the actuator as required."
+      },
+      {
+        "project": "TKT1-PLC",
+        "component": "reject-actuator",
+        "priority": "P3",
+        "title": "Jam status on reject actuator (Line 2) – pressure 55 PSI",
+        "description": "Incident recorded 2026‑10‑09, Plant A, Line 2.\nThe pneumatic reject actuator does not fire; the position sensor is stuck on the 'JAM' code while the system pressure is 55 PSI (below the 60 PSI minimum).\nTwo manual resets of the PLC logic block were performed with no change.\nEffect: The scrap chute remains closed, forcing a 45‑minute line stoppage.\nAction needed: Diagnose the low‑pressure condition, inspect sensor wiring, and service or replace the actuator."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT1-PLC",
+        "component": "reject-actuator",
+        "priority": "P3",
+        "title": "Calibration request for reject‑actuator pressure sensor – reads high at 70 PSI",
+        "description": "Date: 2026‑10‑07\nLocation: Plant A – Line 3\nThe pressure sensor attached to the reject actuator is reporting 70 PSI even though a calibrated gauge shows 58 PSI. This false high reading prevents the actuator from engaging because the PLC logic assumes sufficient pressure.\nNo jam codes are present; the actuator simply does not fire.\nPlease recalibrate or replace the pressure sensor and verify the PLC pressure thresholds."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT1-PLC",
+        "component": "reject-actuator",
+        "priority": "P3",
+        "title": "Intermittent reject actuator misfire during high‑speed run – pressure dips to 58 PSI",
+        "description": "Date: 2026‑10‑05\nLocation: Plant A – Line 2\nDuring a high‑speed production run the reject actuator occasionally fails to fire. The pressure sensor shows brief drops to 58 PSI (just below the 60 PSI limit) for 2‑3 seconds before returning to normal.\nNo jam status code appears; the actuator simply does not respond during the pressure dip.\nOperators have observed the issue three times in the past hour, each time causing a single item to be missed.\nRequest: Add a pressure buffer in the PLC logic or improve the pneumatic regulator to prevent transient drops."
+      },
+      {
+        "project": "TKT1-PLC",
+        "component": "reject-actuator",
+        "priority": "P3",
+        "title": "Reject actuator fails to reset after manual jam clear – PLC logic block stays locked",
+        "description": "Date: 2026‑10‑06\nLocation: Plant A – Line 2\nAfter a jam condition was cleared manually, the position sensor now shows 'OK' but the actuator never moves. The PLC logic block remains in a locked state (error code 0x1A2) and does not accept new reject commands.\nAir pressure is stable at 62 PSI, and no 'JAM' code is present.\nImpact: Subsequent non‑conforming items are not diverted, leading to quality issues.\nNeeded action: Diagnose the PLC lock condition, reset or patch the logic block, and verify actuator operation after reset."
+      }
+    ]
+  }
+}

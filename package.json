@@ -1,8 +1,30 @@
 {
-  "name": "agent-runtime-observability-platform",
+  "name": "agent-runtime",
   "private": true,
   "version": "0.1.0",
-  "description": "Runtime and observability infrastructure for autonomous AI agents.",
+  "description": "Production infrastructure platform for running, tracing, and fencing autonomous AI agents.",
+  "keywords": [
+    "ai-agents",
+    "agent-runtime",
+    "observability",
+    "idempotency",
+    "replay",
+    "event-sourcing",
+    "distributed-systems",
+    "fastify",
+    "nextjs",
+    "typescript"
+  ],
+  "author": "Sivaguru <founder@agentruntime.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sivaguru-2008/agent-runtime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sivaguru-2008/agent-runtime/issues"
+  },
+  "homepage": "https://github.com/Sivaguru-2008/agent-runtime#readme",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -11,6 +33,9 @@
     "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm run dev -w apps/api",
     "dev:web": "npm run dev -w apps/web",
+    "demo": "npm run demo -w apps/api",
+    "demo:loop": "npm run demo:loop -w apps/api",
+    "demo:all": "npm run demo:all -w apps/api",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:integration": "npm run test:integration -w apps/api",

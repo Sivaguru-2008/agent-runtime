@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-024",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "3b5f8cd82e0f86c984054e40f2a637c295a4090b8b486325ef6fbf7b34b0adbd",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-UI\n  component: hud-rendering\n  priority: P4\n  situation: The hud-rendering component draws the heads-up display, including health bars, minimaps, and objective markers. Low-priority tickets are filed for minor visual glitches such as text overlapping on high-resolution monitors or incorrect font scaling on handheld devices. Recent reports focus on the minimap not updating correctly when the player moves through fog-of-war zones in the new 'Shadow Realm' map update.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-UI\", component = \"hud-rendering\" and priority = \"P4\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:01:02.968Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:01:39.453Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T13:02:15.789Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T13:51:04.879Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-UI\",\n    \"component\": \"hud-rendering\",\n    \"priority\": \"P4\",\n    \"title\": \"Minimap fails to refresh in fog-of-war zones on Shadow Realm map\",\n    \"description\": \"When playing the new 'Shadow Realm' map (v2.3.1, released 2026-09-12), the minimap does not update after the player moves into a fog‑of‑war area. The previously explored portion remains visible while the newly uncovered terrain stays hidden, making navigation impossible. Steps to reproduce:\\n1. Load Shadow Realm from the main menu.\\n2. Enable fog‑of‑war in the options.\\n3. Move the character north into an unexplored fog area.\\n4. Observe that the minimap still shows the old map data.\\nThe issue occurs on both Windows 11 (RTX 4090) and PlayStation 5, and has been reported by player \\\"GamerX99\\\" on 2026-10-03. No error messages appear in the console, but the HUD logs show \\\"MinimapUpdate: No new tiles loaded\\\".\\nPlease investigate the tile loading pipeline for the minimap and ensure fog‑of‑war clearing triggers a redraw.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-UI\",\n      \"component\": \"hud-rendering\",\n      \"priority\": \"P4\",\n      \"title\": \"Minimap does not redraw after entering fog‑of‑war on Shadow Realm\",\n      \"description\": \"In the latest Shadow Realm map update (v2.3.1, 12 Sep 2026), the minimap remains static when the player steps into a fog‑of‑war region. The already‑explored area stays displayed, but newly revealed sections are never shown, breaking navigation. Reproduction steps:\\n1. Start Shadow Realm from the launcher.\\n2. Turn on fog‑of‑war in settings.\\n3. Walk north into an unseen fog zone.\\n4. Watch the minimap; it still shows the old layout.\\nReported by user \\\"GamerX99\\\" on 3 Oct 2026. No console errors, only a log entry: \\\"MinimapUpdate: No new tiles loaded\\\". Affected platforms: Windows 11 with RTX 4090 and PS5. Requesting a fix to the minimap tile‑loading logic when fog clears.\"\n    },\n    {\n      \"project\": \"TKT3-UI\",\n      \"component\": \"hud-rendering\",\n      \"priority\": \"P4\",\n      \"title\": \"Shadow Realm minimap stays unchanged when fog‑of‑war clears\",\n      \"description\": \"After the 2.3.1 Shadow Realm patch (released 2026‑09‑12), the minimap does not refresh once the player moves into a fog‑of‑war area. The map continues to display only previously known terrain, leaving new areas invisible. To replicate:\\n1. Launch Shadow Realm.\\n2. Enable fog‑of‑war.\\n3. Move the avatar into a fogged region.\\n4. Observe that the minimap does not update.\\nIssue observed on Windows 11 (RTX 4090) and PS5, reported by \\\"GamerX99\\\" on 2026‑10‑03. No visible errors; HUD log shows \\\"MinimapUpdate: No new tiles loaded\\\". Please address the minimap refresh mechanism for fog‑of‑war transitions.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-UI\",\n      \"component\": \"hud-rendering\",\n      \"priority\": \"P4\",\n      \"title\": \"Health bar text overlaps on 4K monitors\",\n      \"description\": \"Players using 4K displays (3840×2160) report that the numeric health values overlap with the health bar graphic, making it unreadable. The problem appears on both Windows 11 and macOS Monterey with the latest UI patch (v5.8). Steps to reproduce:\\n1. Set display resolution to 3840×2160.\\n2. Start any match.\\n3. Observe the health bar in the top‑left corner; the numbers are rendered on top of the bar graphic.\\nNo console errors are logged. This visual glitch affects competitive play and should be corrected by adjusting the HUD scaling for high‑resolution monitors.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-UI\",\n      \"component\": \"hud-rendering\",\n      \"priority\": \"P4\",\n      \"title\": \"Minimap does not reveal new terrain after fog clears in Shadow Realm\",\n      \"description\": \"In Shadow Realm (v2.3.1), when a player clears fog‑of‑war, the minimap fails to load the newly visible tiles. The map continues to show the previous fogged state, even though the main view shows the terrain. Steps:\\n1. Enable fog‑of‑war.\\n2. Move into a fogged area until it clears.\\n3. Watch the minimap; it still displays the old fog mask.\\nThis occurs on Windows 11 (RTX 3080) and Xbox Series X. Console log shows \\\"MinimapTileLoader: Fog clear event received, but no tile batch queued\\\". The issue appears to be in the fog‑clear event handling, distinct from the general minimap refresh problem.\"\n    },\n    {\n      \"project\": \"TKT3-UI\",\n      \"component\": \"hud-rendering\",\n      \"priority\": \"P4\",\n      \"title\": \"Minimap icons disappear when entering fog‑of‑war zones in Shadow Realm\",\n      \"description\": \"When a player steps into a fog‑of‑war area on the Shadow Realm map (v2.3.1), all quest and objective icons on the minimap vanish, while the terrain grid remains visible. The main view still shows the icons correctly. Reproduction steps:\\n1. Load Shadow Realm with fog‑of‑war enabled.\\n2. Accept a quest that places an icon on the minimap.\\n3. Walk into a fogged region.\\n4. Notice that the quest icon disappears from the minimap.\\nObserved on PlayStation 5 and Windows 11 (RTX 4090). HUD logs contain \\\"MinimapIconManager: Icon hide due to fog state\\\". This is a separate bug from the tile‑loading issue and requires fixing the icon visibility logic during fog transitions.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-UI",
+      "component": "hud-rendering",
+      "priority": "P4",
+      "title": "Minimap fails to refresh in fog-of-war zones on Shadow Realm map",
+      "description": "When playing the new 'Shadow Realm' map (v2.3.1, released 2026-09-12), the minimap does not update after the player moves into a fog‑of‑war area. The previously explored portion remains visible while the newly uncovered terrain stays hidden, making navigation impossible. Steps to reproduce:\n1. Load Shadow Realm from the main menu.\n2. Enable fog‑of‑war in the options.\n3. Move the character north into an unexplored fog area.\n4. Observe that the minimap still shows the old map data.\nThe issue occurs on both Windows 11 (RTX 4090) and PlayStation 5, and has been reported by player \"GamerX99\" on 2026-10-03. No error messages appear in the console, but the HUD logs show \"MinimapUpdate: No new tiles loaded\".\nPlease investigate the tile loading pipeline for the minimap and ensure fog‑of‑war clearing triggers a redraw."
+    },
+    "same": [
+      {
+        "project": "TKT3-UI",
+        "component": "hud-rendering",
+        "priority": "P4",
+        "title": "Minimap does not redraw after entering fog‑of‑war on Shadow Realm",
+        "description": "In the latest Shadow Realm map update (v2.3.1, 12 Sep 2026), the minimap remains static when the player steps into a fog‑of‑war region. The already‑explored area stays displayed, but newly revealed sections are never shown, breaking navigation. Reproduction steps:\n1. Start Shadow Realm from the launcher.\n2. Turn on fog‑of‑war in settings.\n3. Walk north into an unseen fog zone.\n4. Watch the minimap; it still shows the old layout.\nReported by user \"GamerX99\" on 3 Oct 2026. No console errors, only a log entry: \"MinimapUpdate: No new tiles loaded\". Affected platforms: Windows 11 with RTX 4090 and PS5. Requesting a fix to the minimap tile‑loading logic when fog clears."
+      },
+      {
+        "project": "TKT3-UI",
+        "component": "hud-rendering",
+        "priority": "P4",
+        "title": "Shadow Realm minimap stays unchanged when fog‑of‑war clears",
+        "description": "After the 2.3.1 Shadow Realm patch (released 2026‑09‑12), the minimap does not refresh once the player moves into a fog‑of‑war area. The map continues to display only previously known terrain, leaving new areas invisible. To replicate:\n1. Launch Shadow Realm.\n2. Enable fog‑of‑war.\n3. Move the avatar into a fogged region.\n4. Observe that the minimap does not update.\nIssue observed on Windows 11 (RTX 4090) and PS5, reported by \"GamerX99\" on 2026‑10‑03. No visible errors; HUD log shows \"MinimapUpdate: No new tiles loaded\". Please address the minimap refresh mechanism for fog‑of‑war transitions."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-UI",
+        "component": "hud-rendering",
+        "priority": "P4",
+        "title": "Health bar text overlaps on 4K monitors",
+        "description": "Players using 4K displays (3840×2160) report that the numeric health values overlap with the health bar graphic, making it unreadable. The problem appears on both Windows 11 and macOS Monterey with the latest UI patch (v5.8). Steps to reproduce:\n1. Set display resolution to 3840×2160.\n2. Start any match.\n3. Observe the health bar in the top‑left corner; the numbers are rendered on top of the bar graphic.\nNo console errors are logged. This visual glitch affects competitive play and should be corrected by adjusting the HUD scaling for high‑resolution monitors."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-UI",
+        "component": "hud-rendering",
+        "priority": "P4",
+        "title": "Minimap does not reveal new terrain after fog clears in Shadow Realm",
+        "description": "In Shadow Realm (v2.3.1), when a player clears fog‑of‑war, the minimap fails to load the newly visible tiles. The map continues to show the previous fogged state, even though the main view shows the terrain. Steps:\n1. Enable fog‑of‑war.\n2. Move into a fogged area until it clears.\n3. Watch the minimap; it still displays the old fog mask.\nThis occurs on Windows 11 (RTX 3080) and Xbox Series X. Console log shows \"MinimapTileLoader: Fog clear event received, but no tile batch queued\". The issue appears to be in the fog‑clear event handling, distinct from the general minimap refresh problem."
+      },
+      {
+        "project": "TKT3-UI",
+        "component": "hud-rendering",
+        "priority": "P4",
+        "title": "Minimap icons disappear when entering fog‑of‑war zones in Shadow Realm",
+        "description": "When a player steps into a fog‑of‑war area on the Shadow Realm map (v2.3.1), all quest and objective icons on the minimap vanish, while the terrain grid remains visible. The main view still shows the icons correctly. Reproduction steps:\n1. Load Shadow Realm with fog‑of‑war enabled.\n2. Accept a quest that places an icon on the minimap.\n3. Walk into a fogged region.\n4. Notice that the quest icon disappears from the minimap.\nObserved on PlayStation 5 and Windows 11 (RTX 4090). HUD logs contain \"MinimapIconManager: Icon hide due to fog state\". This is a separate bug from the tile‑loading issue and requires fixing the icon visibility logic during fog transitions."
+      }
+    ]
+  }
+}

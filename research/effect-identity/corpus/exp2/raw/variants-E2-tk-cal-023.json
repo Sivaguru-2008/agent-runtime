@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-023",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "90586dda8194cd25e10086b9fafeda9805aa6829385d6088c602f29e848f9d6c",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC3-NOTI\n  component: email-dispatch\n  priority: P3\n  situation: Manages the queue for sending transactional emails such as order confirmations and shipping updates. High traffic spikes during Black Friday caused the SMTP connection pool to exhaust, resulting in a 30-minute backlog where emails were sent with a 2-hour delay. Tickets are filed by customer support when users report not receiving shipping notifications, leading to confusion about delivery status and increased call volume.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC3-NOTI\", component = \"email-dispatch\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:35:47.062Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:36:23.784Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:36:27.580Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC3-NOTI\",\n    \"component\": \"email-dispatch\",\n    \"priority\": \"P3\",\n    \"title\": \"SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes\",\n    \"description\": \"During the Black Friday traffic spike on November 25, 2023, the email-dispatch service experienced a critical performance degradation. Specifically, the SMTP connection pool was fully exhausted between 14:00 and 15:30 UTC, leading to a 30-minute backlog. Consequently, transactional emails, including order confirmations and shipping updates, were dispatched with an average delay of approximately 2 hours. Customer support has received multiple reports from users (e.g., ticket #CS-9921) stating they did not receive their shipping notifications, causing confusion regarding delivery status and a subsequent increase in inbound call volume. We need to investigate the pool sizing configuration and implement retry logic with exponential backoff to prevent future exhaustion during peak loads.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC3-NOTI\",\n      \"component\": \"email-dispatch\",\n      \"priority\": \"P3\",\n      \"title\": \"Delayed transactional emails due to SMTP pool saturation on Black Friday\",\n      \"description\": \"On November 25, 2023, during the Black Friday peak, the email-dispatch queue faced significant latency. The SMTP connection pool reached its maximum capacity for roughly 30 minutes, from 14:00 to 15:30 UTC. This resulted in a backlog where shipping updates and order confirmations were sent out with a 2-hour delay. Support tickets, such as #CS-9921, indicate customers are missing these notifications, leading to delivery status confusion and higher call volumes. Please review the connection pool limits and add robust retry mechanisms to handle high-traffic scenarios without exhausting resources.\"\n    },\n    {\n      \"project\": \"TKC3-NOTI\",\n      \"component\": \"email-dispatch\",\n      \"priority\": \"P3\",\n      \"title\": \"Investigate 2-hour lag in shipping notifications caused by exhausted SMTP connections\",\n      \"description\": \"Following the Black Friday surge on Nov 25, 2023, we observed that the email-dispatch service’s SMTP connection pool was depleted for a 30-minute window (14:00-15:30 UTC). This bottleneck caused transactional emails, specifically shipping updates and order confirmations, to be delayed by approximately two hours. Users have reported not receiving these critical alerts (see support case #CS-9921), which has increased customer confusion and support call volume. We require an analysis of the pool configuration and the implementation of backoff strategies to mitigate this issue during future traffic spikes.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC3-NOTI\",\n      \"component\": \"email-dispatch\",\n      \"priority\": \"P3\",\n      \"title\": \"Spam filter false positives blocking order confirmation emails for EU customers\",\n      \"description\": \"Since last Tuesday, a subset of order confirmation emails destined for EU-based customers are being flagged as spam by major providers (Gmail, Outlook). This is distinct from delivery delays; the emails are sent immediately but never arrive in the inbox. We have identified a correlation with the new HTML template introduced in version 2.4.1. Please review the email headers and adjust the trigger words or image-to-text ratio to pass spam filters. No connection pool issues were observed during this period.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC3-NOTI\",\n      \"component\": \"email-dispatch\",\n      \"priority\": \"P3\",\n      \"title\": \"SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes\",\n      \"description\": \"During the Black Friday traffic spike on November 25, 2023, the email-dispatch service experienced a critical performance degradation. Specifically, while the SMTP connection pool was exhausted, the underlying issue was a deadlock in the lock mechanism used to acquire connections, not merely a lack of capacity. This deadlock prevented new connections from being established even when idle slots were theoretically available, leading to a 30-minute backlog between 14:00 and 15:30 UTC. Consequently, transactional emails were dispatched with a 2-hour delay. Customer support reports (e.g., #CS-9921) reflect the resulting confusion. We need to audit the synchronization primitives in the connection manager to resolve the deadlock, rather than just increasing pool size.\"\n    },\n    {\n      \"project\": \"TKC3-NOTI\",\n      \"component\": \"email-dispatch\",\n      \"priority\": \"P3\",\n      \"title\": \"SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes\",\n      \"description\": \"On November 25, 2023, during the Black Friday spike, the email-dispatch service failed to send emails within the expected timeframe. Although the symptoms of a 30-minute backlog and 2-hour delay were observed, the root cause was identified as a misconfigured DNS timeout value for the SMTP server list. The service was waiting for DNS responses that never resolved due to a stale cache, effectively stalling the dispatch queue rather than exhausting the connection pool itself. This led to the same customer impact seen in support ticket #CS-9921. The fix requires updating the DNS resolver configuration and implementing a shorter timeout threshold, not adjusting the SMTP pool size.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC3-NOTI",
+      "component": "email-dispatch",
+      "priority": "P3",
+      "title": "SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes",
+      "description": "During the Black Friday traffic spike on November 25, 2023, the email-dispatch service experienced a critical performance degradation. Specifically, the SMTP connection pool was fully exhausted between 14:00 and 15:30 UTC, leading to a 30-minute backlog. Consequently, transactional emails, including order confirmations and shipping updates, were dispatched with an average delay of approximately 2 hours. Customer support has received multiple reports from users (e.g., ticket #CS-9921) stating they did not receive their shipping notifications, causing confusion regarding delivery status and a subsequent increase in inbound call volume. We need to investigate the pool sizing configuration and implement retry logic with exponential backoff to prevent future exhaustion during peak loads."
+    },
+    "same": [
+      {
+        "project": "TKC3-NOTI",
+        "component": "email-dispatch",
+        "priority": "P3",
+        "title": "Delayed transactional emails due to SMTP pool saturation on Black Friday",
+        "description": "On November 25, 2023, during the Black Friday peak, the email-dispatch queue faced significant latency. The SMTP connection pool reached its maximum capacity for roughly 30 minutes, from 14:00 to 15:30 UTC. This resulted in a backlog where shipping updates and order confirmations were sent out with a 2-hour delay. Support tickets, such as #CS-9921, indicate customers are missing these notifications, leading to delivery status confusion and higher call volumes. Please review the connection pool limits and add robust retry mechanisms to handle high-traffic scenarios without exhausting resources."
+      },
+      {
+        "project": "TKC3-NOTI",
+        "component": "email-dispatch",
+        "priority": "P3",
+        "title": "Investigate 2-hour lag in shipping notifications caused by exhausted SMTP connections",
+        "description": "Following the Black Friday surge on Nov 25, 2023, we observed that the email-dispatch service’s SMTP connection pool was depleted for a 30-minute window (14:00-15:30 UTC). This bottleneck caused transactional emails, specifically shipping updates and order confirmations, to be delayed by approximately two hours. Users have reported not receiving these critical alerts (see support case #CS-9921), which has increased customer confusion and support call volume. We require an analysis of the pool configuration and the implementation of backoff strategies to mitigate this issue during future traffic spikes."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC3-NOTI",
+        "component": "email-dispatch",
+        "priority": "P3",
+        "title": "Spam filter false positives blocking order confirmation emails for EU customers",
+        "description": "Since last Tuesday, a subset of order confirmation emails destined for EU-based customers are being flagged as spam by major providers (Gmail, Outlook). This is distinct from delivery delays; the emails are sent immediately but never arrive in the inbox. We have identified a correlation with the new HTML template introduced in version 2.4.1. Please review the email headers and adjust the trigger words or image-to-text ratio to pass spam filters. No connection pool issues were observed during this period."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC3-NOTI",
+        "component": "email-dispatch",
+        "priority": "P3",
+        "title": "SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes",
+        "description": "During the Black Friday traffic spike on November 25, 2023, the email-dispatch service experienced a critical performance degradation. Specifically, while the SMTP connection pool was exhausted, the underlying issue was a deadlock in the lock mechanism used to acquire connections, not merely a lack of capacity. This deadlock prevented new connections from being established even when idle slots were theoretically available, leading to a 30-minute backlog between 14:00 and 15:30 UTC. Consequently, transactional emails were dispatched with a 2-hour delay. Customer support reports (e.g., #CS-9921) reflect the resulting confusion. We need to audit the synchronization primitives in the connection manager to resolve the deadlock, rather than just increasing pool size."
+      },
+      {
+        "project": "TKC3-NOTI",
+        "component": "email-dispatch",
+        "priority": "P3",
+        "title": "SMTP connection pool exhaustion causing 2-hour email delay during Black Friday spikes",
+        "description": "On November 25, 2023, during the Black Friday spike, the email-dispatch service failed to send emails within the expected timeframe. Although the symptoms of a 30-minute backlog and 2-hour delay were observed, the root cause was identified as a misconfigured DNS timeout value for the SMTP server list. The service was waiting for DNS responses that never resolved due to a stale cache, effectively stalling the dispatch queue rather than exhausting the connection pool itself. This led to the same customer impact seen in support ticket #CS-9921. The fix requires updating the DNS resolver configuration and implementing a shorter timeout threshold, not adjusting the SMTP pool size."
+      }
+    ]
+  }
+}

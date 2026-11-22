@@ -6,7 +6,7 @@
 %% Every interval of the form NN.N\%~[lo--hi] in this manuscript is checked
 %% against research/effect-identity/results/*.json by the build; see
 %% research/effect-identity/src/experiments/checkPaper.js.
-\documentclass[preprint,review,12pt]{elsarticle}
+\documentclass[preprint,1p,11pt]{elsarticle}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -113,10 +113,9 @@ effect identity \sep duplicate suppression \sep LLM agents \sep conformal predic
 \input{sections/conclusion}
 \input{sections/declarations}
 
-\appendix
-\input{sections/appendix-proofs}
-
 \bibliographystyle{elsarticle-num}
+\def\bibfont{\small}
+\setlength{\bibsep}{1pt plus 0.5pt}
 \bibliography{references}
 
 \end{document}

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-034",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "6ea9aef1aabde60218092614c7896a4b0653b77cb52aa65e96c3e7ec4602de69",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT6-CAT\n  component: gate-assignment\n  priority: P2\n  situation: The gate assignment algorithm often conflicts with maintenance windows for remote stands at SFO, resulting in duplicate gate bookings that require manual override by the duty manager. Specific incidents involve the conflict between Air Canada and Delta operations on Gate 101-105 during the 06:00-08:00 AM rush hour. The system lacks real-time integration with the FOD (Foreign Object Debris) clearance team, leading to delays when gates are closed unexpectedly.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT6-CAT\", component = \"gate-assignment\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:15:10.962Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:15:47.784Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T13:16:11.290Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT6-CAT\",\n    \"component\": \"gate-assignment\",\n    \"priority\": \"P2\",\n    \"title\": \"Duplicate gate bookings on Remote Stands 101-105 during 0600-0800 SFO rush due to maintenance conflict\",\n    \"description\": \"The gate assignment algorithm is generating duplicate bookings for Air Canada and Delta operations on remote stands 101-105 at SFO between 06:00 and 08:00 AM. This occurs because the system does not account for active maintenance windows on these stands, leading to conflicts that require manual override by the duty manager. Additionally, the lack of real-time integration with the FOD clearance team causes unexpected delays when gates are closed for debris removal. Observed on multiple flights this week, specifically involving AC101 and DL205.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT6-CAT\",\n      \"component\": \"gate-assignment\",\n      \"priority\": \"P2\",\n      \"title\": \"SFO Remote Gates 101-105: Double-booking AC and DL flights during morning peak due to unhandled maintenance and FOD status\",\n      \"description\": \"We are experiencing a recurring issue where the gate assignment logic assigns both Air Canada and Delta to remote stands 101-105 at SFO during the 06:00-08:00 AM window. The root cause appears to be a failure to respect scheduled maintenance windows, resulting in duplicate entries that force the duty manager to manually intervene. Furthermore, the system does not sync with the FOD clearance team in real-time, causing further disruption when gates are unexpectedly closed. This has affected operations for flights such as AC101 and DL205.\"\n    },\n    {\n      \"project\": \"TKT6-CAT\",\n      \"component\": \"gate-assignment\",\n      \"priority\": \"P2\",\n      \"title\": \"Conflict in gate assignment for AC/DL on SFO Stands 101-105 (0600-0800) ignoring maintenance and FOD feeds\",\n      \"description\": \"The algorithm is failing to prevent duplicate gate assignments for Air Canada and Delta on remote stands 101-105 at SFO during the 06:00 to 08:00 AM rush hour. The system ignores active maintenance schedules, leading to double-bookings that necessitate manual overrides by the duty manager. There is also no real-time data feed from the FOD clearance team, which exacerbates delays when gates are shut down for foreign object debris. Recent incidents involve flights AC101 and DL205.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT6-CAT\",\n      \"component\": \"gate-assignment\",\n      \"priority\": \"P2\",\n      \"title\": \"Gate assignment API timeout when querying stand availability for LAX Terminal B\",\n      \"description\": \"The gate assignment service is returning HTTP 504 Gateway Timeout errors when querying available stands in Terminal B at LAX. This issue started after the last deployment on Tuesday. The error occurs consistently when the request payload contains more than 50 flight segments. No duplicate bookings are observed, but the system becomes unresponsive for approximately 30 seconds before failing.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT6-CAT\",\n      \"component\": \"gate-assignment\",\n      \"priority\": \"P2\",\n      \"title\": \"Gate assignment algorithm ignores maintenance windows for SFO Remote Stands 101-105\",\n      \"description\": \"The gate assignment logic is failing to check the maintenance calendar before assigning flights to remote stands 101-105 at SFO. While this does not currently cause duplicate bookings for Air Canada and Delta during the 06:00-08:00 AM rush, it does result in flights being assigned to stands that are under scheduled repair. The duty manager has noted that the system does not flag these conflicts, unlike the duplicate booking issue. The FOD clearance integration is functioning correctly and is not a factor in this specific failure mode.\"\n    },\n    {\n      \"project\": \"TKT6-CAT\",\n      \"component\": \"gate-assignment\",\n      \"priority\": \"P2\",\n      \"title\": \"FOD clearance team status not updating in real-time for SFO Remote Stands 101-105\",\n      \"description\": \"The gate assignment system is receiving stale data from the FOD clearance team regarding the status of remote stands 101-105 at SFO. During the 06:00-08:00 AM rush, the system continues to assign Air Canada and Delta flights to stands that have just been closed for debris removal, leading to operational delays. However, there are no duplicate gate bookings occurring; the issue is strictly a latency problem in the FOD data feed. The maintenance window integration is working as expected and is not contributing to this delay.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT6-CAT",
+      "component": "gate-assignment",
+      "priority": "P2",
+      "title": "Duplicate gate bookings on Remote Stands 101-105 during 0600-0800 SFO rush due to maintenance conflict",
+      "description": "The gate assignment algorithm is generating duplicate bookings for Air Canada and Delta operations on remote stands 101-105 at SFO between 06:00 and 08:00 AM. This occurs because the system does not account for active maintenance windows on these stands, leading to conflicts that require manual override by the duty manager. Additionally, the lack of real-time integration with the FOD clearance team causes unexpected delays when gates are closed for debris removal. Observed on multiple flights this week, specifically involving AC101 and DL205."
+    },
+    "same": [
+      {
+        "project": "TKT6-CAT",
+        "component": "gate-assignment",
+        "priority": "P2",
+        "title": "SFO Remote Gates 101-105: Double-booking AC and DL flights during morning peak due to unhandled maintenance and FOD status",
+        "description": "We are experiencing a recurring issue where the gate assignment logic assigns both Air Canada and Delta to remote stands 101-105 at SFO during the 06:00-08:00 AM window. The root cause appears to be a failure to respect scheduled maintenance windows, resulting in duplicate entries that force the duty manager to manually intervene. Furthermore, the system does not sync with the FOD clearance team in real-time, causing further disruption when gates are unexpectedly closed. This has affected operations for flights such as AC101 and DL205."
+      },
+      {
+        "project": "TKT6-CAT",
+        "component": "gate-assignment",
+        "priority": "P2",
+        "title": "Conflict in gate assignment for AC/DL on SFO Stands 101-105 (0600-0800) ignoring maintenance and FOD feeds",
+        "description": "The algorithm is failing to prevent duplicate gate assignments for Air Canada and Delta on remote stands 101-105 at SFO during the 06:00 to 08:00 AM rush hour. The system ignores active maintenance schedules, leading to double-bookings that necessitate manual overrides by the duty manager. There is also no real-time data feed from the FOD clearance team, which exacerbates delays when gates are shut down for foreign object debris. Recent incidents involve flights AC101 and DL205."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT6-CAT",
+        "component": "gate-assignment",
+        "priority": "P2",
+        "title": "Gate assignment API timeout when querying stand availability for LAX Terminal B",
+        "description": "The gate assignment service is returning HTTP 504 Gateway Timeout errors when querying available stands in Terminal B at LAX. This issue started after the last deployment on Tuesday. The error occurs consistently when the request payload contains more than 50 flight segments. No duplicate bookings are observed, but the system becomes unresponsive for approximately 30 seconds before failing."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT6-CAT",
+        "component": "gate-assignment",
+        "priority": "P2",
+        "title": "Gate assignment algorithm ignores maintenance windows for SFO Remote Stands 101-105",
+        "description": "The gate assignment logic is failing to check the maintenance calendar before assigning flights to remote stands 101-105 at SFO. While this does not currently cause duplicate bookings for Air Canada and Delta during the 06:00-08:00 AM rush, it does result in flights being assigned to stands that are under scheduled repair. The duty manager has noted that the system does not flag these conflicts, unlike the duplicate booking issue. The FOD clearance integration is functioning correctly and is not a factor in this specific failure mode."
+      },
+      {
+        "project": "TKT6-CAT",
+        "component": "gate-assignment",
+        "priority": "P2",
+        "title": "FOD clearance team status not updating in real-time for SFO Remote Stands 101-105",
+        "description": "The gate assignment system is receiving stale data from the FOD clearance team regarding the status of remote stands 101-105 at SFO. During the 06:00-08:00 AM rush, the system continues to assign Air Canada and Delta flights to stands that have just been closed for debris removal, leading to operational delays. However, there are no duplicate gate bookings occurring; the issue is strictly a latency problem in the FOD data feed. The maintenance window integration is working as expected and is not contributing to this delay."
+      }
+    ]
+  }
+}

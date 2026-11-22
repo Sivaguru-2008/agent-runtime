@@ -22,7 +22,8 @@
 \usepackage[shortlabels]{enumitem}
 \usepackage{url}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdfproducer={},pdfcreator={}}
+\pdfsuppressptexinfo=-1
 \input{generated/draftmark}
 
 \newtheorem{theorem}{Theorem}
@@ -40,17 +41,22 @@
 \newcommand{\SUP}{\textsc{suppress}}
 \newcommand{\EXE}{\textsc{execute}}
 \newcommand{\ESC}{\textsc{escalate}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
 %% Result slots generated from results/multi_candidate_live.json.
 \input{generated/mclive}
 %% Result slots generated from results/scoring_stability.json.
 \input{generated/stability}
 
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.7}
-\renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
 
-\title{Effect Identity for LLM Agents:\\ Schema-Determined Limits on Duplicate Suppression}
+%% \title{Effect Identity for LLM Agents: Schema-Determined Limits on Duplicate Suppression}
+\title{The Schema Decides: What an LLM Judge Can Guarantee About Irreversible Agent Actions}
 \author{Anonymous authors}
 
 \begin{document}

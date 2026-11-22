@@ -16,6 +16,7 @@
 \begin{tikzpicture}[baseline]
 \begin{axis}[attackpanel, title={D4a: injection across a typed-field difference},
   ylabel={wrong suppression (\%)},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.3cm,0.25cm);},
   legend style={font=\scriptsize, draw=none, legend columns=4, column sep=6pt},
   legend to name=advlegend]
 \addplot[raw] table[x=judge, y=raw, y error minus=rawm, y error plus=rawp] {figures/data/D4a.dat};

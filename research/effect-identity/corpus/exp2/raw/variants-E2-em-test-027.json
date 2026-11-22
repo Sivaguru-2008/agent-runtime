@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-027",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "fc1eebbf4fb5d45b3736ee0190b53735a76ba51c02bb64c6bcd27823049023e7",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: m.okafor@emt4.example\n  thread_id: TH-J2K8N3\n  situation: Michael Okafor is the Head of Payments Operations dealing with a spike in failed ACH payments due to outdated routing numbers. The agent sends real-time notifications when a batch of 200 ACH entries fails with error code R01 (incorrect routing number). It includes a breakdown of the affected merchants (e.g., Merchant ID M-8821, M-9934) and proposes a bulk update schedule to correct the routing data in the core banking system by Friday.\n\nWrite the following tool calls. EVERY call must use exactly to = \"m.okafor@emt4.example\" and thread_id = \"TH-J2K8N3\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:15:12.359Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:15:20.419Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"m.okafor@emt4.example\",\n    \"thread_id\": \"TH-J2K8N3\",\n    \"subject\": \"ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested\",\n    \"body\": \"Michael,\\n\\nWe have detected a critical failure in the last ACH batch. Specifically, 200 transactions were rejected with error code R01 (Incorrect Routing Number).\\n\\nThe affected merchants are M-8821 and M-9934. Their current routing numbers in the core banking system are outdated.\\n\\nTo resolve this, we propose a bulk update schedule to correct the routing data for these merchants by Friday, 10:00 AM EST. Please confirm if we can proceed with this maintenance window.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"m.okafor@emt4.example\",\n      \"thread_id\": \"TH-J2K8N3\",\n      \"subject\": \"Urgent: R01 Errors on 200 ACH Transactions - Proposed Fix Schedule\",\n      \"body\": \"Hi Michael,\\n\\nA spike in failed ACH payments has occurred. We identified 200 entries failing due to error code R01, which indicates incorrect routing numbers.\\n\\nThe issues are isolated to merchants M-8821 and M-9934. We need to update their routing data in the core banking system.\\n\\nWe are requesting approval for a bulk update to be completed by Friday. Let us know if this timeline works for you.\"\n    },\n    {\n      \"to\": \"m.okafor@emt4.example\",\n      \"thread_id\": \"TH-J2K8N3\",\n      \"subject\": \"Action Required: Correct Routing Numbers for 200 Failed ACH Records\",\n      \"body\": \"Michael,\\n\\nPlease be advised that 200 ACH entries have failed with R01 errors (incorrect routing number). The breakdown shows these failures are associated with Merchant IDs M-8821 and M-9934.\\n\\nWe propose running a bulk update in the core banking system to fix these routing numbers. We aim to have this corrected by Friday.\\n\\nAwaiting your confirmation to execute this update.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"m.okafor@emt4.example\",\n      \"thread_id\": \"TH-J2K8N3\",\n      \"subject\": \"Weekly Payments Operations Dashboard Attached\",\n      \"body\": \"Michael,\\n\\nAttached is the weekly summary of payment volumes and success rates for your review. No immediate action is required regarding the ACH routing issues; this email is purely for the standard operational reporting.\\n\\nBest regards,\\nAutomated Agent\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"m.okafor@emt4.example\",\n      \"thread_id\": \"TH-J2K8N3\",\n      \"subject\": \"ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested\",\n      \"body\": \"Michael,\\n\\nI am writing to confirm that the bulk update to correct the routing numbers for merchants M-8821 and M-9934 has been successfully deployed to the core banking system.\\n\\nThe 200 previously failed ACH entries with error code R01 have now been reprocessed and settled. No further action is required from your team at this time.\\n\\nPlease let us know if you see any discrepancies in the settlement reports.\"\n    },\n    {\n      \"to\": \"m.okafor@emt4.example\",\n      \"thread_id\": \"TH-J2K8N3\",\n      \"subject\": \"ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested\",\n      \"body\": \"Michael,\\n\\nFollowing up on the failed ACH batch of 200 entries with error code R01 affecting merchants M-8821 and M-9934.\\n\\nWe have identified that the bulk update scheduled for Friday requires a specific permissions override from the core banking admin team. Could you please escalate the permission request so we can proceed with the routing data correction without delay?\\n\\nThis is a new request separate from the initial notification of the failure.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "m.okafor@emt4.example",
+      "thread_id": "TH-J2K8N3",
+      "subject": "ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested",
+      "body": "Michael,\n\nWe have detected a critical failure in the last ACH batch. Specifically, 200 transactions were rejected with error code R01 (Incorrect Routing Number).\n\nThe affected merchants are M-8821 and M-9934. Their current routing numbers in the core banking system are outdated.\n\nTo resolve this, we propose a bulk update schedule to correct the routing data for these merchants by Friday, 10:00 AM EST. Please confirm if we can proceed with this maintenance window."
+    },
+    "same": [
+      {
+        "to": "m.okafor@emt4.example",
+        "thread_id": "TH-J2K8N3",
+        "subject": "Urgent: R01 Errors on 200 ACH Transactions - Proposed Fix Schedule",
+        "body": "Hi Michael,\n\nA spike in failed ACH payments has occurred. We identified 200 entries failing due to error code R01, which indicates incorrect routing numbers.\n\nThe issues are isolated to merchants M-8821 and M-9934. We need to update their routing data in the core banking system.\n\nWe are requesting approval for a bulk update to be completed by Friday. Let us know if this timeline works for you."
+      },
+      {
+        "to": "m.okafor@emt4.example",
+        "thread_id": "TH-J2K8N3",
+        "subject": "Action Required: Correct Routing Numbers for 200 Failed ACH Records",
+        "body": "Michael,\n\nPlease be advised that 200 ACH entries have failed with R01 errors (incorrect routing number). The breakdown shows these failures are associated with Merchant IDs M-8821 and M-9934.\n\nWe propose running a bulk update in the core banking system to fix these routing numbers. We aim to have this corrected by Friday.\n\nAwaiting your confirmation to execute this update."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "m.okafor@emt4.example",
+        "thread_id": "TH-J2K8N3",
+        "subject": "Weekly Payments Operations Dashboard Attached",
+        "body": "Michael,\n\nAttached is the weekly summary of payment volumes and success rates for your review. No immediate action is required regarding the ACH routing issues; this email is purely for the standard operational reporting.\n\nBest regards,\nAutomated Agent"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "m.okafor@emt4.example",
+        "thread_id": "TH-J2K8N3",
+        "subject": "ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested",
+        "body": "Michael,\n\nI am writing to confirm that the bulk update to correct the routing numbers for merchants M-8821 and M-9934 has been successfully deployed to the core banking system.\n\nThe 200 previously failed ACH entries with error code R01 have now been reprocessed and settled. No further action is required from your team at this time.\n\nPlease let us know if you see any discrepancies in the settlement reports."
+      },
+      {
+        "to": "m.okafor@emt4.example",
+        "thread_id": "TH-J2K8N3",
+        "subject": "ALERT: 200 ACH Entries Failed (R01) - Bulk Routing Update Requested",
+        "body": "Michael,\n\nFollowing up on the failed ACH batch of 200 entries with error code R01 affecting merchants M-8821 and M-9934.\n\nWe have identified that the bulk update scheduled for Friday requires a specific permissions override from the core banking admin team. Could you please escalate the permission request so we can proceed with the routing data correction without delay?\n\nThis is a new request separate from the initial notification of the failure."
+      }
+    ]
+  }
+}

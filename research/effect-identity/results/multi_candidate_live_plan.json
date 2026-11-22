@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-09-29T15:38:04.140Z",
+  "generatedAt": "2026-10-11T10:37:42.412Z",
   "config": {
     "$comment": [
-      "AIJ revision Phase 3. PREPARED, NOT RUN. Units are built from corpus v1: one per residual TEST pair; dispatch = pair.b, candidate 1 = pair.a (true match for SAME units, labelled distinct act for DIFF units); candidates 2..mMax drawn without replacement by a seeded Fisher-Yates shuffle from corpus inputs of the same tool that share the dispatch projection, are outside its SAME-class, and are known distinct (different seed act, or linked by a DIFF label). Thresholds from the deployed configuration jurisdiction-matched pool; uncorrected t(alpha) vs Bonferroni t(alpha/m)."
+      "Revision Phase 3. Units are built from corpus v1: one per residual TEST pair; dispatch = pair.b, candidate 1 = pair.a (true match for SAME units, labelled distinct act for DIFF units); candidates 2..mMax drawn without replacement by a seeded Fisher-Yates shuffle from corpus inputs of the same tool that share the dispatch projection, are outside its SAME-class, and are known distinct (different seed act, or linked by a DIFF label). Thresholds from the deployed configuration jurisdiction-matched pool; uncorrected t(alpha) vs Bonferroni t(alpha/m)."
     ],
     "status": "PREPARED — scoring not executed",
     "seed": 20260926,
@@ -35,7 +35,7 @@
     "tokens": 292469,
     "meanCallLatencyMs": 2148,
     "serialWallClockMinutes": 5.7,
-    "source": "results/aij_analyses.json A8_cost (the primary judge's final scoring session, batches of ten)"
+    "source": "results/offline_analyses.json A8_cost (the primary judge's final scoring session, batches of ten)"
   },
   "eligibility": {
     "1": {

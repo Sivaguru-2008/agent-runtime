@@ -58,7 +58,7 @@ The canonical branch fires only if $H(\kappa_t(x))=H(\kappa_t(x'))$ for a commit
 Table~\ref{tab:assumptions} lists every assumption, its type and its status in the experiments. Structurally, the candidate set of a request is every effect committed in the same run for the same tool; duplicates across runs or across tools are out of scope.
 """,
     table_with(theory, 'tab:assumptions'),
-    '\n\\paragraph{Positioning}\n',
+    '\n\\paragraph{Positioning}\nTable~\\ref{tab:positioning} compares this work against related mechanisms for effect deduplication, replay prevention, and action authorisation across durability, adversarial robustness, and error guarantees.\n',
     table_with(related, 'tab:positioning'),
     r"""
 \paragraph{Full decision procedure}
@@ -68,7 +68,7 @@ Algorithm~\ref{alg:fence} gives the complete procedure, including the commit pat
     '\n\\input{figures/fig-flow}\n',
     '\n\\paragraph{Claims and evidence}\nTable~\\ref{tab:claims} maps each claim to the result that supports it and to what that result does not establish.\n',
     table_with(method, 'tab:claims'),
-    '\n\\paragraph{Supplementary tables}\nThe remaining appendices reproduce the supplementary analyses and every generated table, including the multiple-candidate construction, resampling and seed-level splits, the schema ladder, crash points, the model panel, cost, the tightness computations, the authorisation instance and the class-conditional analysis.\n',
+    '\n\\paragraph{Supplementary tables}\nThe remaining appendices reproduce the supplementary analyses and every generated table, including the multiple-candidate construction, resampling and seed-level splits, the schema ladder, crash points, cost, the tightness computations, the authorisation instance and the class-conditional analysis.\n',
 ]
 text = citep('\n\n'.join(out))
 # The AIJ theory proves Theorem 1 in the main text; the TMLR main text does too.

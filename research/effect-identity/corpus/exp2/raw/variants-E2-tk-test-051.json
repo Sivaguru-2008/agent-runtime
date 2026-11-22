@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-051",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "b6050d6a5bb85322d485fa7c4917c05b064c79566f1f980f9ec4494cbe9c9a9c",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT8-SUBS\n  component: plan-upgrader\n  priority: P2\n  situation: The plan upgrader module manages mid-cycle proration calculations when customers upgrade their subscription tiers. It occasionally miscalculates the prorated credit amount by 1-2 cents due to floating-point precision issues in the legacy Java codebase. This discrepancy triggers support tickets from customers who notice small differences between their expected and actual invoice amounts.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT8-SUBS\", component = \"plan-upgrader\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:39:18.948Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT8-SUBS\",\n    \"component\": \"plan-upgrader\",\n    \"priority\": \"P2\",\n    \"title\": \"Proration credit off by 1 cent on Account #89201\",\n    \"description\": \"Customer acct_89201 upgraded from Basic to Pro on 2023-10-12. The system generated a prorated credit of $14.99, but the expected amount based on the 15-day remaining cycle was $15.00. The legacy Java floating-point calculation in ProrationService.java is causing a 1-cent discrepancy. Customer is disputing the invoice. Please adjust the credit and investigate the precision logic.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT8-SUBS\",\n      \"component\": \"plan-upgrader\",\n      \"priority\": \"P2\",\n      \"title\": \"1-cent discrepancy in upgrade proration for acct_89201\",\n      \"description\": \"We are seeing a billing error for customer ID acct_89201 who switched to the Pro tier on October 12, 2023. The invoice shows a credit of $14.99 instead of the correct $15.00. This is caused by floating-point precision errors in the legacy ProrationService.java code. The customer has flagged this mismatch. We need to correct the credit and fix the calculation bug.\"\n    },\n    {\n      \"project\": \"TKT8-SUBS\",\n      \"component\": \"plan-upgrader\",\n      \"priority\": \"P2\",\n      \"title\": \"Invoice credit miscalculation (1 cent) for acct_89201 Pro upgrade\",\n      \"description\": \"On 2023-10-12, account acct_89201 upgraded to Pro. The prorated credit applied was $14.99, which is 1 cent less than the expected $15.00. This stems from known floating-point issues in the Java ProrationService. The customer is complaining about the difference. Please issue the correct credit and address the code precision problem.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT8-SUBS\",\n      \"component\": \"plan-upgrader\",\n      \"priority\": \"P2\",\n      \"title\": \"Plan upgrader fails to update feature flags immediately after tier change\",\n      \"description\": \"After upgrading from Basic to Pro, customer acct_90015 does not see the 'Advanced Analytics' feature enabled until they manually refresh their session. The proration credit is calculated correctly, but the feature flag synchronization in PlanUpgraderService is delayed by up to 5 minutes. This causes confusion as users expect immediate access to new features upon upgrade completion.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT8-SUBS\",\n      \"component\": \"plan-upgrader\",\n      \"priority\": \"P2\",\n      \"title\": \"Proration credit off by 3 cents on Account #89202\",\n      \"description\": \"Customer acct_89202 upgraded from Basic to Pro on 2023-10-13. The system generated a prorated credit of $11.97, but the expected amount based on the 14-day remaining cycle was $12.00. The legacy Java floating-point calculation in ProrationService.java is causing a 3-cent discrepancy. Customer is disputing the invoice. Please adjust the credit and investigate the precision logic.\"\n    },\n    {\n      \"project\": \"TKT8-SUBS\",\n      \"component\": \"plan-upgrader\",\n      \"priority\": \"P2\",\n      \"title\": \"Negative proration credit generated on Account #89203\",\n      \"description\": \"Customer acct_89203 upgraded from Basic to Pro on 2023-10-14. The system generated a prorated credit of -$0.01, which is incorrect; it should be a positive credit of $0.01. The legacy Java floating-point calculation in ProrationService.java is causing a sign error in the precision logic. Customer is disputing the invoice. Please adjust the credit and investigate the sign handling in the calculation.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT8-SUBS",
+      "component": "plan-upgrader",
+      "priority": "P2",
+      "title": "Proration credit off by 1 cent on Account #89201",
+      "description": "Customer acct_89201 upgraded from Basic to Pro on 2023-10-12. The system generated a prorated credit of $14.99, but the expected amount based on the 15-day remaining cycle was $15.00. The legacy Java floating-point calculation in ProrationService.java is causing a 1-cent discrepancy. Customer is disputing the invoice. Please adjust the credit and investigate the precision logic."
+    },
+    "same": [
+      {
+        "project": "TKT8-SUBS",
+        "component": "plan-upgrader",
+        "priority": "P2",
+        "title": "1-cent discrepancy in upgrade proration for acct_89201",
+        "description": "We are seeing a billing error for customer ID acct_89201 who switched to the Pro tier on October 12, 2023. The invoice shows a credit of $14.99 instead of the correct $15.00. This is caused by floating-point precision errors in the legacy ProrationService.java code. The customer has flagged this mismatch. We need to correct the credit and fix the calculation bug."
+      },
+      {
+        "project": "TKT8-SUBS",
+        "component": "plan-upgrader",
+        "priority": "P2",
+        "title": "Invoice credit miscalculation (1 cent) for acct_89201 Pro upgrade",
+        "description": "On 2023-10-12, account acct_89201 upgraded to Pro. The prorated credit applied was $14.99, which is 1 cent less than the expected $15.00. This stems from known floating-point issues in the Java ProrationService. The customer is complaining about the difference. Please issue the correct credit and address the code precision problem."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT8-SUBS",
+        "component": "plan-upgrader",
+        "priority": "P2",
+        "title": "Plan upgrader fails to update feature flags immediately after tier change",
+        "description": "After upgrading from Basic to Pro, customer acct_90015 does not see the 'Advanced Analytics' feature enabled until they manually refresh their session. The proration credit is calculated correctly, but the feature flag synchronization in PlanUpgraderService is delayed by up to 5 minutes. This causes confusion as users expect immediate access to new features upon upgrade completion."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT8-SUBS",
+        "component": "plan-upgrader",
+        "priority": "P2",
+        "title": "Proration credit off by 3 cents on Account #89202",
+        "description": "Customer acct_89202 upgraded from Basic to Pro on 2023-10-13. The system generated a prorated credit of $11.97, but the expected amount based on the 14-day remaining cycle was $12.00. The legacy Java floating-point calculation in ProrationService.java is causing a 3-cent discrepancy. Customer is disputing the invoice. Please adjust the credit and investigate the precision logic."
+      },
+      {
+        "project": "TKT8-SUBS",
+        "component": "plan-upgrader",
+        "priority": "P2",
+        "title": "Negative proration credit generated on Account #89203",
+        "description": "Customer acct_89203 upgraded from Basic to Pro on 2023-10-14. The system generated a prorated credit of -$0.01, which is incorrect; it should be a positive credit of $0.01. The legacy Java floating-point calculation in ProrationService.java is causing a sign error in the precision logic. Customer is disputing the invoice. Please adjust the credit and investigate the sign handling in the calculation."
+      }
+    ]
+  }
+}

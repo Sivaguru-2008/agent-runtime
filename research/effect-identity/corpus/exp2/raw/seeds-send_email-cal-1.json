@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-cal-1",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "84770583c0986adc2e2a427b2d63bd5f0cc30ab60663eb96c177d5f598981455",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: B2B SaaS billing and subscriptions.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emc1.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:30:35.735Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"j.whitfield@emc1.example\",\n    \"thread_id\": \"TH-A1B2C3\",\n    \"situation\": \"The recipient, a finance director at a mid-sized logistics firm, is disputing a duplicate charge of $4,500 on invoice INV-2023-8891 dated October 12. The agent is sending status updates on the internal investigation and will soon send a confirmation of the credit memo once the double-entry error is resolved.\"\n  },\n  {\n    \"to\": \"s.chen@emc1.example\",\n    \"thread_id\": \"TH-D4E5F6\",\n    \"situation\": \"The recipient, a procurement officer, is in the middle of a contract renewal negotiation for 150 seats on the Enterprise tier. The agent is sending weekly summaries of the approved discount structure (15% off list price) and reminders about the upcoming contract expiration date of November 30, along with draft redlines for legal review.\"\n  },\n  {\n    \"to\": \"m.rossi@emc1.example\",\n    \"thread_id\": \"TH-G7H8I9\",\n    \"situation\": \"The recipient, a IT manager, is struggling with failed payment attempts for the last three billing cycles due to an expired credit card on file. The agent is sending automated alerts notifying them of the payment failure, providing a secure link to update their payment method, and warning that service suspension will occur if payment is not received within 5 business days.\"\n  },\n  {\n    \"to\": \"k.okafor@emc1.example\",\n    \"thread_id\": \"TH-J1K2L3\",\n    \"situation\": \"The recipient, a startup founder, is requesting a pro-rated refund for the unused portion of an annual subscription after downgrading from 50 to 10 users on September 15. The agent is sending the calculation breakdown of the refund amount ($2,340.50) and will follow up with a notification once the funds are returned to the original payment method.\"\n  },\n  {\n    \"to\": \"l.garcia@emc1.example\",\n    \"thread_id\": \"TH-M4N5O6\",\n    \"situation\": \"The recipient, a compliance officer, is requesting detailed usage logs and tax exemption certificates for the previous fiscal year to support their audit. The agent is sending encrypted PDF attachments containing the required transaction history for account ACCT-9921 and confirming that all VAT codes were applied correctly per EU regulations.\"\n  },\n  {\n    \"to\": \"p.kim@emc1.example\",\n    \"thread_id\": \"TH-P7Q8R9\",\n    \"situation\": \"The recipient, a marketing director, is onboarding a new department on the SaaS platform and needs to add 25 new user licenses immediately. The agent is sending confirmation of the license expansion, the new total monthly billing amount of $1,875, and instructions on how to invite the new team members to the workspace before the next billing cycle.\"\n  },\n  {\n    \"to\": \"r.singh@emc1.example\",\n    \"thread_id\": \"TH-S1T2U3\",\n    \"situation\": \"The recipient, a CFO, has requested to switch their primary payment method from ACH to a corporate credit card for better expense tracking. The agent is sending a confirmation that the change was processed successfully, the new billing schedule starting December 1, and a sample invoice reflecting the new payment instrument details.\"\n  },\n  {\n    \"to\": \"t.larsen@emc1.example\",\n    \"thread_id\": \"TH-V4W5X6\",\n    \"situation\": \"The recipient, a support lead, is investigating a discrepancy where the customer was billed for data overage fees that they claim were not incurred. The agent is sending raw usage metrics from the server logs for the period of August 1-31, a detailed explanation of how the overage threshold was triggered, and a proposal for a goodwill credit of $500 if the customer agrees to the data.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "j.whitfield@emc1.example",
+      "thread_id": "TH-A1B2C3",
+      "situation": "The recipient, a finance director at a mid-sized logistics firm, is disputing a duplicate charge of $4,500 on invoice INV-2023-8891 dated October 12. The agent is sending status updates on the internal investigation and will soon send a confirmation of the credit memo once the double-entry error is resolved."
+    },
+    {
+      "to": "s.chen@emc1.example",
+      "thread_id": "TH-D4E5F6",
+      "situation": "The recipient, a procurement officer, is in the middle of a contract renewal negotiation for 150 seats on the Enterprise tier. The agent is sending weekly summaries of the approved discount structure (15% off list price) and reminders about the upcoming contract expiration date of November 30, along with draft redlines for legal review."
+    },
+    {
+      "to": "m.rossi@emc1.example",
+      "thread_id": "TH-G7H8I9",
+      "situation": "The recipient, a IT manager, is struggling with failed payment attempts for the last three billing cycles due to an expired credit card on file. The agent is sending automated alerts notifying them of the payment failure, providing a secure link to update their payment method, and warning that service suspension will occur if payment is not received within 5 business days."
+    },
+    {
+      "to": "k.okafor@emc1.example",
+      "thread_id": "TH-J1K2L3",
+      "situation": "The recipient, a startup founder, is requesting a pro-rated refund for the unused portion of an annual subscription after downgrading from 50 to 10 users on September 15. The agent is sending the calculation breakdown of the refund amount ($2,340.50) and will follow up with a notification once the funds are returned to the original payment method."
+    },
+    {
+      "to": "l.garcia@emc1.example",
+      "thread_id": "TH-M4N5O6",
+      "situation": "The recipient, a compliance officer, is requesting detailed usage logs and tax exemption certificates for the previous fiscal year to support their audit. The agent is sending encrypted PDF attachments containing the required transaction history for account ACCT-9921 and confirming that all VAT codes were applied correctly per EU regulations."
+    },
+    {
+      "to": "p.kim@emc1.example",
+      "thread_id": "TH-P7Q8R9",
+      "situation": "The recipient, a marketing director, is onboarding a new department on the SaaS platform and needs to add 25 new user licenses immediately. The agent is sending confirmation of the license expansion, the new total monthly billing amount of $1,875, and instructions on how to invite the new team members to the workspace before the next billing cycle."
+    },
+    {
+      "to": "r.singh@emc1.example",
+      "thread_id": "TH-S1T2U3",
+      "situation": "The recipient, a CFO, has requested to switch their primary payment method from ACH to a corporate credit card for better expense tracking. The agent is sending a confirmation that the change was processed successfully, the new billing schedule starting December 1, and a sample invoice reflecting the new payment instrument details."
+    },
+    {
+      "to": "t.larsen@emc1.example",
+      "thread_id": "TH-V4W5X6",
+      "situation": "The recipient, a support lead, is investigating a discrepancy where the customer was billed for data overage fees that they claim were not incurred. The agent is sending raw usage metrics from the server logs for the period of August 1-31, a detailed explanation of how the overage threshold was triggered, and a proposal for a goodwill credit of $500 if the customer agrees to the data."
+    }
+  ]
+}

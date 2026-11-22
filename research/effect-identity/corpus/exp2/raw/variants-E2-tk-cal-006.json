@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-006",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "9b25255b69d93d0d9b364a4c402d12007dc924184bd514b68a35d644dcb9e696",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-FRT\n  component: deadhead-calc\n  priority: P2\n  situation: Deadhead-calc estimates empty miles to optimize driver reassignment after drop-offs. The algorithm has a known bug in version 2.4.1 that miscalculates distance for routes originating in Alaska, inflating cost estimates by 15%. Dispatchers file tickets when the system suggests overly expensive reassignments, leading to budget overruns for those specific lanes.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-FRT\", component = \"deadhead-calc\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:28:44.094Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-FRT\",\n    \"component\": \"deadhead-calc\",\n    \"priority\": \"P2\",\n    \"title\": \"Deadhead-calc inflates Alaska route cost estimates by 15% (v2.4.1)\",\n    \"description\": \"Date observed: 2026-09-30. Dispatcher: John Doe (ID 8421). Route ID: AK-2026-0915-07. The system suggested a reassignment for a load from Anchorage to Fairbanks with a deadhead cost of $1,150, which is 15% higher than the manually calculated cost of $1,000. Error message displayed: \\\"Cost estimate exceeds budget by 15%\\\". Steps to reproduce: 1) Open deadhead-calc UI, 2) Select origin state = Alaska, destination = Fairbanks, 3) Use version 2.4.1, 4) Run calculation. The bug appears only for routes that start in Alaska; other states compute correctly. Impact: Budget overrun for three lanes on 2026-09-28, affecting customer \\\"Northwest Logistics\\\".\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-FRT\",\n      \"component\": \"deadhead-calc\",\n      \"priority\": \"P2\",\n      \"title\": \"Cost overestimation for Alaska deadhead routes (v2.4.1)\",\n      \"description\": \"On 2026-09-30 dispatcher John Doe (ID 8421) filed this after seeing route AK-2026-0915-07 flagged with a $1,150 deadhead cost versus the expected $1,000. The UI shows \\\"Cost estimate exceeds budget by 15%\\\". Reproduction steps: open the deadhead calculator, set origin to Alaska, destination to Fairbanks, ensure the tool version is 2.4.1, then compute. The inflation occurs only for Alaska origins, causing budget issues for Northwest Logistics on 2026-09-28.\"\n    },\n    {\n      \"project\": \"TKC1-FRT\",\n      \"component\": \"deadhead-calc\",\n      \"priority\": \"P2\",\n      \"title\": \"Alaska route deadhead cost inflated by 15% in version 2.4.1\",\n      \"description\": \"Reported 30 Sep 2026 by dispatcher John Doe (employee #8421). The calculation for route AK-2026-0915-07 returned a deadhead charge of $1,150, 15% higher than the $1,000 manual estimate. The error message reads \\\"Cost estimate exceeds budget by 15%\\\". To replicate: launch deadhead-calc, pick Alaska as origin, Fairbanks as destination, run with version 2.4.1. Only Alaska‑origin routes show this inflation, leading to overruns for Northwest Logistics on 28 Sep 2026.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-FRT\",\n      \"component\": \"deadhead-calc\",\n      \"priority\": \"P2\",\n      \"title\": \"Deadhead-calc returns zero miles for Hawaii origins\",\n      \"description\": \"Date: 2026-10-02. Dispatcher: Maria Chen (ID 9074). When calculating a deadhead from Honolulu to Maui, the tool returns a distance of 0 miles and a cost of $0, preventing any reassignment. No error message appears, just an empty result. Steps: 1) Open deadhead-calc, 2) Set origin state = Hawaii, destination = Maui, 3) Run calculation. The issue is isolated to Hawaii origins; other states work fine. Impact: Three pending loads for \\\"Pacific Freight\\\" cannot be reassigned.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-FRT\",\n      \"component\": \"deadhead-calc\",\n      \"priority\": \"P2\",\n      \"title\": \"Alaska deadhead cost inflation when shift crosses midnight\",\n      \"description\": \"Observed on 2026-10-05 by dispatcher Luis Ramirez (ID 6132). Routes that start in Alaska and have a driver shift that spans midnight receive a 20% cost increase instead of the expected 15%. Example: Route AK-2026-1001-12 (Anchorage to Juneau) showed $1,200 cost versus the $1,000 baseline. Steps: 1) Create a deadhead with origin Alaska, 2) Set shift start 22:00, end 02:00, 3) Run calculation. The bug only triggers when the shift crosses midnight; normal daytime shifts still inflate by 15%.\"\n    },\n    {\n      \"project\": \"TKC1-FRT\",\n      \"component\": \"deadhead-calc\",\n      \"priority\": \"P2\",\n      \"title\": \"Alaska deadhead distance rounding error causing slight underestimation\",\n      \"description\": \"Reported 2026-10-06 by dispatcher Anika Patel (ID 7845). For long Alaska routes (>500 miles), the calculator rounds the deadhead distance down to the nearest whole mile, leading to a 0.5‑1% cost underestimation. Example: Route AK-2026-1002-03 (Anchorage to Barrow) displayed 620 miles instead of the correct 623 miles, resulting in a $950 cost instead of $960. Steps: 1) Input an Alaska origin route longer than 500 miles, 2) Run calculation, 3) Observe the rounded distance. This issue is separate from the 15% inflation bug and affects budgeting for \\\"Arctic Transport\\\".\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-FRT",
+      "component": "deadhead-calc",
+      "priority": "P2",
+      "title": "Deadhead-calc inflates Alaska route cost estimates by 15% (v2.4.1)",
+      "description": "Date observed: 2026-09-30. Dispatcher: John Doe (ID 8421). Route ID: AK-2026-0915-07. The system suggested a reassignment for a load from Anchorage to Fairbanks with a deadhead cost of $1,150, which is 15% higher than the manually calculated cost of $1,000. Error message displayed: \"Cost estimate exceeds budget by 15%\". Steps to reproduce: 1) Open deadhead-calc UI, 2) Select origin state = Alaska, destination = Fairbanks, 3) Use version 2.4.1, 4) Run calculation. The bug appears only for routes that start in Alaska; other states compute correctly. Impact: Budget overrun for three lanes on 2026-09-28, affecting customer \"Northwest Logistics\"."
+    },
+    "same": [
+      {
+        "project": "TKC1-FRT",
+        "component": "deadhead-calc",
+        "priority": "P2",
+        "title": "Cost overestimation for Alaska deadhead routes (v2.4.1)",
+        "description": "On 2026-09-30 dispatcher John Doe (ID 8421) filed this after seeing route AK-2026-0915-07 flagged with a $1,150 deadhead cost versus the expected $1,000. The UI shows \"Cost estimate exceeds budget by 15%\". Reproduction steps: open the deadhead calculator, set origin to Alaska, destination to Fairbanks, ensure the tool version is 2.4.1, then compute. The inflation occurs only for Alaska origins, causing budget issues for Northwest Logistics on 2026-09-28."
+      },
+      {
+        "project": "TKC1-FRT",
+        "component": "deadhead-calc",
+        "priority": "P2",
+        "title": "Alaska route deadhead cost inflated by 15% in version 2.4.1",
+        "description": "Reported 30 Sep 2026 by dispatcher John Doe (employee #8421). The calculation for route AK-2026-0915-07 returned a deadhead charge of $1,150, 15% higher than the $1,000 manual estimate. The error message reads \"Cost estimate exceeds budget by 15%\". To replicate: launch deadhead-calc, pick Alaska as origin, Fairbanks as destination, run with version 2.4.1. Only Alaska‑origin routes show this inflation, leading to overruns for Northwest Logistics on 28 Sep 2026."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-FRT",
+        "component": "deadhead-calc",
+        "priority": "P2",
+        "title": "Deadhead-calc returns zero miles for Hawaii origins",
+        "description": "Date: 2026-10-02. Dispatcher: Maria Chen (ID 9074). When calculating a deadhead from Honolulu to Maui, the tool returns a distance of 0 miles and a cost of $0, preventing any reassignment. No error message appears, just an empty result. Steps: 1) Open deadhead-calc, 2) Set origin state = Hawaii, destination = Maui, 3) Run calculation. The issue is isolated to Hawaii origins; other states work fine. Impact: Three pending loads for \"Pacific Freight\" cannot be reassigned."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-FRT",
+        "component": "deadhead-calc",
+        "priority": "P2",
+        "title": "Alaska deadhead cost inflation when shift crosses midnight",
+        "description": "Observed on 2026-10-05 by dispatcher Luis Ramirez (ID 6132). Routes that start in Alaska and have a driver shift that spans midnight receive a 20% cost increase instead of the expected 15%. Example: Route AK-2026-1001-12 (Anchorage to Juneau) showed $1,200 cost versus the $1,000 baseline. Steps: 1) Create a deadhead with origin Alaska, 2) Set shift start 22:00, end 02:00, 3) Run calculation. The bug only triggers when the shift crosses midnight; normal daytime shifts still inflate by 15%."
+      },
+      {
+        "project": "TKC1-FRT",
+        "component": "deadhead-calc",
+        "priority": "P2",
+        "title": "Alaska deadhead distance rounding error causing slight underestimation",
+        "description": "Reported 2026-10-06 by dispatcher Anika Patel (ID 7845). For long Alaska routes (>500 miles), the calculator rounds the deadhead distance down to the nearest whole mile, leading to a 0.5‑1% cost underestimation. Example: Route AK-2026-1002-03 (Anchorage to Barrow) displayed 620 miles instead of the correct 623 miles, resulting in a $950 cost instead of $960. Steps: 1) Input an Alaska origin route longer than 500 miles, 2) Run calculation, 3) Observe the rounded distance. This issue is separate from the 15% inflation bug and affects budgeting for \"Arctic Transport\"."
+      }
+    ]
+  }
+}

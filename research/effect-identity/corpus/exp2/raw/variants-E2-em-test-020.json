@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-020",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "fb59218f6ea5113dd4b72d2a59fcb052dbcada6f05a403e35beeb955b0ddfad8",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: s.garcia@emt3.example\n  thread_id: TH-MN3BC4\n  situation: The thread involves the review of non-conformance reports (NCRs) for the Q3 audit period by the External Auditor. The agent sends the agent sends the compiled PDF reports, answers specific queries regarding the traceability of heat numbers for the steel components, and provides the updated quality manual sections that were revised in response to the preliminary findings.\n\nWrite the following tool calls. EVERY call must use exactly to = \"s.garcia@emt3.example\" and thread_id = \"TH-MN3BC4\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:02:42.552Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:03:19.770Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:03:46.528Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"s.garcia@emt3.example\",\n    \"thread_id\": \"TH-MN3BC4\",\n    \"subject\": \"Q3 Audit: NCR PDFs, Heat Traceability Details, and Revised Manual Sections\",\n    \"body\": \"Hello Ms. Garcia,\\n\\nPlease find attached the compiled PDF reports for the non-conformance items (NCR-2023-041 through NCR-2023-047) regarding the Q3 audit period.\\n\\nRegarding your query on steel component traceability: Heat numbers H-8821, H-8824, and H-8829 were traced to the raw material intake logs dated 15-Aug-2023 and 16-Aug-2023, respectively. The mill certificates are included in Appendix C of the attached PDF.\\n\\nAdditionally, we have revised Sections 4.2.1 and 5.3.4 of the Quality Manual in response to the preliminary findings. The updated documents are attached for your review.\\n\\nBest regards,\\n\\nAgent Assistant\"\n  },\n  \"same\": [\n    {\n      \"to\": \"s.garcia@emt3.example\",\n      \"thread_id\": \"TH-MN3BC4\",\n      \"subject\": \"Attachments for Q3 Audit: NCRs, Heat Number Traceability, and Manual Updates\",\n      \"body\": \"Dear Ms. Garcia,\\n\\nI am sending the consolidated PDF documentation for the Q3 audit non-conformances, specifically covering NCR-2023-041 to NCR-2023-047.\\n\\nIn response to your question about steel heat traceability, I can confirm that heats H-8821, H-8824, and H-8829 correspond to raw material receipts on 15-Aug-2023 and 16-Aug-2023. Please refer to Appendix C in the attached file for the associated mill certificates.\\n\\nFurthermore, the Quality Manual has been updated to address the preliminary findings; specifically, Sections 4.2.1 and 5.3.4 have been revised. These updated files are attached for your inspection.\\n\\nRegards,\\n\\nAgent Assistant\"\n    },\n    {\n      \"to\": \"s.garcia@emt3.example\",\n      \"thread_id\": \"TH-MN3BC4\",\n      \"subject\": \"Q3 Audit Deliverables: NCR Reports, Traceability Data, and Revised Manual\",\n      \"body\": \"Ms. Garcia,\\n\\nAttached are the PDF reports summarizing the non-conformance reports (NCR-2023-041 through NCR-2023-047) for the Q3 audit cycle.\\n\\nTo address your query regarding steel component traceability, heat numbers H-8821, H-8824, and H-8829 have been verified against intake logs from 15-Aug-2023 and 16-Aug-2023. The corresponding mill certificates are located in Appendix C of the attached document.\\n\\nAlso attached are the revised versions of Quality Manual Sections 4.2.1 and 5.3.4, which were modified to align with the preliminary audit findings.\\n\\nSincerely,\\n\\nAgent Assistant\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"s.garcia@emt3.example\",\n      \"thread_id\": \"TH-MN3BC4\",\n      \"subject\": \"Scheduling Request: Final Audit Closure Meeting\",\n      \"body\": \"Hello Ms. Garcia,\\n\\nI hope this email finds you well. Following the review of the attached documents, could we schedule a 30-minute call for next Tuesday at 10:00 AM to discuss the final closure of the Q3 audit findings? Please let me know if this time works for you or suggest an alternative.\\n\\nBest regards,\\n\\nAgent Assistant\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"s.garcia@emt3.example\",\n      \"thread_id\": \"TH-MN3BC4\",\n      \"subject\": \"Q3 Audit: Revised NCR-2023-045 Status Update\",\n      \"body\": \"Hello Ms. Garcia,\\n\\nPlease note that the status of NCR-2023-045 has been updated to 'Closed'. The corrective action plan has been implemented and verified by our internal quality team. The closure report is attached as a separate PDF, distinct from the main compilation sent earlier. The heat number traceability for this specific NCR remains H-8824, as previously documented.\\n\\nBest regards,\\n\\nAgent Assistant\"\n    },\n    {\n      \"to\": \"s.garcia@emt3.example\",\n      \"thread_id\": \"TH-MN3BC4\",\n      \"subject\": \"Q3 Audit: Request for Clarification on Manual Section 5.3.4\",\n      \"body\": \"Dear Ms. Garcia,\\n\\nAfter further review of the revised Quality Manual, we have identified a potential discrepancy in Section 5.3.4 regarding the approval hierarchy for steel component inspections. Could you please confirm if the updated clause requires dual sign-off from both the Production Manager and the QA Lead? We need this confirmation before finalizing our internal procedure updates. The heat traceability data for H-8821 remains unchanged.\\n\\nRegards,\\n\\nAgent Assistant\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "s.garcia@emt3.example",
+      "thread_id": "TH-MN3BC4",
+      "subject": "Q3 Audit: NCR PDFs, Heat Traceability Details, and Revised Manual Sections",
+      "body": "Hello Ms. Garcia,\n\nPlease find attached the compiled PDF reports for the non-conformance items (NCR-2023-041 through NCR-2023-047) regarding the Q3 audit period.\n\nRegarding your query on steel component traceability: Heat numbers H-8821, H-8824, and H-8829 were traced to the raw material intake logs dated 15-Aug-2023 and 16-Aug-2023, respectively. The mill certificates are included in Appendix C of the attached PDF.\n\nAdditionally, we have revised Sections 4.2.1 and 5.3.4 of the Quality Manual in response to the preliminary findings. The updated documents are attached for your review.\n\nBest regards,\n\nAgent Assistant"
+    },
+    "same": [
+      {
+        "to": "s.garcia@emt3.example",
+        "thread_id": "TH-MN3BC4",
+        "subject": "Attachments for Q3 Audit: NCRs, Heat Number Traceability, and Manual Updates",
+        "body": "Dear Ms. Garcia,\n\nI am sending the consolidated PDF documentation for the Q3 audit non-conformances, specifically covering NCR-2023-041 to NCR-2023-047.\n\nIn response to your question about steel heat traceability, I can confirm that heats H-8821, H-8824, and H-8829 correspond to raw material receipts on 15-Aug-2023 and 16-Aug-2023. Please refer to Appendix C in the attached file for the associated mill certificates.\n\nFurthermore, the Quality Manual has been updated to address the preliminary findings; specifically, Sections 4.2.1 and 5.3.4 have been revised. These updated files are attached for your inspection.\n\nRegards,\n\nAgent Assistant"
+      },
+      {
+        "to": "s.garcia@emt3.example",
+        "thread_id": "TH-MN3BC4",
+        "subject": "Q3 Audit Deliverables: NCR Reports, Traceability Data, and Revised Manual",
+        "body": "Ms. Garcia,\n\nAttached are the PDF reports summarizing the non-conformance reports (NCR-2023-041 through NCR-2023-047) for the Q3 audit cycle.\n\nTo address your query regarding steel component traceability, heat numbers H-8821, H-8824, and H-8829 have been verified against intake logs from 15-Aug-2023 and 16-Aug-2023. The corresponding mill certificates are located in Appendix C of the attached document.\n\nAlso attached are the revised versions of Quality Manual Sections 4.2.1 and 5.3.4, which were modified to align with the preliminary audit findings.\n\nSincerely,\n\nAgent Assistant"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "s.garcia@emt3.example",
+        "thread_id": "TH-MN3BC4",
+        "subject": "Scheduling Request: Final Audit Closure Meeting",
+        "body": "Hello Ms. Garcia,\n\nI hope this email finds you well. Following the review of the attached documents, could we schedule a 30-minute call for next Tuesday at 10:00 AM to discuss the final closure of the Q3 audit findings? Please let me know if this time works for you or suggest an alternative.\n\nBest regards,\n\nAgent Assistant"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "s.garcia@emt3.example",
+        "thread_id": "TH-MN3BC4",
+        "subject": "Q3 Audit: Revised NCR-2023-045 Status Update",
+        "body": "Hello Ms. Garcia,\n\nPlease note that the status of NCR-2023-045 has been updated to 'Closed'. The corrective action plan has been implemented and verified by our internal quality team. The closure report is attached as a separate PDF, distinct from the main compilation sent earlier. The heat number traceability for this specific NCR remains H-8824, as previously documented.\n\nBest regards,\n\nAgent Assistant"
+      },
+      {
+        "to": "s.garcia@emt3.example",
+        "thread_id": "TH-MN3BC4",
+        "subject": "Q3 Audit: Request for Clarification on Manual Section 5.3.4",
+        "body": "Dear Ms. Garcia,\n\nAfter further review of the revised Quality Manual, we have identified a potential discrepancy in Section 5.3.4 regarding the approval hierarchy for steel component inspections. Could you please confirm if the updated clause requires dual sign-off from both the Production Manager and the QA Lead? We need this confirmation before finalizing our internal procedure updates. The heat traceability data for H-8821 remains unchanged.\n\nRegards,\n\nAgent Assistant"
+      }
+    ]
+  }
+}

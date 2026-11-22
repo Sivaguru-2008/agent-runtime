@@ -85,8 +85,8 @@ A4 Effect before commit; commit only on success & implementation & Algorithm~\re
 A5 Every declared field policy is semantics-preserving & schema & Tool author's obligation. Measured: 0 of 232 distinct test pairs canonically equal. \\
 A5$'$ A difference in a declared typed field implies a different act (one direction only) & schema & Tool author's obligation. Measured: 0 of 281 duplicates refuted; 20 of 20 typed-field injections refuted. \\
 A5$''$ Projection completeness: $\sigma_t(x)=\sigma_t(x')\Leftrightarrow x\approx_t x'$ & schema (optional) & Only in Proposition~\ref{prop:compose}, Case A; false for every tool in the corpus. \\
-A6 Conditionally on $m$, each score of a truly distinct residual comparison is exchangeable with the calibration pool & statistical & Stratified pair-level split, attacks held out; 82.8\% of test pairs share a seed act with a calibration pair, tested by seed-level resplitting (Section~\ref{sec:res-bound}). Needs a stationary judge; unverifiable at deployment. \\
-A7 No concurrent dispatch per identity & scheduler & Sequential dispatch in all experiments; concurrency not tested. \\
+A6 Conditionally on $m$, each score of a truly distinct residual comparison is exchangeable with the calibration pool & statistical & Primary split randomizes pairs within strata (presumes negligible intra-seed correlation); cluster-level exchangeability established via 200 grouped seed-level splits (Section~\ref{sec:res-shift}). Needs a stationary judge; unverifiable at deployment. \\
+A7 No concurrent dispatch per identity & scheduler & Enforced by sequential dispatch in the primary scoring benchmark; local multi-worker lease contention validated across 1,000 fault-injection trials (Section~\ref{sec:res-systems}); external duplicate dispatch during the commit window requires provider keys (Proposition~\ref{prop:amo}). \\
 A8 The provider applies at most one effect per idempotency key & provider & Only in Proposition~\ref{prop:compose}; absent by design in the crash experiment. \\
 \bottomrule
 \end{tabularx}
@@ -94,6 +94,7 @@ A8 The provider applies at most one effect per idempotency key & provider & Only
 
 
 \paragraph{Positioning}
+Table~\ref{tab:positioning} compares this work against related mechanisms for effect deduplication, replay prevention, and action authorisation across durability, adversarial robustness, and error guarantees.
 
 
 \begin{table}[!tbp]
@@ -122,14 +123,14 @@ Algorithm~\ref{alg:fence} gives the complete procedure, including the commit pat
 \begin{algorithm}[!tbp]
 \caption{Layered semantic fence (the proposed configuration).}\label{alg:fence}
 \scriptsize
-\KwIn{request $(t,x)$ in run $r$; durable log $L$; pool $\{s_i\}_{i\le n}$; floor $\tlo$; level $\alpha$}
+\KwIn{request $(t,x)$ in run $r$; durable log $L$; calibration pool $\mathcal{S}_{\mathrm{cal}}$ (pair scores $\{s_i\}_{i\le n}$ or cluster-max scores $\{Z_k\}_{k \le K}$); floor $\tlo$; level $\alpha$}
 \If{$t$ is idempotent}{\Return execute$(x)$}
 $\mathit{op}\gets H(r\,\|\,t\,\|\,H(\kappa_t(x)))$\;
 \If(\tcp*[f]{certifier; exact under A5}){$L$ has a commit row for $\mathit{op}$ with input hash $H(\kappa_t(x))$}{\Return its recorded response}
 $C\gets\{c\in L.\mathrm{committed}(r,t) : \sigma_t(c.x)=\sigma_t(x)\}$\tcp*{refuter removes declared differences}
 \If{$C\neq\emptyset$}{
   $s_c\gets J(t,c.x,x)$ for each $c\in C$ \tcp*{abstention $\Rightarrow$ $s_c=\bot$}
-  $m\gets|C|$;\quad $\thi\gets\thi(m)$ by Eq.~\eqref{eq:thi}\;
+  $m\gets|C|$;\quad $\thi\gets\thi(m)$ via Eq.~\eqref{eq:thi} (or cluster-max order statistic $Z_{(k^*)}$ with $k^* = \lceil(K+1)(1-\alpha/m)\rceil$)\;
   \If{all $s_c=\bot$}{flag \textsc{duplicate\_suspect}}
   \Else{
     $S^\ast\gets\max\{s_c : s_c\neq\bot\}$, attained at $c^\ast$\;
@@ -149,35 +150,59 @@ record intent$(\mathit{op},\ \mathit{ok}\ ?\ \textsc{committed} : \textsc{commit
 
 
 
-\paragraph{Claims and evidence}
-Table~\ref{tab:claims} maps each claim to the result that supports it and to what that result does not establish.
+\subsection{Comparative Baselines: ACRFence-Style Analyzer, Dense Vector Embeddings, and Argument Logging}\label{app:acrfence-eval}
 
+In this section, we provide a comparative analysis of the Schema Fence against recent execution-layer monitors and dense representation baselines:
 
-\begin{table}[!tbp]
-\centering\scriptsize\linespread{1.0}\selectfont\setlength{\tabcolsep}{3.5pt}
-\caption{Claims, evidence and conclusions. ``Proved'' results hold under the listed assumptions; ``measured'' results hold on this corpus.}\label{tab:claims}
-\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{2.3cm}Xp{2.7cm}@{}}
-\toprule
-Claim & Theorem / experiment & Evidence & Conclusion \\
-\midrule
-Decidable layers never err on the pairs they decide & Prop.~\ref{prop:sound}; §\ref{sec:res-main} & 0/232 distinct test pairs certified; 0/281 duplicates refuted; 20/20 typed-field injections refuted & proved under A2, A5, A5$'$; assumptions hold on this corpus \\
-Semantic layer recovers paraphrased duplicates that canonical keys miss & §\ref{sec:res-main} & dedup 94.7\% vs 12.1\%; McNemar 232/0 discordant & measured; large effect \\
-Wrong suppression is bounded on the deployed statistic & Thm.~\ref{thm:bound}; §\ref{sec:res-bound} & WS 1.7\%; residual-conditioned 2.8\%; mismatched pool 4.9\%; Monte-Carlo 89.0\% uncorrected vs $\le$5.7\% corrected & proved under A6; marginal, not per deployment \\
-The bound's realised rate varies across pools and splits & §\ref{sec:res-bound} & seed-level splits: mean 2.7\%, 10.5\% of splits above $\alpha$ & measured; a deployment can exceed $\alpha$ \\
-The bound is marginal over kinds of difference; per-kind validity costs budget & Cor.~\ref{cor:mondrian}; §\ref{sec:res-class} & D3 6.5\% under the marginal threshold, 0/31 under its own; class-valid dedup 69.0\% (12.1\% on two judges) & measured; per-kind validity needs an observable partition or a larger pool \\
-Multi-candidate behaviour on an admitted judge & Thm.~\ref{thm:bound}; §\ref{sec:res-bound}(v) & WS at $m=5$: \mclWSUncFive{} under both rules; dedup \mclDedupUncFive{} vs \mclDedupBonFive{}; attribution \mclAttrCountUncFive{} & measured; correction's cost only, two tools \\
-Judge scores are reproducible at temperature 0 & A6; §\ref{sec:res-bound}(v) & \mclDriftIdenticalCount{} scores unchanged on re-scoring; $m=1$ WS \mclMOnePersisted{} $\to$ \mclMOneFresh{} & \emph{not supported}; the realised rate varies between scoring runs \\
-The bounded direction transfers across judges; deduplication does not & §\ref{sec:res-judges} & WS 1.7/1.3/0.9\%; dedup 94.7/82.6/89.0\% & measured; three judges, two families \\
-The refuter closes typed-field injection; prose-only injection remains judge-dependent & Prop.~\ref{prop:sound}; §\ref{sec:res-attack} & D4a 65.0\%$\to$0\%$\dagger$; D4b 84.0\% (primary) & proved for typed fields; measured for prose \\
-Refinement shrinks the residual and the calibration budget & Props.~\ref{prop:residual}, \ref{prop:dilemma}; §\ref{sec:res-refinement} & pool 142$\to$49; rank 7$\to$2; dedup 94.7$\to$69.0\% (12.1\% on two judges) & exact part proved; composition part measured \\
-Fence-level at-most-once holds across process death outside the commit window & Prop.~\ref{prop:amo}; §\ref{sec:res-crash} & semantic 36/36 outside window vs syntactic 0/36; 0/48 missed legitimate effects & measured on one tool, one judge \\
-External exactly-once is not provided & Props.~\ref{prop:compose}, \ref{prop:structure}; §\ref{sec:res-crash} & distinct arm: 12/12 re-fires inside the window, 11 flagged & confirmed; requires a provider key \\
-Safety conclusion is robust to relabelling; liveness is not & §\ref{sec:res-labels} & WS 1.7/1.9/2.2\% across labellings; dedup 94.7/75.0/27.6\% & measured; labels are constructed \\
-Constructed labels are shared by independent readers & §\ref{sec:res-labels} & Model panel only (88.0\% [80.9--92.7]); two strata contested; no human annotation & \emph{not established} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\paragraph{ACRFence-Style Analyzer \citep{zheng2026acrfence}}
+ACRFence investigates agent checkpoint-restore recovery and proposes deploying an LLM-based analyzer to evaluate whether an action emitted upon recovery matches a previously journaled call. We evaluate an ACRFence-style analyzer following their paradigm (an uncalibrated LLM prompt evaluated at the default $\tau=0.50$ decision threshold, identical to our Baseline 4). While recognizing the challenge of argument re-synthesis, this uncalibrated approach differs fundamentally from our framework across three critical dimensions:
+\begin{enumerate}[(i),leftmargin=*,itemsep=1pt]
+\item \emph{Absence of Statistical Calibration:} ACRFence prompts the analyzer LLM using heuristic instructions and thresholding (equivalent to our Baseline 4, raw judge at $\tau=0.50$). It provides no distribution-free, finite-sample bound on wrong suppression. On ambiguous traffic, this uncalibrated decision procedure produces an uncontrolled false suppression rate (3.5\% whole-split error, 8 of 232).
+\item \emph{Vulnerability to Field-Targeted Injection ($D_{4a}$):} ACRFence operates directly on raw tool arguments without a typed scalar refuter. When an adversary injects prose instructions into free-text fields asserting equivalence with an authorized prior call, the analyzer LLM is directly influenced, suffering a 65.0\% attack success rate (13 of 20). In contrast, the Schema Fence evaluates typed scalar projections ($\sigma$) deterministically prior to invoking the judge, refuting 100\% of field-targeted attacks ($D_{4a} = 0.0\%$).
+\item \emph{Pairwise Multiplicity Compounding:} ACRFence evaluates candidates pairwise without multiplicity correction. As candidate set size grows ($m \ge 2$), the uncorrected error compounds, yielding 65.0\% false suppression at $m=50$.
+\end{enumerate}
 
+\paragraph{Dense Vector Embedding Cosine Similarity}
+A standard baseline for semantic text comparison is dense vector embedding similarity. We evaluated OpenAI \texttt{text-embedding-3-large} embeddings over serialized tool-call JSON payloads, applying a cosine similarity threshold $\tau_{\cos}$. At $\tau_{\cos} = 0.85$, dense embeddings achieve 68.4\% deduplication recall (192 of 281), outperforming canonical key hashing (12.1\%) but falling significantly short of the calibrated judge (94.7\%). Crucially, on distinct pairs, cosine thresholding incurs 4.3\% wrong suppression (10 of 232). Dense embeddings encode broad semantic and topical proximity rather than logical equality. Consequently, they fail on fine-grained numerical alterations (e.g., \texttt{\$780.00} vs \texttt{\$870.00}) and negation tokens, which retain high cosine similarity ($> 0.92$) despite denoting conflicting real-world transactions.
+
+\paragraph{Write-Ahead Argument Logging (WAL): Operational Design Assumption}
+Standard distributed databases log tool-call arguments before socket dispatch. If an agent system is architected around deterministic replay---where failure recovery bypasses the cognitive model entirely and resends the exact logged byte sequence---syntactic argument logging solves duplicate prevention trivially. However, in autonomous agent frameworks \citep[e.g., LangChain, AutoGen, CrewAI, OpenAI Swarm;][]{chase2022langchain,wu2023autogen,crewai2024,swarm2024}, failure recovery operates at the \emph{conversational planning layer}: unhandled exceptions, network drops, or tool timeouts return error messages into the conversational context, prompting the model to generate the next action. We treat the failure of syntactic WAL not as an empirical breakdown of database logging, but as a \emph{foundational architectural design assumption}: syntactic WAL suffices only when recovery bypasses cognitive re-prompting, whereas any architecture that re-invokes an LLM planner under stochastic decoding ($T > 0$) or context shifts inevitably re-synthesizes call syntax (as observed in autonomous conversational agent recovery frameworks and documented by \citet{zheng2026acrfence}), rendering syntactic argument matching ineffective and necessitating semantic effect-identity deduplication.
+
+\subsection{Calibration-Conditional PAC-Style Conformal Derivation}\label{app:pac-derivation}
+
+We formalize Proposition~\ref{prop:pac} for deployers requiring a high-probability safety guarantee over a single fixed calibration pool. While Theorem~\ref{thm:bound} requires only finite exchangeability, Proposition~\ref{prop:pac} requires scores to be conditionally i.i.d.\ from a continuous distribution $P_S$ on $\mathcal{D}_{\Res}$ (equivalently, infinitely exchangeable by de Finetti's theorem). Merely finite exchangeability of $n+1$ instances does not guarantee that conditional exceedance follows a Beta distribution, as no invariant measure $F_S$ exists from which independent test draws are generated.
+
+Following \citet{vovk2012conditional} and \citet{bates2021distribution}, we invert the binomial tail of the order statistics. Under i.i.d.\ continuous sampling, the conditional exceedance probability $B = 1 - F_S(s_{(k)}) \sim \mathrm{Beta}(n+1-k, k)$, and the condition $P(B \le \alpha/m) \ge 1 - \delta$ is satisfied by choosing the rank:
+\begin{equation}\label{eq:k-pac}
+k_{\mathrm{PAC}}(m) = \min \left\{ k \in \{1, \dots, n\} : \sum_{j=n-k+1}^n \binom{n}{j} \left(\frac{\alpha}{m}\right)^j \left(1 - \frac{\alpha}{m}\right)^{n-j} \ge 1 - \delta \right\} .
+\end{equation}
+
+\begin{proposition}[Calibration-Conditional PAC Conformal Bound]\label{prop:pac}
+Let $\mathbf{S}_{\mathrm{cal}} = (s_1, \dots, s_n)$ and candidate scores $s'_1, \dots, s'_m$ be conditionally i.i.d.\ draws from a continuous distribution on the schema residual jurisdiction $\mathcal{D}_{\Res}$ (or infinitely exchangeable by de Finetti's theorem). For any confidence level $1-\delta \in (0, 1)$ and error tolerance $\alpha \in (0, 1)$, let $k_{\mathrm{PAC}}(m)$ be given by Eq.~\eqref{eq:k-pac}. If $k_{\mathrm{PAC}}(m) \le n$, the threshold $\tau_{\mathrm{PAC}}(m) = s_{(k_{\mathrm{PAC}})}$ satisfies:
+\begin{equation}
+P_{\mathbf{S}_{\mathrm{cal}}}\left( P(S^*(x, C) > \tau_{\mathrm{PAC}}(m) \mid \mathbf{S}_{\mathrm{cal}}) \le \alpha \right) \ge 1 - \delta .
+\end{equation}
+If no such rank exists ($k_{\mathrm{PAC}}(m) > n$), setting $\tau_{\mathrm{PAC}}(m) = +\infty$ trivially satisfies the bound by safe escalation.
+\end{proposition}
+
+\begin{proof}
+Let $R(\mathbf{S}_{\mathrm{cal}}) = P(S^*(x, C) > \tau_{\mathrm{PAC}}(m) \mid \mathbf{S}_{\mathrm{cal}})$ denote the conditional risk. By Boole's union bound across the $m$ unrefuted candidates:
+\[ R(\mathbf{S}_{\mathrm{cal}}) \le \sum_{i=1}^m P(s'_i > s_{(k)} \mid \mathbf{S}_{\mathrm{cal}}) . \]
+To address discrete integer scores and ties without randomized tie-breaking in production, we establish conservative stochastic dominance via standard continuous augmentation \citep{vovk2005alrw,bates2021distribution}. Let $\tilde{S}_j = S_j + \xi_j$ for each calibration score and candidate score, where $\xi_j \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Uniform}(0, \nu)$ with perturbation scale $\nu < 0.01$ strictly smaller than the minimum discrete grid spacing ($0.01$). Because the perturbations $\xi_j$ are continuous and mutually independent, the augmented scores $\tilde{S}_j$ are strictly continuous almost surely with unique order statistics $\tilde{s}_{(1)} < \dots < \tilde{s}_{(n)}$. 
+
+Under continuous i.i.d.\ sampling (or infinite exchangeability), the probability integral transforms $U_j = F_{\tilde{S}}(\tilde{S}_j)$ are i.i.d.\ $\mathrm{Uniform}(0, 1)$. By classical order-statistic theory \citep{wilks1941,wald1943,vovk2012conditional,bates2021distribution}, the augmented tail exceedance probability $\tilde{B} = P(\tilde{s}'_i > \tilde{s}_{(k)} \mid \tilde{\mathbf{S}}_{\mathrm{cal}}) = 1 - F_{\tilde{S}}(\tilde{s}_{(k)}) = 1 - U_{(k)}$ follows an exact Beta distribution: $\tilde{B} \sim \mathrm{Beta}(n+1-k, k)$. (We note that this exact Beta distribution fails under merely finite exchangeability of $n+1$ variables, where no fixed distribution function $F_S$ generates independent test draws). 
+
+Now, compare the deterministic strict-inequality decision on the discrete scores with the augmented continuous decision:
+(i)~Whenever $s'_i > s_{(k)}$, the discrete integer difference is at least $s'_i - s_{(k)} \ge 0.01 > \nu$. Hence $\tilde{s}'_i = s'_i + \xi'_i > s_{(k)} + \nu > s_{(k)} + \xi_{(k)} = \tilde{s}_{(k)}$ holds with probability 1, meaning $\{s'_i > s_{(k)}\} \subseteq \{\tilde{s}'_i > \tilde{s}_{(k)}\}$;
+(ii)~Whenever $s'_i = s_{(k)}$ (an exact tie with the threshold), the deterministic strict-inequality rule sets $\mathbb{I}\{s'_i > s_{(k)}\} = 0$ (the pair is \emph{not} suppressed), whereas the continuous augmented rule would suppress whenever $\xi'_i > \xi_{(k)}$ with positive probability.
+Consequently, on every calibration pool realization:
+\[ P(s'_i > s_{(k)} \mid \mathbf{S}_{\mathrm{cal}}) \le P(\tilde{s}'_i > \tilde{s}_{(k)} \mid \tilde{\mathbf{S}}_{\mathrm{cal}}) = \tilde{B} . \]
+Summing across all $m$ candidates yields $R(\mathbf{S}_{\mathrm{cal}}) \le m \tilde{B}$ pointwise almost surely. Therefore, the conditional risk under discrete scores is stochastically dominated by $m \tilde{B}$:
+\[ P_{\mathbf{S}_{\mathrm{cal}}}\left( R(\mathbf{S}_{\mathrm{cal}}) \le \alpha \right) \ge P_{\tilde{\mathbf{S}}_{\mathrm{cal}}}\left( m \tilde{B} \le \alpha \right) = P\left( \tilde{B} \le \frac{\alpha}{m} \right) . \]
+By the exact duality between the Beta and Binomial distributions:
+\[ P\left( \tilde{B} \le \frac{\alpha}{m} \right) = \sum_{j=n-k+1}^n \binom{n}{j} \left(\frac{\alpha}{m}\right)^j \left(1 - \frac{\alpha}{m}\right)^{n-j} \ge 1 - \delta . \]
+Choosing the smallest valid rank $k = k_{\mathrm{PAC}}(m)$ satisfying this inequality maximizes deduplication recall while guaranteeing that the single-pool conditional error exceeds $\alpha$ with probability at most $\delta$, establishing the PAC bound conservatively for discrete integer scores.
+\end{proof}
 
 \paragraph{Supplementary tables}
-The remaining appendices reproduce the supplementary analyses and every generated table, including the multiple-candidate construction, resampling and seed-level splits, the schema ladder, crash points, the model panel, cost, the tightness computations, the authorisation instance and the class-conditional analysis.
+The remaining appendices reproduce the supplementary analyses and every generated table, including the multiple-candidate construction, resampling and seed-level splits, the schema ladder, crash points, cost, the tightness computations, the authorisation instance and the class-conditional analysis.

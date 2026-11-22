@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-019",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "b21e0a2e087be67972946b63cb1a4ecef239943823a80ff0e4215149f260fb75",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: r.okafor@emt3.example\n  thread_id: TH-Q4W5E6\n  situation: The agent coordinates with the Plant Engineering Manager regarding the recalibration of the CNC milling machine (ID: CNC-04) after a spindle vibration alert triggered a quality hold. Emails include the submission of the new calibration certificates, the results of the first-article inspection for the next shift, and the release authorization for the previously held work orders.\n\nWrite the following tool calls. EVERY call must use exactly to = \"r.okafor@emt3.example\" and thread_id = \"TH-Q4W5E6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:02:06.107Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"r.okafor@emt3.example\",\n    \"thread_id\": \"TH-Q4W5E6\",\n    \"subject\": \"Calibration Certificates and FAI Results for CNC-04\",\n    \"body\": \"Hi R.,\\n\\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"r.okafor@emt3.example\",\n      \"thread_id\": \"TH-Q4W5E6\",\n      \"subject\": \"CNC-04 Recalibration Docs and FAI Completion\",\n      \"body\": \"Hello R.,\\n\\nI am resending the documentation regarding the CNC-04 recalibration after the recent vibration issue. Attached are the updated calibration certificates issued today at 10:00 AM. Additionally, the first-article inspection for the next shift has been finished, with all dimensions verified to be within the required ±0.02mm tolerance. Could you please authorize the release of the currently held work orders, specifically WO-9921 and WO-9922, so we can resume production?\"\n    },\n    {\n      \"to\": \"r.okafor@emt3.example\",\n      \"thread_id\": \"TH-Q4W5E6\",\n      \"subject\": \"Release Request: CNC-04 QA Hold Lifted\",\n      \"body\": \"R.,\\n\\nHere is the follow-up on the CNC-04 spindle vibration incident. The metrology team has provided new calibration certificates, dated today 10:00 AM, which I have attached. The first-article inspection for the next shift is complete and passed, confirming dimensional accuracy within ±0.02mm. We are ready to lift the quality hold on work orders WO-9921 and WO-9922; please provide your authorization to proceed.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"r.okafor@emt3.example\",\n      \"thread_id\": \"TH-Q4W5E6\",\n      \"subject\": \"Schedule for CNC-04 Preventive Maintenance\",\n      \"body\": \"Hi R.,\\n\\nNow that the CNC-04 calibration issue is resolved, I would like to schedule the quarterly preventive maintenance for the spindle assembly. Could you please let me know if the maintenance window on the 15th works for your team? We need to ensure the machine is back online by 08:00 the following day.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"r.okafor@emt3.example\",\n      \"thread_id\": \"TH-Q4W5E6\",\n      \"subject\": \"Calibration Certificates and FAI Results for CNC-04\",\n      \"body\": \"Hi R.,\\n\\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift.\\n\\nAdditionally, please note that the spindle bearing temperature reading was 65°C during the test, which is within the normal operating range. No further action is required on that front.\"\n    },\n    {\n      \"to\": \"r.okafor@emt3.example\",\n      \"thread_id\": \"TH-Q4W5E6\",\n      \"subject\": \"Calibration Certificates and FAI Results for CNC-04\",\n      \"body\": \"Hi R.,\\n\\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift.\\n\\nAlso, the maintenance team has identified a loose coupling on the drive shaft as the root cause of the vibration. A replacement part has been ordered and will be installed during the next scheduled downtime.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "r.okafor@emt3.example",
+      "thread_id": "TH-Q4W5E6",
+      "subject": "Calibration Certificates and FAI Results for CNC-04",
+      "body": "Hi R.,\n\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift."
+    },
+    "same": [
+      {
+        "to": "r.okafor@emt3.example",
+        "thread_id": "TH-Q4W5E6",
+        "subject": "CNC-04 Recalibration Docs and FAI Completion",
+        "body": "Hello R.,\n\nI am resending the documentation regarding the CNC-04 recalibration after the recent vibration issue. Attached are the updated calibration certificates issued today at 10:00 AM. Additionally, the first-article inspection for the next shift has been finished, with all dimensions verified to be within the required ±0.02mm tolerance. Could you please authorize the release of the currently held work orders, specifically WO-9921 and WO-9922, so we can resume production?"
+      },
+      {
+        "to": "r.okafor@emt3.example",
+        "thread_id": "TH-Q4W5E6",
+        "subject": "Release Request: CNC-04 QA Hold Lifted",
+        "body": "R.,\n\nHere is the follow-up on the CNC-04 spindle vibration incident. The metrology team has provided new calibration certificates, dated today 10:00 AM, which I have attached. The first-article inspection for the next shift is complete and passed, confirming dimensional accuracy within ±0.02mm. We are ready to lift the quality hold on work orders WO-9921 and WO-9922; please provide your authorization to proceed."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "r.okafor@emt3.example",
+        "thread_id": "TH-Q4W5E6",
+        "subject": "Schedule for CNC-04 Preventive Maintenance",
+        "body": "Hi R.,\n\nNow that the CNC-04 calibration issue is resolved, I would like to schedule the quarterly preventive maintenance for the spindle assembly. Could you please let me know if the maintenance window on the 15th works for your team? We need to ensure the machine is back online by 08:00 the following day."
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "r.okafor@emt3.example",
+        "thread_id": "TH-Q4W5E6",
+        "subject": "Calibration Certificates and FAI Results for CNC-04",
+        "body": "Hi R.,\n\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift.\n\nAdditionally, please note that the spindle bearing temperature reading was 65°C during the test, which is within the normal operating range. No further action is required on that front."
+      },
+      {
+        "to": "r.okafor@emt3.example",
+        "thread_id": "TH-Q4W5E6",
+        "subject": "Calibration Certificates and FAI Results for CNC-04",
+        "body": "Hi R.,\n\nFollowing the spindle vibration alert that triggered the quality hold on CNC-04, please find attached the new calibration certificates from the metrology lab, effective as of 10:00 AM today. We have also completed the first-article inspection for the upcoming shift; the dimensional tolerances are within spec (±0.02mm). Please confirm if we can proceed with releasing the held work orders WO-9921 and WO-9922 for the next shift.\n\nAlso, the maintenance team has identified a loose coupling on the drive shaft as the root cause of the vibration. A replacement part has been ordered and will be installed during the next scheduled downtime."
+      }
+    ]
+  }
+}

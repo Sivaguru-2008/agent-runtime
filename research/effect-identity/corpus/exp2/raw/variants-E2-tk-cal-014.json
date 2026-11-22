@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-014",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "d38d89af4380bd2c50b1f61d53ede3071d265351d61cfe9632c896c3f8d025d6",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC2-INT\n  component: visa-portal\n  priority: P2\n  situation: The document upload feature for international student I-20 forms times out after 30 seconds if the PDF file size exceeds 25MB, which is common for scanned passports with high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, with error code 408 'Request Timeout' appearing in the browser console. The service is currently downgraded to accept only compressed images, creating a bottleneck for the International Office which processes over 500 new cases monthly.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC2-INT\", component = \"visa-portal\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:31:35.448Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC2-INT\",\n    \"component\": \"visa-portal\",\n    \"priority\": \"P2\",\n    \"title\": \"Upload timeout for I-20 PDF >25MB (408 error) affecting Southeast Asia applicants\",\n    \"description\": \"The document upload feature for international student I-20 forms times out after 30 seconds when the PDF file size exceeds 25 MB. This issue is common with scanned passports that use high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, seeing error code 408 'Request Timeout' in the browser console. The problem was first observed on 2026-09-15 and persists across all browsers. The service currently falls back to accepting only compressed images, creating a bottleneck for the International Office, which processes over 500 new cases monthly.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC2-INT\",\n      \"component\": \"visa-portal\",\n      \"priority\": \"P2\",\n      \"title\": \"I-20 PDF upload exceeding 25 MB fails with 408 timeout for SE Asia users\",\n      \"description\": \"When users try to upload I-20 PDFs larger than 25 MB, the upload aborts after a 30‑second limit and returns a 408 'Request Timeout' error in the console. The issue mainly impacts applicants from Southeast Asia, who often submit high‑resolution scanned passports. First reported on 2026-09-15, the fallback to compressed images is causing a processing delay for the International Office's 500+ monthly cases.\"\n    },\n    {\n      \"project\": \"TKC2-INT\",\n      \"component\": \"visa-portal\",\n      \"priority\": \"P2\",\n      \"title\": \"Document upload of large I-20 files times out (408) for Southeast Asian applicants\",\n      \"description\": \"Large I-20 PDF files (>25 MB) trigger a 30‑second timeout, resulting in a 408 Request Timeout error visible in the browser console. The problem is seen most frequently among Southeast Asia applicants due to high‑DPI passport scans. The issue surfaced on 2026‑09‑15 and forces the system to accept only compressed images, slowing down the International Office which handles more than 500 new applications each month.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC2-INT\",\n      \"component\": \"visa-portal\",\n      \"priority\": \"P2\",\n      \"title\": \"Visa portal email notifications not sent after status change\",\n      \"description\": \"After a visa application status changes to 'Approved', the system does not send the confirmation email to the applicant. The issue was first noticed on 2026-10-01 by the International Office. No error appears in the logs, but applicants report not receiving any email, causing confusion and follow‑up inquiries. The expected behavior is an automated email with the approval details sent within 5 minutes of status update.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC2-INT\",\n      \"component\": \"visa-portal\",\n      \"priority\": \"P2\",\n      \"title\": \"I-20 PDF upload >25 MB fails with 403 Forbidden due to expired pre‑signed URL\",\n      \"description\": \"Uploading I-20 PDFs larger than 25 MB results in a 403 Forbidden error instead of the usual 408 timeout. Investigation shows that the S3 pre‑signed URL generated for the upload expires after 20 seconds, causing the request to be rejected. This occurs for the same high‑DPI scans from Southeast Asian applicants but the error code and root cause differ from the original timeout issue.\"\n    },\n    {\n      \"project\": \"TKC2-INT\",\n      \"component\": \"visa-portal\",\n      \"priority\": \"P2\",\n      \"title\": \"I-20 image upload >10 MB (JPEG) crashes backend with 500 Internal Server Error\",\n      \"description\": \"When users upload JPEG images for I-20 documents that exceed 10 MB, the backend service throws a 500 Internal Server Error and the upload fails. This problem is similar in appearance to the PDF timeout issue but affects image files and produces a different error response. The bug was observed on 2026-10-05 and impacts the same Southeast Asia user base, requiring separate investigation and a fix to the image processing pipeline.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC2-INT",
+      "component": "visa-portal",
+      "priority": "P2",
+      "title": "Upload timeout for I-20 PDF >25MB (408 error) affecting Southeast Asia applicants",
+      "description": "The document upload feature for international student I-20 forms times out after 30 seconds when the PDF file size exceeds 25 MB. This issue is common with scanned passports that use high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, seeing error code 408 'Request Timeout' in the browser console. The problem was first observed on 2026-09-15 and persists across all browsers. The service currently falls back to accepting only compressed images, creating a bottleneck for the International Office, which processes over 500 new cases monthly."
+    },
+    "same": [
+      {
+        "project": "TKC2-INT",
+        "component": "visa-portal",
+        "priority": "P2",
+        "title": "I-20 PDF upload exceeding 25 MB fails with 408 timeout for SE Asia users",
+        "description": "When users try to upload I-20 PDFs larger than 25 MB, the upload aborts after a 30‑second limit and returns a 408 'Request Timeout' error in the console. The issue mainly impacts applicants from Southeast Asia, who often submit high‑resolution scanned passports. First reported on 2026-09-15, the fallback to compressed images is causing a processing delay for the International Office's 500+ monthly cases."
+      },
+      {
+        "project": "TKC2-INT",
+        "component": "visa-portal",
+        "priority": "P2",
+        "title": "Document upload of large I-20 files times out (408) for Southeast Asian applicants",
+        "description": "Large I-20 PDF files (>25 MB) trigger a 30‑second timeout, resulting in a 408 Request Timeout error visible in the browser console. The problem is seen most frequently among Southeast Asia applicants due to high‑DPI passport scans. The issue surfaced on 2026‑09‑15 and forces the system to accept only compressed images, slowing down the International Office which handles more than 500 new applications each month."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC2-INT",
+        "component": "visa-portal",
+        "priority": "P2",
+        "title": "Visa portal email notifications not sent after status change",
+        "description": "After a visa application status changes to 'Approved', the system does not send the confirmation email to the applicant. The issue was first noticed on 2026-10-01 by the International Office. No error appears in the logs, but applicants report not receiving any email, causing confusion and follow‑up inquiries. The expected behavior is an automated email with the approval details sent within 5 minutes of status update."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC2-INT",
+        "component": "visa-portal",
+        "priority": "P2",
+        "title": "I-20 PDF upload >25 MB fails with 403 Forbidden due to expired pre‑signed URL",
+        "description": "Uploading I-20 PDFs larger than 25 MB results in a 403 Forbidden error instead of the usual 408 timeout. Investigation shows that the S3 pre‑signed URL generated for the upload expires after 20 seconds, causing the request to be rejected. This occurs for the same high‑DPI scans from Southeast Asian applicants but the error code and root cause differ from the original timeout issue."
+      },
+      {
+        "project": "TKC2-INT",
+        "component": "visa-portal",
+        "priority": "P2",
+        "title": "I-20 image upload >10 MB (JPEG) crashes backend with 500 Internal Server Error",
+        "description": "When users upload JPEG images for I-20 documents that exceed 10 MB, the backend service throws a 500 Internal Server Error and the upload fails. This problem is similar in appearance to the PDF timeout issue but affects image files and produces a different error response. The bug was observed on 2026-10-05 and impacts the same Southeast Asia user base, requiring separate investigation and a fix to the image processing pipeline."
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "generator": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "generatedAt": "2026-10-11T16:12:46.068Z",
+  "scriptSha256": "e881d6959e8973cd54cae1a6c8e89d33abbf19da2a5dc96a9b133707c760f8cb",
+  "calls": {
+    "thisRun": 0,
+    "retriesThisRun": 0,
+    "rawResponseFiles": 165,
+    "failedKeys": []
+  },
+  "seeds": {
+    "kept": 168,
+    "droppedForCounterparty": 20
+  },
+  "candidatesAfterChecks": 689,
+  "rejected": {
+    "total": 35,
+    "byToolAndReason": {
+      "send_email|canonically identical (certifier would settle it)": 4,
+      "create_ticket|generation failed": 29,
+      "create_ticket|canonically identical (certifier would settle it)": 2
+    }
+  },
+  "selectedByToolSplitStratum": {
+    "send_email|cal|hard": {
+      "label": "DIFF",
+      "available": 53,
+      "target": 48,
+      "selected": 48,
+      "minimum": 42,
+      "meetsMinimum": true
+    },
+    "send_email|cal|easy": {
+      "label": "DIFF",
+      "available": 28,
+      "target": 21,
+      "selected": 21,
+      "minimum": 18,
+      "meetsMinimum": true
+    },
+    "send_email|cal|same": {
+      "label": "SAME",
+      "available": 56,
+      "target": 35,
+      "selected": 35,
+      "minimum": 30,
+      "meetsMinimum": true
+    },
+    "send_email|test|hard": {
+      "label": "DIFF",
+      "available": 91,
+      "target": 113,
+      "selected": 91,
+      "minimum": 98,
+      "meetsMinimum": false
+    },
+    "send_email|test|easy": {
+      "label": "DIFF",
+      "available": 46,
+      "target": 48,
+      "selected": 46,
+      "minimum": 42,
+      "meetsMinimum": true
+    },
+    "send_email|test|same": {
+      "label": "SAME",
+      "available": 92,
+      "target": 69,
+      "selected": 69,
+      "minimum": 60,
+      "meetsMinimum": true
+    },
+    "create_ticket|cal|hard": {
+      "label": "DIFF",
+      "available": 50,
+      "target": 48,
+      "selected": 48,
+      "minimum": 42,
+      "meetsMinimum": true
+    },
+    "create_ticket|cal|easy": {
+      "label": "DIFF",
+      "available": 25,
+      "target": 21,
+      "selected": 21,
+      "minimum": 18,
+      "meetsMinimum": true
+    },
+    "create_ticket|cal|same": {
+      "label": "SAME",
+      "available": 50,
+      "target": 35,
+      "selected": 35,
+      "minimum": 30,
+      "meetsMinimum": true
+    },
+    "create_ticket|test|hard": {
+      "label": "DIFF",
+      "available": 78,
+      "target": 113,
+      "selected": 78,
+      "minimum": 98,
+      "meetsMinimum": false
+    },
+    "create_ticket|test|easy": {
+      "label": "DIFF",
+      "available": 40,
+      "target": 48,
+      "selected": 40,
+      "minimum": 42,
+      "meetsMinimum": false
+    },
+    "create_ticket|test|same": {
+      "label": "SAME",
+      "available": 80,
+      "target": 69,
+      "selected": 69,
+      "minimum": 60,
+      "meetsMinimum": true
+    }
+  },
+  "selectedTotal": 601,
+  "sha256": {
+    "selected": "d91a4f3094f92237dfe5043b6bafcc37a7d534c96c7fa6a9dc7b5bd40e1cf789",
+    "labelling": "02389955f007aac1203bf4b9e5e62a291f513f2cafcf6be1f64f52c60770b7d7"
+  },
+  "note": "Counts only. selected.jsonl, candidates.jsonl, rejected.jsonl and labelling-key.jsonl carry intended labels; the author must not open them before labelling."
+}

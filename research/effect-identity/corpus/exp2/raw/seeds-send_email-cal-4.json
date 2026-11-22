@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-cal-4",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "6ffbaa45f198d02c4e7477bbab5326550e15b244ac3ce2c93fe22742e81ed317",
+  "prompt": "Invent 4 distinct, realistic ongoing email threads in this domain: university admissions and student services.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emc4.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 4 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:32:13.907Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:33:40.302Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T10:34:16.243Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T10:37:56.651Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"j.petrov@emc4.example\",\n    \"thread_id\": \"TH-A9B2C4\",\n    \"situation\": \"Julia Petrov is a first-year undergraduate who recently missed her September 15th deadline to pay the $1,250 spring term tuition installment. The student services agent sends reminder emails, a final notice with a late fee of $75, and a link to the payment portal to ensure her student ID remains active for the upcoming exam period.\"\n  },\n  {\n    \"to\": \"m.chen@emc4.example\",\n    \"thread_id\": \"TH-X7Y1Z8\",\n    \"situation\": \"Marcus Chen is an international student whose F-1 visa status requires annual verification for the academic year 2024-2025. The international office agent sends a request for his updated passport scan and I-94 record, followed by a confirmation that his SEVIS record has been extended, and finally a calendar invitation for his mandatory annual immigration compliance meeting scheduled for October 12th.\"\n  },\n  {\n    \"to\": \"s.okafor@emc4.example\",\n    \"thread_id\": \"TH-Q2W3E5\",\n    \"situation\": \"Sarah Okafor is a prospective graduate student who submitted her application to the Master of Public Health program on August 20th and is awaiting a decision. The admissions agent sends an initial acknowledgment, informs her that her transcript from the University of Lagos has been received, and later notifies her that a faculty interview has been scheduled for November 5th at 2:00 PM via Zoom.\"\n  },\n  {\n    \"to\": \"d.rossi@emc4.example\",\n    \"thread_id\": \"TH-L9M8N7\",\n    \"situation\": \"David Rossi is a current student who requested a formal academic leave of absence for the winter semester due to a medical condition. The registrar's agent sends a request for a doctor's note to validate the leave, confirms the processing of his fee refund of $3,100, and provides instructions on how to re-enroll for the spring term starting in January.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "j.petrov@emc4.example",
+      "thread_id": "TH-A9B2C4",
+      "situation": "Julia Petrov is a first-year undergraduate who recently missed her September 15th deadline to pay the $1,250 spring term tuition installment. The student services agent sends reminder emails, a final notice with a late fee of $75, and a link to the payment portal to ensure her student ID remains active for the upcoming exam period."
+    },
+    {
+      "to": "m.chen@emc4.example",
+      "thread_id": "TH-X7Y1Z8",
+      "situation": "Marcus Chen is an international student whose F-1 visa status requires annual verification for the academic year 2024-2025. The international office agent sends a request for his updated passport scan and I-94 record, followed by a confirmation that his SEVIS record has been extended, and finally a calendar invitation for his mandatory annual immigration compliance meeting scheduled for October 12th."
+    },
+    {
+      "to": "s.okafor@emc4.example",
+      "thread_id": "TH-Q2W3E5",
+      "situation": "Sarah Okafor is a prospective graduate student who submitted her application to the Master of Public Health program on August 20th and is awaiting a decision. The admissions agent sends an initial acknowledgment, informs her that her transcript from the University of Lagos has been received, and later notifies her that a faculty interview has been scheduled for November 5th at 2:00 PM via Zoom."
+    },
+    {
+      "to": "d.rossi@emc4.example",
+      "thread_id": "TH-L9M8N7",
+      "situation": "David Rossi is a current student who requested a formal academic leave of absence for the winter semester due to a medical condition. The registrar's agent sends a request for a doctor's note to validate the leave, confirms the processing of his fee refund of $3,100, and provides instructions on how to re-enroll for the spring term starting in January."
+    }
+  ]
+}

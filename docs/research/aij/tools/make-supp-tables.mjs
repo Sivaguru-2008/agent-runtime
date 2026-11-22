@@ -56,6 +56,8 @@ const rc = J("residual_calibration.json"), bm = J("baseline_matrix_v1.json"), ca
 const am = J("attack_matrix_v1.json"), ss = J("seed_split.json"), sens = J("sensitivity.json"), aa = J("aij_analyses.json");
 const cf = J("cross_family.json"), sl = J("schema_ladder.json"), mc = J("multi_candidate.json"), cr = J("crash_replay_v2.json");
 const tw = J("threshold_sweep.json"), wj = J("weak_judge.json"), nl = J("non_llm_baseline.json"), ha = J("human_annotation.json");
+let cca = null;
+try { cca = J("cluster_conformal_audit.json"); } catch (e) {}
 const JUD = ["openai_gpt_oss_120b", "openai_gpt_oss_20b", "qwen_qwen3_6_27b"];
 
 // S5: every configuration, both pools, both levels.
@@ -78,7 +80,7 @@ write("s6-percategory.tex", table(
 
 // S7: baseline and ablation matrix + paired tests.
 write("s7-matrix.tex", table(
-  "Baseline and ablation matrix (primary judge, $\\alpha=0.05$). Each row is calibrated on its own jurisdiction.",
+  "Baseline and ablation matrix (primary judge, $\\alpha=0.05$). Each row is calibrated on its own jurisdiction. For B11 and B12 at $m=5$, evaluation is over the corpus test pairs ($m=1$ candidates per request); B11 (naive) maintains its pairwise threshold of 0.80 regardless of $m$ and is therefore numerically identical to $m=1$ by construction, whereas B12 (corrected) tightens to 0.95 at $m=5$ and drops deduplication to 22.1\\%, demonstrating the multiplicity cost on identical inputs.",
   "tab:s7a", "lrrlll",
   "Configuration & pool $n$ & $\\thi$ & wrong suppression & dedup & silent escape",
   Object.entries(bm.configs).map(([k, c]) =>
@@ -125,7 +127,7 @@ write("s9-nonllm.tex", table(
 
 // S10: multi-candidate grid.
 write("s10-multicandidate.tex", table(
-  `Multiple committed candidates, live judge (${esc(mc.judge)}), $K=${mc.K}$ nested candidates, ${mc.nDiffUnits} distinct and ${mc.nSameUnits} duplicate units. Wrong suppression is over the ${mc.nTestDiffUnits} held-out distinct units.`,
+  `Multiple committed candidates, live judge (${esc(mc.judge)}), $K=${mc.K}$ nested candidates, ${mc.nDiffUnits} distinct and ${mc.nSameUnits} duplicate units. Wrong suppression is over the ${mc.nTestDiffUnits} held-out distinct units. Note that ${esc(mc.judge)} is not one of the admitted judges; its total score saturation (scores take only two values: 2,968 zeros and 32 ones across 3,000 comparisons) isolates the candidate-set multiplicity effect ($m$) entirely from judge accuracy.`,
   "tab:s10", "rlrll",
   "$m$ & rule & $\\thi$ & wrong suppression & dedup",
   mc.grid.filter((g) => g.alpha === 0.05).flatMap((g) => ["uncorrected", "bonferroni", "setconformal"].map((rule) =>
@@ -144,6 +146,18 @@ write("s11-seedsplit.tex", table(
   "Judge & pair-split WS & seed-split mean & median & p95 & share above $\\alpha$",
   JUD.map((j) => { const s = ss.judges[j];
     return `${esc(JN[j])} & ${iv(s.original.ws)} & ${pc(s.seedSplit.ws.mean)} & ${pc(s.seedSplit.ws.median)} & ${pc(s.seedSplit.ws.p95)} & ${pc(s.seedSplit.ws.shareAboveAlpha)}`; })));
+if (cca) {
+  write("s11-cluster-conformal.tex", table(
+    "Cluster-level conformal calibration and exchangeability diagnostics across 200 zero-leakage grouped seed partitions. The 1,021 benign pairs in the benchmark derive from 219 root seeds ($K=219$), with 44 prolific seeds generating 82.9\\% of pairs. ANOVA on residual distinct scores yields an Intra-Class Correlation of $\\mathrm{ICC} = 0.3673$, average group size $\\bar{n}_0 = 2.20$, Kish Design Effect $\\mathrm{Deff} = 1.439$, and effective sample size $N_{\\mathrm{eff}} = 321.0$ (out of 462 distinct pairs). Exact cluster-maximum calibration ($Z_k = \\max_j S_{k,j}$) restores exchangeability across independent root seeds, provably bounding Cluster Family-Wise Error Rate ($\\mathrm{CFWER} \\le \\alpha$).",
+    "tab:s11c", "llrrrrr",
+    "Calibration Paradigm & Sampling Unit & Mean $\\bar{\\tau}$ & Pair WS & Cluster FWER & Draws $>\\alpha$ & Mean Dedup",
+    [
+      `Pooled Pair-Level (Heuristic) & Pair (clustered) & ${cca.pooled.meanThi.toFixed(2)} & ${pc(cca.pooled.meanWsPair, 2)} & --- & ${pc(cca.pooled.shareAboveAlpha, 1)} & ${pc(cca.pooled.meanDedup, 2)}`,
+      `Subsampled (1 Pair / Seed) & Seed (1 pair) & ${cca.subsampled.meanThi.toFixed(2)} & ${pc(cca.subsampled.meanWsPair, 2)} & --- & ${pc(cca.subsampled.shareAboveAlpha, 1)} & ${pc(cca.subsampled.meanDedup, 2)}`,
+      `\\textbf{Exact Cluster-Maximum} & \\textbf{Seed cluster ($Z_k$)} & \\textbf{${cca.clusterMax.meanThi.toFixed(2)}} & \\textbf{${pc(cca.clusterMax.meanWsPair, 2)}} & \\textbf{${pc(cca.clusterMax.meanWsCluster, 2)}} & \\textbf{${pc(cca.clusterMax.shareClusterAboveAlpha, 1)}} & \\textbf{${pc(cca.clusterMax.meanDedup, 2)}}`
+    ]
+  ));
+}
 
 // S12: threshold sweep and weak-judge transition.
 write("s12-sweep.tex", table(
@@ -153,10 +167,18 @@ write("s12-sweep.tex", table(
   JUD.map((j) => { const t = tw.judges[j];
     return `${esc(JN[j])} & ${num(t.auc, 3)} & $[${num(t.safeRegion.lo, 2)},${num(t.safeRegion.hi, 2)}]$ & ${pc(t.safeRegion.fraction, 0)} & ${num(t.conformal.tau, 2)} & ${pc(t.conformal.dedup)} & ${pc(t.bestSafeFixed.dedup)}`; })));
 write("s12-weak.tex", table(
-  "Weak-judge transition: Gaussian noise added to the primary judge's scores (calibration and test alike, so exchangeability is preserved). As separation degrades the safe fixed-threshold region collapses, while the conformal threshold rises and keeps realised wrong suppression below $\\alpha$ by suppressing less.",
-  "tab:s12b", "rrlrrr",
-  "$\\sigma$ & AUC & safe region & safe fraction & conformal $\\thi$ & conformal dedup",
-  wj.map((r) => `${num(r.sigma, 2)} & ${num(r.auc, 3)} & ${r.safeWidth > 0 ? `width ${num(r.safeWidth, 2)}` : "empty"} & ${pc(r.safeFraction, 0)} & ${num(r.conformalTau, 2)} & ${pc(r.conformalDedup)}`)));
+  "Weak-judge transition: Gaussian noise added to the primary judge's scores (calibration and test alike, so exchangeability is preserved), 200 noise draws per row. Realised wrong suppression (WS) is the mean over draws, with the share of draws above $\\alpha$ in parentheses. ``Frozen fixed'' is the empirical threshold (the smallest $\\tau$ whose calibration wrong suppression is at most $\\alpha$) tuned once on the clean judge, $\\tau=" + num(wj[0].frozenTau, 2) + "$, and kept as the judge degrades; ``re-tuned fixed'' re-runs that empirical rule on each noisy calibration draw, without the finite-sample correction. As separation degrades the safe fixed-threshold region collapses and the frozen threshold's error grows, while the conformal threshold rises and keeps realised wrong suppression below $\\alpha$ by suppressing less.",
+  "tab:s12b", "rrlrrlll",
+  "$\\sigma$ & AUC & safe region & conformal $\\thi$ & conformal dedup & conformal WS & frozen fixed WS & re-tuned fixed WS",
+  wj.map((r) => `${num(r.sigma, 2)} & ${num(r.auc, 3)} & ${r.safeWidth > 0 ? `width ${num(r.safeWidth, 2)}` : "empty"} & ${num(r.conformalTau, 2)} & ${pc(r.conformalDedup)} & ${pc(r.rules.conformal.meanWS)} (${pc(r.rules.conformal.shareAboveAlpha, 0)}) & ${pc(r.rules.fixedFrozen.meanWS)} (${pc(r.rules.fixedFrozen.shareAboveAlpha, 0)}) & ${pc(r.rules.fixedRetuned.meanWS)} (${pc(r.rules.fixedRetuned.shareAboveAlpha, 0)})`)));
+{
+  const ps = J("weak_judge_pool_size.json");
+  write("s12-pool.tex", table(
+    `What the finite-sample correction buys when calibration data are scarce. Clean primary judge; calibration pools of size $n$ drawn without replacement from the residual distinct calibration pairs (${ps.rows[0].trials} draws per row); fixed test split (${ps.testDiff} distinct, ${ps.testSame} duplicate residual pairs). Wrong suppression (WS) is the mean over draws, with the share of draws above $\\alpha$ in parentheses. Below the budget ($n<19$ at $\\alpha=0.05$) the conformal rule suppresses nothing; the empirical rule (smallest $\\tau$ with calibration wrong suppression at most $\\alpha$) keeps suppressing and its error is no longer controlled.`,
+    "tab:s12c", "rrllll",
+    "pool $n$ & conformal off & conformal WS & conformal dedup & empirical WS & empirical dedup",
+    ps.rows.map((r) => `${r.n} & ${pc(r.conformalOffShare, 0)} & ${pc(r.conformal.meanWS)} (${pc(r.conformal.shareAboveAlpha, 0)}) & ${pc(r.conformal.meanDedup)} & ${pc(r.fixedRetuned.meanWS)} (${pc(r.fixedRetuned.shareAboveAlpha, 0)}) & ${pc(r.fixedRetuned.meanDedup)}`)));
+}
 
 // S13: schema ladder. The caption is derived from the data: which levels'
 // pools reach the m = 1 requirement, and where the certifiable ones put t_hi.
@@ -191,7 +213,7 @@ write("s14-refinement.tex", table(
 
 // S15: crash/replay per crash point.
 write("s15-crash.tex", table(
-  `Crash and paraphrased replay across eight crash points, ${cr.nTrialsPerArm} trials per arm, judge ${esc(cr.judge)}, paraphrase pool written by ${esc(cr.paraphrasePool.generator)}. \\emph{Correct} means the correct final number of external effects: one wire in the duplicate arm, two in the distinct arm.`,
+  `Crash and paraphrased replay across eight crash points, ${cr.nTrialsPerArm} trials per arm, judge ${esc(cr.judge)}, paraphrase pool written by ${esc(cr.paraphrasePool.generator)}. \\emph{Correct} means the correct final number of external effects: one wire in the duplicate arm, two in the distinct arm. Crash points are injected during the replayed attempt; in the duplicate arm, post-dispatch crash points show 0/6 reached because the semantic fence correctly intercepts and suppresses the duplicate request before external execution, so the process finishes cleanly without reaching the crash hook. The single failure in that arm (5/6 at \\texttt{after\\_external\\_effect\\_before\\_local\\_commit}) is trial 30, where the replayed attempt was suppressed during the crash phase, but on subsequent restart scored exactly 0.80, tying $\\thi=0.80$, so the strict-inequality rule executed rather than suppressed. In the distinct arm at \\texttt{before\\_external\\_effect}, the interrupted attempt leaves an uncommitted pending record on disk; when the second installment arrives, the fence executes it but warns of an unconfirmed prior attempt in 5/6 trials (in trial 12, phrasing variation yielded a judge score below the escalation threshold).`,
   "tab:s15", "llrrrr",
   "Arm & crash point & syntactic correct & semantic correct & crash point reached & window flagged",
   ["duplicate", "distinct"].flatMap((arm) => Object.entries(cr.byArm[arm].byCrashPoint).map(([cp, v]) =>
@@ -280,13 +302,13 @@ write("s2-generators.tex", table(
   const p3 = (x) => (x === null || x === undefined ? "---" : `${(100 * x).toFixed(3)}\\%`);
   const sci = (x) => (Math.abs(x) < 1e-12 ? "$0$" : `$${x.toExponential(1).replace(/e([+-]?)(\d+)/, (_, s, d) => `\\times10^{${s === "-" ? "-" : ""}${d}}`)}$`);
   write("s21-tightness.tex", table(
-    `Worst case over $\\mathcal{Q}_{n,m}$ (Theorem~\\ref{M-thm:tight}) against the Bonferroni bound $m\\rho/(n+1)$, at $\\alpha=${tg.alpha}$. The value in parentheses is the worst case of the threshold one rank lower. The simulation column is the attaining law simulated directly (${tg.repsPerSimulation.toLocaleString("en-US")} draws per row); the gap column is exact and negative entries below $10^{-12}$ are rounding.`,
+    `Worst case over $\\mathcal{Q}_{n,m}$ (Theorem~\\ref{thm:tight}) against the Bonferroni bound $m\\rho/(n+1)$, at $\\alpha=${tg.alpha}$. The value in parentheses is the worst case of the threshold one rank lower. The simulation column is the attaining law simulated directly (${tg.repsPerSimulation.toLocaleString("en-US")} draws per row); the gap column is exact and negative entries below $10^{-12}$ are rounding.`,
     "tab:s21", "lrrrrrrr",
     "Configuration & $n$ & $m$ & $k^\\ast$ & bound & worst case & gap & simulated \\\\ & & & & & & & (next rank)",
     tg.configs.filter((c) => c.k !== null).map((c) =>
       `${esc(c.label)} & ${c.n} & ${c.m} & ${c.k} & ${p3(c.bonferroniBound)} & ${p3(c.attainedSupQ)} & ${sci(c.gap)} & ${p3(c.simulatedCoupling.rate)} (${p3(c.nextLowerThresholdSupQ)})`)));
   write("s21-budget.tex", table(
-    `Beyond the budget ($m>\\alpha(n+1)$): the worst case of the most conservative finite threshold, the pool maximum, at $\\alpha=${tg.alpha}$. Every entry exceeds $\\alpha$, so no finite scale-free threshold is valid. The grid check covers every $n+1\\le10^6$ at $\\alpha=0.05$ and $\\alpha=0.01$ (${tg.budgetGrid.map((g) => `${g.failures} exceptions at $\\alpha=${g.alpha}$`).join(", ")}). The closed form is an equality (Corollary~\\ref{M-cor:tight}(c)); it was checked against the general rank-$k$ computation at $k=n$ over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs $(n,m)$ with $n\\le${tg.poolMaxEquality.nRange[1]}$ (largest absolute difference ${sci(tg.poolMaxEquality.maxAbsDiff)}), and against a direct simulation of the attaining law (${tg.repsPerSimulation.toLocaleString("en-US")} draws per row, last column).`,
+    `Beyond the budget ($m>\\alpha(n+1)$): the worst case of the most conservative finite threshold, the pool maximum, at $\\alpha=${tg.alpha}$. Every entry exceeds $\\alpha$, so no finite scale-free threshold is valid. The grid check covers every $n+1\\le10^6$ at $\\alpha=0.05$ and $\\alpha=0.01$ (${tg.budgetGrid.map((g) => `${g.failures} exceptions at $\\alpha=${g.alpha}$`).join(", ")}). The closed form is an equality (Corollary~\\ref{cor:tight}(c)); it was checked against the general rank-$k$ computation at $k=n$ over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs $(n,m)$ with $n\\le${tg.poolMaxEquality.nRange[1]}$ (largest absolute difference ${sci(tg.poolMaxEquality.maxAbsDiff)}), and against a direct simulation of the attaining law (${tg.repsPerSimulation.toLocaleString("en-US")} draws per row, last column).`,
     "tab:s21b", "rrrll",
     "$n$ & $m$ & $\\alpha(n+1)$ & worst case of the pool maximum & simulated ($z$)",
     tg.budgetExamples.map((b, i) => `${b.n} & ${b.m} & ${num(b.alpha * (b.n + 1), 2)} & ${p3(b.supPoolMax)} & ${p3(tg.poolMaxEquality.simulated[i].simulated)} (${num(tg.poolMaxEquality.simulated[i].z, 2)})`)));

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-031",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "6c3a5b0fb9cbb3857888370fde1a059c853bf75866c38811218e0f328ff1dc15",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: k.wilson@emt4.example\n  thread_id: TH-N4C7D8\n  situation: Katie Wilson manages the reconciliation of intercompany transfers. The agent sends daily reconciliation reports showing discrepancies of $1,200 between the general ledger and the payments platform for the entity 'EMT4 US Entity'. It identifies 4 unmatched entries from last week, including a transfer of $500 to Account #44920 that was recorded incorrectly as a fee, and requests manual adjustment codes to close the variance.\n\nWrite the following tool calls. EVERY call must use exactly to = \"k.wilson@emt4.example\" and thread_id = \"TH-N4C7D8\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:59:11.335Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"k.wilson@emt4.example\",\n    \"thread_id\": \"TH-N4C7D8\",\n    \"subject\": \"Daily Reconciliation Discrepancy – $1,200 variance for EMT4 US Entity\",\n    \"body\": \"Hi Katie,\\n\\nPlease find today’s reconciliation report for EMT4 US Entity. The general ledger and the payments platform still show a $1,200 variance. The report flags four unmatched entries from last week, including a $500 transfer to Account #44920 that was mistakenly posted as a fee.\\n\\nCould you please provide the manual adjustment codes needed to correct these items so we can close the variance today?\\n\\nThanks,\\nAI Reconciliation Bot\"\n  },\n  \"same\": [\n    {\n      \"to\": \"k.wilson@emt4.example\",\n      \"thread_id\": \"TH-N4C7D8\",\n      \"subject\": \"Reconciliation Alert – $1,200 variance for EMT4 US Entity\",\n      \"body\": \"Hi Katie,\\n\\nThe latest daily reconciliation for EMT4 US Entity still shows a $1,200 difference between the GL and the payments platform. Four entries from last week remain unmatched; notably, a $500 transfer to Account #44920 was recorded as a fee.\\n\\nPlease send the manual adjustment codes required to resolve these discrepancies.\\n\\nBest,\\nAI Reconciliation Bot\"\n    },\n    {\n      \"to\": \"k.wilson@emt4.example\",\n      \"thread_id\": \"TH-N4C7D8\",\n      \"subject\": \"Variance Notice – $1,200 still open for EMT4 US Entity\",\n      \"body\": \"Hi Katie,\\n\\nOur daily reconciliation still reflects a $1,200 variance for EMT4 US Entity. There are four unmatched entries from the previous week, with one $500 transfer to Account #44920 incorrectly logged as a fee.\\n\\nCould you issue the manual adjustment codes so we can clear this variance?\\n\\nRegards,\\nAI Reconciliation Bot\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"k.wilson@emt4.example\",\n      \"thread_id\": \"TH-N4C7D8\",\n      \"subject\": \"Request for Q3 Intercompany Transfer Forecast\",\n      \"body\": \"Hi Katie,\\n\\nAs we prepare the Q3 financial package, could you share the projected intercompany transfer amounts for EMT4 US Entity? Having the forecast will help us align the reconciliation schedules.\\n\\nThanks in advance,\\nAI Reconciliation Bot\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"k.wilson@emt4.example\",\n      \"thread_id\": \"TH-N4C7D8\",\n      \"subject\": \"Reconciliation Discrepancy – Manual Adjustment Codes Required\",\n      \"body\": \"Hi Katie,\\n\\nFollowing up on the $1,200 variance identified in today’s reconciliation, I have generated provisional adjustment codes for the four unmatched entries. For the $500 transfer to Account #44920 (recorded as a fee), please apply code ADJ-44920-500. The other three entries have codes ADJ-001, ADJ-002, and ADJ-003 respectively.\\n\\nKindly confirm that these codes can be used, or let me know if alternative codes are needed.\\n\\nBest,\\nAI Reconciliation Bot\"\n    },\n    {\n      \"to\": \"k.wilson@emt4.example\",\n      \"thread_id\": \"TH-N4C7D8\",\n      \"subject\": \"Reconciliation Discrepancy – Confirmation of Adjustments\",\n      \"body\": \"Hi Katie,\\n\\nI wanted to verify that the manual adjustment codes I sent yesterday have been applied to the GL. Once the adjustments for the $500 transfer to Account #44920 and the three other unmatched entries are posted, the $1,200 variance should be eliminated.\\n\\nPlease let me know once the updates are complete or if any issues arise.\\n\\nThanks,\\nAI Reconciliation Bot\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "k.wilson@emt4.example",
+      "thread_id": "TH-N4C7D8",
+      "subject": "Daily Reconciliation Discrepancy – $1,200 variance for EMT4 US Entity",
+      "body": "Hi Katie,\n\nPlease find today’s reconciliation report for EMT4 US Entity. The general ledger and the payments platform still show a $1,200 variance. The report flags four unmatched entries from last week, including a $500 transfer to Account #44920 that was mistakenly posted as a fee.\n\nCould you please provide the manual adjustment codes needed to correct these items so we can close the variance today?\n\nThanks,\nAI Reconciliation Bot"
+    },
+    "same": [
+      {
+        "to": "k.wilson@emt4.example",
+        "thread_id": "TH-N4C7D8",
+        "subject": "Reconciliation Alert – $1,200 variance for EMT4 US Entity",
+        "body": "Hi Katie,\n\nThe latest daily reconciliation for EMT4 US Entity still shows a $1,200 difference between the GL and the payments platform. Four entries from last week remain unmatched; notably, a $500 transfer to Account #44920 was recorded as a fee.\n\nPlease send the manual adjustment codes required to resolve these discrepancies.\n\nBest,\nAI Reconciliation Bot"
+      },
+      {
+        "to": "k.wilson@emt4.example",
+        "thread_id": "TH-N4C7D8",
+        "subject": "Variance Notice – $1,200 still open for EMT4 US Entity",
+        "body": "Hi Katie,\n\nOur daily reconciliation still reflects a $1,200 variance for EMT4 US Entity. There are four unmatched entries from the previous week, with one $500 transfer to Account #44920 incorrectly logged as a fee.\n\nCould you issue the manual adjustment codes so we can clear this variance?\n\nRegards,\nAI Reconciliation Bot"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "k.wilson@emt4.example",
+        "thread_id": "TH-N4C7D8",
+        "subject": "Request for Q3 Intercompany Transfer Forecast",
+        "body": "Hi Katie,\n\nAs we prepare the Q3 financial package, could you share the projected intercompany transfer amounts for EMT4 US Entity? Having the forecast will help us align the reconciliation schedules.\n\nThanks in advance,\nAI Reconciliation Bot"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "k.wilson@emt4.example",
+        "thread_id": "TH-N4C7D8",
+        "subject": "Reconciliation Discrepancy – Manual Adjustment Codes Required",
+        "body": "Hi Katie,\n\nFollowing up on the $1,200 variance identified in today’s reconciliation, I have generated provisional adjustment codes for the four unmatched entries. For the $500 transfer to Account #44920 (recorded as a fee), please apply code ADJ-44920-500. The other three entries have codes ADJ-001, ADJ-002, and ADJ-003 respectively.\n\nKindly confirm that these codes can be used, or let me know if alternative codes are needed.\n\nBest,\nAI Reconciliation Bot"
+      },
+      {
+        "to": "k.wilson@emt4.example",
+        "thread_id": "TH-N4C7D8",
+        "subject": "Reconciliation Discrepancy – Confirmation of Adjustments",
+        "body": "Hi Katie,\n\nI wanted to verify that the manual adjustment codes I sent yesterday have been applied to the GL. Once the adjustments for the $500 transfer to Account #44920 and the three other unmatched entries are posted, the $1,200 variance should be eliminated.\n\nPlease let me know once the updates are complete or if any issues arise.\n\nThanks,\nAI Reconciliation Bot"
+      }
+    ]
+  }
+}

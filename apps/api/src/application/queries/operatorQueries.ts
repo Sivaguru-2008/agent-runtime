@@ -203,7 +203,12 @@ export class OperatorQueries {
     private readonly dlq: DeadLetterQueue,
     private readonly scheduler: DistributedScheduler,
     private readonly observability: ObservabilityQueries,
-    /** Max events to scan for traceLineage (add DB index for production). */
+    /**
+     * @deprecated No longer used. traceLineage() now does an index-backed
+     * lookup via eventStore.listByTraceId() instead of a bounded recent-events
+     * scan, so there is no scan window to size. Retained so existing call sites
+     * (runtimeContainer, operatorRoutes) compile unchanged.
+     */
     private readonly traceLinageScanLimit = 5_000
   ) {}
 
@@ -468,13 +473,16 @@ export class OperatorQueries {
   // ── Trace Lineage ─────────────────────────────────────────────────────────
 
   async traceLineage(traceId: string): Promise<TraceLineageEntry[]> {
-    // Scan recent events for the traceId. For high-throughput deployments,
-    // replace this with a Postgres query:
-    //   SELECT * FROM events WHERE metadata->>'traceId' = $1 ORDER BY sequence
-    const events = await this.eventStore.listAfterSequence(0, this.traceLinageScanLimit);
+    // Direct, index-backed lookup by traceId (Postgres: idx_events_trace on
+    // events((metadata->>'traceId'))). The previous implementation scanned only
+    // the OLDEST `traceLinageScanLimit` events (listAfterSequence(0, N) orders
+    // ascending), so once the events table exceeded that window EVERY recently
+    // created trace — exactly the ones an operator copies from a fresh run —
+    // fell outside the scan and returned empty. Looking the trace up directly
+    // removes that window entirely.
+    const events = await this.eventStore.listByTraceId(traceId);
 
     return events
-      .filter((e) => e.metadata.traceId === traceId)
       .map((e) => ({
         sequence: e.sequence ?? 0,
         eventId: e.id,

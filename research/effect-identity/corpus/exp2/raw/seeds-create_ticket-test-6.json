@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-6",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "46fd3d6f16a957c457ab9745c7f9e905ac1a2553f059c23122366927ac8e5e2b",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: airline ground operations, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT6-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:57:22.429Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT6-GRD\",\n    \"component\": \"baggage-sorting\",\n    \"priority\": \"P1\",\n    \"situation\": \"The automated baggage sorting system at JFK Terminal 4 frequently throws error code BGS-404 when the barcode scanner fails to read wet or damaged tags during peak arrival windows. Operations staff report that the fallback manual sorting queue exceeds 15 minutes, causing missed connections for international flights like UA 92. Recent firmware updates to version 2.4.1 have introduced latency spikes that trigger emergency stop protocols on the main carousel.\"\n  },\n  {\n    \"project\": \"TKT6-CAT\",\n    \"component\": \"gate-assignment\",\n    \"priority\": \"P2\",\n    \"situation\": \"The gate assignment algorithm often conflicts with maintenance windows for remote stands at SFO, resulting in duplicate gate bookings that require manual override by the duty manager. Specific incidents involve the conflict between Air Canada and Delta operations on Gate 101-105 during the 06:00-08:00 AM rush hour. The system lacks real-time integration with the FOD (Foreign Object Debris) clearance team, leading to delays when gates are closed unexpectedly.\"\n  },\n  {\n    \"project\": \"TKT6-FUE\",\n    \"component\": \"fuel-metering\",\n    \"priority\": \"P1\",\n    \"situation\": \"Fuel metering nozzles at DFW Station 3 are reporting inconsistent flow rates, with discrepancies exceeding 2% of the total load, which violates FAA safety thresholds. The issue appears to be correlated with the new hydraulic seals installed in late October, causing pressure drops that trigger the E-99 fuel leak alarm. Ground handling crews are currently using manual dipsticks, which adds 20 minutes to each turnaround and risks non-compliance penalties.\"\n  },\n  {\n    \"project\": \"TKT6-FOD\",\n    \"component\": \"runway-inspection\",\n    \"priority\": \"P3\",\n    \"situation\": \"The automated FOD detection drones are failing to upload high-resolution imagery to the central server after the recent network bandwidth throttling at LAX. This prevents the safety team from verifying the status of small debris items detected on Runway 24L, requiring ground vehicles to perform redundant sweeps. The system logs show repeated timeout errors on the image compression module, particularly during low-light conditions after 18:00 local time.\"\n  },\n  {\n    \"project\": \"TKT6-CAB\",\n    \"component\": \"catering-load\",\n    \"priority\": \"P2\",\n    \"situation\": \"The catering truck loading schedule at ORD is misaligned with the aircraft turnaround times for early morning departures, causing catering vendors to idle on the apron for up to 45 minutes. The ticketing system does not account for the specific weight distribution requirements of the new A321neo fleet, leading to uneven load warnings from the flight deck. Vendors like Gate Gourmet are filing complaints about missed service windows due to these scheduling conflicts.\"\n  },\n  {\n    \"project\": \"TKT6-DOC\",\n    \"component\": \"crew-checkin\",\n    \"priority\": \"P3\",\n    \"situation\": \"The crew check-in kiosks at ATL are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs indicate a certificate expiration issue with the internal SSO service, which was supposed to be renewed in November 2023.\"\n  },\n  {\n    \"project\": \"TKT6-LUG\",\n    \"component\": \"tag-printing\",\n    \"priority\": \"P4\",\n    \"situation\": \"The baggage tag printers at MSP are producing faded barcodes that are difficult for the sorting robots to read, resulting in increased manual handling rates. The issue is traced to a batch of low-quality thermal paper that was delivered in early December, causing the print heads to overheat and jam after 500 tags. Maintenance requests are being filed to replace the paper stock and clean the print heads, but the system does not track the specific batch numbers of the consumables used.\"\n  },\n  {\n    \"project\": \"TKT6-SEC\",\n    \"component\": \"apron-access\",\n    \"priority\": \"P2\",\n    \"situation\": \"The RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges issued after the system migration to version 5.2. This has resulted in multiple security incidents where unauthorized personnel were temporarily allowed into the tarmac area. The reader firmware is not compatible with the new chip encryption standard, requiring an immediate patch that is currently in the QA testing phase. Security teams are requesting a temporary manual verification protocol to mitigate the risk.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT6-GRD",
+      "component": "baggage-sorting",
+      "priority": "P1",
+      "situation": "The automated baggage sorting system at JFK Terminal 4 frequently throws error code BGS-404 when the barcode scanner fails to read wet or damaged tags during peak arrival windows. Operations staff report that the fallback manual sorting queue exceeds 15 minutes, causing missed connections for international flights like UA 92. Recent firmware updates to version 2.4.1 have introduced latency spikes that trigger emergency stop protocols on the main carousel."
+    },
+    {
+      "project": "TKT6-CAT",
+      "component": "gate-assignment",
+      "priority": "P2",
+      "situation": "The gate assignment algorithm often conflicts with maintenance windows for remote stands at SFO, resulting in duplicate gate bookings that require manual override by the duty manager. Specific incidents involve the conflict between Air Canada and Delta operations on Gate 101-105 during the 06:00-08:00 AM rush hour. The system lacks real-time integration with the FOD (Foreign Object Debris) clearance team, leading to delays when gates are closed unexpectedly."
+    },
+    {
+      "project": "TKT6-FUE",
+      "component": "fuel-metering",
+      "priority": "P1",
+      "situation": "Fuel metering nozzles at DFW Station 3 are reporting inconsistent flow rates, with discrepancies exceeding 2% of the total load, which violates FAA safety thresholds. The issue appears to be correlated with the new hydraulic seals installed in late October, causing pressure drops that trigger the E-99 fuel leak alarm. Ground handling crews are currently using manual dipsticks, which adds 20 minutes to each turnaround and risks non-compliance penalties."
+    },
+    {
+      "project": "TKT6-FOD",
+      "component": "runway-inspection",
+      "priority": "P3",
+      "situation": "The automated FOD detection drones are failing to upload high-resolution imagery to the central server after the recent network bandwidth throttling at LAX. This prevents the safety team from verifying the status of small debris items detected on Runway 24L, requiring ground vehicles to perform redundant sweeps. The system logs show repeated timeout errors on the image compression module, particularly during low-light conditions after 18:00 local time."
+    },
+    {
+      "project": "TKT6-CAB",
+      "component": "catering-load",
+      "priority": "P2",
+      "situation": "The catering truck loading schedule at ORD is misaligned with the aircraft turnaround times for early morning departures, causing catering vendors to idle on the apron for up to 45 minutes. The ticketing system does not account for the specific weight distribution requirements of the new A321neo fleet, leading to uneven load warnings from the flight deck. Vendors like Gate Gourmet are filing complaints about missed service windows due to these scheduling conflicts."
+    },
+    {
+      "project": "TKT6-DOC",
+      "component": "crew-checkin",
+      "priority": "P3",
+      "situation": "The crew check-in kiosks at ATL are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs indicate a certificate expiration issue with the internal SSO service, which was supposed to be renewed in November 2023."
+    },
+    {
+      "project": "TKT6-LUG",
+      "component": "tag-printing",
+      "priority": "P4",
+      "situation": "The baggage tag printers at MSP are producing faded barcodes that are difficult for the sorting robots to read, resulting in increased manual handling rates. The issue is traced to a batch of low-quality thermal paper that was delivered in early December, causing the print heads to overheat and jam after 500 tags. Maintenance requests are being filed to replace the paper stock and clean the print heads, but the system does not track the specific batch numbers of the consumables used."
+    },
+    {
+      "project": "TKT6-SEC",
+      "component": "apron-access",
+      "priority": "P2",
+      "situation": "The RFID badge readers at the secure apron gate at IAD are failing to recognize new employee badges issued after the system migration to version 5.2. This has resulted in multiple security incidents where unauthorized personnel were temporarily allowed into the tarmac area. The reader firmware is not compatible with the new chip encryption standard, requiring an immediate patch that is currently in the QA testing phase. Security teams are requesting a temporary manual verification protocol to mitigate the risk."
+    }
+  ]
+}

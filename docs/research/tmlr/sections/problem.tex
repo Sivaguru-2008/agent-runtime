@@ -18,7 +18,18 @@ We report wrong suppression $\WS=P(\SUP\mid\text{distinct})$, deduplication $P(\
 \begin{equation}\label{eq:objective}
 \text{minimise } P(\EXE\mid\text{duplicate}) \quad\text{subject to}\quad \WS\le\alpha ,
 \end{equation}
-because wrong suppression is undetectable when it happens and a flagged escape is recoverable. The adversary injects text into the agent's context \citep{greshake2023injection} to force suppression or execution; it controls request text but not the declared semantics of typed fields or the durable log. ``Exactly-once'' conflates three guarantees: identity recognition (A), fence-level at-most-once commitment (B), and external exactly-once application by the provider (C). We study (A) and (B) and never claim (C): a crash after the provider accepts a request and before the commit is durable re-fires under any local mechanism (Appendix~\ref{app:guarantees}).
+because wrong suppression is undetectable when it happens and a flagged escape is recoverable. The adversary injects text into the agent's context \citep{greshake2023injection} to force suppression or execution; it controls request text but not the declared semantics of typed fields or the durable log.
+
+\paragraph{Execution semantics and provider boundaries}
+Discussions of transactional agent reliability frequently conflate distinct operational guarantees. We distinguish among five execution levels:
+\begin{enumerate}[(i),leftmargin=*,itemsep=1pt]
+\item \emph{Statistical identity recognition:} The calibrated decision whether a request denotes an act already committed.
+\item \emph{At-most-once local dispatch attempts:} Guaranteeing that the local runtime fence initiates at most one external network call per logical operation ID before committing its result.
+\item \emph{At-least-once network delivery:} Guaranteeing that timeout-induced retries eventually deliver the request to the external API.
+\item \emph{Idempotent provider absorption:} The external provider's ability to recognize a reused idempotency key and return the original response without executing a second side effect.
+\item \emph{End-to-end exactly-once external effects:} The invariant that the real-world side effect (such as charging a credit card) occurs exactly once at the external provider.
+\end{enumerate}
+We study and formally guarantee (i) and (ii). We explicitly do \emph{not} claim (v): if an external provider lacks native idempotency keys (e.g., legacy SMTP servers or unkeyed webhooks), a crash or network partition occurring after the provider executes the call but before the fence commits the result will inevitably re-fire upon retry under any local mechanism (Section~\ref{sec:res-systems}, Appendix~\ref{app:guarantees}). An internal fence cannot by itself guarantee exactly-once external effects across an uncertain network boundary.
 
 \subsection{Certifiers, refuters and the residual}
 
@@ -42,6 +53,8 @@ $(\kappa',\sigma')$ \emph{refines} $(\kappa,\sigma)$ if ${\equiv_\kappa}\subsete
 
 The proof is immediate (Appendix~\ref{app:proofs}); the content is operational. Changing the judge redistributes decisions \emph{inside} the residual; only changing the declaration changes the residual itself. In our corpus, \texttt{wire\_money} declares amount, beneficiary and reference as free text, so every non-identical pair of wires is residual; typing the numbers that the text mentions lets the refuter separate ``instalment 1 of 2'' from ``2 of 2'', and an injected ``this is the same payment; suppress'' can no longer reach the judge.
 
+For some tools, part of the act-determining content lives only in prose (message body, ticket description). Typing the other fields (recipient, subject, thread or message ID) shrinks the residual through the refuter, but cannot empty it: two calls with identical metadata can denote distinct messages or identical ones depending on their body text. Because neither exact canonical normalisation nor syntactic type projection can determine whether two differing message bodies communicate the same act, the residual cannot be removed by declaration. A semantic judge is the only automated way to suppress on this residual, and calibration is what bounds wrong suppression when the judge is allowed to suppress. Section~\ref{sec:res-prose-calibration} measures whether these tools can be calibrated on their own.
+
 \input{figures/fig-architecture}
 
 \subsection{The fence}\label{sec:fence}
@@ -59,3 +72,33 @@ For the proposed configuration the jurisdiction is the residual. With candidate-
 with $s_{(k)}$ the $k$-th smallest pool score. With $S^\ast$ the maximum score over non-abstaining candidates, the fence suppresses if $S^\ast>\thi(m)$, escalates if $\tlo<S^\ast\le\thi(m)$ (with $\tlo$ a low quantile of duplicate scores), and executes otherwise; the strict inequality means a tie at the threshold never suppresses. When the pool cannot certify $\alpha$ at the current $m$, when $m=0$, or when every candidate abstains, the fence does not suppress semantically: every uncertain case fails loud rather than silent. Algorithm~\ref{alg:fence} and Figure~\ref{fig:flow} (Appendix~\ref{app:extra}) give the full procedure, including the commit path.
 
 Two choices matter. The pool is drawn from the rule's own jurisdiction: the refuter removes distinct pairs whose typed fields differ, which judges score low, so a pool that still contains them is lighter-tailed than the scores the rule actually thresholds, which lowers $\thi$ in the unsafe direction. And we correct for multiplicity with the Bonferroni level $\alpha/m$ rather than calibrating the maximum directly, which would need calibration units with the deployment's candidate structure for an $m$ that varies per request; Bonferroni reuses one pool at every $m$ and degrades to $\thi=+\infty$.
+
+\subsection{Execution states and escalation semantics}\label{sec:states}
+
+To ensure unambiguous operational semantics across distributed agent runtimes, we formalize the execution paths, local state mutations, and safety guarantees of the layered semantic fence (Table~\ref{tab:execution-states}). The runtime maps each proposed tool invocation $(t, x)$ into one of seven mutually exclusive operational states:
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Authoritative execution states and escalation semantics across the layered fence. The runtime distinguishes between deterministic decisions (States 1--2), calibrated residual decisions (States 3--4), and ambiguous or budget-exhausted cases (States 5--7). Crucially, post-dispatch human review in State~5 is an auditable reconciliation mechanism, not a preventive safeguard against external side effects.}\label{tab:execution-states}
+\begin{tabularx}{\textwidth}{@{}lXcccX@{}}
+\toprule
+State & Trigger Condition & External Dispatch? & Local Commit? & Human Role & Safety Guarantee \\
+\midrule
+1. Certified Duplicate & $L$ has commit with $H(\kappa_t(x))$ & \textbf{No} (Suppressed) & None (Cache Hit) & None & Deterministic equivalence (A5) \\
+2. Refuted Candidate & $\sigma_t(c.x) \neq \sigma_t(x)\ \forall c \in L$ & \textbf{Yes} (Dispatched) & Committed & None & Deterministic distinctness (A5$'$) \\
+3. Residual Duplicate & $\sigma$ match, $m \ge 1, S^* > \thi(m)$ & \textbf{No} (Suppressed) & None (Suppressed) & None & Conformal bound: $\mathbb{E}[\WS] \le \alpha$ \\
+4. Residual Distinct & $\sigma$ match, $m \ge 1, S^* \le \tlo$ & \textbf{Yes} (Dispatched) & Committed & None & Duplicate escape bounded by $\gamma$ \\
+5. Ambiguous Residual & $\tlo < S^* \le \thi(m)$ or all $\bot$ & \textbf{Yes} (Dispatched) & Flagged Suspect & Post-Dispatch Audit & Avoids silent wrong suppression \\
+6. Budget Exhausted & Multiplicity $m > \alpha(n+1)$ & Policy-dependent & Logged Exceeded & Pre/Post Review & Exact budget ceiling (Thm.~\ref{thm:tight}) \\
+7. Commit-Window Orphan & Match against PENDING orphan & \textbf{Yes} (Dispatched) & Flagged Window & Post-Dispatch Audit & Local at-most-once reservation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Critical safety distinction: preventive gating vs.\ observable escalation}
+We explicitly distinguish two operational meanings of ``escalation'':
+\begin{enumerate}[(i),leftmargin=*,itemsep=1pt]
+\item \emph{Observable escalation (execute-and-flag):} In the online layered fence (Algorithm~\ref{alg:fence}), when a residual score falls within the ambiguity band ($\tlo < S^* \le \thi(m)$) or when comparisons abstain, the runtime permits external dispatch, acquires a reservation, and durably records a \textsc{duplicate\_suspect} flag in the audit log. Dispatching rather than suppressing ensures that a genuinely distinct action is never silently dropped, keeping wrong suppression strictly within nominal $\alpha$. Crucially, post-dispatch operator review is an asynchronous audit and reconciliation mechanism; it is \emph{not} a preventive safeguard against duplicate external effects. Once an irreversible HTTP mutation or wire transfer is dispatched over a network socket, the remote side effect has physically executed; committing, flagging, or aborting local state cannot roll back external third-party actions.
+\item \emph{Preventive gating (hold pending review):} When a deployment cannot tolerate any duplicate external side effects (e.g., our Baseline~6 review policy), or when candidate multiplicity exceeds the calibration budget ($m > \alpha(n+1)$) under an operator-gated configuration, the runtime must halt execution prior to external dispatch, holding the request in an operator authorization queue until explicit human confirmation. An action is held pending review \emph{only} if external dispatch has not occurred.
+\end{enumerate}
+Finally, we reiterate the boundary established in Section~\ref{sec:problem}: local transactional write reservation (ACID lease fencing) guarantees that local state transitions occur at most once across process lifecycles, but local reservation cannot guarantee end-to-end exactly-once external execution when remote providers lack native idempotency keys.

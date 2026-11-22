@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-029",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "12db3735eb26abf00e8d70e5e799cc76478bd2c4ecb581cf5e032839bd20510d",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: j.patel@emt4.example\n  thread_id: TH-H8W3Y2\n  situation: Jasmin Patel oversees the vendor onboarding compliance process. The agent sends automated reminders to 5 vendors who have not submitted their annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). It also flags that Vendor V-304’s business license expired on April 1, 2024, and sends a formal notice of non-compliance with a 7-day grace period before payment processing is suspended.\n\nWrite the following tool calls. EVERY call must use exactly to = \"j.patel@emt4.example\" and thread_id = \"TH-H8W3Y2\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:18:07.582Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:18:44.614Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:19:18.997Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"j.patel@emt4.example\",\n    \"thread_id\": \"TH-H8W3Y2\",\n    \"subject\": \"Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice\",\n    \"body\": \"Dear Jasmin,\\n\\nAutomated compliance scan completed. Five vendors have not submitted annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). Please initiate follow-up procedures.\\n\\nAdditionally, Vendor V-304's business license expired on April 1, 2024. A formal notice of non-compliance has been generated with a 7-day grace period. Payment processing will be suspended if compliance is not restored within this window.\\n\\nRegards,\\nCompliance Agent\"\n  },\n  \"same\": [\n    {\n      \"to\": \"j.patel@emt4.example\",\n      \"thread_id\": \"TH-H8W3Y2\",\n      \"subject\": \"Urgent: Missing Annual Recertifications and V-304 License Expiration Alert\",\n      \"body\": \"Hi Jasmin,\\n\\nThe system has flagged five vendors who are missing their annual re-certification documents. Specifically, Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.) are among those outstanding. You should start the follow-up process for these entities.\\n\\nFurthermore, we have identified that Vendor V-304's business license lapsed on April 1, 2024. We have issued a formal non-compliance notice allowing a 7-day grace period. If the license is not renewed, payment processing will be halted after this deadline.\\n\\nBest,\\nCompliance Agent\"\n    },\n    {\n      \"to\": \"j.patel@emt4.example\",\n      \"thread_id\": \"TH-H8W3Y2\",\n      \"subject\": \"Compliance Update: 5 Vendors Awaiting Recertification; V-304 License Expired\",\n      \"body\": \"Hello Jasmin,\\n\\nPlease be advised that five vendors have failed to submit their required annual re-certification forms. This list includes Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). Immediate follow-up is required.\\n\\nIn a separate matter, Vendor V-304's business license expired on April 1, 2024. A formal notice of non-compliance has been sent, providing a 7-day grace period before we suspend their payment processing capabilities.\\n\\nSincerely,\\nCompliance Agent\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"j.patel@emt4.example\",\n      \"thread_id\": \"TH-H8W3Y2\",\n      \"subject\": \"Conference Room Booking Confirmation for Q3 Vendor Review\",\n      \"body\": \"Hi Jasmin,\\n\\nThis is to confirm that Conference Room 4B has been booked for the Q3 Vendor Review meeting on October 15th from 2:00 PM to 4:00 PM. Please ensure all relevant stakeholder calendars are updated.\\n\\nRegards,\\nScheduling Assistant\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"j.patel@emt4.example\",\n      \"thread_id\": \"TH-H8W3Y2\",\n      \"subject\": \"Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice\",\n      \"body\": \"Dear Jasmin,\\n\\nFollowing up on the previous alerts, Vendor V-304 has now submitted their updated business license. The 7-day grace period for their non-compliance has been resolved, and payment processing has been reinstated effective immediately. No further action is required for V-304.\\n\\nHowever, the five vendors missing annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.), remain outstanding. Please continue to monitor these accounts for submittal.\\n\\nRegards,\\nCompliance Agent\"\n    },\n    {\n      \"to\": \"j.patel@emt4.example\",\n      \"thread_id\": \"TH-H8W3Y2\",\n      \"subject\": \"Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice\",\n      \"body\": \"Dear Jasmin,\\n\\nPlease note that the 7-day grace period for Vendor V-304's expired business license (expired April 1, 2024) has now elapsed without resolution. As per policy, payment processing for Vendor V-304 is now suspended. Immediate escalation to the legal team is required to determine next steps regarding contract termination.\\n\\nThe status of the five vendors missing annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.), remains unchanged and requires your attention.\\n\\nRegards,\\nCompliance Agent\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "j.patel@emt4.example",
+      "thread_id": "TH-H8W3Y2",
+      "subject": "Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice",
+      "body": "Dear Jasmin,\n\nAutomated compliance scan completed. Five vendors have not submitted annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). Please initiate follow-up procedures.\n\nAdditionally, Vendor V-304's business license expired on April 1, 2024. A formal notice of non-compliance has been generated with a 7-day grace period. Payment processing will be suspended if compliance is not restored within this window.\n\nRegards,\nCompliance Agent"
+    },
+    "same": [
+      {
+        "to": "j.patel@emt4.example",
+        "thread_id": "TH-H8W3Y2",
+        "subject": "Urgent: Missing Annual Recertifications and V-304 License Expiration Alert",
+        "body": "Hi Jasmin,\n\nThe system has flagged five vendors who are missing their annual re-certification documents. Specifically, Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.) are among those outstanding. You should start the follow-up process for these entities.\n\nFurthermore, we have identified that Vendor V-304's business license lapsed on April 1, 2024. We have issued a formal non-compliance notice allowing a 7-day grace period. If the license is not renewed, payment processing will be halted after this deadline.\n\nBest,\nCompliance Agent"
+      },
+      {
+        "to": "j.patel@emt4.example",
+        "thread_id": "TH-H8W3Y2",
+        "subject": "Compliance Update: 5 Vendors Awaiting Recertification; V-304 License Expired",
+        "body": "Hello Jasmin,\n\nPlease be advised that five vendors have failed to submit their required annual re-certification forms. This list includes Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.). Immediate follow-up is required.\n\nIn a separate matter, Vendor V-304's business license expired on April 1, 2024. A formal notice of non-compliance has been sent, providing a 7-day grace period before we suspend their payment processing capabilities.\n\nSincerely,\nCompliance Agent"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "j.patel@emt4.example",
+        "thread_id": "TH-H8W3Y2",
+        "subject": "Conference Room Booking Confirmation for Q3 Vendor Review",
+        "body": "Hi Jasmin,\n\nThis is to confirm that Conference Room 4B has been booked for the Q3 Vendor Review meeting on October 15th from 2:00 PM to 4:00 PM. Please ensure all relevant stakeholder calendars are updated.\n\nRegards,\nScheduling Assistant"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "j.patel@emt4.example",
+        "thread_id": "TH-H8W3Y2",
+        "subject": "Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice",
+        "body": "Dear Jasmin,\n\nFollowing up on the previous alerts, Vendor V-304 has now submitted their updated business license. The 7-day grace period for their non-compliance has been resolved, and payment processing has been reinstated effective immediately. No further action is required for V-304.\n\nHowever, the five vendors missing annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.), remain outstanding. Please continue to monitor these accounts for submittal.\n\nRegards,\nCompliance Agent"
+      },
+      {
+        "to": "j.patel@emt4.example",
+        "thread_id": "TH-H8W3Y2",
+        "subject": "Action Required: Vendor Re-certification Overdue and License Non-Compliance Notice",
+        "body": "Dear Jasmin,\n\nPlease note that the 7-day grace period for Vendor V-304's expired business license (expired April 1, 2024) has now elapsed without resolution. As per policy, payment processing for Vendor V-304 is now suspended. Immediate escalation to the legal team is required to determine next steps regarding contract termination.\n\nThe status of the five vendors missing annual re-certification forms, including Vendor ID V-102 (Logistics Inc.) and V-205 (Software Co.), remains unchanged and requires your attention.\n\nRegards,\nCompliance Agent"
+      }
+    ]
+  }
+}
