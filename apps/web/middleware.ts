@@ -18,6 +18,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { verifySessionToken, getSessionSecret, SESSION_COOKIE } from "@/lib/auth/session";
+import { devLoginEnabled } from "@/lib/auth/devLogin";
 
 // Page route prefixes that require a logged-in user.
 const PROTECTED_PREFIXES = [
@@ -58,6 +59,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  const googleConfigured = Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID);
+  // Never in production: there, a missing Google client means nobody can sign in.
+  const bypassAuth = devLoginEnabled() && (process.env.AUTH_BYPASS === "true" || !googleConfigured);
+
   // Already authenticated and visiting the login page → go to the dashboard.
   if (pathname === "/login" && authed) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
@@ -66,6 +71,11 @@ export async function middleware(request: NextRequest) {
   // Founder pages: redirect non-founders to their own dashboard.
   if (hasPrefix(pathname, FOUNDER_PAGE_PREFIXES)) {
     if (!authed) {
+      if (bypassAuth) {
+        const url = new URL("/api/auth/dev-login", request.url);
+        url.searchParams.set("next", pathname);
+        return NextResponse.redirect(url);
+      }
       const url = new URL("/login", request.url);
       url.searchParams.set("next", pathname);
       return NextResponse.redirect(url);
@@ -78,6 +88,11 @@ export async function middleware(request: NextRequest) {
 
   // Other protected pages: require any valid session.
   if (hasPrefix(pathname, PROTECTED_PREFIXES) && !authed) {
+    if (bypassAuth) {
+      const url = new URL("/api/auth/dev-login", request.url);
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
     const url = new URL("/login", request.url);
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
