@@ -8,15 +8,6 @@ The second finding is that the declared schema determines the judge's jurisdicti
 
 \subsection{Practical guidance}
 
-\begin{enumerate}[(1),leftmargin=*,itemsep=1pt]
-\item Declare every act-determining field as typed where possible; an effect-determining field left in free text is a known exposure to the judge and to injection.
-\item Calibrate each configuration on its own jurisdiction, and recalibrate whenever a layer, the judge or the schema changes.
-\item Size the pool for the candidate budget: at $\alpha=0.05$, 19 distinct residual pairs to suppress semantically at all and $m/\alpha-1$ for $m$ candidates (199 for $m=10$), per class if a per-class guarantee is needed.
-\item Check how many duplicate scores tie with $\thi$ on a coarse grid; ties decide whether a missed duplicate is flagged or silent.
-\item Prefer a verified postcondition where one exists~\cite{mansoor2026verified}, and a provider key derived from a projection complete for identity where the schema permits (Proposition~\ref{prop:compose}).
-\item Log and sample semantic suppressions for audit: the bound is marginal, and a wrong suppression leaves no trace otherwise.
-\end{enumerate}
-
-\subsection{Beyond duplication}
+(1)~Type every act-determining field where possible; one left in free text is exposed to the judge and to injection. (2)~Calibrate each configuration on its own jurisdiction, and recalibrate whenever a layer, the judge or the schema changes. (3)~Size the pool for the candidate budget: at $\alpha=0.05$, 19 distinct residual pairs to suppress semantically at all and $m/\alpha-1$ for $m$ candidates (199 for $m=10$), per class if a per-class guarantee is needed. (4)~Check how many duplicate scores tie with $\thi$; ties decide whether a missed duplicate is flagged or silent. (5)~Prefer a verified postcondition where one exists~\cite{mansoor2026verified}, and a provider key from a projection complete for identity where the schema permits (Proposition~\ref{prop:compose}). (6)~Log and sample semantic suppressions for audit: the bound is marginal, and a wrong suppression leaves no trace otherwise.
 
 Effect identity is one instance of a recurring shape in agent safety: an asymmetric binary decision with no complete decidable procedure and a stochastic model as the only general decider. The recipe transferred to action authorisation (Section~\ref{sec:res-authz}); other gatekeeping decisions remain open.
