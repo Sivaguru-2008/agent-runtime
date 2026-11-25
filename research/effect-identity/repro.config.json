@@ -361,6 +361,7 @@
     "output": "results/scoring_stability.json",
     "commands": {
       "score": "node src/experiments/scoringStability.js --score",
+      "scoreRun": "node src/experiments/scoringStability.js --run <N> --score   (runs 2-5: corpus/scores-stability-r<N>.json, seed = seed + N - 1)",
       "evaluate": "node src/experiments/scoringStability.js --evaluate"
     }
   }

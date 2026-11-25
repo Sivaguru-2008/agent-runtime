@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-11T11:32:27.190Z",
+  "generatedAt": "2026-11-25T04:05:34.778Z",
   "judge": "openai/gpt-oss-120b",
   "alpha": 0.05,
   "scoringMeta": {
@@ -112,6 +112,30 @@
         }
       }
     },
+    "matchedMeanOfTwo": {
+      "tHi": 0.45,
+      "poolN": 142,
+      "residualWrongSuppression": {
+        "value": 0.04861111111111111,
+        "successes": 7,
+        "n": 144,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.023743988255155446,
+          "hi": 0.09693568416564162
+        }
+      },
+      "residualDedup": {
+        "value": 1,
+        "successes": 247,
+        "n": 247,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.984685710094518,
+          "hi": 1
+        }
+      }
+    },
     "mismatchedThirdScoring": {
       "tHi": 0.8,
       "poolN": 142,
@@ -210,5 +234,171 @@
       },
       "meanSignedDiff": -0.016112531969309434
     }
+  },
+  "runSpread": {
+    "nRuns": 6,
+    "runs": [
+      {
+        "run": "persisted",
+        "tHi": 0.8,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.027777777777777776,
+          "successes": 4,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.01085411795640967,
+            "hi": 0.06924153934534726
+          }
+        },
+        "residualDedup": {
+          "value": 0.9392712550607287,
+          "successes": 232,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.9022325285149025,
+            "hi": 0.9628557269122652
+          }
+        }
+      },
+      {
+        "run": "r1",
+        "tHi": 0.8,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.041666666666666664,
+          "successes": 6,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.01923388666249415,
+            "hi": 0.08791778071862287
+          }
+        },
+        "residualDedup": {
+          "value": 0.9635627530364372,
+          "successes": 238,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.9322133422830445,
+            "hi": 0.9807138950110632
+          }
+        }
+      },
+      {
+        "run": "r2",
+        "tHi": 0.8,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.013888888888888888,
+          "successes": 2,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.0038171346628682636,
+            "hi": 0.04922251255952857
+          }
+        },
+        "residualDedup": {
+          "value": 0.9473684210526315,
+          "successes": 234,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.9120474585418971,
+            "hi": 0.9689871241742506
+          }
+        }
+      },
+      {
+        "run": "r3",
+        "tHi": 0.8,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.06944444444444445,
+          "successes": 10,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.03815514124223368,
+            "hi": 0.12310854629760351
+          }
+        },
+        "residualDedup": {
+          "value": 0.9595141700404858,
+          "successes": 237,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.9270913855391012,
+            "hi": 0.9778626881105166
+          }
+        }
+      },
+      {
+        "run": "r4",
+        "tHi": 0.85,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.020833333333333332,
+          "successes": 3,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.007110119392572913,
+            "hi": 0.05945753286950396
+          }
+        },
+        "residualDedup": {
+          "value": 0.9149797570850202,
+          "successes": 226,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.8735288571181066,
+            "hi": 0.9437204164421209
+          }
+        }
+      },
+      {
+        "run": "r5",
+        "tHi": 0.8,
+        "poolN": 142,
+        "residualWrongSuppression": {
+          "value": 0.020833333333333332,
+          "successes": 3,
+          "n": 144,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.007110119392572913,
+            "hi": 0.05945753286950396
+          }
+        },
+        "residualDedup": {
+          "value": 0.9757085020242915,
+          "successes": 241,
+          "n": 247,
+          "basis": "measured",
+          "ci95": {
+            "lo": 0.9480262155802319,
+            "hi": 0.9888205126473459
+          }
+        }
+      }
+    ],
+    "wrongSuppression": {
+      "mean": 0.03240740740740741,
+      "min": 0.013888888888888888,
+      "max": 0.06944444444444445
+    },
+    "dedup": {
+      "mean": 0.9500674763832658,
+      "min": 0.9149797570850202,
+      "max": 0.9757085020242915
+    },
+    "runsAboveAlpha": 1
   }
 }

@@ -72,6 +72,21 @@ const CLAIMS = [
   ["tightened rank from top", `${aa.A5_refinement[G].tightened.rankFromTop}nd largest`, ["sections/theory.tex"]],
   ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/results.tex"]],
   ["Qwen coverage", pct1(cf.missingness.overall.covered / cf.missingness.overall.n), ["sections/method.tex"]],
+  // §8.2(vi) run-to-run spread over full scorings (results/scoring_stability.json).
+  ...(() => {
+    const rs = J("scoring_stability.json").runSpread;
+    const ws = rs.wrongSuppression, k = rs.runs.map((r) => r.residualWrongSuppression);
+    const words = ["no", "one", "two", "three", "four", "five", "six"];
+    const nums = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const range = `${(100 * ws.min).toFixed(1)}–${(100 * ws.max).toFixed(1)}`;
+    return [
+      ["scorings: count", `across ${words[rs.nRuns] ?? rs.nRuns} full scorings`, ["sections/introduction.tex", "sections/limitations.tex"]],
+      ["scorings: mean WS", pct1(ws.mean), ["sections/introduction.tex", "sections/results.tex", "sections/limitations.tex"]],
+      ["scorings: range", range, ["sections/introduction.tex", "supplement.tex"]],
+      ["scorings: pooled", `(${k.reduce((t, r) => t + r.successes, 0)} of ${k.reduce((t, r) => t + r.n, 0)})`, ["sections/results.tex"]],
+      ["scorings: above alpha", `${nums[rs.runsAboveAlpha]} scoring above`, ["sections/introduction.tex", "sections/results.tex", "sections/limitations.tex"]],
+    ];
+  })(),
   // §8.3 class-conditional validity (results/class_conditional.json).
   ...(() => {
     const cc = J("class_conditional.json"), r = cc.judgesResult[G];
