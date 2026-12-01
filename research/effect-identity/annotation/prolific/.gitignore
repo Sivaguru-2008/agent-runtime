@@ -1,0 +1,5 @@
+# Built page (contains the collector URL; host it, don't commit it) and any
+# private Sheet downloads, which hold Prolific IDs.
+site/
+*.private.csv
+sheet*.csv
