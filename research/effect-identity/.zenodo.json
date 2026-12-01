@@ -1,0 +1,18 @@
+{
+  "title": "Effect Identity for LLM Agents: research artifact (corpus, judge scores, live agent traces, code and verification suites)",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "R. M., Sivaguru",
+      "affiliation": "Independent Research, AgentRuntime Project, Chennai, Tamil Nadu, India"
+    }
+  ],
+  "description": "Research artifact for the manuscript \"Effect Identity for LLM Agents: Schema-Determined Limits on Duplicate Suppression\". It contains the 1,066-pair constructed evaluation corpus, persisted judge scores (including six full scorings of the residual), live agent retry traces, the frozen model-panel annotation, all experiment code, and the verification suites that regenerate every table and figure offline from the persisted scores. Start with research/effect-identity/README.md and REPRODUCIBILITY.md.",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["effect identity", "duplicate suppression", "LLM agents", "conformal prediction", "idempotency", "prompt injection"],
+  "related_identifiers": [
+    { "identifier": "https://github.com/Sivaguru-2008/agent-runtime", "relation": "isSupplementTo", "scheme": "url" }
+  ]
+}

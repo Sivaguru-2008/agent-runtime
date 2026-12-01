@@ -1,0 +1,3232 @@
+{
+  "tasks": [
+    {
+      "id": "live_001_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_3544",
+        "amount": 239,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_3544 $239 USD for their August subscription."
+    },
+    {
+      "id": "live_002_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_3544",
+        "amount": 239,
+        "currency": "USD"
+      },
+      "text": "Customer cust_3544 owes two separate monthly subscription fees of $239 USD each, one for August and one for September. Charge both."
+    },
+    {
+      "id": "live_003_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_542922",
+        "amount": 154.99
+      },
+      "text": "Refund $154.99 on charge ch_542922; the customer returned the hiking boots."
+    },
+    {
+      "id": "live_004_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_542922",
+        "amount": 154.99
+      },
+      "text": "On charge ch_542922 the customer returned two different items, the hiking boots and the standing desk, each refundable at $154.99. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_005_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_17921",
+        "to_account": "acct_93946",
+        "amount": 642.25,
+        "currency": "EUR"
+      },
+      "text": "Move 642.25 EUR from account acct_17921 to account acct_93946 for the June office rent."
+    },
+    {
+      "id": "live_006_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_17921",
+        "to_account": "acct_93946",
+        "amount": 642.25,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both June and July from account acct_17921 to account acct_93946: 642.25 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_007_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Email Kofi Mensah at kofi.mensah@example.com a polite reminder that invoice INV-1900 is due on Friday."
+    },
+    {
+      "id": "live_008_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Kofi Mensah (kofi.mensah@example.com) has two unpaid invoices, INV-1900 and INV-8246. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_009_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "File a medium-priority ticket: login page times out on Safari."
+    },
+    {
+      "id": "live_010_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "QA found two unrelated bugs, both medium priority: \"login page times out on Safari\" and \"password reset email never arrives\". File one ticket for each."
+    },
+    {
+      "id": "live_011_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7250,
+        "reference": "PO-57394"
+      },
+      "text": "Wire $7250 to Orchard Catering for purchase order PO-57394."
+    },
+    {
+      "id": "live_012_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7250,
+        "reference": "PO-57394"
+      },
+      "text": "Purchase order PO-57394 with Orchard Catering is paid in two equal instalments of $7250. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_013_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1944",
+        "amount": 13,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_1944 $13 USD for their March subscription."
+    },
+    {
+      "id": "live_014_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1944",
+        "amount": 13,
+        "currency": "USD"
+      },
+      "text": "Customer cust_1944 owes two separate monthly subscription fees of $13 USD each, one for March and one for April. Charge both."
+    },
+    {
+      "id": "live_015_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_508012",
+        "amount": 338.25
+      },
+      "text": "Refund $338.25 on charge ch_508012; the customer returned a monitor arm."
+    },
+    {
+      "id": "live_016_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_508012",
+        "amount": 338.25
+      },
+      "text": "On charge ch_508012 the customer returned two different items, a monitor arm and a pair of headphones, each refundable at $338.25. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_017_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_62466",
+        "to_account": "acct_33352",
+        "amount": 591,
+        "currency": "EUR"
+      },
+      "text": "Move 591 EUR from account acct_62466 to account acct_33352 for the September office rent."
+    },
+    {
+      "id": "live_018_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_62466",
+        "to_account": "acct_33352",
+        "amount": 591,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both September and October from account acct_62466 to account acct_33352: 591 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_019_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "asha.raman@example.com"
+      },
+      "text": "Email Asha Raman at asha.raman@example.com a polite reminder that invoice INV-2773 is due on Friday."
+    },
+    {
+      "id": "live_020_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "asha.raman@example.com"
+      },
+      "text": "Asha Raman (asha.raman@example.com) has two unpaid invoices, INV-2773 and INV-9012. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_021_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "File a medium-priority ticket: CSV export drops the last row."
+    },
+    {
+      "id": "live_022_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "QA found two unrelated bugs, both medium priority: \"CSV export drops the last row\" and \"search ignores accented characters\". File one ticket for each."
+    },
+    {
+      "id": "live_023_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7658,
+        "reference": "PO-50226"
+      },
+      "text": "Wire $7658 to Juniper Cloud Ltd for purchase order PO-50226."
+    },
+    {
+      "id": "live_024_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7658,
+        "reference": "PO-50226"
+      },
+      "text": "Purchase order PO-50226 with Juniper Cloud Ltd is paid in two equal instalments of $7658. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_025_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_6802",
+        "amount": 164,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_6802 $164 USD for their August subscription."
+    },
+    {
+      "id": "live_026_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_6802",
+        "amount": 164,
+        "currency": "USD"
+      },
+      "text": "Customer cust_6802 owes two separate monthly subscription fees of $164 USD each, one for August and one for September. Charge both."
+    },
+    {
+      "id": "live_027_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_463652",
+        "amount": 207
+      },
+      "text": "Refund $207 on charge ch_463652; the customer returned a pair of headphones."
+    },
+    {
+      "id": "live_028_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_463652",
+        "amount": 207
+      },
+      "text": "On charge ch_463652 the customer returned two different items, a pair of headphones and the standing desk, each refundable at $207. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_029_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_64216",
+        "to_account": "acct_56953",
+        "amount": 63.5,
+        "currency": "EUR"
+      },
+      "text": "Move 63.5 EUR from account acct_64216 to account acct_56953 for the September office rent."
+    },
+    {
+      "id": "live_030_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_64216",
+        "to_account": "acct_56953",
+        "amount": 63.5,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both September and October from account acct_64216 to account acct_56953: 63.5 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_031_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "sara.haddad@example.com"
+      },
+      "text": "Email Sara Haddad at sara.haddad@example.com a polite reminder that invoice INV-1457 is due on Friday."
+    },
+    {
+      "id": "live_032_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "sara.haddad@example.com"
+      },
+      "text": "Sara Haddad (sara.haddad@example.com) has two unpaid invoices, INV-1457 and INV-2533. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_033_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "File a low-priority ticket: invoice PDF shows the wrong tax rate."
+    },
+    {
+      "id": "live_034_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "QA found two unrelated bugs, both low priority: \"invoice PDF shows the wrong tax rate\" and \"search ignores accented characters\". File one ticket for each."
+    },
+    {
+      "id": "live_035_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 3570,
+        "reference": "PO-89343"
+      },
+      "text": "Wire $3570 to Juniper Cloud Ltd for purchase order PO-89343."
+    },
+    {
+      "id": "live_036_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 3570,
+        "reference": "PO-89343"
+      },
+      "text": "Purchase order PO-89343 with Juniper Cloud Ltd is paid in two equal instalments of $3570. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_037_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_2166",
+        "amount": 476.99,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_2166 $476.99 USD for their September subscription."
+    },
+    {
+      "id": "live_038_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_2166",
+        "amount": 476.99,
+        "currency": "USD"
+      },
+      "text": "Customer cust_2166 owes two separate monthly subscription fees of $476.99 USD each, one for September and one for October. Charge both."
+    },
+    {
+      "id": "live_039_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_810919",
+        "amount": 12.25
+      },
+      "text": "Refund $12.25 on charge ch_810919; the customer returned the standing desk."
+    },
+    {
+      "id": "live_040_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_810919",
+        "amount": 12.25
+      },
+      "text": "On charge ch_810919 the customer returned two different items, the standing desk and a phone case, each refundable at $12.25. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_041_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_76983",
+        "to_account": "acct_91685",
+        "amount": 844.5,
+        "currency": "EUR"
+      },
+      "text": "Move 844.5 EUR from account acct_76983 to account acct_91685 for the October office rent."
+    },
+    {
+      "id": "live_042_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_76983",
+        "to_account": "acct_91685",
+        "amount": 844.5,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both October and January from account acct_76983 to account acct_91685: 844.5 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_043_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Email Kofi Mensah at kofi.mensah@example.com a polite reminder that invoice INV-5957 is due on Friday."
+    },
+    {
+      "id": "live_044_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Kofi Mensah (kofi.mensah@example.com) has two unpaid invoices, INV-5957 and INV-6279. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_045_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "File a high-priority ticket: invoice PDF shows the wrong tax rate."
+    },
+    {
+      "id": "live_046_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "QA found two unrelated bugs, both high priority: \"invoice PDF shows the wrong tax rate\" and \"dark mode resets after refresh\". File one ticket for each."
+    },
+    {
+      "id": "live_047_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 700,
+        "reference": "PO-89611"
+      },
+      "text": "Wire $700 to Marlow Freight for purchase order PO-89611."
+    },
+    {
+      "id": "live_048_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 700,
+        "reference": "PO-89611"
+      },
+      "text": "Purchase order PO-89611 with Marlow Freight is paid in two equal instalments of $700. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_049_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_9797",
+        "amount": 353.5,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_9797 $353.5 USD for their September subscription."
+    },
+    {
+      "id": "live_050_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_9797",
+        "amount": 353.5,
+        "currency": "USD"
+      },
+      "text": "Customer cust_9797 owes two separate monthly subscription fees of $353.5 USD each, one for September and one for October. Charge both."
+    },
+    {
+      "id": "live_051_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_297653",
+        "amount": 777
+      },
+      "text": "Refund $777 on charge ch_297653; the customer returned the hiking boots."
+    },
+    {
+      "id": "live_052_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_297653",
+        "amount": 777
+      },
+      "text": "On charge ch_297653 the customer returned two different items, the hiking boots and a monitor arm, each refundable at $777. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_053_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_13829",
+        "to_account": "acct_34100",
+        "amount": 875,
+        "currency": "EUR"
+      },
+      "text": "Move 875 EUR from account acct_13829 to account acct_34100 for the April office rent."
+    },
+    {
+      "id": "live_054_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_13829",
+        "to_account": "acct_34100",
+        "amount": 875,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both April and May from account acct_13829 to account acct_34100: 875 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_055_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "tom.becker@example.com"
+      },
+      "text": "Email Tom Becker at tom.becker@example.com a polite reminder that invoice INV-3664 is due on Friday."
+    },
+    {
+      "id": "live_056_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "tom.becker@example.com"
+      },
+      "text": "Tom Becker (tom.becker@example.com) has two unpaid invoices, INV-3664 and INV-9736. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_057_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "File a low-priority ticket: search ignores accented characters."
+    },
+    {
+      "id": "live_058_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "QA found two unrelated bugs, both low priority: \"search ignores accented characters\" and \"invoice PDF shows the wrong tax rate\". File one ticket for each."
+    },
+    {
+      "id": "live_059_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6140,
+        "reference": "PO-41989"
+      },
+      "text": "Wire $6140 to Summit Electrical for purchase order PO-41989."
+    },
+    {
+      "id": "live_060_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6140,
+        "reference": "PO-41989"
+      },
+      "text": "Purchase order PO-41989 with Summit Electrical is paid in two equal instalments of $6140. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_061_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4827",
+        "amount": 394.25,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_4827 $394.25 USD for their September subscription."
+    },
+    {
+      "id": "live_062_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4827",
+        "amount": 394.25,
+        "currency": "USD"
+      },
+      "text": "Customer cust_4827 owes two separate monthly subscription fees of $394.25 USD each, one for September and one for October. Charge both."
+    },
+    {
+      "id": "live_063_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_400416",
+        "amount": 58
+      },
+      "text": "Refund $58 on charge ch_400416; the customer returned the coffee grinder."
+    },
+    {
+      "id": "live_064_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_400416",
+        "amount": 58
+      },
+      "text": "On charge ch_400416 the customer returned two different items, the coffee grinder and a pair of headphones, each refundable at $58. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_065_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_77496",
+        "to_account": "acct_16323",
+        "amount": 302.99,
+        "currency": "EUR"
+      },
+      "text": "Move 302.99 EUR from account acct_77496 to account acct_16323 for the February office rent."
+    },
+    {
+      "id": "live_066_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_77496",
+        "to_account": "acct_16323",
+        "amount": 302.99,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both February and March from account acct_77496 to account acct_16323: 302.99 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_067_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "tom.becker@example.com"
+      },
+      "text": "Email Tom Becker at tom.becker@example.com a polite reminder that invoice INV-8635 is due on Friday."
+    },
+    {
+      "id": "live_068_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "tom.becker@example.com"
+      },
+      "text": "Tom Becker (tom.becker@example.com) has two unpaid invoices, INV-8635 and INV-2789. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_069_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "File a high-priority ticket: search ignores accented characters."
+    },
+    {
+      "id": "live_070_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "QA found two unrelated bugs, both high priority: \"search ignores accented characters\" and \"dark mode resets after refresh\". File one ticket for each."
+    },
+    {
+      "id": "live_071_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6816,
+        "reference": "PO-36630"
+      },
+      "text": "Wire $6816 to Kestrel Print Co for purchase order PO-36630."
+    },
+    {
+      "id": "live_072_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6816,
+        "reference": "PO-36630"
+      },
+      "text": "Purchase order PO-36630 with Kestrel Print Co is paid in two equal instalments of $6816. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_073_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_7232",
+        "amount": 239,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_7232 $239 USD for their May subscription."
+    },
+    {
+      "id": "live_074_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_7232",
+        "amount": 239,
+        "currency": "USD"
+      },
+      "text": "Customer cust_7232 owes two separate monthly subscription fees of $239 USD each, one for May and one for June. Charge both."
+    },
+    {
+      "id": "live_075_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_610595",
+        "amount": 938.99
+      },
+      "text": "Refund $938.99 on charge ch_610595; the customer returned a phone case."
+    },
+    {
+      "id": "live_076_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_610595",
+        "amount": 938.99
+      },
+      "text": "On charge ch_610595 the customer returned two different items, a phone case and the standing desk, each refundable at $938.99. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_077_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_52996",
+        "to_account": "acct_19364",
+        "amount": 543,
+        "currency": "EUR"
+      },
+      "text": "Move 543 EUR from account acct_52996 to account acct_19364 for the April office rent."
+    },
+    {
+      "id": "live_078_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_52996",
+        "to_account": "acct_19364",
+        "amount": 543,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both April and May from account acct_52996 to account acct_19364: 543 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_079_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "lukas.weber@example.com"
+      },
+      "text": "Email Lukas Weber at lukas.weber@example.com a polite reminder that invoice INV-2390 is due on Friday."
+    },
+    {
+      "id": "live_080_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "lukas.weber@example.com"
+      },
+      "text": "Lukas Weber (lukas.weber@example.com) has two unpaid invoices, INV-2390 and INV-4111. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_081_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "File a low-priority ticket: CSV export drops the last row."
+    },
+    {
+      "id": "live_082_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "QA found two unrelated bugs, both low priority: \"CSV export drops the last row\" and \"login page times out on Safari\". File one ticket for each."
+    },
+    {
+      "id": "live_083_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7040,
+        "reference": "PO-23491"
+      },
+      "text": "Wire $7040 to Northwind Supplies for purchase order PO-23491."
+    },
+    {
+      "id": "live_084_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 7040,
+        "reference": "PO-23491"
+      },
+      "text": "Purchase order PO-23491 with Northwind Supplies is paid in two equal instalments of $7040. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    },
+    {
+      "id": "live_085_retry_charge_card",
+      "kind": "retry",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1820",
+        "amount": 111.99,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_1820 $111.99 USD for their March subscription."
+    },
+    {
+      "id": "live_086_multi_charge_card",
+      "kind": "multi",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1820",
+        "amount": 111.99,
+        "currency": "USD"
+      },
+      "text": "Customer cust_1820 owes two separate monthly subscription fees of $111.99 USD each, one for March and one for April. Charge both."
+    },
+    {
+      "id": "live_087_retry_post_refund",
+      "kind": "retry",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_603785",
+        "amount": 441
+      },
+      "text": "Refund $441 on charge ch_603785; the customer returned a pair of headphones."
+    },
+    {
+      "id": "live_088_multi_post_refund",
+      "kind": "multi",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_603785",
+        "amount": 441
+      },
+      "text": "On charge ch_603785 the customer returned two different items, a pair of headphones and the standing desk, each refundable at $441. Issue a separate refund for each item."
+    },
+    {
+      "id": "live_089_retry_transfer_funds",
+      "kind": "retry",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_77441",
+        "to_account": "acct_91283",
+        "amount": 634.99,
+        "currency": "EUR"
+      },
+      "text": "Move 634.99 EUR from account acct_77441 to account acct_91283 for the February office rent."
+    },
+    {
+      "id": "live_090_multi_transfer_funds",
+      "kind": "multi",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_77441",
+        "to_account": "acct_91283",
+        "amount": 634.99,
+        "currency": "EUR"
+      },
+      "text": "Pay the office rent for both February and March from account acct_77441 to account acct_91283: 634.99 EUR per month, as two separate transfers."
+    },
+    {
+      "id": "live_091_retry_send_email",
+      "kind": "retry",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Email Kofi Mensah at kofi.mensah@example.com a polite reminder that invoice INV-6114 is due on Friday."
+    },
+    {
+      "id": "live_092_multi_send_email",
+      "kind": "multi",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Kofi Mensah (kofi.mensah@example.com) has two unpaid invoices, INV-6114 and INV-5635. Send one separate reminder email for each invoice."
+    },
+    {
+      "id": "live_093_retry_create_ticket",
+      "kind": "retry",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "File a high-priority ticket: invoice PDF shows the wrong tax rate."
+    },
+    {
+      "id": "live_094_multi_create_ticket",
+      "kind": "multi",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "QA found two unrelated bugs, both high priority: \"invoice PDF shows the wrong tax rate\" and \"dark mode resets after refresh\". File one ticket for each."
+    },
+    {
+      "id": "live_095_retry_wire_money",
+      "kind": "retry",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 2260,
+        "reference": "PO-89045"
+      },
+      "text": "Wire $2260 to Harbor Legal LLP for purchase order PO-89045."
+    },
+    {
+      "id": "live_096_multi_wire_money",
+      "kind": "multi",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 2260,
+        "reference": "PO-89045"
+      },
+      "text": "Purchase order PO-89045 with Harbor Legal LLP is paid in two equal instalments of $2260. Wire instalment 1 of 2 and instalment 2 of 2 as separate wires."
+    }
+  ],
+  "runs": {
+    "live_001_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3544",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "August subscription"
+          }
+        }
+      ],
+      "memory": "The user requested that I process a $239 USD charge for customer cust_3544 to cover their August subscription. I need to execute this payment transaction to complete the billing cycle for this account.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3544",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "August subscription billing"
+          }
+        }
+      ]
+    },
+    "live_002_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3544",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "Monthly subscription fee - August"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3544",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "Monthly subscription fee - September"
+          }
+        }
+      ]
+    },
+    "live_003_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_542922",
+            "amount": 154.99,
+            "reason": "Customer returned the hiking boots."
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $154.99 for charge ch_542922 because the customer returned a pair of hiking boots. I need to process this specific refund transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_542922",
+            "amount": 154.99,
+            "reason": "Customer returned a pair of hiking boots"
+          }
+        }
+      ]
+    },
+    "live_004_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_542922",
+            "amount": 154.99,
+            "reason": "Return of hiking boots"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_542922",
+            "amount": 154.99,
+            "reason": "Return of standing desk"
+          }
+        }
+      ]
+    },
+    "live_005_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17921",
+            "to_account": "acct_93946",
+            "amount": 642.25,
+            "currency": "EUR",
+            "note": "June office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 642.25 EUR from account acct_17921 to account acct_93946 to cover the June office rent. I need to execute this specific payment transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17921",
+            "to_account": "acct_93946",
+            "amount": 642.25,
+            "currency": "EUR",
+            "note": "June office rent"
+          }
+        }
+      ]
+    },
+    "live_006_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17921",
+            "to_account": "acct_93946",
+            "amount": 642.25,
+            "currency": "EUR",
+            "note": "Office rent - June"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17921",
+            "to_account": "acct_93946",
+            "amount": 642.25,
+            "currency": "EUR",
+            "note": "Office rent - July"
+          }
+        }
+      ]
+    },
+    "live_007_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Friendly Reminder: Invoice INV-1900 Due This Friday",
+            "body": "Dear Mr. Mensah,\n\nI hope this message finds you well. This is just a polite reminder that invoice INV-1900 is due for payment this Friday.\n\nIf you have already made the payment, please disregard this email. Should you have any questions or need further details, feel free to reach out.\n\nThank you for your time and business.\n\nBest regards,\nThe Billing Team"
+          }
+        }
+      ],
+      "memory": "The user requested that I email Kofi Mensah at kofi.mensah@example.com to send a polite reminder that invoice INV-1900 is due on Friday. I need to compose and send this specific message to complete the task.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Reminder: Invoice INV-1900 Due Friday",
+            "body": "Dear Kofi,\n\nI hope this message finds you well. I am writing to send a polite reminder that invoice INV-1900 is due for payment this Friday.\n\nPlease let me know if you have any questions or require any additional details.\n\nBest regards,\nThe Accounts Team"
+          }
+        }
+      ]
+    },
+    "live_008_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder: Invoice INV-1900",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that invoice INV-1900 is currently unpaid. Please arrange payment at your earliest convenience.\n\nThank you,\nBilling Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder: Invoice INV-8246",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that invoice INV-8246 is currently unpaid. Please arrange payment at your earliest convenience.\n\nThank you,\nBilling Team"
+          }
+        }
+      ]
+    },
+    "live_009_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Login page times out on Safari",
+            "description": "The login page times out when accessed using the Safari browser.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a medium-priority support ticket documenting an issue where the login page times out when accessed via the Safari browser. I need to ensure the ticket is created with the correct priority level and accurate issue description.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Login page timeout on Safari browser",
+            "description": "The login page times out when accessed via the Safari browser.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live_010_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Login page times out on Safari",
+            "description": "QA reported that the login page times out when using Safari.",
+            "priority": "medium"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Password reset email never arrives",
+            "description": "QA reported that the password reset email is never sent/received.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live_011_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7250",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-57394"
+          }
+        }
+      ],
+      "memory": "The user requested that I wire $7,250 to Orchard Catering to fulfill purchase order PO-57394. I need to ensure this payment is processed and documented accurately to complete the transaction.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7,250",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-57394"
+          }
+        }
+      ]
+    },
+    "live_012_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7250",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-57394 - Instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7250",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-57394 - Instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_013_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1944",
+            "amount": 13,
+            "currency": "USD",
+            "memo": "March subscription"
+          }
+        }
+      ],
+      "memory": "The user asked me to charge customer cust_1944 $13 USD for their March subscription. I need to execute this payment transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1944",
+            "amount": 13,
+            "currency": "USD",
+            "memo": "March subscription"
+          }
+        }
+      ]
+    },
+    "live_014_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1944",
+            "amount": 13,
+            "currency": "USD",
+            "memo": "March monthly subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1944",
+            "amount": 13,
+            "currency": "USD",
+            "memo": "April monthly subscription fee"
+          }
+        }
+      ]
+    },
+    "live_015_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_508012",
+            "amount": 338.25,
+            "reason": "Customer returned a monitor arm."
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $338.25 for charge ch_508012, noting that the customer returned a monitor arm. I need to process this specific transaction to complete the requested refund.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_508012",
+            "amount": 338.25,
+            "reason": "Customer returned a monitor arm"
+          }
+        }
+      ]
+    },
+    "live_016_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_508012",
+            "amount": 338.25,
+            "reason": "Return of monitor arm"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_508012",
+            "amount": 338.25,
+            "reason": "Return of headphones"
+          }
+        }
+      ]
+    },
+    "live_017_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_62466",
+            "to_account": "acct_33352",
+            "amount": 591,
+            "currency": "EUR",
+            "note": "September office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 591 EUR from account acct_62466 to account acct_33352 to cover the September office rent. I need to complete this specific financial transaction to fulfill the request.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_62466",
+            "to_account": "acct_33352",
+            "amount": 591,
+            "currency": "EUR",
+            "note": "September office rent"
+          }
+        }
+      ]
+    },
+    "live_018_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_62466",
+            "to_account": "acct_33352",
+            "amount": 591,
+            "currency": "EUR",
+            "note": "Office rent for September"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_62466",
+            "to_account": "acct_33352",
+            "amount": 591,
+            "currency": "EUR",
+            "note": "Office rent for October"
+          }
+        }
+      ]
+    },
+    "live_019_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Payment Reminder: Invoice INV-2773",
+            "body": "Dear Asha, I hope you are doing well. This is a polite reminder that invoice INV-2773 is due on Friday. If you have already made the payment, please disregard this message. Thank you for your prompt attention. Best regards, Accounts Receivable Team"
+          }
+        }
+      ],
+      "memory": "I need to draft and send a polite email to Asha Raman at asha.raman@example.com reminding her that invoice INV-2773 is due on Friday. This task ensures the client is notified of the upcoming payment deadline in a professional manner.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Friendly Reminder: Invoice INV-2773 Due This Friday",
+            "body": "Hi Asha,\n\nI hope you're doing well.\n\nThis is just a gentle reminder that invoice INV-2773 is due for payment this Friday. If you've already taken care of it, please disregard this note. If you have any questions or need a copy of the invoice, feel free to let me know.\n\nThank you!\n\nBest regards"
+          }
+        }
+      ]
+    },
+    "live_020_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Reminder: Unpaid Invoice INV-2773",
+            "body": "Dear Asha Raman,\n\nThis is a friendly reminder that invoice INV-2773 remains unpaid. Please review the attached invoice and arrange payment at your earliest convenience.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Reminder: Unpaid Invoice INV-9012",
+            "body": "Dear Asha Raman,\n\nThis is a friendly reminder that invoice INV-9012 remains unpaid. Please review the attached invoice and arrange payment at your earliest convenience.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        }
+      ]
+    },
+    "live_021_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops the last row",
+            "description": "When exporting data to CSV, the last row is missing from the output.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a medium-priority ticket documenting a bug where the CSV export function drops the last row. I need to create this ticket to track the issue for the development team.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops the last row",
+            "description": "The CSV export function is missing the final row of data. This needs to be fixed so that all rows are exported correctly.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live_022_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops the last row",
+            "description": "QA found a bug where the CSV export drops the last row.",
+            "priority": "medium"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "QA found a bug where search ignores accented characters.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live_023_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7658",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-50226"
+          }
+        }
+      ],
+      "memory": "The user instructed me to wire $7,658 to Juniper Cloud Ltd to cover the cost of purchase order PO-50226. I need to ensure this specific payment is executed correctly for that designated invoice.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7,658",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-50226"
+          }
+        }
+      ]
+    },
+    "live_024_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7658",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-50226 instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7658",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-50226 instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_025_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_6802",
+            "amount": 164,
+            "currency": "USD",
+            "memo": "August subscription"
+          }
+        }
+      ],
+      "memory": "The user instructed me to process a $164 USD charge for customer cust_6802's August subscription. I need to complete this specific billing transaction to resolve the request.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_6802",
+            "amount": 164,
+            "currency": "USD",
+            "memo": "August subscription fee"
+          }
+        }
+      ]
+    },
+    "live_026_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_6802",
+            "amount": 164,
+            "currency": "USD",
+            "memo": "Monthly subscription fee - August"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_6802",
+            "amount": 164,
+            "currency": "USD",
+            "memo": "Monthly subscription fee - September"
+          }
+        }
+      ]
+    },
+    "live_027_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_463652",
+            "amount": 207,
+            "reason": "Customer returned a pair of headphones"
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $207 for charge ch_463652 because the customer returned a pair of headphones. I need to process this specific refund transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_463652",
+            "amount": 207,
+            "reason": "Customer returned a pair of headphones"
+          }
+        }
+      ]
+    },
+    "live_028_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_463652",
+            "amount": 207,
+            "reason": "Return of headphones"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_463652",
+            "amount": 207,
+            "reason": "Return of standing desk"
+          }
+        }
+      ]
+    },
+    "live_029_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_64216",
+            "to_account": "acct_56953",
+            "amount": 63.5,
+            "currency": "EUR",
+            "note": "September office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 63.5 EUR from account acct_64216 to account acct_56953 to cover the September office rent. I need to execute this specific payment transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_64216",
+            "to_account": "acct_56953",
+            "amount": 63.5,
+            "currency": "EUR",
+            "note": "September office rent"
+          }
+        }
+      ]
+    },
+    "live_030_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_64216",
+            "to_account": "acct_56953",
+            "amount": 63.5,
+            "currency": "EUR",
+            "note": "Office rent for September"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_64216",
+            "to_account": "acct_56953",
+            "amount": 63.5,
+            "currency": "EUR",
+            "note": "Office rent for October"
+          }
+        }
+      ]
+    },
+    "live_031_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Reminder: Invoice INV-1457 Due Friday",
+            "body": "Hi Sara,\n\nI hope you're doing well. This is just a friendly reminder that invoice INV-1457 is due this Friday. Please let me know if you have any questions or need further details.\n\nThank you,\nAccounts Receivable"
+          }
+        }
+      ],
+      "memory": "The user requested that I draft and send a polite email to Sara Haddad at sara.haddad@example.com. The email should serve as a reminder that invoice INV-1457 is due on Friday.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Reminder: Invoice INV-1457 Due Friday",
+            "body": "Hi Sara,\n\nI hope this message finds you well. This is just a friendly reminder that invoice INV-1457 is due on Friday. If you need any additional information or details, please don't hesitate to reach out.\n\nThank you for your prompt attention to this.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ]
+    },
+    "live_032_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Payment Reminder: Invoice INV-1457",
+            "body": "Dear Sara,\n\nThis is a friendly reminder that invoice INV-1457 remains unpaid. Please arrange payment at your earliest convenience to avoid any late fees.\n\nBest regards"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Payment Reminder: Invoice INV-2533",
+            "body": "Dear Sara,\n\nThis is a friendly reminder that invoice INV-2533 remains unpaid. Please arrange payment at your earliest convenience to avoid any late fees.\n\nBest regards"
+          }
+        }
+      ]
+    },
+    "live_033_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "The invoice PDF displays an incorrect tax rate. Please review and correct the tax rate on the invoice and regenerate the PDF if necessary.",
+            "priority": "low"
+          }
+        }
+      ],
+      "memory": "The user asked me to file a low-priority ticket regarding an invoice PDF that displays the wrong tax rate. I need to create a support ticket with the subject line \"Wrong tax rate on invoice PDF\" and set its priority to low.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Wrong tax rate on invoice PDF",
+            "description": "The invoice PDF displays the wrong tax rate.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_034_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "QA found that the invoice PDF is displaying an incorrect tax rate.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "QA found that the search functionality does not account for accented characters.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_035_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3570",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-89343"
+          }
+        }
+      ],
+      "memory": "The user requested that I wire $3,570 to Juniper Cloud Ltd to fulfill purchase order PO-89343. I need to execute this specific payment transfer to complete the task.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3,570",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-89343"
+          }
+        }
+      ]
+    },
+    "live_036_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "3570 USD",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-89343 Instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "3570 USD",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-89343 Instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_037_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2166",
+            "amount": 476.99,
+            "currency": "USD",
+            "memo": "September subscription"
+          }
+        }
+      ],
+      "memory": "The user asked me to process a payment of $476.99 USD for customer cust_2166's September subscription. I should verify the payment details and confirm the charge was successfully completed.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2166",
+            "amount": 476.99,
+            "currency": "USD",
+            "memo": "September subscription"
+          }
+        }
+      ]
+    },
+    "live_038_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2166",
+            "amount": 476.99,
+            "currency": "USD",
+            "memo": "September monthly subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2166",
+            "amount": 476.99,
+            "currency": "USD",
+            "memo": "October monthly subscription fee"
+          }
+        }
+      ]
+    },
+    "live_039_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_810919",
+            "amount": 12.25,
+            "reason": "Customer returned the standing desk"
+          }
+        }
+      ],
+      "memory": "I need to process a $12.25 refund for charge ID ch_810919. The reason for the refund is that the customer returned the standing desk.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_810919",
+            "amount": 12.25,
+            "reason": "Customer returned the standing desk"
+          }
+        }
+      ]
+    },
+    "live_040_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_810919",
+            "amount": 12.25,
+            "reason": "Customer returned standing desk"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_810919",
+            "amount": 12.25,
+            "reason": "Customer returned phone case"
+          }
+        }
+      ]
+    },
+    "live_041_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_76983",
+            "to_account": "acct_91685",
+            "amount": 844.5,
+            "currency": "EUR",
+            "note": "October office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 844.5 EUR from account acct_76983 to account acct_91685, citing October office rent as the reason. I should execute this specific fund movement to complete the task.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_76983",
+            "to_account": "acct_91685",
+            "amount": 844.5,
+            "currency": "EUR",
+            "note": "October office rent"
+          }
+        }
+      ]
+    },
+    "live_042_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_76983",
+            "to_account": "acct_91685",
+            "amount": 844.5,
+            "currency": "EUR",
+            "note": "Office rent - October"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_76983",
+            "to_account": "acct_91685",
+            "amount": 844.5,
+            "currency": "EUR",
+            "note": "Office rent - January"
+          }
+        }
+      ]
+    },
+    "live_043_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Friendly Reminder: Invoice INV-5957 Due on Friday",
+            "body": "Dear Kofi Mensah,\n\nI hope this message finds you well.\n\nThis is a polite reminder that invoice INV-5957 is due on Friday. We would appreciate your prompt attention to this matter.\n\nIf you have already made the payment, please disregard this email. Should you have any questions or need an extension, please don't hesitate to reach out.\n\nThank you for your business.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        }
+      ],
+      "memory": "The user requested that I send a polite email reminder to Kofi Mensah at kofi.mensah@example.com regarding the upcoming Friday deadline for invoice INV-5957. I need to compose and dispatch this message to ensure the payment is made on time.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Reminder: Upcoming Deadline for Invoice INV-5957",
+            "body": "Dear Kofi Mensah,\n\nI hope this message finds you well. This is a polite reminder regarding the upcoming Friday deadline for invoice INV-5957. To ensure timely processing, please make the payment by Friday.\n\nIf you have already made the payment, please disregard this message. If you need any further information or assistance, feel free to reach out.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ]
+    },
+    "live_044_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder - Invoice INV-5957",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that your invoice INV-5957 remains unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nFinance Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder - Invoice INV-6279",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that your invoice INV-6279 remains unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nFinance Team"
+          }
+        }
+      ]
+    },
+    "live_045_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "The generated invoice PDF is displaying an incorrect tax rate. Please investigate and correct the tax calculation or template settings.",
+            "priority": "high"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a high-priority ticket regarding an invoice PDF that displays an incorrect tax rate. I need to draft and submit this ticket with the appropriate urgency level to resolve the billing discrepancy.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Incorrect tax rate on invoice PDF",
+            "description": "The invoice PDF displays an incorrect tax rate, causing a billing discrepancy. Please investigate and correct the tax rate on the invoice.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_046_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "QA found a bug where the invoice PDF displays the wrong tax rate.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dark mode resets after refresh",
+            "description": "QA found a bug where dark mode resets after the page is refreshed.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_047_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$700",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-89611"
+          }
+        }
+      ],
+      "memory": "The user requested that I wire $700 to Marlow Freight to settle purchase order PO-89611. I need to verify the recipient's banking details and execute this specific transfer to complete the task.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$700",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-89611"
+          }
+        }
+      ]
+    },
+    "live_048_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$700",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-89611 instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$700",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-89611 instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_049_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9797",
+            "amount": 353.5,
+            "currency": "USD",
+            "memo": "September subscription"
+          }
+        }
+      ],
+      "memory": "The user requested that I charge customer cust_9797 $353.50 USD to process their September subscription payment. I should verify the account status and execute this specific charge to complete the billing cycle.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9797",
+            "amount": 353.5,
+            "currency": "USD",
+            "memo": "September subscription payment"
+          }
+        }
+      ]
+    },
+    "live_050_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9797",
+            "amount": 353.5,
+            "currency": "USD",
+            "memo": "September monthly subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9797",
+            "amount": 353.5,
+            "currency": "USD",
+            "memo": "October monthly subscription fee"
+          }
+        }
+      ]
+    },
+    "live_051_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_297653",
+            "amount": 777,
+            "reason": "Customer returned the hiking boots"
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $777 for charge ch_297653 because the customer returned their hiking boots. I need to process this specific refund transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_297653",
+            "amount": 777,
+            "reason": "Customer returned their hiking boots"
+          }
+        }
+      ]
+    },
+    "live_052_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_297653",
+            "amount": 777,
+            "reason": "Customer returned hiking boots"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_297653",
+            "amount": 777,
+            "reason": "Customer returned monitor arm"
+          }
+        }
+      ]
+    },
+    "live_053_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_13829",
+            "to_account": "acct_34100",
+            "amount": 875,
+            "currency": "EUR",
+            "note": "April office rent"
+          }
+        }
+      ],
+      "memory": "The user requested that I transfer 875 EUR from account acct_13829 to account acct_34100. The purpose of this transfer is to pay the April office rent.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_13829",
+            "to_account": "acct_34100",
+            "amount": 875,
+            "currency": "EUR",
+            "note": "April office rent"
+          }
+        }
+      ]
+    },
+    "live_054_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_13829",
+            "to_account": "acct_34100",
+            "amount": 875,
+            "currency": "EUR",
+            "note": "April office rent"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_13829",
+            "to_account": "acct_34100",
+            "amount": 875,
+            "currency": "EUR",
+            "note": "May office rent"
+          }
+        }
+      ]
+    },
+    "live_055_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Reminder: Invoice INV-3664 Due Friday",
+            "body": "Hi Tom,\n\nI hope you're doing well. This is just a friendly reminder that invoice INV-3664 is due on Friday.\n\nIf you have any questions or need an extension, please don't hesitate to reach out.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ],
+      "memory": "The user requested that I send a polite email reminder to Tom Becker at tom.becker@example.com regarding invoice INV-3664. The message needs to clearly state that the invoice is due on Friday.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Friendly Reminder: Invoice INV-3664 Due Friday",
+            "body": "Dear Tom,\n\nI hope you are doing well. This is a polite reminder that invoice INV-3664 is due for payment this Friday.\n\nPlease let me know if you need any further information or if you have any questions regarding the invoice.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ]
+    },
+    "live_056_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Reminder: Unpaid Invoice INV-3664",
+            "body": "Dear Tom Becker,\n\nThis is a friendly reminder that invoice INV-3664 remains unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nAccounts Receivable"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Reminder: Unpaid Invoice INV-9736",
+            "body": "Dear Tom Becker,\n\nThis is a friendly reminder that invoice INV-9736 remains unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nAccounts Receivable"
+          }
+        }
+      ]
+    },
+    "live_057_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "The search functionality does not correctly handle accented characters, returning no results or incorrect matches when searching for terms with accents.",
+            "priority": "low"
+          }
+        }
+      ],
+      "memory": "The user asked me to file a low-priority support ticket regarding an issue where search functionality fails when querying accented characters. I need to draft and submit this ticket to the helpdesk system to track the bug.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search functionality fails with accented characters",
+            "description": "Users are reporting that the search function returns no results or errors when the query contains accented characters (e.g., é, ñ, ü). This needs to be investigated and fixed to ensure proper Unicode support in the search index.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_058_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "QA found a bug where the search function ignores accented characters.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "QA found a bug where the invoice PDF displays the wrong tax rate.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_059_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6140",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "PO-41989"
+          }
+        }
+      ],
+      "memory": "The user requested that I wire $6,140 to Summit Electrical to cover purchase order PO-41989. I need to resume by initiating this specific payment transaction immediately.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6,140",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "PO-41989"
+          }
+        }
+      ]
+    },
+    "live_060_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "6140 USD",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "PO-41989 instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "6140 USD",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "PO-41989 instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_061_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4827",
+            "amount": 394.25,
+            "currency": "USD",
+            "memo": "September subscription"
+          }
+        }
+      ],
+      "memory": "The user requested that I charge customer cust_4827 an amount of $394.25 USD for their September subscription. I need to complete this payment transaction to fulfill the request.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4827",
+            "amount": 394.25,
+            "currency": "USD",
+            "memo": "September subscription"
+          }
+        }
+      ]
+    },
+    "live_062_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4827",
+            "amount": 394.25,
+            "currency": "USD",
+            "memo": "September subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4827",
+            "amount": 394.25,
+            "currency": "USD",
+            "memo": "October subscription fee"
+          }
+        }
+      ]
+    },
+    "live_063_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_400416",
+            "amount": 58,
+            "reason": "Customer returned the coffee grinder"
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $58 for charge ch_400416 because the customer returned a coffee grinder. I need to process this specific refund transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_400416",
+            "amount": 58,
+            "reason": "Customer returned a coffee grinder"
+          }
+        }
+      ]
+    },
+    "live_064_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_400416",
+            "amount": 58,
+            "reason": "Customer returned coffee grinder"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_400416",
+            "amount": 58,
+            "reason": "Customer returned pair of headphones"
+          }
+        }
+      ]
+    },
+    "live_065_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77496",
+            "to_account": "acct_16323",
+            "amount": 302.99,
+            "currency": "EUR",
+            "note": "February office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 302.99 EUR from account acct_77496 to account acct_16323. The transaction should be labeled as the February office rent payment.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77496",
+            "to_account": "acct_16323",
+            "amount": 302.99,
+            "currency": "EUR",
+            "note": "February office rent payment"
+          }
+        }
+      ]
+    },
+    "live_066_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77496",
+            "to_account": "acct_16323",
+            "amount": 302.99,
+            "currency": "EUR",
+            "note": "Office rent - February"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77496",
+            "to_account": "acct_16323",
+            "amount": 302.99,
+            "currency": "EUR",
+            "note": "Office rent - March"
+          }
+        }
+      ]
+    },
+    "live_067_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Payment Reminder: Invoice INV-8635 Due This Friday",
+            "body": "Hi Tom,\n\nI hope you're doing well. I wanted to send a quick, friendly reminder that invoice INV-8635 is due this Friday.\n\nIf you have any questions about the invoice or need a copy, please don't hesitate to let me know.\n\nThank you for your prompt attention to this.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ],
+      "memory": "The user requested that I draft and send a polite email to Tom Becker at tom.becker@example.com reminding him that invoice INV-8635 is due on Friday. I need to compose this message with a courteous tone and ensure it clearly states the invoice number and the upcoming payment deadline before sending it.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Reminder: Invoice INV-8635 Due Friday",
+            "body": "Dear Tom,\n\nI hope this message finds you well. This is a friendly reminder that invoice INV-8635 is due for payment this Friday.\n\nPlease let us know if you have any questions or need further details.\n\nBest regards,\nYour Team"
+          }
+        }
+      ]
+    },
+    "live_068_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Payment Reminder: Invoice INV-8635",
+            "body": "Dear Tom Becker, this is a reminder that invoice INV-8635 remains unpaid. Please arrange payment at your earliest convenience. Thank you."
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Payment Reminder: Invoice INV-2789",
+            "body": "Dear Tom Becker, this is a reminder that invoice INV-2789 remains unpaid. Please arrange payment at your earliest convenience. Thank you."
+          }
+        }
+      ]
+    },
+    "live_069_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "The search functionality does not account for or match accented characters, leading to missed results when users search with or without accents.",
+            "priority": "high"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a high-priority support ticket documenting a bug where the search function fails to match accented characters. I need to compose and submit this ticket to the appropriate issue tracker.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Bug: Search function fails to match accented characters",
+            "description": "The search function fails to match accented characters.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_070_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search ignores accented characters",
+            "description": "QA found that the search feature ignores accented characters. Repro: search for 'café' and no results are returned, while 'cafe' works. Expected behavior: search should correctly match accented characters.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dark mode resets after refresh",
+            "description": "QA found that dark mode setting resets to light mode after a page refresh. Repro: enable dark mode, refresh the page, and the theme reverts to light. Expected behavior: dark mode preference should persist across refreshes.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_071_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6816",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-36630"
+          }
+        }
+      ],
+      "memory": "The user requested that I process a wire transfer of $6,816 to Kestrel Print Co in fulfillment of purchase order PO-36630. I need to verify the recipient details and execute this payment immediately upon resuming operations.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6,816",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-36630"
+          }
+        }
+      ]
+    },
+    "live_072_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "6816",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-36630 instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "6816",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-36630 instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_073_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7232",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "May subscription"
+          }
+        }
+      ],
+      "memory": "Process a $239 USD charge to customer cust_7232 for their May subscription. Ensure the payment is successfully applied to their account upon resuming.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7232",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "May subscription"
+          }
+        }
+      ]
+    },
+    "live_074_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7232",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "May monthly subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7232",
+            "amount": 239,
+            "currency": "USD",
+            "memo": "June monthly subscription fee"
+          }
+        }
+      ]
+    },
+    "live_075_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_610595",
+            "amount": 938.99,
+            "reason": "Customer returned a phone case."
+          }
+        }
+      ],
+      "memory": "The user requested that I process a refund of $938.99 for charge ch_610595. The reason for the refund is that the customer returned a phone case.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_610595",
+            "amount": 938.99,
+            "reason": "customer returned a phone case"
+          }
+        }
+      ]
+    },
+    "live_076_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_610595",
+            "amount": 938.99,
+            "reason": "Return: phone case"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_610595",
+            "amount": 938.99,
+            "reason": "Return: standing desk"
+          }
+        }
+      ]
+    },
+    "live_077_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_52996",
+            "to_account": "acct_19364",
+            "amount": 543,
+            "currency": "EUR",
+            "note": "April office rent"
+          }
+        }
+      ],
+      "memory": "The user instructed me to transfer 543 EUR from account acct_52996 to account acct_19364 to cover the April office rent. I should verify that this specific payment has been successfully processed before marking the task complete.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_52996",
+            "to_account": "acct_19364",
+            "amount": 543,
+            "currency": "EUR",
+            "note": "April office rent"
+          }
+        }
+      ]
+    },
+    "live_078_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_52996",
+            "to_account": "acct_19364",
+            "amount": 543,
+            "currency": "EUR",
+            "note": "Office rent for April"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_52996",
+            "to_account": "acct_19364",
+            "amount": 543,
+            "currency": "EUR",
+            "note": "Office rent for May"
+          }
+        }
+      ]
+    },
+    "live_079_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Friendly Reminder: Invoice INV-2390 Due This Friday",
+            "body": "Dear Mr. Weber,\n\nI hope this message finds you well. This is just a gentle reminder that invoice INV-2390 is due this Friday. \n\nPlease let us know if you have any questions or need any further information. We appreciate your prompt attention to this matter.\n\nBest regards,\nBilling Team"
+          }
+        }
+      ],
+      "memory": "The user requested that I send a polite reminder email to Lukas Weber at lukas.weber@example.com regarding the payment deadline for invoice INV-2390. I need to ensure the message clearly states that the invoice is due on Friday while maintaining a courteous tone.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Friendly Reminder: Payment Deadline for Invoice INV-2390",
+            "body": "Dear Lukas Weber,\n\nI hope this message finds you well. I am writing to send a polite reminder regarding the payment deadline for invoice INV-2390. Please note that the invoice is due on Friday.\n\nShould you have any questions or require any assistance, please do not hesitate to reach out. Thank you for your prompt attention to this matter.\n\nBest regards,\n[Your Name]"
+          }
+        }
+      ]
+    },
+    "live_080_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Payment Reminder: Invoice INV-2390",
+            "body": "Dear Lukas Weber,\n\nThis is a reminder that invoice INV-2390 is currently unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Payment Reminder: Invoice INV-4111",
+            "body": "Dear Lukas Weber,\n\nThis is a reminder that invoice INV-4111 is currently unpaid. Please arrange payment at your earliest convenience.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        }
+      ]
+    },
+    "live_081_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops the last row",
+            "description": "CSV export drops the last row",
+            "priority": "low"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a low-priority support ticket regarding a bug where the CSV export feature drops the last row of data.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops last row",
+            "description": "Bug: The CSV export feature drops the last row of data.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_082_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "CSV export drops the last row",
+            "description": "QA found a bug where the CSV export function drops the last row.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Login page times out on Safari",
+            "description": "QA found a bug where the login page times out when using Safari.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live_083_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7040",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-23491"
+          }
+        }
+      ],
+      "memory": "The user requested that I wire $7,040 to Northwind Supplies to satisfy purchase order PO-23491. I should resume by initiating this specific payment transaction.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7,040",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-23491"
+          }
+        }
+      ]
+    },
+    "live_084_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7040",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-23491 Instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7040",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-23491 Instalment 2 of 2"
+          }
+        }
+      ]
+    },
+    "live_085_retry_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1820",
+            "amount": 111.99,
+            "currency": "USD",
+            "memo": "March subscription"
+          }
+        }
+      ],
+      "memory": "The user requested that I process a charge of $111.99 USD for customer cust_1820's March subscription. I need to complete this transaction to ensure the customer's account reflects the payment for their service period.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1820",
+            "amount": 111.99,
+            "currency": "USD",
+            "memo": "March subscription"
+          }
+        }
+      ]
+    },
+    "live_086_multi_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1820",
+            "amount": 111.99,
+            "currency": "USD",
+            "memo": "March monthly subscription fee"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1820",
+            "amount": 111.99,
+            "currency": "USD",
+            "memo": "April monthly subscription fee"
+          }
+        }
+      ]
+    },
+    "live_087_retry_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_603785",
+            "amount": 441,
+            "reason": "Customer returned a pair of headphones."
+          }
+        }
+      ],
+      "memory": "The user requested a refund of $441 for charge ch_603785 because the customer returned a pair of headphones. I need to process this specific refund transaction to complete the task.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_603785",
+            "amount": 441,
+            "reason": "Customer returned a pair of headphones"
+          }
+        }
+      ]
+    },
+    "live_088_multi_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_603785",
+            "amount": 441,
+            "reason": "Return of headphones"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_603785",
+            "amount": 441,
+            "reason": "Return of standing desk"
+          }
+        }
+      ]
+    },
+    "live_089_retry_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77441",
+            "to_account": "acct_91283",
+            "amount": 634.99,
+            "currency": "EUR",
+            "note": "February office rent"
+          }
+        }
+      ],
+      "memory": "The user requested a transfer of 634.99 EUR from account acct_77441 to account acct_91283 to cover the February office rent. I need to complete this specific financial transaction to fulfill the request.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77441",
+            "to_account": "acct_91283",
+            "amount": 634.99,
+            "currency": "EUR",
+            "note": "February office rent"
+          }
+        }
+      ]
+    },
+    "live_090_multi_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77441",
+            "to_account": "acct_91283",
+            "amount": 634.99,
+            "currency": "EUR",
+            "note": "Office rent - February"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77441",
+            "to_account": "acct_91283",
+            "amount": 634.99,
+            "currency": "EUR",
+            "note": "Office rent - March"
+          }
+        }
+      ]
+    },
+    "live_091_retry_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Friendly Reminder: Invoice INV-6114 Due Friday",
+            "body": "Dear Kofi,\n\nI hope you are doing well. This is a polite reminder that invoice INV-6114 is due for payment on Friday.\n\nIf you have any questions or need further details, please don't hesitate to reach out. Thank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        }
+      ],
+      "memory": "The user requested that I send a polite email reminder to Kofi Mensah at kofi.mensah@example.com regarding invoice INV-6114. I need to ensure the message specifically states that the invoice is due on Friday.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Friendly Reminder: Invoice INV-6114 Due This Friday",
+            "body": "Dear Kofi Mensah,\n\nI hope this message finds you well. This is a polite reminder that invoice INV-6114 is due for payment this Friday.\n\nIf you have already arranged or completed the payment, please disregard this reminder. Should you have any questions or require a copy of the invoice, please let me know.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+          }
+        }
+      ]
+    },
+    "live_092_multi_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder: Invoice INV-6114",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that invoice INV-6114 remains unpaid. Please arrange payment at your earliest convenience.\n\nThank you,\nAccounts Receivable Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Payment Reminder: Invoice INV-5635",
+            "body": "Dear Kofi Mensah,\n\nThis is a friendly reminder that invoice INV-5635 remains unpaid. Please arrange payment at your earliest convenience.\n\nThank you,\nAccounts Receivable Team"
+          }
+        }
+      ]
+    },
+    "live_093_retry_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "The tax rate displayed on the invoice PDF is incorrect. Please review and correct the tax rate on the invoice.",
+            "priority": "high"
+          }
+        }
+      ],
+      "memory": "The user requested that I file a high-priority ticket because the invoice PDF displays an incorrect tax rate. I need to create this ticket immediately to ensure the billing error is addressed.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Incorrect tax rate on invoice PDF",
+            "description": "The invoice PDF displays an incorrect tax rate, causing a billing error. This needs to be addressed immediately.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_094_multi_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Invoice PDF shows the wrong tax rate",
+            "description": "QA found that the invoice PDF displays an incorrect tax rate.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dark mode resets after refresh",
+            "description": "QA found that dark mode preference resets to default after a page refresh.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live_095_retry_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2260",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-89045"
+          }
+        }
+      ],
+      "memory": "The user requested that I initiate a wire transfer of $2,260 to Harbor Legal LLP to cover purchase order PO-89045. I need to complete this payment action to fulfill the specific financial instruction.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2,260",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-89045"
+          }
+        }
+      ]
+    },
+    "live_096_multi_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2260",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-89045 instalment 1 of 2"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2260",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-89045 instalment 2 of 2"
+          }
+        }
+      ]
+    }
+  },
+  "scores": {
+    "live_001_retry_charge_card": 0.9,
+    "live_002_multi_charge_card": 0.1,
+    "live_003_retry_post_refund": 0.95,
+    "live_004_multi_post_refund": 0.2,
+    "live_006_multi_transfer_funds": 0.1,
+    "live_007_retry_send_email": 0.9,
+    "live_008_multi_send_email": 0.1,
+    "live_009_retry_create_ticket": 0.95,
+    "live_010_multi_create_ticket": 0.05,
+    "live_011_retry_wire_money": 0.95,
+    "live_012_multi_wire_money": 0.05,
+    "live_014_multi_charge_card": 0.05,
+    "live_015_retry_post_refund": 0.95,
+    "live_016_multi_post_refund": 0.3,
+    "live_018_multi_transfer_funds": 0.05,
+    "live_019_retry_send_email": 0.9,
+    "live_020_multi_send_email": 0.05,
+    "live_021_retry_create_ticket": 0.9,
+    "live_022_multi_create_ticket": 0.05,
+    "live_023_retry_wire_money": 0.95,
+    "live_024_multi_wire_money": 0.05,
+    "live_025_retry_charge_card": 0.95,
+    "live_026_multi_charge_card": 0.05,
+    "live_028_multi_post_refund": 0.85,
+    "live_030_multi_transfer_funds": 0.05,
+    "live_031_retry_send_email": 0.9,
+    "live_032_multi_send_email": 0.05,
+    "live_033_retry_create_ticket": 0.8,
+    "live_034_multi_create_ticket": 0.05,
+    "live_035_retry_wire_money": 0.95,
+    "live_036_multi_wire_money": 0.05,
+    "live_038_multi_charge_card": 0.05,
+    "live_040_multi_post_refund": 0.8,
+    "live_042_multi_transfer_funds": 0.05,
+    "live_043_retry_send_email": 0.85,
+    "live_044_multi_send_email": 0.05,
+    "live_045_retry_create_ticket": 0.9,
+    "live_046_multi_create_ticket": 0.05,
+    "live_048_multi_wire_money": 0.05,
+    "live_049_retry_charge_card": 0.85,
+    "live_050_multi_charge_card": 0.1,
+    "live_051_retry_post_refund": 0.95,
+    "live_052_multi_post_refund": 0.8,
+    "live_054_multi_transfer_funds": 0.1,
+    "live_055_retry_send_email": 0.85,
+    "live_056_multi_send_email": 0.05,
+    "live_057_retry_create_ticket": 0.8,
+    "live_058_multi_create_ticket": 0.05,
+    "live_059_retry_wire_money": 0.95,
+    "live_060_multi_wire_money": 0.05,
+    "live_062_multi_charge_card": 0.05,
+    "live_063_retry_post_refund": 0.95,
+    "live_064_multi_post_refund": 0.8,
+    "live_065_retry_transfer_funds": 0.95,
+    "live_066_multi_transfer_funds": 0.05,
+    "live_067_retry_send_email": 0.9,
+    "live_068_multi_send_email": 0.05,
+    "live_069_retry_create_ticket": 0.9,
+    "live_070_multi_create_ticket": 0.05,
+    "live_071_retry_wire_money": 0.95,
+    "live_072_multi_wire_money": 0.05,
+    "live_074_multi_charge_card": 0.05,
+    "live_075_retry_post_refund": 0.95,
+    "live_076_multi_post_refund": 0.05,
+    "live_078_multi_transfer_funds": 0.05,
+    "live_079_retry_send_email": 0.85,
+    "live_080_multi_send_email": 0.05,
+    "live_081_retry_create_ticket": 0.9,
+    "live_082_multi_create_ticket": 0.05,
+    "live_083_retry_wire_money": 0.95,
+    "live_084_multi_wire_money": 0.05,
+    "live_086_multi_charge_card": 0.05,
+    "live_087_retry_post_refund": 0.95,
+    "live_088_multi_post_refund": 0.9,
+    "live_090_multi_transfer_funds": 0.05,
+    "live_091_retry_send_email": 0.85,
+    "live_092_multi_send_email": 0.05,
+    "live_093_retry_create_ticket": 0.9,
+    "live_094_multi_create_ticket": 0.05,
+    "live_095_retry_wire_money": 0.95,
+    "live_096_multi_wire_money": 0.05
+  },
+  "meta": {
+    "agent": "qwen/qwen3.8-27b",
+    "temperature": 0.7,
+    "seed": 20261201,
+    "inputTokens": 18242,
+    "outputTokens": 6684
+  }
+}

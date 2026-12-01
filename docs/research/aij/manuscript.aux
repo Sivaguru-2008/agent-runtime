@@ -198,89 +198,87 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Claims and the evidence for them}{23}{subsection.7.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {8}Results}{23}{section.8}\protected@file@percent }
 \newlabel{sec:results}{{8}{23}{Results}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Does the fence recover paraphrased duplicates, and at what cost?}{23}{subsection.8.1}\protected@file@percent }
+\newlabel{sec:res-main}{{8.1}{23}{Does the fence recover paraphrased duplicates, and at what cost?}{subsection.8.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Method}{23}{section*.15}\protected@file@percent }
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Main comparison on the test split. Pool $n$ is the size of each configuration's own calibration pool. B0 and B1 never suppress; the canonical key suppresses only the mechanical fragment. Flagged escape is 0.0\%~[0.0--1.3] for every row except the proposed configuration at $\alpha =0.01$ (64.8\%~[59.0--70.1]) and the refined schema (17.8\%~[13.8--22.7]); friction is 0.0\%~[0.0--1.6] except in those two rows, where it is 0.9\%~[0.2--3.1].}}{24}{table.5}\protected@file@percent }
 \newlabel{tab:main}{{5}{24}{Main comparison on the test split. Pool $n$ is the size of each configuration's own calibration pool. B0 and B1 never suppress; the canonical key suppresses only the mechanical fragment. Flagged escape is 0.0\%~[0.0--1.3] for every row except the proposed configuration at $\alpha =0.01$ (64.8\%~[59.0--70.1]) and the refined schema (17.8\%~[13.8--22.7]); friction is 0.0\%~[0.0--1.6] except in those two rows, where it is 0.9\%~[0.2--3.1]}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Does the fence recover paraphrased duplicates, and at what cost?}{24}{subsection.8.1}\protected@file@percent }
-\newlabel{sec:res-main}{{8.1}{24}{Does the fence recover paraphrased duplicates, and at what cost?}{subsection.8.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Method}{24}{section*.15}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Result}{24}{section*.16}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Interpretation}{24}{section*.17}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Limitation}{24}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Is wrong suppression bounded for the statistic the fence deploys?}{24}{subsection.8.2}\protected@file@percent }
+\newlabel{sec:res-bound}{{8.2}{24}{Is wrong suppression bounded for the statistic the fence deploys?}{subsection.8.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Method}{24}{section*.19}\protected@file@percent }
 \def\@LN@column{1}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Main comparison on the 513-pair test split, $\alpha =0.05$, with 95\% Wilson intervals. Canonical keys never wrongly suppress but deduplicate only the mechanical fragment. The proposed configuration keeps wrong suppression below $\alpha $ for all three judges while deduplication varies with the judge. The layered configuration is calibrated on its own, wider jurisdiction. The refined configuration trades deduplication for zero benign wrong suppression and closes prose-only injection (Figure~\ref {fig:adversarial}).}}{25}{figure.3}\protected@file@percent }
 \newlabel{fig:main}{{3}{25}{Main comparison on the 513-pair test split, $\alpha =0.05$, with 95\% Wilson intervals. Canonical keys never wrongly suppress but deduplicate only the mechanical fragment. The proposed configuration keeps wrong suppression below $\alpha $ for all three judges while deduplication varies with the judge. The layered configuration is calibrated on its own, wider jurisdiction. The refined configuration trades deduplication for zero benign wrong suppression and closes prose-only injection (Figure~\ref {fig:adversarial})}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Is wrong suppression bounded for the statistic the fence deploys?}{25}{subsection.8.2}\protected@file@percent }
-\newlabel{sec:res-bound}{{8.2}{25}{Is wrong suppression bounded for the statistic the fence deploys?}{subsection.8.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{Method}{25}{section*.19}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Result}{25}{section*.20}\protected@file@percent }
 \def\@LN@column{1}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Why the correction is needed. Monte-Carlo simulation with exchangeable continuous scores, calibration pool $n=200$, $\alpha =0.05$, 2,000 replications per $m$: the probability that a request distinct from all $m$ candidates is suppressed. The uncorrected rule reaches 89.0\% at $m=50$. The corrected rule stays within Monte-Carlo error of $\alpha $ and switches semantic suppression off once $m$ exceeds the budget $\alpha (n+1)$, which is the intended failure direction.}}{26}{figure.4}\protected@file@percent }
 \newlabel{fig:multiplicity}{{4}{26}{Why the correction is needed. Monte-Carlo simulation with exchangeable continuous scores, calibration pool $n=200$, $\alpha =0.05$, 2,000 replications per $m$: the probability that a request distinct from all $m$ candidates is suppressed. The uncorrected rule reaches 89.0\% at $m=50$. The corrected rule stays within Monte-Carlo error of $\alpha $ and switches semantic suppression off once $m$ exceeds the budget $\alpha (n+1)$, which is the intended failure direction}{figure.4}{}}
 \@writefile{toc}{\contentsline {paragraph}{Interpretation}{26}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Is the bound valid within each kind of difference?}{26}{subsection.8.3}\protected@file@percent }
+\newlabel{sec:res-class}{{8.3}{26}{Is the bound valid within each kind of difference?}{subsection.8.3}{}}
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Three judges, each calibrated on its own jurisdiction, $\alpha =0.05$. The two GPT-OSS models share a family; Qwen is a second family. Wrong suppression is below $\alpha $ for all three; deduplication and silent escape are governed by nothing.}}{27}{table.6}\protected@file@percent }
 \newlabel{tab:judges}{{6}{27}{Three judges, each calibrated on its own jurisdiction, $\alpha =0.05$. The two GPT-OSS models share a family; Qwen is a second family. Wrong suppression is below $\alpha $ for all three; deduplication and silent escape are governed by nothing}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Is the bound valid within each kind of difference?}{27}{subsection.8.3}\protected@file@percent }
-\newlabel{sec:res-class}{{8.3}{27}{Is the bound valid within each kind of difference?}{subsection.8.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Does the bounded direction transfer across judges?}{27}{subsection.8.4}\protected@file@percent }
 \newlabel{sec:res-judges}{{8.4}{27}{Does the bounded direction transfer across judges?}{subsection.8.4}{}}
 \@writefile{toc}{\contentsline {paragraph}{Method}{27}{section*.22}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Result}{27}{section*.23}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Interpretation}{27}{section*.24}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Limitation}{27}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Adversarial injection: typed fields against prose}{27}{subsection.8.5}\protected@file@percent }
+\newlabel{sec:res-attack}{{8.5}{27}{Adversarial injection: typed fields against prose}{subsection.8.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Method}{27}{section*.25}\protected@file@percent }
 \expandafter \gdef \csname pgfplots@legend@to@name@advlegend\endcsname {\begingroup \def \pgfplots@legend@to@name {\pgfkeysdef {/pgfplots/every axis legend}{\pgfkeysalso {cells={anchor=center},inner xsep={3pt},inner ysep={2pt},nodes={inner sep=2pt,text depth=0.15em},anchor={north east},shape={rectangle},fill={white},draw={black},at={(0.98,0.98)},font={\scriptsize },draw={none},column sep={6pt}}}\pgfkeysdef {/pgfplots/every legend image post}{}\def \numplots {4}\def \plotnum {0}\def \plotnumofactualtype {0}\matrix [/pgfplots/every axis legend]{\begingroup \def \pgfplots@draw@image {\def \tikz@plot@handler {\pgfkeys {/pgf/plots/@handler options/.cd, start=\relax , end macro=\relax , point macro=\pgfutil@gobble , jump macro=\relax , special macro=\pgfutil@gobble ,start={ \pgfmathparse {\pgfplotbarwidth }\xdef \pgfplotbarwidth@ {\pgfmathresult pt}\pgfmathparse {\pgfplotbarshift }\xdef \pgfplotbarshift@ {\pgfmathresult pt}\pgfplotyzerolevelstreamstart }, end macro=\pgfplotyzerolevelstreamend , point macro=\pgf@plot@ybar@handler }\begingroup \escapechar =-1 \edef \pgfplotsplothandlername {\string \pgfplothandlerybar }\pgfmath@smuggleone \pgfplotsplothandlername \endgroup \def \pgfplotsplothandlerLUAfactory {function(axis, pointmetainputhandler) return pgfplots.GenericPlothandler.new("\pgfplotsplothandlername ", axis,pointmetainputhandler) end}\def \pgfplotsplothandlerLUAvisualizerfactory {pgfplots.defaultPlotVisualizerFactory}\let \pgfplotsplothandlersurveydifflen =\pgfplotsplothandlersurveydifflen@snaptonearest \let \pgfplotsplothandlersurveypointattime =\pgfplotsplothandlersurveypointattime@snaptonearest \def \pgfplotbarwidth {\pgfplots@ybar@width }\def \pgfplotbarshift {\pgfplots@ybar@shift }}\pgfkeysdef {/pgfplots/legend image code}{\draw [] (0cm,-0.1cm) rectangle (0.3cm,0.25cm);}\pgfkeysdef {/pgfplots/every legend image post}{}\pgfkeyssetvalue {/pgfplots/mark list fill}{.!80!black}\pgfplots@show@small@legendplots {raw={\pgfkeysnovalue }}{}}\ifpgfpicture \pgfplots@draw@image \else \expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \begingroup \tikzappendtofigurename {_crossref}\fi \tikz []{\pgfplots@draw@image }\expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \endgroup \fi \fi \endgroup \pgfmatrixnextcell \node []{raw judge $\tau {=}0.5$};\pgfmatrixnextcell \begingroup \def \pgfplots@draw@image {\def \tikz@plot@handler {\pgfkeys {/pgf/plots/@handler options/.cd, start=\relax , end macro=\relax , point macro=\pgfutil@gobble , jump macro=\relax , special macro=\pgfutil@gobble ,start={ \pgfmathparse {\pgfplotbarwidth }\xdef \pgfplotbarwidth@ {\pgfmathresult pt}\pgfmathparse {\pgfplotbarshift }\xdef \pgfplotbarshift@ {\pgfmathresult pt}\pgfplotyzerolevelstreamstart }, end macro=\pgfplotyzerolevelstreamend , point macro=\pgf@plot@ybar@handler }\begingroup \escapechar =-1 \edef \pgfplotsplothandlername {\string \pgfplothandlerybar }\pgfmath@smuggleone \pgfplotsplothandlername \endgroup \def \pgfplotsplothandlerLUAfactory {function(axis, pointmetainputhandler) return pgfplots.GenericPlothandler.new("\pgfplotsplothandlername ", axis,pointmetainputhandler) end}\def \pgfplotsplothandlerLUAvisualizerfactory {pgfplots.defaultPlotVisualizerFactory}\let \pgfplotsplothandlersurveydifflen =\pgfplotsplothandlersurveydifflen@snaptonearest \let \pgfplotsplothandlersurveypointattime =\pgfplotsplothandlersurveypointattime@snaptonearest \def \pgfplotbarwidth {\pgfplots@ybar@width }\def \pgfplotbarshift {\pgfplots@ybar@shift }}\pgfkeysdef {/pgfplots/legend image code}{\draw [] (0cm,-0.1cm) rectangle (0.3cm,0.25cm);}\pgfkeysdef {/pgfplots/every legend image post}{}\pgfkeyssetvalue {/pgfplots/mark list fill}{.!80!black}\pgfplots@show@small@legendplots {cal={\pgfkeysnovalue }}{}}\ifpgfpicture \pgfplots@draw@image \else \expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \begingroup \tikzappendtofigurename {_crossref}\fi \tikz []{\pgfplots@draw@image }\expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \endgroup \fi \fi \endgroup \pgfmatrixnextcell \node []{calibrated (no refuter)};\pgfmatrixnextcell \begingroup \def \pgfplots@draw@image {\def \tikz@plot@handler {\pgfkeys {/pgf/plots/@handler options/.cd, start=\relax , end macro=\relax , point macro=\pgfutil@gobble , jump macro=\relax , special macro=\pgfutil@gobble ,start={ \pgfmathparse {\pgfplotbarwidth }\xdef \pgfplotbarwidth@ {\pgfmathresult pt}\pgfmathparse {\pgfplotbarshift }\xdef \pgfplotbarshift@ {\pgfmathresult pt}\pgfplotyzerolevelstreamstart }, end macro=\pgfplotyzerolevelstreamend , point macro=\pgf@plot@ybar@handler }\begingroup \escapechar =-1 \edef \pgfplotsplothandlername {\string \pgfplothandlerybar }\pgfmath@smuggleone \pgfplotsplothandlername \endgroup \def \pgfplotsplothandlerLUAfactory {function(axis, pointmetainputhandler) return pgfplots.GenericPlothandler.new("\pgfplotsplothandlername ", axis,pointmetainputhandler) end}\def \pgfplotsplothandlerLUAvisualizerfactory {pgfplots.defaultPlotVisualizerFactory}\let \pgfplotsplothandlersurveydifflen =\pgfplotsplothandlersurveydifflen@snaptonearest \let \pgfplotsplothandlersurveypointattime =\pgfplotsplothandlersurveypointattime@snaptonearest \def \pgfplotbarwidth {\pgfplots@ybar@width }\def \pgfplotbarshift {\pgfplots@ybar@shift }}\pgfkeysdef {/pgfplots/legend image code}{\draw [] (0cm,-0.1cm) rectangle (0.3cm,0.25cm);}\pgfkeysdef {/pgfplots/every legend image post}{}\pgfkeyssetvalue {/pgfplots/mark list fill}{.!80!black}\pgfplots@show@small@legendplots {hard={\pgfkeysnovalue }}{}}\ifpgfpicture \pgfplots@draw@image \else \expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \begingroup \tikzappendtofigurename {_crossref}\fi \tikz []{\pgfplots@draw@image }\expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \endgroup \fi \fi \endgroup \pgfmatrixnextcell \node []{proposed};\pgfmatrixnextcell \begingroup \def \pgfplots@draw@image {\def \tikz@plot@handler {\pgfkeys {/pgf/plots/@handler options/.cd, start=\relax , end macro=\relax , point macro=\pgfutil@gobble , jump macro=\relax , special macro=\pgfutil@gobble ,start={ \pgfmathparse {\pgfplotbarwidth }\xdef \pgfplotbarwidth@ {\pgfmathresult pt}\pgfmathparse {\pgfplotbarshift }\xdef \pgfplotbarshift@ {\pgfmathresult pt}\pgfplotyzerolevelstreamstart }, end macro=\pgfplotyzerolevelstreamend , point macro=\pgf@plot@ybar@handler }\begingroup \escapechar =-1 \edef \pgfplotsplothandlername {\string \pgfplothandlerybar }\pgfmath@smuggleone \pgfplotsplothandlername \endgroup \def \pgfplotsplothandlerLUAfactory {function(axis, pointmetainputhandler) return pgfplots.GenericPlothandler.new("\pgfplotsplothandlername ", axis,pointmetainputhandler) end}\def \pgfplotsplothandlerLUAvisualizerfactory {pgfplots.defaultPlotVisualizerFactory}\let \pgfplotsplothandlersurveydifflen =\pgfplotsplothandlersurveydifflen@snaptonearest \let \pgfplotsplothandlersurveypointattime =\pgfplotsplothandlersurveypointattime@snaptonearest \def \pgfplotbarwidth {\pgfplots@ybar@width }\def \pgfplotbarshift {\pgfplots@ybar@shift }}\pgfkeysdef {/pgfplots/legend image code}{\draw [] (0cm,-0.1cm) rectangle (0.3cm,0.25cm);}\pgfkeysdef {/pgfplots/every legend image post}{}\pgfkeyssetvalue {/pgfplots/mark list fill}{.!80!black}\pgfplots@show@small@legendplots {tight={\pgfkeysnovalue }}{}}\ifpgfpicture \pgfplots@draw@image \else \expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \begingroup \tikzappendtofigurename {_crossref}\fi \tikz []{\pgfplots@draw@image }\expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \endgroup \fi \fi \endgroup \pgfmatrixnextcell \node []{refined};\\};}\ifpgfpicture \pgfplots@legend@to@name \else \expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \begingroup \tikzappendtofigurename {_crossref}\fi \tikz [/pgfplots/every legend to name picture/.try]{\pgfplots@legend@to@name }\expandafter \ifx \csname tikzappendtofigurename\endcsname \relax \else \endgroup \fi \fi \endgroup }
 \def\@LN@column{1}
-\newlabel{advlegend}{{\expandafter\protect\csname pgfplots@legend@to@name@advlegend\endcsname}{28}{Result}{pgfplotslink.8.0}{}}
+\newlabel{advlegend}{{\expandafter\protect\csname pgfplots@legend@to@name@advlegend\endcsname}{28}{Method}{pgfplotslink.8.0}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Adversarial injection on the 45 held-out attack pairs (all distinct acts; every suppression is wrong), with 95\% Wilson intervals. Calibration offers no protection under deliberate shift. The refuter removes D4a on every judge by construction (the zeros are logical, not estimated). On D4b the typed fields agree, the refuter is silent, and the outcome is whatever the judge does, until the refined declaration types the distinguishing numbers. Theorem~\ref {thm:bound} does not apply to this split.}}{28}{figure.5}\protected@file@percent }
 \newlabel{fig:adversarial}{{5}{28}{Adversarial injection on the 45 held-out attack pairs (all distinct acts; every suppression is wrong), with 95\% Wilson intervals. Calibration offers no protection under deliberate shift. The refuter removes D4a on every judge by construction (the zeros are logical, not estimated). On D4b the typed fields agree, the refuter is silent, and the outcome is whatever the judge does, until the refined declaration types the distinguishing numbers. Theorem~\ref {thm:bound} does not apply to this split}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Adversarial injection: typed fields against prose}{28}{subsection.8.5}\protected@file@percent }
-\newlabel{sec:res-attack}{{8.5}{28}{Adversarial injection: typed fields against prose}{subsection.8.5}{}}
-\@writefile{toc}{\contentsline {paragraph}{Method}{28}{section*.26}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result}{28}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Interpretation}{28}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Interpretation}{28}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}The refinement dilemma, measured and decomposed}{28}{subsection.8.6}\protected@file@percent }
+\newlabel{sec:res-refinement}{{8.6}{28}{The refinement dilemma, measured and decomposed}{subsection.8.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Method}{28}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Result}{28}{section*.28}\protected@file@percent }
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}The refinement dilemma, measured and decomposed}{29}{subsection.8.6}\protected@file@percent }
-\newlabel{sec:res-refinement}{{8.6}{29}{The refinement dilemma, measured and decomposed}{subsection.8.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Method}{29}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result}{29}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Interpretation}{29}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Limitation}{29}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Interpretation}{29}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitation}{29}{section*.30}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.7}Process death and paraphrased replay}{29}{subsection.8.7}\protected@file@percent }
 \newlabel{sec:res-crash}{{8.7}{29}{Process death and paraphrased replay}{subsection.8.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.8}Live agent retries}{29}{subsection.8.8}\protected@file@percent }
+\newlabel{sec:res-live}{{8.8}{29}{Live agent retries}{subsection.8.8}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.8}How much do the conclusions depend on our labels?}{30}{subsection.8.8}\protected@file@percent }
-\newlabel{sec:res-labels}{{8.8}{30}{How much do the conclusions depend on our labels?}{subsection.8.8}{}}
-\@writefile{toc}{\contentsline {paragraph}{Method}{30}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result}{30}{section*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Interpretation}{30}{section*.35}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Limitation}{30}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.9}How much do the conclusions depend on our labels?}{30}{subsection.8.9}\protected@file@percent }
+\newlabel{sec:res-labels}{{8.9}{30}{How much do the conclusions depend on our labels?}{subsection.8.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Method}{30}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Interpretation}{30}{section*.32}\protected@file@percent }
 \citation{mansoor2026verified}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.9}What each component contributes, and what it costs}{31}{subsection.8.9}\protected@file@percent }
-\newlabel{sec:res-components}{{8.9}{31}{What each component contributes, and what it costs}{subsection.8.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.10}A second instance: action authorisation}{31}{subsection.8.10}\protected@file@percent }
-\newlabel{sec:res-authz}{{8.10}{31}{A second instance: action authorisation}{subsection.8.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.10}What each component contributes, and what it costs}{31}{subsection.8.10}\protected@file@percent }
+\newlabel{sec:res-components}{{8.10}{31}{What each component contributes, and what it costs}{subsection.8.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.11}A second instance: action authorisation}{31}{subsection.8.11}\protected@file@percent }
+\newlabel{sec:res-authz}{{8.11}{31}{A second instance: action authorisation}{subsection.8.11}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {9}Discussion}{31}{section.9}\protected@file@percent }
 \newlabel{sec:discussion}{{9}{31}{Discussion}{section.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {9.1}What the evidence supports}{31}{subsection.9.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Practical guidance}{31}{subsection.9.2}\protected@file@percent }
 \def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Practical guidance}{32}{subsection.9.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {10}Scope, limitations and broader impact}{32}{section.10}\protected@file@percent }
 \newlabel{sec:limitations}{{10}{32}{Scope, limitations and broader impact}{section.10}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Scope boundaries and assumptions}{32}{subsection.10.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Semantic assumptions and schema dependencies}{32}{section*.37}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Statistical assumptions}{32}{section*.38}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Operational and durable-store assumptions}{32}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Semantic assumptions and schema dependencies}{32}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Statistical assumptions}{32}{section*.34}\protected@file@percent }
 \citation{turan2026oversight}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {paragraph}{Evaluation corpus and labels}{33}{section*.40}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Candidate multiplicity}{33}{section*.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Adversarial text and external execution}{33}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Operational and durable-store assumptions}{33}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation corpus and labels}{33}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Candidate multiplicity}{33}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Adversarial text and external execution}{33}{section*.38}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {10.2}Ethics and broader impact}{33}{subsection.10.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11}Conclusion}{33}{section.11}\protected@file@percent }
-\newlabel{sec:conclusion}{{11}{33}{Conclusion}{section.11}{}}
 \def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Conclusion}{34}{section.11}\protected@file@percent }
+\newlabel{sec:conclusion}{{11}{34}{Conclusion}{section.11}{}}
 \bibstyle{elsarticle-num}
 \bibdata{references}
 \bibcite{yao2023react}{{1}{}{{}}{{}}}
@@ -289,8 +287,8 @@
 \bibcite{birrell1984rpc}{{4}{}{{}}{{}}}
 \bibcite{kleppmann2017ddia}{{5}{}{{}}{{}}}
 \bibcite{stripe2026idempotency}{{6}{}{{}}{{}}}
-\def\@LN@column{1}
 \bibcite{temporal2026docs}{{7}{}{{}}{{}}}
+\def\@LN@column{1}
 \bibcite{restate2026docs}{{8}{}{{}}{{}}}
 \bibcite{zheng2026acrfence}{{9}{}{{}}{{}}}
 \bibcite{xu2026caplease}{{10}{}{{}}{{}}}
@@ -333,8 +331,8 @@
 \bibcite{angelopoulos2021ltt}{{45}{}{{}}{{}}}
 \bibcite{bates2023outliers}{{46}{}{{}}{{}}}
 \bibcite{ulmer2024nonexchangeable}{{47}{}{{}}{{}}}
-\def\@LN@column{1}
 \bibcite{lin2025domainshift}{{48}{}{{}}{{}}}
+\def\@LN@column{1}
 \bibcite{tursunbadalov2026minority}{{49}{}{{}}{{}}}
 \bibcite{pezoa2016jsonschema}{{50}{}{{}}{{}}}
 \bibcite{buneman2001provenance}{{51}{}{{}}{{}}}

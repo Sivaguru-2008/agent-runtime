@@ -364,5 +364,24 @@
       "scoreRun": "node src/experiments/scoringStability.js --run <N> --score   (runs 2-5: corpus/scores-stability-r<N>.json, seed = seed + N - 1)",
       "evaluate": "node src/experiments/scoringStability.js --evaluate"
     }
+  },
+  "liveAgentTraces": {
+    "$comment": "Live agent retry traces: an LLM agent (different family from the judge) emits the tool calls; duplicates arise from crash-and-resume from its own memory note, distinct pairs from two-act tasks. Labels by task design; unfaithful calls excluded. Transfer check at the deployed threshold, no bound claimed.",
+    "seed": 20261201,
+    "agent": "qwen/qwen3.8-27b",
+    "agentTemperature": 0.7,
+    "tasksPerToolAndKind": 8,
+    "judge": "openai/gpt-oss-120b",
+    "judgeKey": "openai_gpt_oss_120b",
+    "batchSize": 10,
+    "alpha": 0.05,
+    "gamma": 0.05,
+    "store": "corpus/live-agent-traces.json",
+    "output": "results/live_agent_traces.json",
+    "commands": {
+      "generate": "node src/experiments/liveAgentTraces.js --generate",
+      "score": "node src/experiments/liveAgentTraces.js --score",
+      "evaluate": "node src/experiments/liveAgentTraces.js --evaluate"
+    }
   }
 }

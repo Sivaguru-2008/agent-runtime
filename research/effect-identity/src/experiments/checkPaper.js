@@ -48,6 +48,8 @@ const RESULT_FILES = [
   "scoring_stability.json",
   // Multi-candidate experiment on an admitted judge.
   "multi_candidate_live.json",
+  // AIJ revision: an LLM agent's own crash-and-resume retries.
+  "live_agent_traces.json",
   // TMLR revision: post-hoc fourth judge from another lab and provider, and
   // Experiment 3 (realistic payment schemas).
   "cross_provider.json", "exp3_payment_schemas.json", "residual_calibration_exp2.json",

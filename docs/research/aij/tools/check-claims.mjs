@@ -72,6 +72,19 @@ const CLAIMS = [
   ["tightened rank from top", `${aa.A5_refinement[G].tightened.rankFromTop}nd largest`, ["sections/theory.tex"]],
   ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/results.tex"]],
   ["Qwen coverage", pct1(cf.missingness.overall.covered / cf.missingness.overall.n), ["sections/method.tex"]],
+  // Live agent retries (results/live_agent_traces.json).
+  ...(() => {
+    const lv = J("live_agent_traces.json");
+    return [
+      ["live: tasks", `on ${lv.tasks.total} tasks`, ["sections/results.tex"]],
+      ["live: pairs per kind", `In ${lv.nSame} it emits a call`, ["sections/results.tex"]],
+      ["live: canonical dedup", pct1(lv.canonicalKey.dedup.value), ["sections/results.tex"]],
+      ["live: fence dedup", pct1(lv.fence.dedup.value), ["sections/results.tex"]],
+      ["live: wrong suppression", pct1(lv.fence.wrongSuppression.value), ["sections/results.tex"]],
+      ["live: none excluded", Object.values(lv.dropped).every((v) => v === 0) ? "so none was excluded" : "LIVE EXCLUSION CLAIM FALSE", ["sections/results.tex"]],
+      ["live: threshold", `$\\thi=${lv.thresholds.tHi.toFixed(2)}$`, ["sections/results.tex"]],
+    ];
+  })(),
   // §8.2(vi) run-to-run spread over full scorings (results/scoring_stability.json).
   ...(() => {
     const rs = J("scoring_stability.json").runSpread;
@@ -216,7 +229,7 @@ if (TMLR) {
     2: /corpus construction/i, 3: /parser (defect|validation)/i, 4: /judge coverage/i, 8: /score distributions/i,
     10: /multiple committed candidates/i, 11: /resampling/i, 13: /schema-richness ladder/i, 15: /crash/i, 17: /cost/i,
     16: /model panel/i, 20: /artifact contents/i, 21: /tightness/i, 22: /authorisation/i, 23: /class-conditional/i,
-    24: /proofs/i, 25: /ablations/i,
+    24: /proofs/i, 25: /ablations/i, 26: /live agent/i,
   };
   const titles = [...readFileSync(resolve(aij, "supplement.tex"), "utf8").matchAll(/^\\section\{(.*)\}/gm)].map((m) => m[1]);
   for (const f of allFiles.filter((x) => x.startsWith("sections/") || x === "manuscript.tex")) {

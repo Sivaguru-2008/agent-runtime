@@ -24,8 +24,8 @@ This work addresses effect identity as a problem of **reasoning under uncertaint
 5. **Execution Semantics and At-Most-Once Guarantees:** We formalise the distinction between (A) identity recognition, (B) fence-level at-most-once commitment across process death, and (C) external provider exactly-once execution, demonstrating why local runtimes cannot provide (C) without provider-level invariant idempotency keys.
 
 ### Declarations and Research Artifact
-- **Originality:** This manuscript is original, has not been published previously, and is not currently under consideration for publication elsewhere.
-- **Reproducibility:** A complete, self-contained research artifact accompanies the submission. Every quoted numerical interval and headline assertion is verified against computed offline data via automated audit tools (`checkPaper.js`, `check-claims.mjs`, `verify.js`). All code, data, and scripts will be permanently archived with a DOI upon acceptance.
+- **Originality:** This manuscript is original, has not been published previously, and is not currently under consideration for publication elsewhere. No version of this work has been submitted to any other journal or conference; the formatting builds for other venues kept in the author's research repository were never submitted.
+- **Reproducibility:** A complete, self-contained research artifact accompanies the submission and is archived on Zenodo (DOI: `[ZENODO DOI]`). Every quoted numerical interval and headline assertion is verified against computed offline data via automated audit tools (`checkPaper.js`, `check-claims.mjs`, `verify.js`).
 - **Ethics and AI Disclosure:** All generative AI assistance during drafting, code review, and metadata verification is fully disclosed in the manuscript's declarations in compliance with Elsevier's policy.
 
 Thank you for your time and consideration of our work. We look forward to the reviewers' feedback.

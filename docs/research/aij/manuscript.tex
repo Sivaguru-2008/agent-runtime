@@ -25,6 +25,7 @@
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage[shortlabels]{enumitem}
 \usepackage{url}
+\usepackage{etoolbox}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \usepackage{lineno}
@@ -60,6 +61,11 @@
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
+
+%% Zenodo DOI of the research artifact. Replace the placeholder with the minted
+%% DOI before upload; build.mjs warns while it is a placeholder and fails with
+%% --submission.
+\newcommand{\artifactdoi}{\textbf{[ZENODO DOI]}}
 
 \journal{Artificial Intelligence}
 \hyphenation{iden-tity}
@@ -114,8 +120,11 @@ effect identity \sep duplicate suppression \sep LLM agents \sep conformal predic
 \input{sections/declarations}
 
 \bibliographystyle{elsarticle-num}
-\def\bibfont{\small}
+\AtBeginEnvironment{thebibliography}{\small}
 \setlength{\bibsep}{0pt plus 0.5pt}
+%% Two extra lines on the page where the references start, so the last
+%% reference does not spill two lines onto a page of its own.
+\enlargethispage{2\baselineskip}
 \bibliography{references}
 
 \end{document}

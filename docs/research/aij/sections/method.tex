@@ -42,11 +42,7 @@ Wrong suppression and friction are measured over DIFF pairs and deduplication an
 
 \subsection{Validation of the labels}\label{sec:method-labels}
 
-Because benchmark pairs are constructed under Definition~\ref{def:operational}, we evaluate label integrity using a blinded multi-model consensus audit on a stratified sheet of 154 frozen, per-item-hashed items spanning eleven strata weighted toward the categories most likely to be contested (SHA-256 sheet hash \texttt{66a174e1\dots9a9c}).
-
-To evaluate label reproducibility across diverse reasoning architectures without author bias, a blinded model panel comprising three language models (\texttt{groq/compound}, \texttt{groq/compound-mini}, and \texttt{qwen/qwen3.6-27b}, with \texttt{openai/gpt-oss-safeguard-20b} adjudicating, barring the primary judge) was evaluated one pair per request. Both Compound systems incorporate GPT-OSS-120B components alongside Llama models (Llama 4 Scout for \texttt{groq/compound}, Llama 3.3 70B for \texttt{groq/compound-mini}), so the primary judge's model family is represented in two panelists. With the two Compound panelists excluded, cross-family agreement remains high at 96 of 117 items (82.1\%~[74.1--88.0]). The model panel directly assesses whether operationalized identity boundaries reflect consensus across disparate model families, reported strictly as model-panel evidence and complemented by systematic sensitivity audits (Section~\ref{sec:res-labels}). The sheet draws 61 items from this corpus and 93 from an extension corpus over nine further tools whose judge scores were never persisted.
-
-
+Because the pairs are constructed under Definition~\ref{def:operational}, label integrity is audited by a blinded model panel on a stratified sheet of 154 frozen, per-item-hashed items over eleven strata weighted toward those likeliest to be contested (SHA-256 sheet hash \texttt{66a174e1\dots9a9c}): 61 from this corpus and 93 from an extension corpus over nine further tools whose judge scores were never persisted. The panel (\texttt{groq/compound}, \texttt{groq/compound-mini} and \texttt{qwen/qwen3.6-27b}, with \texttt{openai/gpt-oss-safeguard-20b} adjudicating and the primary judge excluded) sees one pair per request. Both Compound systems incorporate GPT-OSS-120B components alongside Llama models, so the primary judge's family is represented in two panelists. This is model-panel evidence only, complemented by sensitivity audits (Section~\ref{sec:res-labels}).
 
 \subsection{A second instance: action authorisation}\label{sec:method-authz}
 

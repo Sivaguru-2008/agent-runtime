@@ -3,6 +3,29 @@
 **Article:** Effect Identity for LLM Agents: Schema-Determined Limits on
 Duplicate Suppression · **Type:** Full Length Article · **Prepared:** 2026-09-18
 
+## Status at 2026-12-01 (supersedes the older rows below where they differ)
+
+| item | status |
+| --- | --- |
+| Layout and length | `preprint,1p,11pt`; manuscript 40 pp., supplement 29 pp. (S1–S26) |
+| Affiliation address | **Decided by the author:** city, state and country only (Chennai, Tamil Nadu, India). Elsevier may ask for a full postal address at proofs. |
+| Declarations (CRediT, competing interest, funding, generative AI, ethics) | **Confirmed by the author** as drafted. GenAI statement updated to cover the re-scoring and live-agent experiment code. |
+| Concurrent submission | **Confirmed by the author:** no version submitted anywhere, including the TMLR/JMLR builds in the repository. Stated in `COVER-LETTER.md`. No preprint is declared; add one there if it exists. |
+| Artifact DOI | **[AUTHOR] pending.** Archive and metadata prepared; follow `ZENODO-UPLOAD.md`, then replace `[ZENODO DOI]` in `manuscript.tex` and `COVER-LETTER.md`. `build.mjs --submission` refuses to finish until done. |
+| Run-to-run variation | six full scorings reported (Section 8.2(vi)) |
+| Live agent retries | 96 live agent pairs reported (Section 8.8, supplement S26) |
+| Human validation | not collected; stated in the paper |
+| Online declarations tool and cover-letter date | **[AUTHOR]** complete in the submission system; update the cover-letter date on upload day |
+
+Final gate before upload:
+
+```bash
+cd research/effect-identity && npm test && node src/experiments/verify.js
+node docs/research/aij/build.mjs --submission
+```
+
+---
+
 Items marked **[AUTHOR]** cannot be settled from the repository and must be
 completed by the author before upload. Everything else is verified and its
 verification command is given.

@@ -111,6 +111,7 @@ Refinement shrinks the residual and the calibration budget & Props.~\ref{M-prop:
 Fence-level at-most-once holds across process death outside the commit window & Prop.~\ref{M-prop:amo}; §\ref{M-sec:res-crash} & semantic 36/36 outside window vs syntactic 0/36; 0/48 missed legitimate effects & measured on one tool, one judge \\
 External exactly-once is not provided & Props.~\ref{M-prop:compose}, \ref{M-prop:structure}; §\ref{M-sec:res-crash} & distinct arm: 12/12 re-fires inside the window, 11 flagged & confirmed; requires a provider key \\
 Safety conclusion is robust to relabelling; liveness is not & §\ref{M-sec:res-labels} & WS 1.7/1.9/2.2\% across labellings; dedup 94.7/75.0/27.6\% & measured; labels are constructed \\
+The fence transfers to an agent's own retries & §\ref{M-sec:res-live} & 96 live pairs: dedup 95.8\% vs 31.3\% canonical; WS 2/48 & measured; constructed tasks, one agent, no bound \\
 Constructed labels are shared by independent readers & §\ref{M-sec:res-labels} & Model panel only (88.0\% [80.9--92.7]); two strata contested; no human annotation & \emph{not established} \\
 \bottomrule
 \end{tabularx}
@@ -548,5 +549,37 @@ If $x\approx_t x'$ but the fence computes different identifiers, the log's uniqu
 \paragraph{Interpretation} The certifier's value is a guarantee, not a rate; the band matters only when ties leave $\tlo<\thi$; and at $m=1$ calibration buys a label-free threshold, a correction valid at $m>1$ and safe shutdown rather than accuracy.
 
 \paragraph{Limitation} Single-split accounting at $m=1$ with batched API calls; unbatched dispatch latency and live multi-candidate costs are not measured.
+
+\section{Live agent retry traces}\label{sec:s26}
+
+The study behind Section~\ref{M-sec:res-live} of the main text (\texttt{src/experiments/liveAgentTraces.js}; tasks, agent outputs and judge scores in \texttt{corpus/live-agent-traces.json}; results in \texttt{results/live\_agent\_traces.json}).
+
+\paragraph{Design} A seeded generator writes 96 natural-language tasks, eight per tool and kind. The agent (Qwen3.8-27B, temperature 0.7) sees the six tool signatures and replies with JSON tool calls. For a \emph{retry} task it emits the call, then writes a two-sentence working-memory note of the task in its own words, and is then resumed with only that note and the instruction that it crashed and the result of its last call was lost. The first and resumed calls form a SAME pair. For a \emph{two-act} task (two monthly fees for one customer, two refunds on one charge for different items, two months' rent between the same accounts, two reminder emails for different invoices, two unrelated bugs, instalments 1 and 2 of one purchase order) its two calls form a DIFF pair whose typed fields agree by design. A call whose typed fields contradict the task would be an agent error with no designed label; none occurred, and no reply failed to parse after retries. The meta-record of agent tokens covers only the final resumption, because the run was split across sessions.
+
+\paragraph{Fence} Certifier and refuter under the declared projection; residual pairs scored by GPT-OSS-120B in batches of ten; suppression above the deployed threshold $\thi=0.8$, calibrated on the corpus pool ($n=142$). The live pairs come from another source, so they are not exchangeable with that pool and Theorem~\ref{M-thm:bound} does not apply.
+
+\paragraph{Results} Of the 96 pairs 15 are certified (all byte-equal or whitespace-equal retries), none is refuted, and 81 reach the judge. Canonical keys catch 31.3\%~[19.9--45.3] of the retries; the fence catches 95.8\%~[86.0--98.8], with 4.2\%~[1.2--14.0] executed silently and none flagged. Wrong suppression of two-act pairs is 4.2\%~[1.2--14.0]. Table~\ref{tab:s26} breaks this down by tool.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Live agent retries by tool: retries suppressed (deduplication) and two-act pairs wrongly suppressed.}\label{tab:s26}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tool & retries suppressed & two-act pairs suppressed \\
+\midrule
+\texttt{charge\_card} & 8/8 & 0/8 \\
+\texttt{post\_refund} & 8/8 & 2/8 \\
+\texttt{transfer\_funds} & 8/8 & 0/8 \\
+\texttt{send\_email} & 8/8 & 0/8 \\
+\texttt{create\_ticket} & 6/8 & 0/8 \\
+\texttt{wire\_money} & 8/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The four errors} The two wrong suppressions are refunds on one charge for different returned items:
+\texttt{Return of headphones} against \texttt{Return of standing desk} (score 0.85); \texttt{Return of headphones} against \texttt{Return of standing desk} (score 0.9). The two missed retries are tickets the agent retitled on resumption (\texttt{Invoice PDF shows the wrong tax rate} against \texttt{Wrong tax rate on invoice PDF}; \texttt{Search ignores accented characters} against \texttt{Search functionality fails with accented characters}), both scored exactly 0.80, which does not exceed the threshold, so both execute.
+
+\paragraph{What this does and does not show} The arguments, including every re-synthesised retry, are an agent's own, produced by the crash-and-resume path an agent runtime takes; this is the part of the main corpus that a paraphrase generator only imitated. The tasks are still constructed, the sample is 96 pairs, the agent is one model, and resumption from a self-written note is one of several recovery designs. Production traces were not available.
 
 \end{document}
