@@ -17,7 +17,12 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..", "..", "..", "..");
-const paths = ["research/effect-identity", "docs/research/aij", "LICENSE"];
+// Only what rebuilds and checks the paper: no cover letter, suggested
+// reviewers, checklist or submission folder, which are private to the author.
+const A = "docs/research/aij";
+const paths = ["research/effect-identity", "LICENSE",
+  ...["manuscript.tex", "supplement.tex", "references.bib", "highlights.txt", "build.mjs",
+    "manuscript.pdf", "supplement.pdf", "sections", "figures", "supplement", "tools"].map((p) => `${A}/${p}`)];
 const sh = (cmd) => execSync(cmd, { cwd: root, encoding: "utf8" }).trim();
 
 const dirty = sh(`git status --porcelain -- ${paths.join(" ")}`)

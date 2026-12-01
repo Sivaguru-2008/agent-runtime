@@ -10,8 +10,9 @@ own Zenodo account, so these steps are yours; everything they need is prepared.
    ```
 
    It writes `docs/research/aij/submission/effect-identity-artifact-<commit>.zip`
-   (about 20 MB): `research/effect-identity/`, the manuscript sources and
-   checking tools, and the MIT `LICENSE`.
+   (about 6 MB): `research/effect-identity/`, the manuscript sources and
+   checking tools, and the MIT `LICENSE` (not the cover letter, reviewer list
+   or checklist).
 
 2. **Create the upload** at <https://zenodo.org/uploads/new> (sign in with
    GitHub or ORCID). Upload the zip.
