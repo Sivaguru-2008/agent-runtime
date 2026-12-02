@@ -13,9 +13,10 @@ node docs/research/tmlr/tools/package-anonymous.mjs
 
 `build.mjs` regenerates figures and tables from the results, checks every
 quoted interval and headline claim, runs the artifact verifier and an
-anonymity scan, then compiles `main.pdf`. Last build (2026-12-02): 59 pages,
-main text ends on p. 34, 0 undefined references, 0 overfull lines, no
-identifying strings, empty PDF metadata.
+anonymity scan, then compiles `main.pdf`. Last build (2026-12-02): 57 pages,
+main text about 15 pages (references start on p. 16), the rest appendices;
+0 undefined references, 0 overfull lines, no identifying strings, empty PDF
+metadata.
 
 `package-anonymous.mjs` writes `submission/supplementary-code-anonymous.zip`
 (about 2.7 MB): `research/effect-identity` at HEAD, without the citation
@@ -55,4 +56,5 @@ file still contains an identifying string.
 
 - No human annotation of the labels (the Prolific study in
   `research/effect-identity/annotation/prolific/` can run during review).
-- The main text is long (34 pages); see the length note in the hand-over.
+- The main text is about 15 pages, a little over TMLR's 12-page norm, so it is
+  reviewed as a long submission; detail lives in appendices D–K.
