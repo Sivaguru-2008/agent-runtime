@@ -34,7 +34,7 @@ function base64urlToBytes(b64url: string): Uint8Array {
   return bytes;
 }
 
-function bytesToBase64url(bytes: ArrayBuffer): string {
+function bytesToBase64url(bytes: ArrayBuffer | Uint8Array): string {
   const arr = new Uint8Array(bytes);
   let bin = "";
   for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]!);
