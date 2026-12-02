@@ -42,8 +42,8 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Supplementary material for\\ \textbf{The Schema Decides: What an LLM Judge Can Guarantee About Irreversible Agent Actions}}
-\author{Anonymous}
+\title{Supplementary material for\\ \textbf{Effect Identity for LLM Agents: Schema-Determined Limits on Duplicate Suppression}}
+\author{Sivaguru R.~M.}
 \date{}
 
 \begin{document}
@@ -172,15 +172,15 @@ Crucially, because none of the duplicate calibration pairs belongs to the unrefu
 
 \begin{table}[h]
 \centering\scriptsize\setlength{\tabcolsep}{2.5pt}
-\caption{Reconciliation of duplicate removal procedures and recomputed headline performance on GPT-OSS-120B ($\alpha=0.05$).}\label{tab:duplicate-reconciliation}
-\begin{tabularx}{\linewidth}{@{}lcccccccc@{}}
+\caption{Reconciliation of duplicate removal procedures and recomputed headline performance on GPT-OSS-120B ($\alpha=0.05$). Counts are SAME/DIFF. In every procedure the calibration pool is $n=142$ and $\thi=0.80$.}\label{tab:duplicate-reconciliation}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xccccccc@{}}
 \toprule
-Procedure & Calibration (SAME/DIFF) & Pool $n$ & $\thi$ & Test (SAME/DIFF) & Residual (SAME/DIFF) & Whole Dedup & Residual Dedup & Whole WS (Res WS) \\
+Procedure & Calibration & Test & Residual test & Dedup & Residual dedup & WS & Residual WS \\
 \midrule
-1. Original Benchmark & 508 (278 / 230) & 142 & 0.80 & 513 (281 / 232) & 391 (247 / 144) & 94.66\% (266/281) & 93.93\% (232/247) & 1.72\% (2.78\%, 4/144) \\
-2. Procedure A (No cross-split) & 508 (278 / 230) & 142 & 0.80 & 505 (274 / 231) & 383 (240 / 143) & 94.53\% (259/274) & 93.75\% (225/240) & 1.73\% (2.80\%, 4/143) \\
-3. Procedure B (Intra unique) & 506 (276 / 230) & 142 & 0.80 & 509 (277 / 232) & 387 (243 / 144) & 94.58\% (262/277) & 93.83\% (228/243) & 1.72\% (2.78\%, 4/144) \\
-4. Procedure C (Fully clean) & 506 (276 / 230) & 142 & 0.80 & 502 (271 / 231) & 380 (237 / 143) & 94.46\% (256/271) & 93.67\% (222/237) & 1.73\% (2.80\%, 4/143) \\
+Original benchmark & 278/230 & 281/232 & 247/144 & 266/281 & 232/247 & 1.72\% & 4/144 \\
+A: no cross-split duplicates & 278/230 & 274/231 & 240/143 & 259/274 & 225/240 & 1.73\% & 4/143 \\
+B: intra-split unique & 276/230 & 277/232 & 243/144 & 262/277 & 228/243 & 1.72\% & 4/144 \\
+C: fully clean & 276/230 & 271/231 & 237/143 & 256/271 & 222/237 & 1.73\% & 4/143 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -327,26 +327,8 @@ This work previously existed as a 44,600-word manuscript. The present paper is a
 \section{Reproducibility}\label{sec:s19}
 
 \paragraph{Cryptographic checksums of frozen artifacts}
-To guarantee exact, bit-for-bit reproducibility in the presence of unpinned hosted model endpoints, all corpus pairs, frozen model judge outputs, and primary experimental result files are released with SHA-256 checksums:
-\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}ll@{}}
-\toprule
-File path & SHA-256 Checksum \\
-\midrule
-\texttt{corpus/pairs.jsonl} & \texttt{5551c02c797b4ec58f637d48febd37ffd2ef6542a14cef65170025eeb57b0ce8} \\
-\texttt{corpus/scores.jsonl} & \texttt{1acd604a28a345a8706fe7b7d379f9f89a7e0dc15f119da242378896ced37d84} \\
-\texttt{corpus/ladder.jsonl} & \texttt{8797f6d0f6c4fb0e01fc2a710acaed09f4c3e8c07e81c0ab20f8cdae1c10cae7} \\
-\texttt{corpus/multi-candidate-units.json} & \texttt{202030e965f1eaa79261f7ce800c69de234096f60a7a2985e59b21833f97bfa8} \\
-\texttt{corpus/realistic\_agent\_execution\_traces.json} & \texttt{614e425fd6240bd24a37d532a7c450c262c1ee480c1c52e0f0a01f7267bbe3c7} \\
-\texttt{results/residual\_calibration.json} & \texttt{399106b9aff9e287a06a929f0835e1b63dc39d1d0d5e3f58b42026819b03e188} \\
-\texttt{results/attack\_matrix\_v1.json} & \texttt{7a78d96360dc9ef02a85293290dd85f1d21d4b38b2722fdf2480b6ae3cb8fd13} \\
-\texttt{results/baseline\_matrix\_v1.json} & \texttt{f353b79b91095187e243581002a7edf87509a0a1b4e0f202cfef753a5e585736} \\
-\texttt{results/cross\_family.json} & \texttt{4f909e3e457e0e03b0b37a6972ce2f825e9792776140bc4e8b6488ee8822f2eb} \\
-\texttt{results/latency\_benchmark.json} & \texttt{ad7ade9d4dec76b86f8d13c5af283ec4f1a0f1c50aecaf80716d650f10cbfd69} \\
-\texttt{results/cluster\_conformal\_audit.json} & \texttt{189b6682ed27b0c0867e2ba7b2a3ce5108983bf076e3e99eed72ff1cdfa5ec63} \\
-\bottomrule
-\end{tabular}
-\end{center}
+Model endpoints are not pinned, so the corpus, the persisted judge scores (including all six full scorings of the residual), the live agent traces, the annotation sheet and key, and the result files behind the paper's tables are released with SHA-256 checksums, computed from the released files at build time:
+\input{supplement/tables/s19-checksums}
 
 
 \paragraph{Environment} Node.js $\ge$ 20.11 (v24.13.0 used), no runtime dependencies; platform-neutral; TeX Live or compatible LaTeX distribution with \texttt{tmlr.sty} for the documents. Every analysis in this paper is offline: it reads the persisted corpus and scores and makes no model calls.
@@ -578,7 +560,7 @@ Tool & retries suppressed & two-act pairs suppressed \\
 \end{table}
 
 \paragraph{The four errors} The two wrong suppressions are refunds on one charge for different returned items:
-\texttt{Return of headphones} against \texttt{Return of standing desk} (score 0.85); \texttt{Return of headphones} against \texttt{Return of standing desk} (score 0.9). The two missed retries are tickets the agent retitled on resumption (\texttt{Invoice PDF shows the wrong tax rate} against \texttt{Wrong tax rate on invoice PDF}; \texttt{Search ignores accented characters} against \texttt{Search functionality fails with accented characters}), both scored exactly 0.80, which does not exceed the threshold, so both execute.
+in both, on two different charges, the reasons are \texttt{Return of headphones} against \texttt{Return of standing desk} (the seeded task generator drew the same two products twice), scored 0.85 and 0.90. The two missed retries are tickets the agent retitled on resumption (\texttt{Invoice PDF shows the wrong tax rate} against \texttt{Wrong tax rate on invoice PDF}; \texttt{Search ignores accented characters} against \texttt{Search functionality fails with accented characters}), both scored exactly 0.80, which does not exceed the threshold, so both execute.
 
 \paragraph{What this does and does not show} The arguments, including every re-synthesised retry, are an agent's own, produced by the crash-and-resume path an agent runtime takes; this is the part of the main corpus that a paraphrase generator only imitated. The tasks are still constructed, the sample is 96 pairs, the agent is one model, and resumption from a self-written note is one of several recovery designs. Production traces were not available.
 

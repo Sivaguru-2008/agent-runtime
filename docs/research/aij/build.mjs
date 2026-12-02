@@ -43,6 +43,7 @@ const texFiles = () => ["manuscript.tex", "supplement.tex",
 console.log("── 1. figure data from results/");
 run("node", [resolve(here, "tools", "make-figure-data.mjs")]);
 run("node", [resolve(here, "tools", "make-supp-tables.mjs")], { quiet: true });
+run("node", [resolve(here, "tools", "make-checksums.mjs")], { quiet: true });
 // Branch aij-revision-mclive: the multi-candidate experiment's result slots.
 // Fails (and so fails the build) until results/multi_candidate_live.json exists.
 run("node", [resolve(here, "tools", "make-mclive-slots.mjs")]);

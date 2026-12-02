@@ -138,12 +138,12 @@
   doi = {10.48550/arXiv.2508.07805}
 }
 
-@misc{sheng2025judgeconformal,
+@inproceedings{sheng2025judgeconformal,
   author = {Sheng, Huanxin and Liu, Xinyi and He, Hangfeng and Zhao, Jieyu and Kang, Jian},
   title = {{Analyzing Uncertainty of LLM-as-a-Judge: Interval Evaluations with Conformal Prediction}},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
   year = {2025},
-  note = {Preprint, arXiv:2509.18658},
-  doi = {10.48550/arXiv.2509.18658}
+  note = {arXiv:2509.18658}
 }
 
 @misc{ulmer2024nonexchangeable,
@@ -272,7 +272,8 @@
 @book{vovk2005alrw,
   author = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
   title = {{Algorithmic Learning in a Random World}},
-  publisher = {Springer}, address = {New York}, year = {2005}
+  publisher = {Springer}, address = {New York}, year = {2005},
+  doi = {10.1007/b106715}
 }
 @article{angelopoulos2023gentle,
   author = {Angelopoulos, Anastasios N. and Bates, Stephen},
@@ -412,7 +413,7 @@
 @book{galambos1996bonferroni,
   author = {Galambos, J{\'a}nos and Simonelli, Italo},
   title = {{Bonferroni-type Inequalities with Applications}},
-  publisher = {Springer}, address = {New York}, year = {1996}, isbn = {0387947780}
+  publisher = {Springer}, address = {New York}, year = {1996}, isbn = {0387947760}
 }
 @article{vovk2020averaging,
   author = {Vovk, Vladimir and Wang, Ruodu},
@@ -443,7 +444,8 @@
   title = {{Language Models with Conformal Factuality Guarantees}},
   booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)}, series = {Proceedings of Machine Learning Research},
   volume = {235}, pages = {36029--36047}, publisher = {PMLR}, year = {2024},
-  url = {https://proceedings.mlr.press/v235/mohri24a.html}
+  url = {https://proceedings.mlr.press/v235/mohri24a.html},
+  note = {arXiv:2402.10978}
 }
 @inproceedings{wang2023fair,
   author = {Wang, Peiyi and Li, Lei and Chen, Liang and Cai, Zefan and Zhu, Dawei and Lin, Binghuai and Cao, Yunbo and Kong, Lingpeng and Liu, Qi and Liu, Tianyu and Sui, Zhifang},
@@ -469,4 +471,103 @@
   title = {{Restate Documentation}},
   howpublished = {\url{https://docs.restate.dev/}},
   note = {Accessed 14 September 2026}, year = {2026}
+}
+
+@article{helland2012idempotence,
+  author = {Helland, Pat},
+  title = {{Idempotence Is Not a Royal Road}},
+  journal = {ACM Queue},
+  volume = {10},
+  number = {4},
+  pages = {30--41},
+  year = {2012},
+  doi = {10.1145/2181796.2187821}
+}
+
+@inproceedings{vovk2012conditional,
+  author = {Vovk, Vladimir},
+  title = {Conditional Validity of Inductive Conformal Predictors},
+  booktitle = {Asian Conference on Machine Learning (ACML)},
+  pages = {475--490},
+  year = {2012}
+}
+
+@article{bates2021distribution,
+  author = {Bates, Stephen and Angelopoulos, Anastasios and Lei, Lihua and Malik, Jitendra and Jordan, Michael I.},
+  title = {Distribution-Free, Risk-Controlling Prediction Sets},
+  journal = {Journal of the ACM},
+  volume = {68},
+  number = {6},
+  pages = {1--34},
+  year = {2021}
+}
+
+@article{simes1986improved,
+  author = {Simes, R. John},
+  title = {An Improved Bonferroni Procedure for Multiple Tests of Significance},
+  journal = {Biometrika},
+  volume = {73},
+  number = {3},
+  pages = {751--754},
+  year = {1986}
+}
+
+@article{benjamini2001control,
+  author = {Benjamini, Yoav and Yekutieli, Daniel},
+  title = {The Control of the False Discovery Rate in Multiple Testing under Dependency},
+  journal = {The Annals of Statistics},
+  volume = {29},
+  number = {4},
+  pages = {1165--1188},
+  year = {2001}
+}
+
+@misc{chase2022langchain,
+  author = {Chase, Harrison},
+  title = {{LangChain}: Building Applications with {LLMs} through Composability},
+  year = {2022},
+  howpublished = {\url{https://github.com/langchain-ai/langchain}}
+}
+
+@article{wu2023autogen,
+  author = {Wu, Qingyun and Bansal, Gagan and Zhang, Jieyu and Wu, Yiran and Li, Shaokun and Zhu, Erkang and Jiang, Chi and Zhang, Xiaoyun and Zhang, Chi and Liu, Jialiang and Awadallah, Ahmed Hassan and White, Ryen W. and Burger, Doug and Wang, Chi},
+  title = {{AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent Conversation},
+  journal = {arXiv preprint arXiv:2308.08155},
+  year = {2023}
+}
+
+@misc{crewai2024,
+  author = {{CrewAI Inc.}},
+  title = {{CrewAI}: Framework for Orchestrating Role-Playing Autonomous {AI} Agents},
+  year = {2024},
+  howpublished = {\url{https://github.com/crewAIInc/crewAI}}
+}
+
+@misc{swarm2024,
+  author = {{OpenAI}},
+  title = {Swarm: An Educational Framework for Ergonomic Multi-Agent Orchestration},
+  year = {2024},
+  howpublished = {\url{https://github.com/openai/swarm}}
+}
+
+@article{wilks1941,
+  author = {Wilks, Samuel S.},
+  title = {Determination of Sample Sizes for Setting Tolerance Limits},
+  journal = {The Annals of Mathematical Statistics},
+  volume = {12},
+  number = {1},
+  pages = {91--96},
+  year = {1941},
+  doi = {10.1214/aoms/1177731788}
+}
+
+@article{wald1943,
+  author = {Wald, Abraham},
+  title = {An Extension of {Wilks'} Method for Setting Tolerance Limits},
+  journal = {The Annals of Mathematical Statistics},
+  volume = {14},
+  number = {1},
+  pages = {45--55},
+  year = {1943},
+  doi = {10.1214/aoms/1177731491}
 }

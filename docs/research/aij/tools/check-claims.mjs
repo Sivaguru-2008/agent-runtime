@@ -241,6 +241,19 @@ if (TMLR) {
   }
 }
 
+// Journal limits (AIJ guide for authors): abstract at most 250 words; 3–5
+// highlights of at most 85 characters including spaces. Inline maths counts as
+// one word, LaTeX commands as none.
+if (!TMLR) {
+  const abs = readFileSync(resolve(aij, "sections/abstract.tex"), "utf8")
+    .replace(/\$[^$]*\$/g, "X").replace(/\\%/g, "%").replace(/\\[a-zA-Z]+/g, "").replace(/[{}~]/g, "");
+  const words = abs.split(/\s+/).filter(Boolean).length;
+  if (words > 250) failures.push(`abstract is ${words} words; the journal limit is 250`);
+  const hl = readFileSync(resolve(aij, "highlights.txt"), "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (hl.length < 3 || hl.length > 5) failures.push(`highlights.txt has ${hl.length} highlights; the journal asks for 3–5`);
+  for (const h of hl) if ([...h].length > 85) failures.push(`highlight longer than 85 characters (${[...h].length}): ${h}`);
+}
+
 // Every sentence using "exactly-once" must qualify it.
 const review = [];
 for (const f of allFiles) {

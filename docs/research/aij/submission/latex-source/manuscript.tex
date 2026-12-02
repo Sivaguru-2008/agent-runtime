@@ -6,7 +6,7 @@
 %% Every interval of the form NN.N\%~[lo--hi] in this manuscript is checked
 %% against research/effect-identity/results/*.json by the build; see
 %% research/effect-identity/src/experiments/checkPaper.js.
-\documentclass[preprint,review,12pt]{elsarticle}
+\documentclass[preprint,1p,11pt]{elsarticle}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -25,6 +25,7 @@
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage[shortlabels]{enumitem}
 \usepackage{url}
+\usepackage{etoolbox}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \usepackage{lineno}
@@ -47,6 +48,8 @@
 \newcommand{\EXE}{\textsc{execute}}
 \newcommand{\ESC}{\textsc{escalate}}
 \newcommand{\iv}[3]{#1\%~[#2--#3]}
+%% Result slots of the multi-candidate experiment (generated; see tools/make-mclive-slots.mjs).
+\input{sections/generated/mclive}
 
 %% Float placement: the double-spaced review layout starves the default float
 %% areas, which pushes every float to the end of the document. These values let
@@ -54,10 +57,15 @@
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.75}
 \renewcommand{\textfraction}{0.06}
-\renewcommand{\floatpagefraction}{0.65}
+\renewcommand{\floatpagefraction}{0.8}
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
+
+%% Zenodo DOI of the research artifact. Replace the placeholder with the minted
+%% DOI before upload; build.mjs warns while it is a placeholder and fails with
+%% --submission.
+\newcommand{\artifactdoi}{\textbf{[ZENODO DOI]}}
 
 \journal{Artificial Intelligence}
 \hyphenation{iden-tity}
@@ -111,10 +119,12 @@ effect identity \sep duplicate suppression \sep LLM agents \sep conformal predic
 \input{sections/conclusion}
 \input{sections/declarations}
 
-\appendix
-\input{sections/appendix-proofs}
-
 \bibliographystyle{elsarticle-num}
+\AtBeginEnvironment{thebibliography}{\small}
+\setlength{\bibsep}{0pt plus 0.5pt}
+%% Two extra lines on the page where the references start, so the last
+%% reference does not spill two lines onto a page of its own.
+\enlargethispage{2\baselineskip}
 \bibliography{references}
 
 \end{document}
