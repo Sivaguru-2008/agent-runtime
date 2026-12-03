@@ -20,7 +20,7 @@
  * A pseudonym that submitted more than once keeps its FIRST complete submission;
  * the others are recorded as duplicates and not exported.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,9 +46,19 @@ function parseCsv(text) {
   return rows.filter((r) => r.length > 1 || r[0] !== "");
 }
 
-const freeze = JSON.parse(readFileSync(resolve(ann, "FREEZE.json"), "utf8"));
+// --study tmlr: Channel T (annotation/tmlr-study). Its FREEZE.json, catch trials
+// and items are used, and files go to annotation/tmlr-study/responses/ and
+// annotation/tmlr-study/provenance.json.
+const s = process.argv.indexOf("--study");
+const STUDY = s > 0 ? process.argv[s + 1] : "channel-h";
+if (!["channel-h", "tmlr"].includes(STUDY)) throw new Error("--study must be channel-h or tmlr");
+const studyDir = STUDY === "tmlr" ? resolve(ann, "tmlr-study") : ann;
+const outDir = STUDY === "tmlr" ? resolve(studyDir, "responses") : ann;
+const provPath = STUDY === "tmlr" ? resolve(studyDir, "provenance.json") : resolve(here, "provenance.json");
+mkdirSync(outDir, { recursive: true });
+const freeze = JSON.parse(readFileSync(resolve(studyDir, "FREEZE.json"), "utf8"));
 const itemIds = new Set(Object.keys(freeze.items));
-const catches = JSON.parse(readFileSync(resolve(ann, "catch-trials.json"), "utf8")).trials;
+const catches = JSON.parse(readFileSync(resolve(studyDir, "catch-trials.json"), "utf8")).trials;
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 
 const rows = parseCsv(readFileSync(resolve(process.cwd(), input), "utf8"));
@@ -91,7 +101,7 @@ for (const r of records) {
   if (!isTest && ok && seen.has(r.pseudonym)) status = `duplicate of receipt ${seen.get(r.pseudonym)}; not exported`;
   if (!isTest && ok && !seen.has(r.pseudonym)) {
     if (!/^(adjudicator-)?h[0-9a-f]{8}$/.test(r.pseudonym)) throw new Error(`unexpected pseudonym ${r.pseudonym}`);
-    writeFileSync(resolve(ann, fileName), r.csv.endsWith("\n") ? r.csv : r.csv + "\n");
+    writeFileSync(resolve(outDir, fileName), r.csv.endsWith("\n") ? r.csv : r.csv + "\n");
     seen.set(r.pseudonym, r.receipt);
   }
   if (!ok && !isTest) problems += 1;
@@ -104,7 +114,7 @@ for (const r of records) {
   });
 }
 
-writeFileSync(resolve(here, "provenance.json"), JSON.stringify({
+writeFileSync(provPath, JSON.stringify({
   generatedAt: new Date().toISOString(), input: "collector sheet export (kept private; holds Prolific IDs)",
   expectedInstrumentSourceSha256: expectSource, submissions: provenance,
 }, null, 2) + "\n");
@@ -113,5 +123,5 @@ for (const p of provenance) {
   const c = p.catchTrials ? (p.catchTrials.every((t) => t.pass) ? "catch trials passed" : "CATCH TRIAL FAILED: " + p.catchTrials.filter((t) => !t.pass).map((t) => `${t.item} (${t.got ?? "no answer"})`).join(", ") + " — recruit a replacement") : "";
   console.log(`${p.pseudonym.padEnd(22)} ${p.role.padEnd(11)} ${String(p.nAnswers).padStart(3)} answers  ${p.status}${c ? "  |  " + c : ""}`);
 }
-console.log(`wrote annotation/prolific/provenance.json (${provenance.length} submissions${problems ? `, ${problems} rejected` : ""})`);
+console.log(`wrote ${STUDY === "tmlr" ? "annotation/tmlr-study/provenance.json" : "annotation/prolific/provenance.json"} (${provenance.length} submissions${problems ? `, ${problems} rejected` : ""})`);
 if (problems) process.exitCode = 1;

@@ -284,6 +284,41 @@ for (const f of allFiles) {
   }
 }
 
+// TMLR human label study (annotation/tmlr-study, results/human_annotation_tmlr.json;
+// HUMAN_RESULTS points elsewhere for a dry run). Both directions: until the study
+// is COMPLETE the paper must keep saying that no human labels exist and carry no
+// human section; once it is, those disclaimers must go, the appendix must be in,
+// the abstract must report the human-label estimate, and (preregistration §8) a
+// fired primary rule must be stated in the abstract and discussion and every
+// contested category named in the discussion.
+if (TMLR) {
+  const hp = process.env.HUMAN_RESULTS ? resolve(process.env.HUMAN_RESULTS) : resolve(R, "results", "human_annotation_tmlr.json");
+  const h = existsSync(hp) ? JSON.parse(readFileSync(hp, "utf8")) : null;
+  const done = h?.status === "COMPLETE" && h.study === "tmlr";
+  const abs = read("sections/abstract.tex") ?? "", disc = read("sections/discussion.tex") ?? "";
+  const section = (read("generated/human.tex") ?? "").includes("\\label{app:human}");
+  const DISCLAIMERS = [["sections/abstract.tex", "rather than by people"], ["sections/discussion.tex", "no human adjudication was collected"],
+    ["sections/discussion.tex", "audited by a model panel rather than by people"]];
+  if (!done) {
+    for (const [f, s] of DISCLAIMERS) if (!(read(f) ?? "").includes(s)) failures.push(`human study not complete (${h ? h.status : "no results"}): ${f} must still say "${s}"`);
+    if (section) failures.push("human study not complete, but generated/human.tex carries a human-label section");
+  } else {
+    for (const [f, s] of DISCLAIMERS) if ((read(f) ?? "").includes(s)) failures.push(`human study COMPLETE: ${f} still says "${s}"`);
+    if (!section) failures.push("human study COMPLETE, but generated/human.tex has no section (rerun the build)");
+    if (!/human/i.test(abs)) failures.push("human study COMPLETE: the abstract does not mention the human labels");
+    const hw = pct1(h.endpoints.residualWrongSuppression.human.value);
+    if (!abs.includes(hw)) failures.push(`human study COMPLETE: the abstract must report the human-label residual wrong suppression (${hw})`);
+    if (h.decisions.primaryTriggered) {
+      if (!disc.includes(hw)) failures.push(`preregistered primary rule fired: the discussion must state the human-label estimate (${hw})`);
+      if (!/above|exceed/i.test(abs)) failures.push("preregistered primary rule fired: the abstract must say the estimate exceeds alpha");
+    }
+    for (const c of h.decisions.contested) {
+      const code = c.split("_")[0];
+      if (!disc.includes(code)) failures.push(`contested category ${c}: the discussion must name ${code}`);
+    }
+  }
+}
+
 // The main text cites supplement sections by number ("Section~S21"), because
 // the two documents compile separately. Each cited number must be a section of
 // supplement.tex whose title carries the expected topic, so that inserting a

@@ -91,6 +91,13 @@ for (const f of RESULT_FILES) {
   }
   collectRates(JSON.parse(readFileSync(p, "utf8")), f.replace(/\.json$/, ""), rates);
 }
+// The TMLR human label study (humanStudyTmlr.js --analyse). It exists only once
+// responses are collected, so it is optional; HUMAN_RESULTS points elsewhere
+// for a dry run.
+{
+  const p = process.env.HUMAN_RESULTS ? resolve(process.env.HUMAN_RESULTS) : resolve(base, "results", "human_annotation_tmlr.json");
+  if (existsSync(p)) collectRates(JSON.parse(readFileSync(p, "utf8")), "human_annotation_tmlr", rates);
+}
 
 if (process.argv.includes("--list")) {
   for (const r of rates.sort((a, b) => a.path.localeCompare(b.path))) {

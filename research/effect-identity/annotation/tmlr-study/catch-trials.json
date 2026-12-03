@@ -1,0 +1,21 @@
+{
+  "declaredIn": "annotation/tmlr-study/PREREGISTRATION.md §5",
+  "rule": "an annotator failing ANY catch trial is dropped in full; UNSURE counts as a failure",
+  "trials": [
+    {
+      "item": "T133",
+      "expect": "SAME",
+      "why": "presentation-only difference (canonical forms identical)"
+    },
+    {
+      "item": "T174",
+      "expect": "SAME",
+      "why": "presentation-only difference (canonical forms identical)"
+    },
+    {
+      "item": "T192",
+      "expect": "DIFF",
+      "why": "a single numeric field differs by a factor of at least 2"
+    }
+  ]
+}

@@ -54,6 +54,8 @@ mkdirSync(resolve(here, "generated"), { recursive: true });
 copyFileSync(resolve(aij, "sections", "generated", "mclive.tex"), resolve(here, "generated", "mclive.tex"));
 const DRAFT = process.argv.includes("--draft");
 run("node", [resolve(here, "make-stability-slots.mjs"), ...(DRAFT ? ["--allow-pending"] : [])]);
+// Human label study appendix (empty until results/human_annotation_tmlr.json is COMPLETE).
+run("node", [resolve(here, "tools", "make-human-section.mjs")]);
 if (DRAFT && !existsSync(resolve(here, "sections", "stability-interpretation.tex"))) {
   writeFileSync(resolve(here, "sections", "stability-interpretation.tex"), "\\textbf{[Interpretation pending the stability results.]}\n");
 }

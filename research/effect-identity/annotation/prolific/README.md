@@ -5,6 +5,12 @@ This folder turns the preregistered Channel H study
 text, answer choices and per-person randomisation are the preregistered ones;
 only how people arrive and how answers come back changes (protocol Amendment 1).
 
+> **For the TMLR paper, run Channel T instead** (`annotation/tmlr-study/README.md`):
+> same instrument, instructions and collector, but a stratified sample of the
+> 1,066-pair corpus's test split that the paper's numbers are computed on. Each
+> script here takes `--study tmlr` for it. Channel H remains preregistered for
+> the AIJ package and is unchanged.
+
 | file | what it does |
 | --- | --- |
 | `build-instrument.mjs` | builds `site/index.html` from the **preregistered** instrument after checking it against `FREEZE.json` |
