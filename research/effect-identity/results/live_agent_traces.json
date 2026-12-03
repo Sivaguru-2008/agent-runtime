@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T04:45:37.433Z",
+  "generatedAt": "2026-12-03T13:59:49.658Z",
   "agent": "qwen/qwen3.8-27b",
   "judge": "openai/gpt-oss-120b",
   "alpha": 0.05,
@@ -158,6 +158,42 @@
       "dedup": 8,
       "diff": 8,
       "wrongSuppression": 0
+    }
+  },
+  "byKind": {
+    "retry": {
+      "label": "SAME",
+      "n": 48,
+      "canonicalKey": 15,
+      "refuted": 0,
+      "residual": 33,
+      "dedup": {
+        "value": 0.9583333333333334,
+        "successes": 46,
+        "n": 48,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.8602434412954456,
+          "hi": 0.9884981065106133
+        }
+      }
+    },
+    "multi": {
+      "label": "DIFF",
+      "n": 48,
+      "canonicalKey": null,
+      "refuted": 0,
+      "residual": 48,
+      "wrongSuppression": {
+        "value": 0.041666666666666664,
+        "successes": 2,
+        "n": 48,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.0115018934893866,
+          "hi": 0.13975655870455442
+        }
+      }
     }
   },
   "wrongSuppressions": [

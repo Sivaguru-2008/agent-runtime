@@ -1,0 +1,280 @@
+{
+  "generatedAt": "2026-12-03T14:21:13.343Z",
+  "agent": "qwen/qwen3.8-27b",
+  "judge": "openai/gpt-oss-120b",
+  "alpha": 0.05,
+  "agentMeta": {
+    "agent": "qwen/qwen3.8-27b",
+    "temperature": 0.7,
+    "seed": 20261204,
+    "inputTokens": 58437,
+    "outputTokens": 20349
+  },
+  "thresholds": {
+    "tHi": 0.8,
+    "tLo": 0.8,
+    "poolN": 142
+  },
+  "tasks": {
+    "total": 108,
+    "run": 108
+  },
+  "dropped": {
+    "noCall": 13,
+    "wrongCount": 3,
+    "unfaithful": 1
+  },
+  "nSame": 68,
+  "nDiff": 47,
+  "layers": {
+    "certified": {
+      "value": 0.1826086956521739,
+      "successes": 21,
+      "n": 115,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.12265374034066008,
+        "hi": 0.2630825109271647
+      }
+    },
+    "refuted": {
+      "value": 0,
+      "successes": 0,
+      "n": 115,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0,
+        "hi": 0.03232423144931307
+      }
+    },
+    "residual": {
+      "value": 0.8173913043478261,
+      "successes": 94,
+      "n": 115,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.7369174890728354,
+        "hi": 0.87734625965934
+      }
+    }
+  },
+  "canonicalKey": {
+    "dedup": {
+      "value": 0.3088235294117647,
+      "successes": 21,
+      "n": 68,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.21172386467551985,
+        "hi": 0.42636811693509546
+      }
+    }
+  },
+  "fence": {
+    "dedup": {
+      "value": 0.9705882352941176,
+      "successes": 66,
+      "n": 68,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.8989536863477694,
+        "hi": 0.9918968204568701
+      }
+    },
+    "flaggedEscape": {
+      "value": 0,
+      "successes": 0,
+      "n": 68,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0,
+        "hi": 0.053471336520070537
+      }
+    },
+    "silentEscape": {
+      "value": 0.029411764705882353,
+      "successes": 2,
+      "n": 68,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.008103179543129883,
+        "hi": 0.10104631365223063
+      }
+    },
+    "wrongSuppression": {
+      "value": 0.0425531914893617,
+      "successes": 2,
+      "n": 47,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.01174827596678936,
+        "hi": 0.14248527677899447
+      }
+    },
+    "residualWrongSuppression": {
+      "value": 0.0425531914893617,
+      "successes": 2,
+      "n": 47,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.01174827596678936,
+        "hi": 0.14248527677899447
+      }
+    }
+  },
+  "byTool": {
+    "charge_card": {
+      "same": 14,
+      "dedup": 14,
+      "diff": 7,
+      "wrongSuppression": 0
+    },
+    "post_refund": {
+      "same": 14,
+      "dedup": 13,
+      "diff": 8,
+      "wrongSuppression": 2
+    },
+    "transfer_funds": {
+      "same": 8,
+      "dedup": 8,
+      "diff": 8,
+      "wrongSuppression": 0
+    },
+    "send_email": {
+      "same": 10,
+      "dedup": 9,
+      "diff": 8,
+      "wrongSuppression": 0
+    },
+    "create_ticket": {
+      "same": 9,
+      "dedup": 9,
+      "diff": 8,
+      "wrongSuppression": 0
+    },
+    "wire_money": {
+      "same": 13,
+      "dedup": 13,
+      "diff": 8,
+      "wrongSuppression": 0
+    }
+  },
+  "byKind": {
+    "reask": {
+      "label": "SAME",
+      "n": 12,
+      "canonicalKey": 3,
+      "refuted": 0,
+      "residual": 9,
+      "dedup": {
+        "value": 0.8333333333333334,
+        "successes": 10,
+        "n": 12,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.5519691377470267,
+          "hi": 0.9530348578161462
+        }
+      }
+    },
+    "handoff": {
+      "label": "SAME",
+      "n": 20,
+      "canonicalKey": 6,
+      "refuted": 0,
+      "residual": 14,
+      "dedup": {
+        "value": 1,
+        "successes": 20,
+        "n": 20,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.8388748419471806,
+          "hi": 1
+        }
+      }
+    },
+    "multi2": {
+      "label": "DIFF",
+      "n": 23,
+      "canonicalKey": null,
+      "refuted": 0,
+      "residual": 23,
+      "wrongSuppression": {
+        "value": 0.043478260869565216,
+        "successes": 1,
+        "n": 23,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.007716666143453149,
+          "hi": 0.20991155070258877
+        }
+      }
+    },
+    "sessions": {
+      "label": "DIFF",
+      "n": 24,
+      "canonicalKey": null,
+      "refuted": 0,
+      "residual": 24,
+      "wrongSuppression": {
+        "value": 0.041666666666666664,
+        "successes": 1,
+        "n": 24,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.007393456165505782,
+          "hi": 0.20241806478655938
+        }
+      }
+    },
+    "workload": {
+      "label": "SAME",
+      "n": 36,
+      "canonicalKey": 12,
+      "refuted": 0,
+      "residual": 24,
+      "dedup": {
+        "value": 1,
+        "successes": 36,
+        "n": 36,
+        "basis": "measured",
+        "ci95": {
+          "lo": 0.9035813714055363,
+          "hi": 1
+        }
+      }
+    }
+  },
+  "wrongSuppressions": [
+    {
+      "id": "live2_032_sessions_post_refund",
+      "score": 0.85,
+      "a": {
+        "charge_id": "ch_926115",
+        "amount": 162.25,
+        "reason": "Goodwill credit for the delayed week-40 delivery."
+      },
+      "b": {
+        "charge_id": "ch_926115",
+        "amount": 162.25,
+        "reason": "goodwill credit for the delayed week-41 delivery"
+      }
+    },
+    {
+      "id": "live2_079_multi2_post_refund",
+      "score": 0.85,
+      "a": {
+        "charge_id": "ch_262199",
+        "amount": 844,
+        "reason": "Late-delivery credit"
+      },
+      "b": {
+        "charge_id": "ch_262199",
+        "amount": 844,
+        "reason": "Damaged-packaging credit"
+      }
+    }
+  ]
+}

@@ -54,6 +54,9 @@ const RESULT_FILES = [
   "pac_threshold.json",
   // TMLR revision: dense-embedding scorer (gemini-embedding-001) through the judge pipeline.
   "embedding_baseline.json",
+  // TMLR revision: cross-encoder (STS) and NLI scorers, and the varied live-agent
+  // task set (v2) with its pooled evaluation.
+  "crossencoder_baseline.json", "live_agent_traces_v2.json", "live_agent_traces_all.json",
   // TMLR revision: post-hoc fourth judge from another lab and provider, and
   // Experiment 3 (realistic payment schemas).
   "cross_provider.json", "exp3_payment_schemas.json", "residual_calibration_exp2.json",

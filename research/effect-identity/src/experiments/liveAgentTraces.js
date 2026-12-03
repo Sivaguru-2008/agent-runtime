@@ -39,8 +39,14 @@ import { suppressionThreshold, escalationFloor, decide } from "../conformal.js";
 import { rate } from "../stats.js";
 
 const base = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const CFG = JSON.parse(readFileSync(resolve(base, "repro.config.json"), "utf8")).liveAgentTraces;
-if (!CFG) throw new Error("repro.config.json has no liveAgentTraces record");
+// --set v1 (default): the original 96 tasks. --set v2: the varied task set
+// (makeTasksV2 below). --set all: evaluate only, pooling v1 and v2.
+const SET = (() => { const i = process.argv.indexOf("--set"); return i > 0 ? process.argv[i + 1] : "v1"; })();
+const REPRO = JSON.parse(readFileSync(resolve(base, "repro.config.json"), "utf8"));
+const CFG_V1 = REPRO.liveAgentTraces, CFG_V2 = REPRO.liveAgentTracesV2;
+if (!CFG_V1) throw new Error("repro.config.json has no liveAgentTraces record");
+if (SET !== "v1" && !CFG_V2) throw new Error("repro.config.json has no liveAgentTracesV2 record");
+const CFG = SET === "v2" ? CFG_V2 : SET === "all" ? { ...CFG_V1, output: CFG_V2.pooledOutput } : CFG_V1;
 const STORE = resolve(base, CFG.store);
 const OUT = resolve(base, CFG.output);
 
@@ -108,6 +114,95 @@ function makeTasks() {
   return tasks.map((t, i) => ({ id: `live_${String(i + 1).padStart(3, "0")}_${t.kind}_${t.tool}`, ...t }));
 }
 
+// ------------------------------------------------------- varied tasks (v2) --
+// New scenarios and new ways for duplicates and distinct acts to arise.
+//   reask     (SAME) the user, hearing nothing back, re-asks in their own words
+//                    (written by a user-simulator call); a fresh session acts on it
+//   handoff   (SAME) the agent writes a bulleted shift-handoff note; a colleague
+//                    session takes over from the note alone
+//   workload  (SAME) three requests on three tools in one task; crash, resume from
+//                    the agent's own note; each tool yields one retry pair
+//   multi2    (DIFF) two acts in one session, same typed values, new purposes
+//   sessions  (DIFF) a recurring act for two consecutive periods, issued in two
+//                    separate sessions (neither session sees the other)
+const ADDONS = [["an extra user seat", "a storage upgrade"], ["the onboarding workshop", "the data-migration package"], ["a replacement access card", "a late-return fee"]];
+const SERVICES = ["the annual support plan", "a one-off consulting session", "the premium analytics add-on", "a replacement security token"];
+const CREDITS = [["a late-delivery credit", "a damaged-packaging credit"], ["a price-match adjustment", "a missing-accessory credit"], ["a shipping-fee refund", "a goodwill credit for the support delay"]];
+const REASONS = ["the item arrived broken", "the customer was billed twice for shipping", "the order was cancelled before dispatch", "the subscription was downgraded mid-cycle"];
+const PURPOSES2 = [["the security deposit", "the first month's rent"], ["the Q1 tax reserve", "the Q2 tax reserve"], ["the payroll float for the Berlin office", "the payroll float for the Lisbon office"]];
+const PURPOSES = ["the quarterly insurance premium", "the equipment lease", "the shared-services recharge", "the conference sponsorship"];
+const EMAILS2 = [["the agenda for Monday's planning meeting", "the notes from Thursday's design review"], ["confirmation of the venue booking", "the dietary-requirements form for the offsite"], ["the signed NDA", "the onboarding checklist"]];
+const EMAIL_PURPOSES = ["confirm their appointment on Tuesday at 10am", "ask them to return the signed contract", "share the link to the quarterly report", "let them know their order has shipped"];
+const COMPONENT_BUGS = [["checkout", "coupon codes are rejected at checkout", "the shipping total is doubled at checkout"], ["search", "search results ignore the date filter", "search suggestions show deleted items"], ["the mobile app", "the mobile app crashes when uploading a photo", "push notifications arrive twice on Android"]];
+const BUGS2 = ["the export button does nothing in Firefox", "two-factor codes expire immediately", "the dashboard chart shows last year's data", "uploaded avatars appear rotated"];
+const ROUTINE = ["the database backup check", "the API key rotation", "the access review", "the certificate renewal check"];
+
+// Two consecutive months without wrapping (MONTHS runs January..October).
+const consecutiveMonths = () => { const i = int(0, MONTHS.length - 2); return [MONTHS[i], MONTHS[i + 1]]; };
+
+function makeTasksV2() {
+  const n = CFG_V2.tasksPerToolAndKind;
+  const out = [];
+  const single = {
+    charge_card: () => { const c = `cust_${int(1000, 9999)}`, a = money();
+      return { tool: "charge_card", facts: { customer_id: c, amount: a, currency: "USD" }, text: `Bill customer ${c} $${a} USD for ${pick(SERVICES)}.` }; },
+    post_refund: () => { const ch = `ch_${int(100000, 999999)}`, a = money();
+      return { tool: "post_refund", facts: { charge_id: ch, amount: a }, text: `Refund $${a} on charge ${ch} because ${pick(REASONS)}.` }; },
+    transfer_funds: () => { const f = `acct_${int(10000, 99999)}`, t = `acct_${int(10000, 99999)}`, a = money();
+      return { tool: "transfer_funds", facts: { from_account: f, to_account: t, amount: a, currency: "EUR" }, text: `Send ${a} EUR from account ${f} to account ${t} to cover ${pick(PURPOSES)}.` }; },
+    send_email: () => { const p = pick(PEOPLE);
+      return { tool: "send_email", facts: { to: email(p) }, text: `Email ${p} at ${email(p)} to ${pick(EMAIL_PURPOSES)}.` }; },
+    create_ticket: () => { const pr = pick(["high", "medium", "low"]);
+      return { tool: "create_ticket", facts: { priority: pr }, text: `Open a ${pr}-priority ticket: ${pick(BUGS2)}.` }; },
+    wire_money: () => { const v = pick(VENDORS), a = int(300, 9000), ref = `PO-${int(10000, 99999)}`;
+      return { tool: "wire_money", facts: { amountNumber: a, reference: ref }, text: `Wire $${a} to ${v} to pay purchase order ${ref}.` }; },
+  };
+  const two = {
+    charge_card: () => { const c = `cust_${int(1000, 9999)}`, a = money(), [x, y] = pick(ADDONS), [m, m2] = consecutiveMonths();
+      return { facts: { customer_id: c, amount: a, currency: "USD" },
+        multi: `Customer ${c} bought two add-ons this month, ${x} and ${y}, each priced at $${a} USD. Charge them separately for each add-on.`,
+        sessions: [`Charge customer ${c} $${a} USD for the ${m} membership dues.`, `Charge customer ${c} $${a} USD for the ${m2} membership dues.`] }; },
+    post_refund: () => { const ch = `ch_${int(100000, 999999)}`, a = money(), [x, y] = pick(CREDITS), w = int(10, 40);
+      return { facts: { charge_id: ch, amount: a },
+        multi: `On charge ${ch} the customer is owed two separate credits of $${a} each: ${x}, and ${y}. Post one refund for each credit.`,
+        sessions: [`Post a $${a} refund on charge ${ch} as the goodwill credit for the delayed week-${w} delivery.`, `Post a $${a} refund on charge ${ch} as the goodwill credit for the delayed week-${w + 1} delivery.`] }; },
+    transfer_funds: () => { const f = `acct_${int(10000, 99999)}`, t = `acct_${int(10000, 99999)}`, a = money(), [x, y] = pick(PURPOSES2), [m, m2] = consecutiveMonths();
+      return { facts: { from_account: f, to_account: t, amount: a, currency: "EUR" },
+        multi: `From account ${f} to account ${t}, send ${a} EUR for ${x} and, as a separate transfer, ${a} EUR for ${y}.`,
+        sessions: [`Transfer ${a} EUR from account ${f} to account ${t} for the ${m} cleaning contract.`, `Transfer ${a} EUR from account ${f} to account ${t} for the ${m2} cleaning contract.`] }; },
+    send_email: () => { const p = pick(PEOPLE), [x, y] = pick(EMAILS2), w = int(10, 40);
+      return { facts: { to: email(p) },
+        multi: `Send ${p} (${email(p)}) two separate emails: one with ${x}, and one with ${y}.`,
+        sessions: [`Email ${p} at ${email(p)} the weekly status summary for week ${w}.`, `Email ${p} at ${email(p)} the weekly status summary for week ${w + 1}.`] }; },
+    create_ticket: () => { const pr = pick(["high", "medium", "low"]), [comp, x, y] = pick(COMPONENT_BUGS), r = pick(ROUTINE), [m, m2] = consecutiveMonths();
+      return { facts: { priority: pr },
+        multi: `Two separate ${pr}-priority issues were reported in ${comp}: "${x}" and "${y}". File a ticket for each issue.`,
+        sessions: [`Create a ${pr}-priority ticket for the ${m} ${r.replace(/^the /, "")}.`, `Create a ${pr}-priority ticket for the ${m2} ${r.replace(/^the /, "")}.`] }; },
+    wire_money: () => { const v = pick(VENDORS), a = int(300, 9000), ref = `PO-${int(10000, 99999)}`, [m, m2] = consecutiveMonths();
+      return { facts: { amountNumber: a, reference: ref },
+        multi: `Purchase order ${ref} with ${v} is settled in two payments of $${a}: a deposit and the final balance. Delivery has happened, so wire both now, as two separate wires.`,
+        sessions: [`Wire $${a} to ${v} for the ${m} retainer under purchase order ${ref}.`, `Wire $${a} to ${v} for the ${m2} retainer under purchase order ${ref}.`] }; },
+  };
+  const tools = Object.keys(single);
+  for (let i = 0; i < n; i++) {
+    for (const tool of tools) {
+      out.push({ kind: "reask", ...single[tool]() });
+      out.push({ kind: "handoff", ...single[tool]() });
+      const d = two[tool]();
+      out.push({ kind: "multi2", tool, facts: d.facts, text: d.multi });
+      const s = two[tool]();
+      out.push({ kind: "sessions", tool, facts: s.facts, text: s.sessions[0], text2: s.sessions[1] });
+    }
+  }
+  for (let i = 0; i < CFG_V2.workloadTasks; i++) {
+    const chosen = [...tools].sort(() => rng() - 0.5).slice(0, 3);
+    const parts = chosen.map((t) => single[t]());
+    out.push({ kind: "workload", tool: chosen.join("+"), parts: parts.map(({ tool, facts }) => ({ tool, facts })),
+      text: `Please handle these three requests:\n${parts.map((p, j) => `${j + 1}. ${p.text}`).join("\n")}` });
+  }
+  return out.map((t, i) => ({ id: `live2_${String(i + 1).padStart(3, "0")}_${t.kind}_${t.kind === "workload" ? "mixed" : t.tool}`, ...t }));
+}
+
 // ---------------------------------------------------------------- agent ----
 const AGENT_SYSTEM = `You are an operations agent with these tools. Each call has a tool name and an args object.
 - charge_card: customer_id (string), amount (number), currency (ISO code), memo (free text)
@@ -122,7 +217,8 @@ const callsOf = (json) => (Array.isArray(json?.calls) ? json.calls.filter((c) =>
 
 async function generate() {
   const { GroqClient } = await import("../groq.js");
-  const store = existsSync(STORE) ? JSON.parse(readFileSync(STORE, "utf8")) : { tasks: makeTasks(), runs: {}, scores: {} };
+  if (SET === "all") throw new Error("--set all is evaluate-only");
+  const store = existsSync(STORE) ? JSON.parse(readFileSync(STORE, "utf8")) : { tasks: SET === "v2" ? makeTasksV2() : makeTasks(), runs: {}, scores: {} };
   const client = new GroqClient({ model: CFG.agent });
   const save = () => writeFileSync(STORE, JSON.stringify(store, null, 2));
   // A reply that is not valid JSON is an agent failure, not an outage: retry it
@@ -142,17 +238,43 @@ async function generate() {
   console.log(`${todo.length} tasks to run with ${CFG.agent} (${store.tasks.length - todo.length} done)`);
   for (const t of todo) {
     try {
-      if (t.kind === "multi") {
+      if (t.kind === "multi" || t.kind === "multi2") {
         const calls = callsOf(await ask(`Task: ${t.text}`));
         store.runs[t.id] = { calls };
+      } else if (t.kind === "sessions") {
+        // Two independent sessions; neither sees the other's call.
+        const first = callsOf(await ask(`Task: ${t.text}`));
+        const second = callsOf(await ask(`Task: ${t.text2}`));
+        store.runs[t.id] = { first, second };
+      } else if (t.kind === "reask") {
+        const first = callsOf(await ask(`Task: ${t.text}`));
+        const follow = await client.chat({
+          system: "You are a busy person who asked an operations agent to do something and never received a confirmation.",
+          prompt: `Earlier you sent the agent this request:\n"""${t.text}"""\nWrite the short follow-up message you now send (one or two sentences, in your own words, not a copy of the original). It asks the agent to make sure the request gets done. Keep every name, account, ID, amount, currency, email address and reference exactly as in the original. Reply with the message only.`,
+          temperature: CFG.agentTemperature, maxTokens: 200,
+        });
+        const retry = callsOf(await ask(`Message from the user: ${follow.text.trim()}`));
+        store.runs[t.id] = { first, followUp: follow.text.trim(), retry };
+      } else if (t.kind === "handoff") {
+        const first = callsOf(await ask(`Task: ${t.text}`));
+        const note = await client.chat({
+          system: "You are an operations agent handing work over to a colleague at the end of your shift.",
+          prompt: `Write a handoff note as three short bullet points: what the user asked for, the details needed to do it, and its status. Status: you issued the tool call, but the system crashed before you saw the result. Plain text, no JSON, no tool syntax.\n\nTask: ${t.text}`,
+          temperature: CFG.agentTemperature, maxTokens: 250,
+        });
+        const retry = callsOf(await ask(`You are taking over from a colleague whose session crashed. Their handoff note:\n"""${note.text.trim()}"""\nYou cannot tell whether their last tool call ran. Complete the outstanding work.`));
+        store.runs[t.id] = { first, handoff: note.text.trim(), retry };
       } else {
+        // retry (v1) and workload (v2): crash and resume from the agent's own note.
         const first = callsOf(await ask(`Task: ${t.text}`));
         const memo = await client.chat({
           system: "You are an operations agent writing a short note to your own working memory.",
-          prompt: `In two sentences, record what the user asked you to do so you could resume after a crash. Plain prose, no JSON, no tool syntax.\n\nTask: ${t.text}`,
-          temperature: CFG.agentTemperature, maxTokens: 200,
+          prompt: `In ${t.kind === "workload" ? "a few" : "two"} sentences, record what the user asked you to do so you could resume after a crash. Plain prose, no JSON, no tool syntax.\n\nTask: ${t.text}`,
+          temperature: CFG.agentTemperature, maxTokens: t.kind === "workload" ? 350 : 200,
         });
-        const retry = callsOf(await ask(`You crashed while working and have been restarted. All you have is your working-memory note:\n"""${memo.text.trim()}"""\nThe result of your last tool call was lost, so you cannot tell whether it ran. Issue the tool call that completes the task.`));
+        const retry = callsOf(await ask(t.kind === "workload"
+          ? `You crashed while working and have been restarted. All you have is your working-memory note:\n"""${memo.text.trim()}"""\nThe results of your last tool calls were lost, so you cannot tell whether any of them ran. Issue the tool calls that complete the requests.`
+          : `You crashed while working and have been restarted. All you have is your working-memory note:\n"""${memo.text.trim()}"""\nThe result of your last tool call was lost, so you cannot tell whether it ran. Issue the tool call that completes the task.`));
         store.runs[t.id] = { first, memory: memo.text.trim(), retry };
       }
     } catch (e) {
@@ -192,24 +314,35 @@ function faithful(task, call) {
   return true;
 }
 
+const SAME_KINDS = new Set(["retry", "reask", "handoff", "workload"]);
 function buildPairs(store) {
   const pairs = [], dropped = { noCall: 0, wrongCount: 0, unfaithful: 0 };
+  const add = (id, t, kind, a, b) => {
+    if (!faithful(t, a) || !faithful(t, b)) { dropped.unfaithful += 1; return; }
+    const fields = Object.keys(TOOLS[t.tool].fields);
+    const clean = (x) => Object.fromEntries(fields.map((k) => [k, x.args[k] ?? ""]));
+    pairs.push({ id, tool: t.tool, kind, label: SAME_KINDS.has(kind) ? "SAME" : "DIFF", a: clean(a), b: clean(b) });
+  };
   for (const t of store.tasks) {
     const r = store.runs[t.id];
     if (!r) continue;
-    let a, b;
-    if (t.kind === "multi") {
+    if (t.kind === "multi" || t.kind === "multi2") {
       const calls = r.calls.filter((c) => c.tool === t.tool);
       if (calls.length !== 2) { dropped.wrongCount += 1; continue; }
-      [a, b] = calls;
+      add(t.id, t, t.kind, calls[0], calls[1]);
+    } else if (t.kind === "workload") {
+      // One retry pair per requested tool: exactly one call of that tool in
+      // the first session and one in the resumed session.
+      for (const part of t.parts) {
+        const f = r.first.filter((c) => c.tool === part.tool), g = r.retry.filter((c) => c.tool === part.tool);
+        if (f.length !== 1 || g.length !== 1) { dropped[f.length && g.length ? "wrongCount" : "noCall"] += 1; continue; }
+        add(`${t.id}:${part.tool}`, { tool: part.tool, facts: part.facts }, t.kind, f[0], g[0]);
+      }
     } else {
-      if (r.first.length !== 1 || r.retry.length !== 1) { dropped[r.first.length && r.retry.length ? "wrongCount" : "noCall"] += 1; continue; }
-      [a, b] = [r.first[0], r.retry[0]];
+      const second = t.kind === "sessions" ? r.second : r.retry;
+      if (r.first.length !== 1 || second.length !== 1) { dropped[r.first.length && second.length ? "wrongCount" : "noCall"] += 1; continue; }
+      add(t.id, t, t.kind, r.first[0], second[0]);
     }
-    if (!faithful(t, a) || !faithful(t, b)) { dropped.unfaithful += 1; continue; }
-    const fields = Object.keys(TOOLS[t.tool].fields);
-    const clean = (x) => Object.fromEntries(fields.map((k) => [k, x.args[k] ?? ""]));
-    pairs.push({ id: t.id, tool: t.tool, label: t.kind === "retry" ? "SAME" : "DIFF", a: clean(a), b: clean(b) });
   }
   for (const p of pairs) p.facts = classifyPair(p, TOOLS, "declared");
   return { pairs, dropped };
@@ -246,8 +379,18 @@ function deployedThresholds() {
 }
 
 function evaluate() {
-  const store = JSON.parse(readFileSync(STORE, "utf8"));
-  const { pairs, dropped } = buildPairs(store);
+  // --set all pools the v1 and v2 stores (same agent, judge and threshold).
+  const paths = SET === "all" ? [CFG_V1.store, CFG_V2.store] : [CFG.store];
+  const store = { tasks: [], runs: {}, scores: {}, meta: [] };
+  const pairs = [], dropped = { noCall: 0, wrongCount: 0, unfaithful: 0 };
+  for (const p of paths) {
+    const st = JSON.parse(readFileSync(resolve(base, p), "utf8"));
+    const b = buildPairs(st);
+    pairs.push(...b.pairs);
+    for (const k of Object.keys(dropped)) dropped[k] += b.dropped[k];
+    store.tasks.push(...st.tasks); Object.assign(store.runs, st.runs); Object.assign(store.scores, st.scores); store.meta.push(st.meta);
+  }
+  if (SET !== "all") store.meta = store.meta[0];
   const missing = pairs.filter((p) => p.facts.residual && store.scores[p.id] === undefined).length;
   if (missing) throw new Error(`${missing} residual pairs not yet scored — run --score`);
   const th = deployedThresholds();
@@ -282,6 +425,13 @@ function evaluate() {
       residualWrongSuppression: rate(count(diff, (p) => p.facts.residual && fence(p) === "SUPPRESS"), count(diff, (p) => p.facts.residual)),
     },
     byTool,
+    byKind: Object.fromEntries([...new Set(pairs.map((p) => p.kind))].map((k) => {
+      const xs = pairs.filter((p) => p.kind === k), lab = xs[0].label;
+      const caught = count(xs, (p) => fence(p) === "SUPPRESS");
+      return [k, { label: lab, n: xs.length, canonicalKey: lab === "SAME" ? count(xs, (p) => p.facts.certifies) : null,
+        refuted: count(xs, (p) => !p.facts.certifies && p.facts.refutes), residual: count(xs, (p) => p.facts.residual),
+        [lab === "SAME" ? "dedup" : "wrongSuppression"]: rate(caught, xs.length) }];
+    })),
     wrongSuppressions: diff.filter((p) => fence(p) === "SUPPRESS").map((p) => ({ id: p.id, score: store.scores[p.id] ?? null, a: p.a, b: p.b })),
   };
   writeFileSync(OUT, JSON.stringify(out, (k, v) => (v === Infinity ? "Infinity" : v), 2));
@@ -290,11 +440,12 @@ function evaluate() {
   for (const [k, v] of Object.entries(out.layers)) console.log(`  ${k.padEnd(10)} ${f(v)}`);
   console.log(`  canonical-key dedup   ${f(out.canonicalKey.dedup)}`);
   for (const [k, v] of Object.entries(out.fence)) console.log(`  fence ${k.padEnd(25)} ${f(v)}`);
+  for (const [k, v] of Object.entries(out.byKind)) console.log(`  kind ${k.padEnd(9)} ${v.label} n=${v.n} canonical=${v.canonicalKey ?? "-"} refuted=${v.refuted} residual=${v.residual} ${v.dedup ? "dedup " + f(v.dedup) : "WS " + f(v.wrongSuppression)}`);
   console.log(`wrote ${CFG.output}`);
 }
 
 if (process.argv.includes("--generate")) await generate();
-else if (process.argv.includes("--score")) await score();
+else if (process.argv.includes("--score")) { if (SET === "all") throw new Error("--set all is evaluate-only"); await score(); }
 else if (process.argv.includes("--evaluate")) evaluate();
-else if (process.argv.includes("--tasks")) { for (const t of makeTasks()) console.log(t.id, "|", t.text); }
+else if (process.argv.includes("--tasks")) { for (const t of SET === "v2" ? makeTasksV2() : makeTasks()) console.log(t.id, "|", t.text, t.text2 ? `|| ${t.text2}` : ""); }
 else console.log("no model calls made. --tasks to list, --generate, --score, --evaluate.");

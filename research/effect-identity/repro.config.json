@@ -383,5 +383,27 @@
       "score": "node src/experiments/liveAgentTraces.js --score",
       "evaluate": "node src/experiments/liveAgentTraces.js --evaluate"
     }
+  },
+  "liveAgentTracesV2": {
+    "$comment": "Varied live agent tasks (TMLR revision): new scenarios and three new duplicate mechanisms (user re-ask, shift handoff, mixed three-tool workload) and two distinct mechanisms (two acts in one session with new purposes; a recurring act in two separate sessions). Same agent, judge and deployed threshold as liveAgentTraces; transfer check, no bound claimed.",
+    "seed": 20261204,
+    "agent": "qwen/qwen3.8-27b",
+    "agentTemperature": 0.7,
+    "tasksPerToolAndKind": 4,
+    "workloadTasks": 12,
+    "judge": "openai/gpt-oss-120b",
+    "judgeKey": "openai_gpt_oss_120b",
+    "batchSize": 10,
+    "alpha": 0.05,
+    "gamma": 0.05,
+    "store": "corpus/live-agent-traces-v2.json",
+    "output": "results/live_agent_traces_v2.json",
+    "pooledOutput": "results/live_agent_traces_all.json",
+    "commands": {
+      "generate": "node src/experiments/liveAgentTraces.js --set v2 --generate",
+      "score": "node src/experiments/liveAgentTraces.js --set v2 --score",
+      "evaluate": "node src/experiments/liveAgentTraces.js --set v2 --evaluate",
+      "pooled": "node src/experiments/liveAgentTraces.js --set all --evaluate"
+    }
   }
 }

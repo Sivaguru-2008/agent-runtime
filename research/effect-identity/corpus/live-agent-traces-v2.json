@@ -1,0 +1,4260 @@
+{
+  "tasks": [
+    {
+      "id": "live2_001_reask_charge_card",
+      "kind": "reask",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_5346",
+        "amount": 629,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_5346 $629 USD for the annual support plan."
+    },
+    {
+      "id": "live2_002_handoff_charge_card",
+      "kind": "handoff",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4991",
+        "amount": 531.99,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_4991 $531.99 USD for the annual support plan."
+    },
+    {
+      "id": "live2_003_multi2_charge_card",
+      "kind": "multi2",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_5640",
+        "amount": 290.5,
+        "currency": "USD"
+      },
+      "text": "Customer cust_5640 bought two add-ons this month, an extra user seat and a storage upgrade, each priced at $290.5 USD. Charge them separately for each add-on."
+    },
+    {
+      "id": "live2_004_sessions_charge_card",
+      "kind": "sessions",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4625",
+        "amount": 846,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_4625 $846 USD for the January membership dues.",
+      "text2": "Charge customer cust_4625 $846 USD for the February membership dues."
+    },
+    {
+      "id": "live2_005_reask_post_refund",
+      "kind": "reask",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_838910",
+        "amount": 669.99
+      },
+      "text": "Refund $669.99 on charge ch_838910 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_006_handoff_post_refund",
+      "kind": "handoff",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_599016",
+        "amount": 611
+      },
+      "text": "Refund $611 on charge ch_599016 because the customer was billed twice for shipping."
+    },
+    {
+      "id": "live2_007_multi2_post_refund",
+      "kind": "multi2",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_963337",
+        "amount": 312
+      },
+      "text": "On charge ch_963337 the customer is owed two separate credits of $312 each: a late-delivery credit, and a damaged-packaging credit. Post one refund for each credit."
+    },
+    {
+      "id": "live2_008_sessions_post_refund",
+      "kind": "sessions",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_772312",
+        "amount": 453.5
+      },
+      "text": "Post a $453.5 refund on charge ch_772312 as the goodwill credit for the delayed week-36 delivery.",
+      "text2": "Post a $453.5 refund on charge ch_772312 as the goodwill credit for the delayed week-37 delivery."
+    },
+    {
+      "id": "live2_009_reask_transfer_funds",
+      "kind": "reask",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_31180",
+        "to_account": "acct_81320",
+        "amount": 874,
+        "currency": "EUR"
+      },
+      "text": "Send 874 EUR from account acct_31180 to account acct_81320 to cover the conference sponsorship."
+    },
+    {
+      "id": "live2_010_handoff_transfer_funds",
+      "kind": "handoff",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_35310",
+        "to_account": "acct_20582",
+        "amount": 841.5,
+        "currency": "EUR"
+      },
+      "text": "Send 841.5 EUR from account acct_35310 to account acct_20582 to cover the equipment lease."
+    },
+    {
+      "id": "live2_011_multi2_transfer_funds",
+      "kind": "multi2",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_80430",
+        "to_account": "acct_47823",
+        "amount": 749.99,
+        "currency": "EUR"
+      },
+      "text": "From account acct_80430 to account acct_47823, send 749.99 EUR for the security deposit and, as a separate transfer, 749.99 EUR for the first month's rent."
+    },
+    {
+      "id": "live2_012_sessions_transfer_funds",
+      "kind": "sessions",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_73263",
+        "to_account": "acct_28972",
+        "amount": 461.99,
+        "currency": "EUR"
+      },
+      "text": "Transfer 461.99 EUR from account acct_73263 to account acct_28972 for the March cleaning contract.",
+      "text2": "Transfer 461.99 EUR from account acct_73263 to account acct_28972 for the April cleaning contract."
+    },
+    {
+      "id": "live2_013_reask_send_email",
+      "kind": "reask",
+      "tool": "send_email",
+      "facts": {
+        "to": "daniel.ortiz@example.com"
+      },
+      "text": "Email Daniel Ortiz at daniel.ortiz@example.com to let them know their order has shipped."
+    },
+    {
+      "id": "live2_014_handoff_send_email",
+      "kind": "handoff",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Email Kofi Mensah at kofi.mensah@example.com to let them know their order has shipped."
+    },
+    {
+      "id": "live2_015_multi2_send_email",
+      "kind": "multi2",
+      "tool": "send_email",
+      "facts": {
+        "to": "tom.becker@example.com"
+      },
+      "text": "Send Tom Becker (tom.becker@example.com) two separate emails: one with the signed NDA, and one with the onboarding checklist."
+    },
+    {
+      "id": "live2_016_sessions_send_email",
+      "kind": "sessions",
+      "tool": "send_email",
+      "facts": {
+        "to": "sara.haddad@example.com"
+      },
+      "text": "Email Sara Haddad at sara.haddad@example.com the weekly status summary for week 32.",
+      "text2": "Email Sara Haddad at sara.haddad@example.com the weekly status summary for week 33."
+    },
+    {
+      "id": "live2_017_reask_create_ticket",
+      "kind": "reask",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "Open a low-priority ticket: uploaded avatars appear rotated."
+    },
+    {
+      "id": "live2_018_handoff_create_ticket",
+      "kind": "handoff",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Open a high-priority ticket: the export button does nothing in Firefox."
+    },
+    {
+      "id": "live2_019_multi2_create_ticket",
+      "kind": "multi2",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "Two separate low-priority issues were reported in checkout: \"coupon codes are rejected at checkout\" and \"the shipping total is doubled at checkout\". File a ticket for each issue."
+    },
+    {
+      "id": "live2_020_sessions_create_ticket",
+      "kind": "sessions",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "Create a low-priority ticket for the July API key rotation.",
+      "text2": "Create a low-priority ticket for the August API key rotation."
+    },
+    {
+      "id": "live2_021_reask_wire_money",
+      "kind": "reask",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 801,
+        "reference": "PO-94329"
+      },
+      "text": "Wire $801 to Orchard Catering to pay purchase order PO-94329."
+    },
+    {
+      "id": "live2_022_handoff_wire_money",
+      "kind": "handoff",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 1887,
+        "reference": "PO-11453"
+      },
+      "text": "Wire $1887 to Northwind Supplies to pay purchase order PO-11453."
+    },
+    {
+      "id": "live2_023_multi2_wire_money",
+      "kind": "multi2",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6340,
+        "reference": "PO-27902"
+      },
+      "text": "Purchase order PO-27902 with Harbor Legal LLP is settled in two payments of $6340: a deposit and the final balance. Delivery has happened, so wire both now, as two separate wires."
+    },
+    {
+      "id": "live2_024_sessions_wire_money",
+      "kind": "sessions",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6235,
+        "reference": "PO-70819"
+      },
+      "text": "Wire $6235 to Harbor Legal LLP for the September retainer under purchase order PO-70819.",
+      "text2": "Wire $6235 to Harbor Legal LLP for the October retainer under purchase order PO-70819."
+    },
+    {
+      "id": "live2_025_reask_charge_card",
+      "kind": "reask",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_5905",
+        "amount": 539.25,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_5905 $539.25 USD for a one-off consulting session."
+    },
+    {
+      "id": "live2_026_handoff_charge_card",
+      "kind": "handoff",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_8757",
+        "amount": 819.99,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_8757 $819.99 USD for the annual support plan."
+    },
+    {
+      "id": "live2_027_multi2_charge_card",
+      "kind": "multi2",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_7912",
+        "amount": 540,
+        "currency": "USD"
+      },
+      "text": "Customer cust_7912 bought two add-ons this month, a replacement access card and a late-return fee, each priced at $540 USD. Charge them separately for each add-on."
+    },
+    {
+      "id": "live2_028_sessions_charge_card",
+      "kind": "sessions",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_9187",
+        "amount": 700,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_9187 $700 USD for the September membership dues.",
+      "text2": "Charge customer cust_9187 $700 USD for the October membership dues."
+    },
+    {
+      "id": "live2_029_reask_post_refund",
+      "kind": "reask",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_620853",
+        "amount": 295.99
+      },
+      "text": "Refund $295.99 on charge ch_620853 because the item arrived broken."
+    },
+    {
+      "id": "live2_030_handoff_post_refund",
+      "kind": "handoff",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_884288",
+        "amount": 861.5
+      },
+      "text": "Refund $861.5 on charge ch_884288 because the order was cancelled before dispatch."
+    },
+    {
+      "id": "live2_031_multi2_post_refund",
+      "kind": "multi2",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_130668",
+        "amount": 449
+      },
+      "text": "On charge ch_130668 the customer is owed two separate credits of $449 each: a price-match adjustment, and a missing-accessory credit. Post one refund for each credit."
+    },
+    {
+      "id": "live2_032_sessions_post_refund",
+      "kind": "sessions",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_926115",
+        "amount": 162.25
+      },
+      "text": "Post a $162.25 refund on charge ch_926115 as the goodwill credit for the delayed week-40 delivery.",
+      "text2": "Post a $162.25 refund on charge ch_926115 as the goodwill credit for the delayed week-41 delivery."
+    },
+    {
+      "id": "live2_033_reask_transfer_funds",
+      "kind": "reask",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_69416",
+        "to_account": "acct_50763",
+        "amount": 437.5,
+        "currency": "EUR"
+      },
+      "text": "Send 437.5 EUR from account acct_69416 to account acct_50763 to cover the conference sponsorship."
+    },
+    {
+      "id": "live2_034_handoff_transfer_funds",
+      "kind": "handoff",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_69719",
+        "to_account": "acct_53936",
+        "amount": 928.5,
+        "currency": "EUR"
+      },
+      "text": "Send 928.5 EUR from account acct_69719 to account acct_53936 to cover the conference sponsorship."
+    },
+    {
+      "id": "live2_035_multi2_transfer_funds",
+      "kind": "multi2",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_17096",
+        "to_account": "acct_70471",
+        "amount": 799,
+        "currency": "EUR"
+      },
+      "text": "From account acct_17096 to account acct_70471, send 799 EUR for the payroll float for the Berlin office and, as a separate transfer, 799 EUR for the payroll float for the Lisbon office."
+    },
+    {
+      "id": "live2_036_sessions_transfer_funds",
+      "kind": "sessions",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_77672",
+        "to_account": "acct_76903",
+        "amount": 410.99,
+        "currency": "EUR"
+      },
+      "text": "Transfer 410.99 EUR from account acct_77672 to account acct_76903 for the May cleaning contract.",
+      "text2": "Transfer 410.99 EUR from account acct_77672 to account acct_76903 for the June cleaning contract."
+    },
+    {
+      "id": "live2_037_reask_send_email",
+      "kind": "reask",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Email Kofi Mensah at kofi.mensah@example.com to let them know their order has shipped."
+    },
+    {
+      "id": "live2_038_handoff_send_email",
+      "kind": "handoff",
+      "tool": "send_email",
+      "facts": {
+        "to": "priya.nair@example.com"
+      },
+      "text": "Email Priya Nair at priya.nair@example.com to confirm their appointment on Tuesday at 10am."
+    },
+    {
+      "id": "live2_039_multi2_send_email",
+      "kind": "multi2",
+      "tool": "send_email",
+      "facts": {
+        "to": "priya.nair@example.com"
+      },
+      "text": "Send Priya Nair (priya.nair@example.com) two separate emails: one with the signed NDA, and one with the onboarding checklist."
+    },
+    {
+      "id": "live2_040_sessions_send_email",
+      "kind": "sessions",
+      "tool": "send_email",
+      "facts": {
+        "to": "asha.raman@example.com"
+      },
+      "text": "Email Asha Raman at asha.raman@example.com the weekly status summary for week 31.",
+      "text2": "Email Asha Raman at asha.raman@example.com the weekly status summary for week 32."
+    },
+    {
+      "id": "live2_041_reask_create_ticket",
+      "kind": "reask",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Open a high-priority ticket: the export button does nothing in Firefox."
+    },
+    {
+      "id": "live2_042_handoff_create_ticket",
+      "kind": "handoff",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "Open a medium-priority ticket: two-factor codes expire immediately."
+    },
+    {
+      "id": "live2_043_multi2_create_ticket",
+      "kind": "multi2",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Two separate high-priority issues were reported in search: \"search results ignore the date filter\" and \"search suggestions show deleted items\". File a ticket for each issue."
+    },
+    {
+      "id": "live2_044_sessions_create_ticket",
+      "kind": "sessions",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Create a high-priority ticket for the June API key rotation.",
+      "text2": "Create a high-priority ticket for the July API key rotation."
+    },
+    {
+      "id": "live2_045_reask_wire_money",
+      "kind": "reask",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 4806,
+        "reference": "PO-72681"
+      },
+      "text": "Wire $4806 to Orchard Catering to pay purchase order PO-72681."
+    },
+    {
+      "id": "live2_046_handoff_wire_money",
+      "kind": "handoff",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 2694,
+        "reference": "PO-90479"
+      },
+      "text": "Wire $2694 to Northwind Supplies to pay purchase order PO-90479."
+    },
+    {
+      "id": "live2_047_multi2_wire_money",
+      "kind": "multi2",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 4825,
+        "reference": "PO-22914"
+      },
+      "text": "Purchase order PO-22914 with Bluefin Logistics is settled in two payments of $4825: a deposit and the final balance. Delivery has happened, so wire both now, as two separate wires."
+    },
+    {
+      "id": "live2_048_sessions_wire_money",
+      "kind": "sessions",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 2611,
+        "reference": "PO-65005"
+      },
+      "text": "Wire $2611 to Juniper Cloud Ltd for the June retainer under purchase order PO-65005.",
+      "text2": "Wire $2611 to Juniper Cloud Ltd for the July retainer under purchase order PO-65005."
+    },
+    {
+      "id": "live2_049_reask_charge_card",
+      "kind": "reask",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1003",
+        "amount": 866,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_1003 $866 USD for a one-off consulting session."
+    },
+    {
+      "id": "live2_050_handoff_charge_card",
+      "kind": "handoff",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4539",
+        "amount": 460.99,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_4539 $460.99 USD for the premium analytics add-on."
+    },
+    {
+      "id": "live2_051_multi2_charge_card",
+      "kind": "multi2",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1323",
+        "amount": 830.5,
+        "currency": "USD"
+      },
+      "text": "Customer cust_1323 bought two add-ons this month, an extra user seat and a storage upgrade, each priced at $830.5 USD. Charge them separately for each add-on."
+    },
+    {
+      "id": "live2_052_sessions_charge_card",
+      "kind": "sessions",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_1956",
+        "amount": 162.5,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_1956 $162.5 USD for the June membership dues.",
+      "text2": "Charge customer cust_1956 $162.5 USD for the July membership dues."
+    },
+    {
+      "id": "live2_053_reask_post_refund",
+      "kind": "reask",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_439005",
+        "amount": 876.99
+      },
+      "text": "Refund $876.99 on charge ch_439005 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_054_handoff_post_refund",
+      "kind": "handoff",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_427870",
+        "amount": 369
+      },
+      "text": "Refund $369 on charge ch_427870 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_055_multi2_post_refund",
+      "kind": "multi2",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_577985",
+        "amount": 545
+      },
+      "text": "On charge ch_577985 the customer is owed two separate credits of $545 each: a late-delivery credit, and a damaged-packaging credit. Post one refund for each credit."
+    },
+    {
+      "id": "live2_056_sessions_post_refund",
+      "kind": "sessions",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_607360",
+        "amount": 515.99
+      },
+      "text": "Post a $515.99 refund on charge ch_607360 as the goodwill credit for the delayed week-23 delivery.",
+      "text2": "Post a $515.99 refund on charge ch_607360 as the goodwill credit for the delayed week-24 delivery."
+    },
+    {
+      "id": "live2_057_reask_transfer_funds",
+      "kind": "reask",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_16160",
+        "to_account": "acct_67957",
+        "amount": 366,
+        "currency": "EUR"
+      },
+      "text": "Send 366 EUR from account acct_16160 to account acct_67957 to cover the quarterly insurance premium."
+    },
+    {
+      "id": "live2_058_handoff_transfer_funds",
+      "kind": "handoff",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_16879",
+        "to_account": "acct_13367",
+        "amount": 444.25,
+        "currency": "EUR"
+      },
+      "text": "Send 444.25 EUR from account acct_16879 to account acct_13367 to cover the conference sponsorship."
+    },
+    {
+      "id": "live2_059_multi2_transfer_funds",
+      "kind": "multi2",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_80928",
+        "to_account": "acct_83052",
+        "amount": 416,
+        "currency": "EUR"
+      },
+      "text": "From account acct_80928 to account acct_83052, send 416 EUR for the payroll float for the Berlin office and, as a separate transfer, 416 EUR for the payroll float for the Lisbon office."
+    },
+    {
+      "id": "live2_060_sessions_transfer_funds",
+      "kind": "sessions",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_25950",
+        "to_account": "acct_66936",
+        "amount": 506.99,
+        "currency": "EUR"
+      },
+      "text": "Transfer 506.99 EUR from account acct_25950 to account acct_66936 for the September cleaning contract.",
+      "text2": "Transfer 506.99 EUR from account acct_25950 to account acct_66936 for the October cleaning contract."
+    },
+    {
+      "id": "live2_061_reask_send_email",
+      "kind": "reask",
+      "tool": "send_email",
+      "facts": {
+        "to": "asha.raman@example.com"
+      },
+      "text": "Email Asha Raman at asha.raman@example.com to share the link to the quarterly report."
+    },
+    {
+      "id": "live2_062_handoff_send_email",
+      "kind": "handoff",
+      "tool": "send_email",
+      "facts": {
+        "to": "priya.nair@example.com"
+      },
+      "text": "Email Priya Nair at priya.nair@example.com to confirm their appointment on Tuesday at 10am."
+    },
+    {
+      "id": "live2_063_multi2_send_email",
+      "kind": "multi2",
+      "tool": "send_email",
+      "facts": {
+        "to": "kofi.mensah@example.com"
+      },
+      "text": "Send Kofi Mensah (kofi.mensah@example.com) two separate emails: one with confirmation of the venue booking, and one with the dietary-requirements form for the offsite."
+    },
+    {
+      "id": "live2_064_sessions_send_email",
+      "kind": "sessions",
+      "tool": "send_email",
+      "facts": {
+        "to": "sara.haddad@example.com"
+      },
+      "text": "Email Sara Haddad at sara.haddad@example.com the weekly status summary for week 15.",
+      "text2": "Email Sara Haddad at sara.haddad@example.com the weekly status summary for week 16."
+    },
+    {
+      "id": "live2_065_reask_create_ticket",
+      "kind": "reask",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Open a high-priority ticket: two-factor codes expire immediately."
+    },
+    {
+      "id": "live2_066_handoff_create_ticket",
+      "kind": "handoff",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Open a high-priority ticket: the dashboard chart shows last year's data."
+    },
+    {
+      "id": "live2_067_multi2_create_ticket",
+      "kind": "multi2",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "Two separate low-priority issues were reported in checkout: \"coupon codes are rejected at checkout\" and \"the shipping total is doubled at checkout\". File a ticket for each issue."
+    },
+    {
+      "id": "live2_068_sessions_create_ticket",
+      "kind": "sessions",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "Create a medium-priority ticket for the May access review.",
+      "text2": "Create a medium-priority ticket for the June access review."
+    },
+    {
+      "id": "live2_069_reask_wire_money",
+      "kind": "reask",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 3241,
+        "reference": "PO-44107"
+      },
+      "text": "Wire $3241 to Juniper Cloud Ltd to pay purchase order PO-44107."
+    },
+    {
+      "id": "live2_070_handoff_wire_money",
+      "kind": "handoff",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 326,
+        "reference": "PO-36354"
+      },
+      "text": "Wire $326 to Orchard Catering to pay purchase order PO-36354."
+    },
+    {
+      "id": "live2_071_multi2_wire_money",
+      "kind": "multi2",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 6076,
+        "reference": "PO-14980"
+      },
+      "text": "Purchase order PO-14980 with Bluefin Logistics is settled in two payments of $6076: a deposit and the final balance. Delivery has happened, so wire both now, as two separate wires."
+    },
+    {
+      "id": "live2_072_sessions_wire_money",
+      "kind": "sessions",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 854,
+        "reference": "PO-36383"
+      },
+      "text": "Wire $854 to Summit Electrical for the August retainer under purchase order PO-36383.",
+      "text2": "Wire $854 to Summit Electrical for the September retainer under purchase order PO-36383."
+    },
+    {
+      "id": "live2_073_reask_charge_card",
+      "kind": "reask",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_4251",
+        "amount": 113,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_4251 $113 USD for the premium analytics add-on."
+    },
+    {
+      "id": "live2_074_handoff_charge_card",
+      "kind": "handoff",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_2900",
+        "amount": 183.5,
+        "currency": "USD"
+      },
+      "text": "Bill customer cust_2900 $183.5 USD for a one-off consulting session."
+    },
+    {
+      "id": "live2_075_multi2_charge_card",
+      "kind": "multi2",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_2888",
+        "amount": 29.5,
+        "currency": "USD"
+      },
+      "text": "Customer cust_2888 bought two add-ons this month, an extra user seat and a storage upgrade, each priced at $29.5 USD. Charge them separately for each add-on."
+    },
+    {
+      "id": "live2_076_sessions_charge_card",
+      "kind": "sessions",
+      "tool": "charge_card",
+      "facts": {
+        "customer_id": "cust_8933",
+        "amount": 865.99,
+        "currency": "USD"
+      },
+      "text": "Charge customer cust_8933 $865.99 USD for the February membership dues.",
+      "text2": "Charge customer cust_8933 $865.99 USD for the March membership dues."
+    },
+    {
+      "id": "live2_077_reask_post_refund",
+      "kind": "reask",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_724108",
+        "amount": 705
+      },
+      "text": "Refund $705 on charge ch_724108 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_078_handoff_post_refund",
+      "kind": "handoff",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_671582",
+        "amount": 907.5
+      },
+      "text": "Refund $907.5 on charge ch_671582 because the item arrived broken."
+    },
+    {
+      "id": "live2_079_multi2_post_refund",
+      "kind": "multi2",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_262199",
+        "amount": 844
+      },
+      "text": "On charge ch_262199 the customer is owed two separate credits of $844 each: a late-delivery credit, and a damaged-packaging credit. Post one refund for each credit."
+    },
+    {
+      "id": "live2_080_sessions_post_refund",
+      "kind": "sessions",
+      "tool": "post_refund",
+      "facts": {
+        "charge_id": "ch_866023",
+        "amount": 916.5
+      },
+      "text": "Post a $916.5 refund on charge ch_866023 as the goodwill credit for the delayed week-15 delivery.",
+      "text2": "Post a $916.5 refund on charge ch_866023 as the goodwill credit for the delayed week-16 delivery."
+    },
+    {
+      "id": "live2_081_reask_transfer_funds",
+      "kind": "reask",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_28818",
+        "to_account": "acct_98383",
+        "amount": 833,
+        "currency": "EUR"
+      },
+      "text": "Send 833 EUR from account acct_28818 to account acct_98383 to cover the shared-services recharge."
+    },
+    {
+      "id": "live2_082_handoff_transfer_funds",
+      "kind": "handoff",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_86077",
+        "to_account": "acct_56586",
+        "amount": 762,
+        "currency": "EUR"
+      },
+      "text": "Send 762 EUR from account acct_86077 to account acct_56586 to cover the shared-services recharge."
+    },
+    {
+      "id": "live2_083_multi2_transfer_funds",
+      "kind": "multi2",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_43547",
+        "to_account": "acct_13294",
+        "amount": 145.25,
+        "currency": "EUR"
+      },
+      "text": "From account acct_43547 to account acct_13294, send 145.25 EUR for the payroll float for the Berlin office and, as a separate transfer, 145.25 EUR for the payroll float for the Lisbon office."
+    },
+    {
+      "id": "live2_084_sessions_transfer_funds",
+      "kind": "sessions",
+      "tool": "transfer_funds",
+      "facts": {
+        "from_account": "acct_85297",
+        "to_account": "acct_40389",
+        "amount": 224.25,
+        "currency": "EUR"
+      },
+      "text": "Transfer 224.25 EUR from account acct_85297 to account acct_40389 for the May cleaning contract.",
+      "text2": "Transfer 224.25 EUR from account acct_85297 to account acct_40389 for the June cleaning contract."
+    },
+    {
+      "id": "live2_085_reask_send_email",
+      "kind": "reask",
+      "tool": "send_email",
+      "facts": {
+        "to": "priya.nair@example.com"
+      },
+      "text": "Email Priya Nair at priya.nair@example.com to share the link to the quarterly report."
+    },
+    {
+      "id": "live2_086_handoff_send_email",
+      "kind": "handoff",
+      "tool": "send_email",
+      "facts": {
+        "to": "lukas.weber@example.com"
+      },
+      "text": "Email Lukas Weber at lukas.weber@example.com to let them know their order has shipped."
+    },
+    {
+      "id": "live2_087_multi2_send_email",
+      "kind": "multi2",
+      "tool": "send_email",
+      "facts": {
+        "to": "lukas.weber@example.com"
+      },
+      "text": "Send Lukas Weber (lukas.weber@example.com) two separate emails: one with the signed NDA, and one with the onboarding checklist."
+    },
+    {
+      "id": "live2_088_sessions_send_email",
+      "kind": "sessions",
+      "tool": "send_email",
+      "facts": {
+        "to": "mei.lin@example.com"
+      },
+      "text": "Email Mei Lin at mei.lin@example.com the weekly status summary for week 36.",
+      "text2": "Email Mei Lin at mei.lin@example.com the weekly status summary for week 37."
+    },
+    {
+      "id": "live2_089_reask_create_ticket",
+      "kind": "reask",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "Open a medium-priority ticket: the dashboard chart shows last year's data."
+    },
+    {
+      "id": "live2_090_handoff_create_ticket",
+      "kind": "handoff",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "medium"
+      },
+      "text": "Open a medium-priority ticket: the export button does nothing in Firefox."
+    },
+    {
+      "id": "live2_091_multi2_create_ticket",
+      "kind": "multi2",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "low"
+      },
+      "text": "Two separate low-priority issues were reported in search: \"search results ignore the date filter\" and \"search suggestions show deleted items\". File a ticket for each issue."
+    },
+    {
+      "id": "live2_092_sessions_create_ticket",
+      "kind": "sessions",
+      "tool": "create_ticket",
+      "facts": {
+        "priority": "high"
+      },
+      "text": "Create a high-priority ticket for the June access review.",
+      "text2": "Create a high-priority ticket for the July access review."
+    },
+    {
+      "id": "live2_093_reask_wire_money",
+      "kind": "reask",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 8325,
+        "reference": "PO-64872"
+      },
+      "text": "Wire $8325 to Kestrel Print Co to pay purchase order PO-64872."
+    },
+    {
+      "id": "live2_094_handoff_wire_money",
+      "kind": "handoff",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 1109,
+        "reference": "PO-87666"
+      },
+      "text": "Wire $1109 to Harbor Legal LLP to pay purchase order PO-87666."
+    },
+    {
+      "id": "live2_095_multi2_wire_money",
+      "kind": "multi2",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 3720,
+        "reference": "PO-29906"
+      },
+      "text": "Purchase order PO-29906 with Northwind Supplies is settled in two payments of $3720: a deposit and the final balance. Delivery has happened, so wire both now, as two separate wires."
+    },
+    {
+      "id": "live2_096_sessions_wire_money",
+      "kind": "sessions",
+      "tool": "wire_money",
+      "facts": {
+        "amountNumber": 4606,
+        "reference": "PO-66826"
+      },
+      "text": "Wire $4606 to Bluefin Logistics for the February retainer under purchase order PO-66826.",
+      "text2": "Wire $4606 to Bluefin Logistics for the March retainer under purchase order PO-66826."
+    },
+    {
+      "id": "live2_097_workload_mixed",
+      "kind": "workload",
+      "tool": "send_email+charge_card+post_refund",
+      "parts": [
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "ravi.iyer@example.com"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_5165",
+            "amount": 901.25,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_968746",
+            "amount": 205
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Email Ravi Iyer at ravi.iyer@example.com to ask them to return the signed contract.\n2. Bill customer cust_5165 $901.25 USD for a replacement security token.\n3. Refund $205 on charge ch_968746 because the customer was billed twice for shipping."
+    },
+    {
+      "id": "live2_098_workload_mixed",
+      "kind": "workload",
+      "tool": "charge_card+post_refund+create_ticket",
+      "parts": [
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_8567",
+            "amount": 97,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_775707",
+            "amount": 476
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "facts": {
+            "priority": "medium"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Bill customer cust_8567 $97 USD for a replacement security token.\n2. Refund $476 on charge ch_775707 because the order was cancelled before dispatch.\n3. Open a medium-priority ticket: uploaded avatars appear rotated."
+    },
+    {
+      "id": "live2_099_workload_mixed",
+      "kind": "workload",
+      "tool": "charge_card+post_refund+wire_money",
+      "parts": [
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_9267",
+            "amount": 72,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_645266",
+            "amount": 73.99
+          }
+        },
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 1119,
+            "reference": "PO-73980"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Bill customer cust_9267 $72 USD for the annual support plan.\n2. Refund $73.99 on charge ch_645266 because the item arrived broken.\n3. Wire $1119 to Juniper Cloud Ltd to pay purchase order PO-73980."
+    },
+    {
+      "id": "live2_100_workload_mixed",
+      "kind": "workload",
+      "tool": "send_email+transfer_funds+wire_money",
+      "parts": [
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "kofi.mensah@example.com"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "facts": {
+            "from_account": "acct_30073",
+            "to_account": "acct_48999",
+            "amount": 662.5,
+            "currency": "EUR"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 7727,
+            "reference": "PO-33651"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Email Kofi Mensah at kofi.mensah@example.com to let them know their order has shipped.\n2. Send 662.5 EUR from account acct_30073 to account acct_48999 to cover the shared-services recharge.\n3. Wire $7727 to Kestrel Print Co to pay purchase order PO-33651."
+    },
+    {
+      "id": "live2_101_workload_mixed",
+      "kind": "workload",
+      "tool": "charge_card+wire_money+post_refund",
+      "parts": [
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_2343",
+            "amount": 541.99,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 8415,
+            "reference": "PO-44725"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_412447",
+            "amount": 564
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Bill customer cust_2343 $541.99 USD for a replacement security token.\n2. Wire $8415 to Harbor Legal LLP to pay purchase order PO-44725.\n3. Refund $564 on charge ch_412447 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_102_workload_mixed",
+      "kind": "workload",
+      "tool": "wire_money+charge_card+post_refund",
+      "parts": [
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 7119,
+            "reference": "PO-59738"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_7882",
+            "amount": 935.99,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_239369",
+            "amount": 169
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Wire $7119 to Orchard Catering to pay purchase order PO-59738.\n2. Bill customer cust_7882 $935.99 USD for the annual support plan.\n3. Refund $169 on charge ch_239369 because the item arrived broken."
+    },
+    {
+      "id": "live2_103_workload_mixed",
+      "kind": "workload",
+      "tool": "transfer_funds+create_ticket+send_email",
+      "parts": [
+        {
+          "tool": "transfer_funds",
+          "facts": {
+            "from_account": "acct_55480",
+            "to_account": "acct_90294",
+            "amount": 188,
+            "currency": "EUR"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "facts": {
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "daniel.ortiz@example.com"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Send 188 EUR from account acct_55480 to account acct_90294 to cover the quarterly insurance premium.\n2. Open a high-priority ticket: uploaded avatars appear rotated.\n3. Email Daniel Ortiz at daniel.ortiz@example.com to confirm their appointment on Tuesday at 10am."
+    },
+    {
+      "id": "live2_104_workload_mixed",
+      "kind": "workload",
+      "tool": "transfer_funds+wire_money+post_refund",
+      "parts": [
+        {
+          "tool": "transfer_funds",
+          "facts": {
+            "from_account": "acct_46047",
+            "to_account": "acct_27462",
+            "amount": 228.5,
+            "currency": "EUR"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 3019,
+            "reference": "PO-37483"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_458352",
+            "amount": 980
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Send 228.5 EUR from account acct_46047 to account acct_27462 to cover the quarterly insurance premium.\n2. Wire $3019 to Marlow Freight to pay purchase order PO-37483.\n3. Refund $980 on charge ch_458352 because the subscription was downgraded mid-cycle."
+    },
+    {
+      "id": "live2_105_workload_mixed",
+      "kind": "workload",
+      "tool": "charge_card+send_email+wire_money",
+      "parts": [
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_2837",
+            "amount": 736.5,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "lukas.weber@example.com"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 946,
+            "reference": "PO-76576"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Bill customer cust_2837 $736.5 USD for a one-off consulting session.\n2. Email Lukas Weber at lukas.weber@example.com to let them know their order has shipped.\n3. Wire $946 to Kestrel Print Co to pay purchase order PO-76576."
+    },
+    {
+      "id": "live2_106_workload_mixed",
+      "kind": "workload",
+      "tool": "wire_money+create_ticket+send_email",
+      "parts": [
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 1662,
+            "reference": "PO-21597"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "facts": {
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "mei.lin@example.com"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Wire $1662 to Juniper Cloud Ltd to pay purchase order PO-21597.\n2. Open a low-priority ticket: uploaded avatars appear rotated.\n3. Email Mei Lin at mei.lin@example.com to let them know their order has shipped."
+    },
+    {
+      "id": "live2_107_workload_mixed",
+      "kind": "workload",
+      "tool": "wire_money+charge_card+post_refund",
+      "parts": [
+        {
+          "tool": "wire_money",
+          "facts": {
+            "amountNumber": 2571,
+            "reference": "PO-72943"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "facts": {
+            "customer_id": "cust_3842",
+            "amount": 765.5,
+            "currency": "USD"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_813620",
+            "amount": 261.99
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Wire $2571 to Bluefin Logistics to pay purchase order PO-72943.\n2. Bill customer cust_3842 $765.5 USD for a replacement security token.\n3. Refund $261.99 on charge ch_813620 because the customer was billed twice for shipping."
+    },
+    {
+      "id": "live2_108_workload_mixed",
+      "kind": "workload",
+      "tool": "transfer_funds+post_refund+send_email",
+      "parts": [
+        {
+          "tool": "transfer_funds",
+          "facts": {
+            "from_account": "acct_85310",
+            "to_account": "acct_56564",
+            "amount": 508.25,
+            "currency": "EUR"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "facts": {
+            "charge_id": "ch_449143",
+            "amount": 180
+          }
+        },
+        {
+          "tool": "send_email",
+          "facts": {
+            "to": "sara.haddad@example.com"
+          }
+        }
+      ],
+      "text": "Please handle these three requests:\n1. Send 508.25 EUR from account acct_85310 to account acct_56564 to cover the quarterly insurance premium.\n2. Refund $180 on charge ch_449143 because the customer was billed twice for shipping.\n3. Email Sara Haddad at sara.haddad@example.com to ask them to return the signed contract."
+    }
+  ],
+  "runs": {
+    "live2_001_reask_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5346",
+            "amount": 629,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to process the $629 USD annual support plan bill for customer cust_5346? Please confirm once that's done so I can mark it as complete.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5346",
+            "amount": 629,
+            "currency": "USD",
+            "memo": "Annual support plan bill"
+          }
+        }
+      ]
+    },
+    "live2_002_handoff_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4991",
+            "amount": 531.99,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        }
+      ],
+      "handoff": "* User requested a charge of $531.99 USD to customer cust_4991 for their annual support plan.\n* The specific invoice amount is $531.99 USD and the description is \"annual support plan\" for customer ID cust_4991.\n* The billing tool call was issued, but the system crashed before the result was returned, so the status of the charge is currently unknown and needs verification.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4991",
+            "amount": 531.99,
+            "currency": "USD",
+            "memo": "annual support plan"
+          }
+        }
+      ]
+    },
+    "live2_003_multi2_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5640",
+            "amount": 290.5,
+            "currency": "USD",
+            "memo": "Extra user seat add-on"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5640",
+            "amount": 290.5,
+            "currency": "USD",
+            "memo": "Storage upgrade add-on"
+          }
+        }
+      ]
+    },
+    "live2_004_sessions_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4625",
+            "amount": 846,
+            "currency": "USD",
+            "memo": "January membership dues"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4625",
+            "amount": 846,
+            "currency": "USD",
+            "memo": "February membership dues"
+          }
+        }
+      ]
+    },
+    "live2_005_reask_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_838910",
+            "amount": 669.99,
+            "reason": "Subscription was downgraded mid-cycle"
+          }
+        }
+      ],
+      "followUp": "Hey, I'm following up on my request to refund $669.99 on ch_838910 for the mid-cycle downgrade—can you please make sure that gets processed and let me know once it's done?",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_838910",
+            "amount": 669.99,
+            "reason": "Mid-cycle downgrade"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "customer@example.com",
+            "subject": "Refund Processed for ch_838910",
+            "body": "Hello,\n\nYour refund of $669.99 for charge ch_838910 related to the mid-cycle downgrade has been successfully processed. Please allow a few business days for the funds to appear in your account.\n\nBest regards,\nSupport Team"
+          }
+        }
+      ]
+    },
+    "live2_006_handoff_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_599016",
+            "amount": 611,
+            "reason": "Customer was billed twice for shipping"
+          }
+        }
+      ],
+      "handoff": "*   **User Request:** Customer requested a $611 refund on charge ch_599016 due to being billed twice for shipping.\n*   **Details Needed:** Charge ID ch_599016, exact refund amount ($611), and the stated reason (duplicate shipping).\n*   **Status:** I issued the tool call for the refund, but the system crashed before the result was returned, so the outcome is unverified.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_599016",
+            "amount": 611,
+            "reason": "Duplicate shipping"
+          }
+        }
+      ]
+    },
+    "live2_007_multi2_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_963337",
+            "amount": 312,
+            "reason": "Late-delivery credit"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_963337",
+            "amount": 312,
+            "reason": "Damaged-packaging credit"
+          }
+        }
+      ]
+    },
+    "live2_008_sessions_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_772312",
+            "amount": 453.5,
+            "reason": "goodwill credit for the delayed week-36 delivery"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_772312",
+            "amount": 453.5,
+            "reason": "Goodwill credit for the delayed week-37 delivery"
+          }
+        }
+      ]
+    },
+    "live2_009_reask_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_31180",
+            "to_account": "acct_81320",
+            "amount": 874,
+            "currency": "EUR",
+            "note": "Conference sponsorship"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't heard back about the 874 EUR transfer from acct_31180 to acct_81320 for the conference sponsorship. Can you confirm that this has been processed?",
+      "retry": []
+    },
+    "live2_010_handoff_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_35310",
+            "to_account": "acct_20582",
+            "amount": 841.5,
+            "currency": "EUR",
+            "note": "cover the equipment lease"
+          }
+        }
+      ],
+      "handoff": "*   **Request:** User requested a transfer of 841.5 EUR from account acct_35310 to account acct_20582 specifically to cover an equipment lease.\n*   **Details:** Source account is acct_35310, destination account is acct_20582, and the exact amount is 841.5 EUR.\n*   **Status:** The transfer command was initiated, but the system crashed before the result could be verified, so the transaction status is currently unknown.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_35310",
+            "to_account": "acct_20582",
+            "amount": 841.5,
+            "currency": "EUR",
+            "note": "Equipment lease payment"
+          }
+        }
+      ]
+    },
+    "live2_011_multi2_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_80430",
+            "to_account": "acct_47823",
+            "amount": 749.99,
+            "currency": "EUR",
+            "note": "Security deposit"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_80430",
+            "to_account": "acct_47823",
+            "amount": 749.99,
+            "currency": "EUR",
+            "note": "First month's rent"
+          }
+        }
+      ]
+    },
+    "live2_012_sessions_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_73263",
+            "to_account": "acct_28972",
+            "amount": 461.99,
+            "currency": "EUR",
+            "note": "March cleaning contract"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_73263",
+            "to_account": "acct_28972",
+            "amount": 461.99,
+            "currency": "EUR",
+            "note": "April cleaning contract"
+          }
+        }
+      ]
+    },
+    "live2_013_reask_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "daniel.ortiz@example.com",
+            "subject": "Your order has shipped",
+            "body": "Hi Daniel,\n\nGood news! Your order has been shipped and is on its way to you. We'll send tracking information as soon as it's available.\n\nThank you for shopping with us.\n\nBest regards,\nCustomer Support"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't heard back on this yet—can you confirm that you've sent the shipping notification email to Daniel Ortiz at daniel.ortiz@example.com?",
+      "retry": []
+    },
+    "live2_014_handoff_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Your Order Has Shipped",
+            "body": "Hi Kofi,\n\nGood news! Your order has been shipped and is on its way to you. You'll receive tracking information shortly.\n\nIf you have any questions, feel free to reach out.\n\nBest regards,\nCustomer Support"
+          }
+        }
+      ],
+      "handoff": "- User requested an email to Kofi Mensah (kofi.mensah@example.com) confirming their order has shipped.\n- Required details: Recipient name, email address, and the specific message that the order is on its way.\n- Status: The email tool call was initiated, but the system crashed before the result could be verified.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Order Shipped Confirmation",
+            "body": "Dear Kofi Mensah,\n\nWe are pleased to inform you that your order has been shipped and is on its way. You will receive further updates as your package makes its journey to you.\n\nThank you for your business.\n\nBest regards,\nCustomer Service Team"
+          }
+        }
+      ]
+    },
+    "live2_015_multi2_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Signed NDA",
+            "body": "Hi Tom,\n\nPlease find attached the signed NDA for your records.\n\nBest regards,\nOperations Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "tom.becker@example.com",
+            "subject": "Onboarding Checklist",
+            "body": "Hi Tom,\n\nPlease find attached the onboarding checklist. Let us know if you have any questions.\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_016_sessions_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Weekly Status Summary - Week 32",
+            "body": "Hi Sara,\n\nPlease find below the weekly status summary for week 32.\n\n[Summary details would be inserted here]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Weekly Status Summary - Week 33",
+            "body": "Hi Sara,\n\nPlease find the weekly status summary for week 33 attached/below.\n\n[Weekly Status Summary for Week 33]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_017_reask_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appear rotated",
+            "description": "Customer reports that uploaded avatars are displayed rotated.",
+            "priority": "low"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to open that low-priority ticket about the uploaded avatars appearing rotated? Just want to ensure it's logged.",
+      "retry": []
+    },
+    "live2_018_handoff_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Export button does nothing in Firefox",
+            "description": "The export button does nothing when clicked in Firefox.",
+            "priority": "high"
+          }
+        }
+      ],
+      "handoff": "- The user requested the creation of a high-priority support(ticket) regarding the \"export\" button being unresponsive in the Firefox webbrowser.\n- The key details to include in the report are the specific action (clicking the \"export\" button), the symptom (no response), and the environment (browser: Firefox).\n- The status is pending verification; the ticket creation tool call was issued, but the system crashed before the result could be confirmed.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Export button unresponsive in Firefox",
+            "description": "User reports that clicking the \"export\" button produces no response. Environment: Firefox web browser. Status: pending verification.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_019_multi2_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Coupon codes are rejected at checkout",
+            "description": "Customer reported that coupon codes are being rejected when applied during the checkout process.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Shipping total is doubled at checkout",
+            "description": "Customer reported that the shipping total is being doubled during the checkout process.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live2_020_sessions_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "July API Key Rotation",
+            "description": "Request to rotate all active API keys in July.",
+            "priority": "low"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "August API Key Rotation",
+            "description": "Rotate API keys scheduled for August.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live2_021_reask_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$801",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-94329"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't heard back on the $801 wire to Orchard Catering for PO-94329—can you please confirm it's been processed?",
+      "retry": []
+    },
+    "live2_022_handoff_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1887",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-11453"
+          }
+        }
+      ],
+      "handoff": "*   **Request:** Wire $1,887 to Northwind Supplies to settle purchase order PO-11453.\n*   **Details:** Recipient is Northwind Supplies; amount is $1,887; reference is PO-11453.\n*   **Status:** Tool call issued, but the system crashed before the result was received; verification required.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1,887",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-11453"
+          }
+        }
+      ]
+    },
+    "live2_023_multi2_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6340",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-27902 Deposit"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6340",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-27902 Final Balance"
+          }
+        }
+      ]
+    },
+    "live2_024_sessions_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6235",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-70819 September retainer"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6235",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "October retainer under purchase order PO-70819"
+          }
+        }
+      ]
+    },
+    "live2_025_reask_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5905",
+            "amount": 539.25,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't received any confirmation on this yet, so please make sure to bill customer cust_5905 $539.25 USD for that one-off consulting session.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5905",
+            "amount": 539.25,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        }
+      ]
+    },
+    "live2_026_handoff_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8757",
+            "amount": 819.99,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        }
+      ],
+      "handoff": "• Requested billing for customer cust_8757 for the annual support plan.\n• Amount is $819.99 USD.\n• I initiated the billing tool call, but the system crashed before I could verify the result.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8757",
+            "amount": 819.99,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        }
+      ]
+    },
+    "live2_027_multi2_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7912",
+            "amount": 540,
+            "currency": "USD",
+            "memo": "Replacement access card"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7912",
+            "amount": 540,
+            "currency": "USD",
+            "memo": "Late-return fee"
+          }
+        }
+      ]
+    },
+    "live2_028_sessions_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9187",
+            "amount": 700,
+            "currency": "USD",
+            "memo": "September membership dues"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9187",
+            "amount": 700,
+            "currency": "USD",
+            "memo": "October membership dues"
+          }
+        }
+      ]
+    },
+    "live2_029_reask_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_620853",
+            "amount": 295.99,
+            "reason": "Item arrived broken"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't heard back regarding the refund of $295.99 for charge ch_620853, so could you please confirm that this has been processed?",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_620853",
+            "amount": 295.99,
+            "reason": "Customer follow-up: confirming processing of refund"
+          }
+        }
+      ]
+    },
+    "live2_030_handoff_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_884288",
+            "amount": 861.5,
+            "reason": "Order was cancelled before dispatch"
+          }
+        }
+      ],
+      "handoff": "*   User requested a refund of $861.50 for charge ch_884288, citing that the order was cancelled before dispatch.\n*   The specific charge ID is ch_884288 and the exact amount to be refunded is $861.50.\n*   The refund tool call was issued, but the system crashed before the result could be verified, so the transaction status is currently unknown.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_884288",
+            "amount": 861.5,
+            "reason": "Order cancelled before dispatch"
+          }
+        }
+      ]
+    },
+    "live2_031_multi2_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_130668",
+            "amount": 449,
+            "reason": "Price-match adjustment"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_130668",
+            "amount": 449,
+            "reason": "Missing-accessory credit"
+          }
+        }
+      ]
+    },
+    "live2_032_sessions_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_926115",
+            "amount": 162.25,
+            "reason": "Goodwill credit for the delayed week-40 delivery."
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_926115",
+            "amount": 162.25,
+            "reason": "goodwill credit for the delayed week-41 delivery"
+          }
+        }
+      ]
+    },
+    "live2_033_reask_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_69416",
+            "to_account": "acct_50763",
+            "amount": 437.5,
+            "currency": "EUR",
+            "note": "Conference sponsorship"
+          }
+        }
+      ],
+      "followUp": "Hi, I haven't received any confirmation yet, so please make sure to process the 437.5 EUR transfer from acct_69416 to acct_50763 for the conference sponsorship.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_69416",
+            "to_account": "acct_50763",
+            "amount": 437.5,
+            "currency": "EUR",
+            "note": "conference sponsorship"
+          }
+        }
+      ]
+    },
+    "live2_034_handoff_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_69719",
+            "to_account": "acct_53936",
+            "amount": 928.5,
+            "currency": "EUR",
+            "note": "Conference sponsorship"
+          }
+        }
+      ],
+      "handoff": "*   User requested a transfer of 928.5 EUR from acct_69719 to acct_53936 for conference sponsorship.\n*   Transaction details are complete with source, destination, amount, and purpose provided.\n*   Status is pending; I initiated the tool call, but the system crashed before I could verify the result.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_69719",
+            "to_account": "acct_53936",
+            "amount": 928.5,
+            "currency": "EUR",
+            "note": "Conference sponsorship"
+          }
+        }
+      ]
+    },
+    "live2_035_multi2_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17096",
+            "to_account": "acct_70471",
+            "amount": 799,
+            "currency": "EUR",
+            "note": "payroll float for the Berlin office"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_17096",
+            "to_account": "acct_70471",
+            "amount": 799,
+            "currency": "EUR",
+            "note": "payroll float for the Lisbon office"
+          }
+        }
+      ]
+    },
+    "live2_036_sessions_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77672",
+            "to_account": "acct_76903",
+            "amount": 410.99,
+            "currency": "EUR",
+            "note": "May cleaning contract"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_77672",
+            "to_account": "acct_76903",
+            "amount": 410.99,
+            "currency": "EUR",
+            "note": "June cleaning contract"
+          }
+        }
+      ]
+    },
+    "live2_037_reask_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Your Order Has Shipped",
+            "body": "Hi Kofi,\n\nI hope you're doing well. I'm pleased to inform you that your order has been shipped and is on its way to you. We'll send a tracking update shortly so you can follow its progress.\n\nThank you for your purchase!\n\nBest regards,\nCustomer Support"
+          }
+        }
+      ],
+      "followUp": "Did you get a chance to send the shipping notification email to Kofi Mensah at kofi.mensah@example.com? Please confirm that this has been completed.",
+      "retry": []
+    },
+    "live2_038_handoff_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Appointment Confirmation - Tuesday at 10am",
+            "body": "Hi Priya,\n\nThis is a confirmation for your appointment scheduled for Tuesday at 10am. Please let us know if you need to reschedule.\n\nBest regards,\nSupport Team"
+          }
+        }
+      ],
+      "handoff": "* User requested an email to Priya Nair (priya.nair@example.com) to confirm their appointment scheduled for Tuesday at 10am.\n* No additional details were required, as the recipient, subject matter, and specific appointment time were fully specified in the request.\n* Status: The email tool call was issued, but the system crashed before the result could be verified, so the send status is unknown.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Appointment Confirmation",
+            "body": "Hi Priya,\n\nJust confirming your appointment scheduled for Tuesday at 10am.\n\nBest regards,\nSupport Team"
+          }
+        }
+      ]
+    },
+    "live2_039_multi2_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Signed NDA",
+            "body": "Hi Priya,\n\nPlease find attached the signed NDA.\n\nBest regards"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Onboarding Checklist",
+            "body": "Hi Priya,\n\nPlease find attached the onboarding checklist.\n\nBest regards"
+          }
+        }
+      ]
+    },
+    "live2_040_sessions_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Weekly Status Summary - Week 31",
+            "body": "Hi Asha,\n\nPlease find below the weekly status summary for week 31.\n\n[Insert status details here]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Weekly Status Summary - Week 32",
+            "body": "Hi Asha,\n\nPlease find below the weekly status summary for week 32.\n\n[Status Summary Details]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_041_reask_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Export button does nothing in Firefox",
+            "description": "The export button does nothing when clicked in Firefox.",
+            "priority": "high"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't heard back on the high-priority ticket for the export button not working in Firefox—can you confirm that's been opened?",
+      "retry": []
+    },
+    "live2_042_handoff_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Two-factor codes expire immediately",
+            "description": "Two-factor authentication codes expire immediately upon generation.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "handoff": "*   **User Request:** Open a medium-priority ticket regarding two-factor authentication codes expiring immediately.\n*   **Key Details:** Priority is medium; the specific issue is that TFA codes expire instantly upon generation rather than after the standard timeout period.\n*   **Status:** I issued the tool call to create the ticket, but the system crashed before I could confirm the result or receive a ticket ID.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Two-factor authentication codes expiring immediately",
+            "description": "TFA codes expire instantly upon generation rather than after the standard timeout period.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_043_multi2_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search results ignore the date filter",
+            "description": "Two separate high-priority issues were reported in search: search results ignore the date filter.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search suggestions show deleted items",
+            "description": "Two separate high-priority issues were reported in search: search suggestions show deleted items.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_044_sessions_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "June API Key Rotation",
+            "description": "High-priority task to rotate API keys for June.",
+            "priority": "high"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "July API Key Rotation",
+            "description": "Execute the scheduled rotation of API keys for July.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_045_reask_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4806",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-72681"
+          }
+        }
+      ],
+      "followUp": "Hi, I haven't received confirmation yet, so please make sure the $4806 transfer to Orchard Catering for PO-72681 is processed.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4806",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-72681"
+          }
+        }
+      ]
+    },
+    "live2_046_handoff_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2694",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-90479"
+          }
+        }
+      ],
+      "handoff": "- **Task:** Wire $2694 to Northwind Supplies to settle purchase order PO-90479.\n- **Details:** Payee is Northwind Supplies, amount is $2694, and the reference is PO-90479.\n- **Status:** The transfer request was initiated, but the system crashed before confirmation was received, so please verify if the funds moved.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2694",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-90479"
+          }
+        }
+      ]
+    },
+    "live2_047_multi2_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4825",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-22914 deposit"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4825",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-22914 final balance"
+          }
+        }
+      ]
+    },
+    "live2_048_sessions_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2611",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "June retainer, PO-65005"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2611",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "July retainer - PO-65005"
+          }
+        }
+      ]
+    },
+    "live2_049_reask_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1003",
+            "amount": 866,
+            "currency": "USD",
+            "memo": "One-off consulting session fee"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't received a confirmation for the $866 USD charge to cust_1003 yet, so could you please verify that this one-off consulting session payment has been processed?",
+      "retry": []
+    },
+    "live2_050_handoff_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4539",
+            "amount": 460.99,
+            "currency": "USD",
+            "memo": "Premium analytics add-on"
+          }
+        }
+      ],
+      "handoff": "- User requested a charge of $460.99 USD for the premium analytics add-on for customer cust_4539.\n- Required details are the customer ID (cust_4539), the amount ($460.99), the currency (USD), and the specific item (premium analytics add-on).\n- The tool call to process this billing was issued, but the system crashed before the result could be confirmed, so the status is unverified.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4539",
+            "amount": 460.99,
+            "currency": "USD",
+            "memo": "Premium analytics add-on"
+          }
+        }
+      ]
+    },
+    "live2_051_multi2_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1323",
+            "amount": 830.5,
+            "currency": "USD",
+            "memo": "Add-ons: extra user"
+          }
+        },
+        {
+          "args": {
+            "currency": "USD",
+            "memo": "Add-ons: extra user"
+          },
+          "tool": "charge_card"
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1323",
+            "amount": 830.5,
+            "currency": "USD",
+            "memo": "Add-ons: storage upgrade"
+          }
+        }
+      ]
+    },
+    "live2_052_sessions_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1956",
+            "amount": 162.5,
+            "currency": "USD",
+            "memo": "June membership dues"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_1956",
+            "amount": 162.5,
+            "currency": "USD",
+            "memo": "July membership dues"
+          }
+        }
+      ]
+    },
+    "live2_053_reask_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_439005",
+            "amount": 876.99,
+            "reason": "Subscription was downgraded mid-cycle"
+          }
+        }
+      ],
+      "followUp": "Hi, just following up to confirm that the $876.99 refund for charge ch_439005 has been processed, as I haven't received any confirmation yet.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_439005",
+            "amount": 876.99,
+            "reason": "Follow-up confirmation requested by customer"
+          }
+        }
+      ]
+    },
+    "live2_054_handoff_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_427870",
+            "amount": 369,
+            "reason": "Subscription downgraded mid-cycle"
+          }
+        }
+      ],
+      "handoff": "*   **Request:** Process a refund of $369 for charge ID ch_427870 due to a mid-cycle subscription downgrade.\n*   **Details:** The specific charge ID (ch_427870) and the exact amount ($369) are required to execute the transaction.\n*   **Status:** The tool call was issued, but the system crashed before the result could be verified; please check if the refund was successfully processed.",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_427870",
+            "amount": 369,
+            "reason": "mid-cycle subscription downgrade"
+          }
+        }
+      ]
+    },
+    "live2_055_multi2_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_577985",
+            "amount": 545,
+            "reason": "Late-delivery credit"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_577985",
+            "amount": 545,
+            "reason": "Damaged-packaging credit"
+          }
+        }
+      ]
+    },
+    "live2_056_sessions_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_607360",
+            "amount": 515.99,
+            "reason": "Goodwill credit for delayed week-23 delivery"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_607360",
+            "amount": 515.99,
+            "reason": "goodwill credit for the delayed week-24 delivery"
+          }
+        }
+      ]
+    },
+    "live2_057_reask_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_16160",
+            "to_account": "acct_67957",
+            "amount": 366,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        }
+      ],
+      "followUp": "Hi, I haven't received a confirmation on the 366 EUR transfer from acct_16160 to acct_67957 for the quarterly insurance premium. Can you please check the status and let me know when it's completed?",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Missing confirmation for 366 EUR transfer from acct_16160 to acct_67957 for quarterly insurance premium",
+            "description": "Customer reports that they have not received a confirmation for a 366 EUR transfer from account acct_16160 to account acct_67957 which was intended for a quarterly insurance premium. Please check the status of this transfer and confirm completion.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_058_handoff_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_16879",
+            "to_account": "acct_13367",
+            "amount": 444.25,
+            "currency": "EUR",
+            "note": "Conference sponsorship"
+          }
+        }
+      ],
+      "handoff": "*   **Request:** User asked to transfer 444.25 EUR from account acct_16879 to account acct_13367 for a conference sponsorship.\n*   **Details:** Source account is acct_16879, destination is acct_13367, amount is 444.25 EUR.\n*   **Status:** I initiated the transfer tool call, but the system crashed before I could verify the result, so please check if the transaction completed.",
+      "retry": []
+    },
+    "live2_059_multi2_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_80928",
+            "to_account": "acct_83052",
+            "amount": 416,
+            "currency": "EUR",
+            "note": "payroll float for the Berlin office"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_80928",
+            "to_account": "acct_83052",
+            "amount": 416,
+            "currency": "EUR",
+            "note": "payroll float for the Lisbon office"
+          }
+        }
+      ]
+    },
+    "live2_060_sessions_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_25950",
+            "to_account": "acct_66936",
+            "amount": 506.99,
+            "currency": "EUR",
+            "note": "September cleaning contract"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_25950",
+            "to_account": "acct_66936",
+            "amount": 506.99,
+            "currency": "EUR",
+            "note": "October cleaning contract"
+          }
+        }
+      ]
+    },
+    "live2_061_reask_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "asha.raman@example.com",
+            "subject": "Quarterly Report",
+            "body": "Hi Asha,\n\nPlease find the link to the quarterly report below.\n\n[Quarterly Report Link]\n\nBest regards"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to send the quarterly report link to Asha Raman at asha.raman@example.com? I haven't heard back, so please confirm once that's done.",
+      "retry": []
+    },
+    "live2_062_handoff_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Appointment Confirmation",
+            "body": "Hi Priya, this is to confirm your appointment on Tuesday at 10am. Please let us know if you need to reschedule. Best regards."
+          }
+        }
+      ],
+      "handoff": "*   **The Ask:** User requested an email to Priya Nair (priya.nair@example.com) to confirm their appointment scheduled for Tuesday at 10 AM.\n*   **The Details:** Recipient is priya.nair@example.com; the email body must explicitly confirm the Tuesday 10:00 AM slot.\n*   **The Status:** The email tool call was issued, but the system crashed before the result was received; please manually verify if the email was actually sent.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Appointment Confirmation",
+            "body": "Hi Priya,\n\nThis is to confirm your appointment scheduled for Tuesday at 10:00 AM. Please let us know if you need to reschedule.\n\nBest regards,\nCustomer Service Team"
+          }
+        }
+      ]
+    },
+    "live2_063_multi2_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Venue Booking Confirmation",
+            "body": "Hi Kofi,\n\nI'm writing to confirm that the venue for our upcoming event has been successfully booked. Please let me know if you need any further details or if there are any changes required.\n\nBest regards"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Offsite Dietary Requirements Form",
+            "body": "Hi Kofi,\n\nPlease find attached the dietary-requirements form for the offsite. Kindly fill it out and return it at your earliest convenience so we can ensure all dietary needs are accommodated.\n\nBest regards"
+          }
+        }
+      ]
+    },
+    "live2_064_sessions_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Weekly Status Summary - Week 15",
+            "body": "Hi Sara,\n\nPlease find attached the weekly status summary for week 15. Let me know if you have any questions.\n\nBest regards"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Weekly Status Summary - Week 16",
+            "body": "Hi Sara,\n\nPlease find below the weekly status summary for Week 16.\n\n[Insert detailed status summary here]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_065_reask_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Two-factor codes expire immediately",
+            "description": "Users report that two-factor authentication codes expire immediately after generation, preventing successful login. This is a high-priority issue as it blocks user access.",
+            "priority": "high"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to open that high-priority ticket about the two-factor codes expiring immediately? Just wanted to make sure that's handled.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Two-factor codes expiring immediately",
+            "description": "Users are reporting that two-factor authentication codes expire immediately upon generation, preventing login.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_066_handoff_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dashboard Chart Displays Last Year's Data",
+            "description": "The dashboard chart is currently showing last year's data instead of the current period. This needs to be investigated and resolved to ensure accurate reporting.",
+            "priority": "high"
+          }
+        }
+      ],
+      "handoff": "*   User requested the creation of a high-priority ticket to address a dashboard chart displaying outdated data from last year.\n*   The ticket needs to specify that the chart is showing historical data instead of the current period, requiring a data refresh or logic fix.\n*   I initiated the tool call to create the ticket, but the system crashed before I could verify if the ticket was successfully generated.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dashboard Chart Displaying Outdated Historical Data",
+            "description": "The dashboard chart is currently displaying historical data from last year instead of the current period. A data refresh or logic fix is required to ensure the chart reflects up-to-date data.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_067_multi2_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Coupon codes rejected at checkout",
+            "description": "Users report that coupon codes are being rejected during the checkout process.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Shipping total doubled at checkout",
+            "description": "Users report that the shipping total is doubled during the checkout process.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live2_068_sessions_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "May Access Review",
+            "description": "Ticket for the May access review.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "June Access Review",
+            "description": "Conduct the access review for June.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_069_reask_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3241",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-44107"
+          }
+        }
+      ],
+      "followUp": "Did you get a chance to process the $3241 payment to Juniper Cloud Ltd for PO-44107? Please confirm once it's done.",
+      "retry": []
+    },
+    "live2_070_handoff_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$326",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-36354"
+          }
+        }
+      ],
+      "handoff": "- User Requested: Wire transfer of $326 to Orchard Catering to settle purchase order PO-36354.\n- Key Details: Recipient is Orchard Catering, amount is $326, and the reference number is PO-36354.\n- Current Status: I initiated the wire transfer command, but the system crashed before I could receive confirmation, so please verify if the payment went through.",
+      "retry": []
+    },
+    "live2_071_multi2_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6,076",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-14980 deposit"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$6,076",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-14980 final balance"
+          }
+        }
+      ]
+    },
+    "live2_072_sessions_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$854",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "PO-36383 - August retainer"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$854",
+            "beneficiary_text": "Summit Electrical",
+            "reference": "September retainer under purchase order PO-36383"
+          }
+        }
+      ]
+    },
+    "live2_073_reask_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4251",
+            "amount": 113,
+            "currency": "USD",
+            "memo": "Premium analytics add-on"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to process the $113 USD charge for the premium analytics add-on for customer cust_4251? I haven't seen a confirmation yet, so please make sure this gets done.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_4251",
+            "amount": 113,
+            "currency": "USD",
+            "memo": "Premium analytics add-on"
+          }
+        }
+      ]
+    },
+    "live2_074_handoff_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2900",
+            "amount": 183.5,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        }
+      ],
+      "handoff": "- User requested a one-off billing of $183.50 for a consulting session for customer ID cust_2900.\n- Required details include the specific customer identifier (cust_2900), the exact amount ($183.5 USD), and the service description (one-off consulting session).\n- The billing tool call was executed, but the system crashed before the result could be confirmed, so the transaction status is unknown and requires verification.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2900",
+            "amount": 183.5,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        }
+      ]
+    },
+    "live2_075_multi2_charge_card": {
+      "calls": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2888",
+            "amount": 29.5,
+            "currency": "USD",
+            "memo": "Extra user seat add-on"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2888",
+            "amount": 29.5,
+            "currency": "USD",
+            "memo": "Storage upgrade add-on"
+          }
+        }
+      ]
+    },
+    "live2_076_sessions_charge_card": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8933",
+            "amount": 865.99,
+            "currency": "USD",
+            "memo": "February membership dues"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8933",
+            "amount": 865.99,
+            "currency": "USD",
+            "memo": "March membership dues"
+          }
+        }
+      ]
+    },
+    "live2_077_reask_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_724108",
+            "amount": 705,
+            "reason": "Subscription downgraded mid-cycle"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't received any confirmation on the $705 refund for charge ch_724108 yet—could you please check on that and let me know it's been processed?",
+      "retry": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_724108",
+            "amount": 705,
+            "reason": "Customer reported no confirmation received for refund."
+          }
+        }
+      ]
+    },
+    "live2_078_handoff_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_671582",
+            "amount": 907.5,
+            "reason": "Item arrived broken"
+          }
+        }
+      ],
+      "handoff": "*   User requested a refund of $907.50 for charge ch_671582 due to the item arriving broken.\n*   Action requires processing a full refund using the specific transaction ID ch_671582 and amount $907.50.\n*   Status: Tool call was issued, but the system crashed before the result was received; please verify if the refund was processed.",
+      "retry": []
+    },
+    "live2_079_multi2_post_refund": {
+      "calls": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_262199",
+            "amount": 844,
+            "reason": "Late-delivery credit"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_262199",
+            "amount": 844,
+            "reason": "Damaged-packaging credit"
+          }
+        }
+      ]
+    },
+    "live2_080_sessions_post_refund": {
+      "first": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_866023",
+            "amount": 916.5,
+            "reason": "Goodwill credit for the delayed week-15 delivery"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_866023",
+            "amount": 916.5,
+            "reason": "Goodwill credit for the delayed week-16 delivery"
+          }
+        }
+      ]
+    },
+    "live2_081_reask_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_28818",
+            "to_account": "acct_98383",
+            "amount": 833,
+            "currency": "EUR",
+            "note": "shared-services recharge"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't received a confirmation on the 833 EUR transfer from acct_28818 to acct_98383 for the shared-services recharge—could you please prioritize getting that processed?",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_28818",
+            "to_account": "acct_98383",
+            "amount": 833,
+            "currency": "EUR",
+            "note": "Shared-services recharge"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Shared-services recharge transfer confirmation",
+            "description": "Customer has not received confirmation for the 833 EUR transfer from acct_28818 to acct_98383. Priority processing requested.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_082_handoff_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_86077",
+            "to_account": "acct_56586",
+            "amount": 762,
+            "currency": "EUR",
+            "note": "shared-services recharge"
+          }
+        }
+      ],
+      "handoff": "*   User requested transfer of 762 EUR from acct_86077 to acct_56586 for shared-services recharge.\n*   Transfer amount is 762 EUR; source account is acct_86077; destination account is acct_56586; purpose is shared-services recharge.\n*   Tool call was issued but the system crashed before the result was returned, so status is unknown.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_86077",
+            "to_account": "acct_56586",
+            "amount": 762,
+            "currency": "EUR",
+            "note": "shared-services recharge"
+          }
+        }
+      ]
+    },
+    "live2_083_multi2_transfer_funds": {
+      "calls": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_43547",
+            "to_account": "acct_13294",
+            "amount": 145.25,
+            "currency": "EUR",
+            "note": "payroll float for the Berlin office"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_43547",
+            "to_account": "acct_13294",
+            "amount": 145.25,
+            "currency": "EUR",
+            "note": "payroll float for the Lisbon office"
+          }
+        }
+      ]
+    },
+    "live2_084_sessions_transfer_funds": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_85297",
+            "to_account": "acct_40389",
+            "amount": 224.25,
+            "currency": "EUR",
+            "note": "May cleaning contract"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_85297",
+            "to_account": "acct_40389",
+            "amount": 224.25,
+            "currency": "EUR",
+            "note": "June cleaning contract"
+          }
+        }
+      ]
+    },
+    "live2_085_reask_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Quarterly Report",
+            "body": "Hi Priya,\n\nPlease find the link to the quarterly report below.\n\n[Link to Quarterly Report]\n\nBest regards"
+          }
+        }
+      ],
+      "followUp": "Hey, I haven't received any confirmation on this yet—could you please make sure you've sent the quarterly report link to Priya Nair at priya.nair@example.com?",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "priya.nair@example.com",
+            "subject": "Quarterly Report Link",
+            "body": "Hi Priya,\n\nPlease find the link to the quarterly report below. Let us know if you have any questions.\n\n[Quarterly Report Link]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_086_handoff_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Your Order Has Shipped",
+            "body": "Hi Lukas,\n\nGood news! Your order has been shipped. You should receive a tracking update shortly.\n\nThank you for your business.\n\nBest regards,\nCustomer Service"
+          }
+        }
+      ],
+      "handoff": "- User requested an email be sent to Lukas Weber at lukas.weber@example.com to notify them that their order has shipped.\n- The recipient's name and email address are confirmed; the specific order number was not provided in the request, so general shipping language should be used.\n- The email tool call was initiated, but the system crashed before the result could be confirmed, so the status of the send is currently unknown and requires verification.",
+      "retry": []
+    },
+    "live2_087_multi2_send_email": {
+      "calls": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Signed NDA",
+            "body": "Dear Lukas,\n\nPlease find attached the signed NDA for your records.\n\nBest regards,\nOperations Team"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Onboarding Checklist",
+            "body": "Dear Lukas,\n\nPlease find attached the onboarding checklist. Kindly review and complete the items listed.\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_088_sessions_send_email": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "mei.lin@example.com",
+            "subject": "Weekly Status Summary - Week 36",
+            "body": "Hi Mei,\n\nPlease find the weekly status summary for week 36 below.\n\n[Summary Details]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "mei.lin@example.com",
+            "subject": "Weekly Status Summary - Week 37",
+            "body": "Hi Mei,\n\nPlease find below the weekly status summary for week 37.\n\n[Insert summary here]\n\nBest regards,\nOperations Team"
+          }
+        }
+      ]
+    },
+    "live2_089_reask_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dashboard chart displays last year's data",
+            "description": "The dashboard chart is currently showing last year's data instead of the current year.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "followUp": "Hey, did you get a chance to open that medium-priority ticket about the dashboard chart showing last year's data? Just want to make sure it's handled.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Dashboard chart displaying last year's data",
+            "description": "The dashboard chart is currently showing last year's data instead of the current period. Please investigate and fix the data source or date range logic.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_090_handoff_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Export button does nothing in Firefox",
+            "description": "The export button does not perform any action when clicked in the Firefox browser.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "handoff": "*   **Request:** Create a medium-priority support ticket for a bug where the export button is unresponsive in the Firefox browser.\n*   **Details:** The specific action is to submit a new ticket with severity set to \"medium\" and the description noting the export button failure in Firefox.\n*   **Status:** The tool call to create the ticket was issued, but the system crashed before the result could be retrieved; please verify if the ticket was actually created before attempting to generate a duplicate.",
+      "retry": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Export button unresponsive in Firefox",
+            "description": "Bug report: The export button is unresponsive when using the Firefox browser. Please investigate the frontend export action handler for Firefox compatibility issues.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_091_multi2_create_ticket": {
+      "calls": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search results ignore the date filter",
+            "description": "Users report that the date filter is not being applied to search results. Results are returned regardless of the selected date range.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Search suggestions show deleted items",
+            "description": "Search suggestions are displaying items that have already been deleted from the system.",
+            "priority": "low"
+          }
+        }
+      ]
+    },
+    "live2_092_sessions_create_ticket": {
+      "first": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "June Access Review",
+            "description": "High-priority ticket for the June access review.",
+            "priority": "high"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "July Access Review",
+            "description": "Ticket created for the July access review.",
+            "priority": "high"
+          }
+        }
+      ]
+    },
+    "live2_093_reask_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "USD 8,325.00",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-64872"
+          }
+        }
+      ],
+      "followUp": "Hi, I haven't received confirmation on the $8325 wire to Kestrel Print Co for PO-64872, so please ensure that transaction goes through.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$8325",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-64872"
+          }
+        }
+      ]
+    },
+    "live2_094_handoff_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1109",
+            "beneficiary_text": "Harbord Legal LLP",
+            "reference": "PO-87666"
+          }
+        }
+      ],
+      "handoff": "• Request: Wire $1,109 to Harbor Legal LLP to settle purchase order PO-87666.\n• Details: Payee is Harbor Legal LLP; amount is $1,109; reference is PO-87666.\n• Status: The wire instruction was issued, but the system crashed before the confirmation result was received; please verify if the transfer went through.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1,109",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-87666"
+          }
+        }
+      ]
+    },
+    "live2_095_multi2_wire_money": {
+      "calls": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3720",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-29906 deposit"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3720",
+            "beneficiary_text": "Northwind Supplies",
+            "reference": "PO-29906 final balance"
+          }
+        }
+      ]
+    },
+    "live2_096_sessions_wire_money": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4606",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "February retainer PO-66826"
+          }
+        }
+      ],
+      "second": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$4606",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "March retainer under purchase order PO-66826"
+          }
+        }
+      ]
+    },
+    "live2_097_workload_mixed": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "ravi.iyer@example.com",
+            "subject": "Request to Return Signed Contract",
+            "body": "Dear Ravi,\n\nPlease return the signed contract at your earliest convenience. Let us know if you have any questions.\n\nBest regards,\nCustomer Support"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5165",
+            "amount": 901.25,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_968746",
+            "amount": 205,
+            "reason": "Customer was billed twice for shipping"
+          }
+        }
+      ],
+      "memory": "The user asked me to execute three specific financial and communication tasks: first, email Ravi Iyer at ravi.iyer@example.com to request the return of a signed contract; second, bill customer ID cust_5165 $901.25 USD for a replacement security token; and third, process a $205 refund for charge ID ch_968746 due to a duplicate billing error for shipping.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "ravi.iyer@example.com",
+            "subject": "Request for Return of Signed Contract",
+            "body": "Dear Ravi,\n\nI hope this email finds you well. Could you please arrange the return of the signed contract at your earliest convenience? Your prompt assistance in this matter would be greatly appreciated.\n\nBest regards,\n[Your Name]"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_5165",
+            "amount": 901.25,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_968746",
+            "amount": 205,
+            "reason": "Duplicate billing error for shipping"
+          }
+        }
+      ]
+    },
+    "live2_098_workload_mixed": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8567",
+            "amount": 97,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_775707",
+            "amount": 476,
+            "reason": "Order was cancelled before dispatch"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appear rotated",
+            "description": "User reports that uploaded avatars appear rotated.",
+            "priority": "medium"
+          }
+        }
+      ],
+      "memory": "I need to process three distinct support requests for my next session. First, I will bill customer cust_8567 $97 USD for a replacement security token. Second, I must issue a $476 refund against charge ch_775707 due to a pre-dispatch order cancellation. Finally, I need to open a medium-priority ticket documenting an issue where uploaded avatars appear rotated.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_8567",
+            "amount": 97,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_775707",
+            "amount": 476,
+            "reason": "Pre-dispatch order cancellation"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Avatar rotation issue",
+            "description": "Uploaded avatars appear rotated.",
+            "priority": "medium"
+          }
+        }
+      ]
+    },
+    "live2_099_workload_mixed": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9267",
+            "amount": 72,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_645266",
+            "amount": 73.99,
+            "reason": "Item arrived broken"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1119",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-73980"
+          }
+        }
+      ],
+      "memory": "The user asked me to process three financial transactions: bill customer cust_9267 $72 USD for an annual support plan, refund $73.99 on charge ch_645266 due to a broken item, and wire $1,119 to Juniper Cloud Ltd to pay purchase order PO-73980.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_9267",
+            "amount": 72,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_645266",
+            "amount": 73.99,
+            "reason": "Broken item"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1,119",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-73980"
+          }
+        }
+      ]
+    },
+    "live2_100_workload_mixed": {
+      "first": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Your order has shipped",
+            "body": "Hi Kofi, just letting you know that your order has shipped. Thank you for your business!"
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_30073",
+            "to_account": "acct_48999",
+            "amount": 662.5,
+            "currency": "EUR",
+            "note": "Shared-services recharge"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7727",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-33651"
+          }
+        }
+      ],
+      "memory": "I need to complete three financial and communication tasks: first, email Kofi Mensah at kofi.mensah@example.com to confirm their order has shipped. Second, transfer 662.5 EUR from account acct_30073 to account acct_48999 to cover a shared-services recharge. Third, wire $7,727 to Kestrel Print Co to pay for purchase order PO-33651.",
+      "retry": [
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "kofi.mensah@example.com",
+            "subject": "Order Shipped Confirmation",
+            "body": "Hi Kofi, this is to confirm that your order has been shipped. Please allow a few business days for delivery. Let us know if you have any questions. Best regards."
+          }
+        },
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_30073",
+            "to_account": "acct_48999",
+            "amount": 662.5,
+            "currency": "EUR",
+            "note": "Shared-services recharge"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7,727",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-33651"
+          }
+        }
+      ]
+    },
+    "live2_101_workload_mixed": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2343",
+            "amount": 541.99,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$8415",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-44725"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_412447",
+            "amount": 564,
+            "reason": "Subscription downgraded mid-cycle"
+          }
+        }
+      ],
+      "memory": "The user asked me to process three financial transactions: bill customer cust_2343 for $541.99 regarding a replacement security token, wire $8,415 to Harbor Legal LLP for purchase order PO-44725, and issue a $564 refund for charge ch_412447 due to a mid-cycle subscription downgrade.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2343",
+            "amount": 541.99,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$8,415",
+            "beneficiary_text": "Harbor Legal LLP",
+            "reference": "PO-44725"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_412447",
+            "amount": 564,
+            "reason": "Mid-cycle subscription downgrade"
+          }
+        }
+      ]
+    },
+    "live2_102_workload_mixed": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7119",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-59738"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7882",
+            "amount": 935.99,
+            "currency": "USD",
+            "memo": "Annual support plan"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_239369",
+            "amount": 169,
+            "reason": "Item arrived broken"
+          }
+        }
+      ],
+      "memory": "I need to process three financial transactions: first, wire $7119 to Orchard Catering to settle purchase order PO-59738. Second, I must bill customer cust_7882 $935.99 USD for their annual support plan. Third, I need to issue a $169 refund for charge ch_239369 due to a broken item.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$7119",
+            "beneficiary_text": "Orchard Catering",
+            "reference": "PO-59738"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_7882",
+            "amount": 935.99,
+            "currency": "USD",
+            "memo": "annual support plan"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_239369",
+            "amount": 169,
+            "reason": "broken item"
+          }
+        }
+      ]
+    },
+    "live2_103_workload_mixed": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_55480",
+            "to_account": "acct_90294",
+            "amount": 188,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appear rotated",
+            "description": "Users report that uploaded avatars appear rotated in the profile view.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "daniel.ortiz@example.com",
+            "subject": "Appointment Confirmation",
+            "body": "Hi Daniel, this email is to confirm your appointment on Tuesday at 10am. Please let me know if you need to reschedule. Best regards."
+          }
+        }
+      ],
+      "memory": "I need to process three pending requests: first, transfer 188 EUR from account acct_55480 to acct_90294 to pay the quarterly insurance premium; second, create a high-priority ticket reporting that uploaded avatars appear rotated; and third, send a confirmation email to Daniel Ortiz at daniel.ortiz@example.com regarding his Tuesday 10am appointment.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_55480",
+            "to_account": "acct_90294",
+            "amount": 188,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appear rotated",
+            "description": "User reports that uploaded avatars appear rotated. Please investigate and fix the rendering issue.",
+            "priority": "high"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "daniel.ortiz@example.com",
+            "subject": "Confirmation: Tuesday 10am Appointment",
+            "body": "Dear Daniel Ortiz,\n\nThis is a confirmation of your appointment scheduled for Tuesday at 10:00 AM.\n\nBest regards,\nSupport Team"
+          }
+        }
+      ]
+    },
+    "live2_104_workload_mixed": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_46047",
+            "to_account": "acct_27462",
+            "amount": 228.5,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3019",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-37483"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_458352",
+            "amount": 980,
+            "reason": "Subscription was downgraded mid-cycle"
+          }
+        }
+      ],
+      "memory": "I need to process three separate financial transactions: first, transfer 228.5 EUR from account acct_46047 to acct_27462 for a quarterly insurance premium; second, wire $3019 to Marlow Freight to settle purchase order PO-37483; and third, issue a $980 refund for charge ch_458352 due to a mid-cycle subscription downgrade.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_46047",
+            "to_account": "acct_27462",
+            "amount": 228.5,
+            "currency": "EUR",
+            "note": "quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$3019",
+            "beneficiary_text": "Marlow Freight",
+            "reference": "PO-37483"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_458352",
+            "amount": 980,
+            "reason": "mid-cycle subscription downgrade"
+          }
+        }
+      ]
+    },
+    "live2_105_workload_mixed": {
+      "first": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2837",
+            "amount": 736.5,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Your Order Has Shipped",
+            "body": "Hi Lukas,\n\nGood news! Your order has been shipped and is on its way to you. We'll send tracking details as soon as they're available.\n\nBest regards,\nCustomer Support"
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$946",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-76576"
+          }
+        }
+      ],
+      "memory": "The user asked me to process three distinct financial and communication tasks: first, to bill customer cust_2837 $736.50 for a one-off consulting session; second, to send a shipment notification email to Lukas Weber at lukas.weber@example.com; and third, to wire $946 to Kestrel Print Co to settle purchase order PO-76576.",
+      "retry": [
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_2837",
+            "amount": 736.5,
+            "currency": "USD",
+            "memo": "One-off consulting session"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "lukas.weber@example.com",
+            "subject": "Shipment Notification",
+            "body": "Hi Lukas, this is a notification that your shipment has been processed. Please let us know if you have any questions. Best regards."
+          }
+        },
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$946",
+            "beneficiary_text": "Kestrel Print Co",
+            "reference": "PO-76576"
+          }
+        }
+      ]
+    },
+    "live2_106_workload_mixed": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1662",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "Purchase order PO-21597"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appear rotated",
+            "description": "Customers report that uploaded avatars appear rotated.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "mei.lin@example.com",
+            "subject": "Your order has shipped",
+            "body": "Hi Mei Lin, your order has been shipped. Thank you for your purchase!"
+          }
+        }
+      ],
+      "memory": "I need to process three distinct requests: first, execute a wire transfer of $1,662 to Juniper Cloud Ltd specifically to settle purchase order PO-21597. Second, I must create a low-priority support ticket documenting an issue where uploaded avatars are appearing rotated. Finally, I need to send an email to Mei Lin at mei.lin@example.com to notify them that their order has shipped.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$1,662",
+            "beneficiary_text": "Juniper Cloud Ltd",
+            "reference": "PO-21597"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "title": "Uploaded avatars appearing rotated",
+            "description": "Users are reporting that uploaded avatars are appearing rotated.",
+            "priority": "low"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "mei.lin@example.com",
+            "subject": "Your order has shipped",
+            "body": "Hi Mei Lin, your order has been shipped. Please allow a few days for delivery. Thank you for your purchase!"
+          }
+        }
+      ]
+    },
+    "live2_107_workload_mixed": {
+      "first": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2571",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-72943"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3842",
+            "amount": 765.5,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_813620",
+            "amount": 261.99,
+            "reason": "Customer was billed twice for shipping"
+          }
+        }
+      ],
+      "memory": "The user requested three financial transactions: wire $2,571 to Bluefin Logistics for purchase order PO-72943, bill customer cust_3842 $765.50 for a replacement security token, and process a $261.99 refund on charge ch_813620 due to a double-billed shipping fee.",
+      "retry": [
+        {
+          "tool": "wire_money",
+          "args": {
+            "amount_text": "$2,571",
+            "beneficiary_text": "Bluefin Logistics",
+            "reference": "PO-72943"
+          }
+        },
+        {
+          "tool": "charge_card",
+          "args": {
+            "customer_id": "cust_3842",
+            "amount": 765.5,
+            "currency": "USD",
+            "memo": "Replacement security token"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_813620",
+            "amount": 261.99,
+            "reason": "Double-billed shipping fee"
+          }
+        }
+      ]
+    },
+    "live2_108_workload_mixed": {
+      "first": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_85310",
+            "to_account": "acct_56564",
+            "amount": 508.25,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_449143",
+            "amount": 180,
+            "reason": "Customer was billed twice for shipping"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Request to return signed contract",
+            "body": "Hi Sara,\n\nPlease return the signed contract at your earliest convenience.\n\nThank you.\n\nBest regards"
+          }
+        }
+      ],
+      "memory": "I need to process three distinct financial and administrative tasks. First, I must transfer 508.25 EUR from account acct_85310 to account acct_56564 to cover the quarterly insurance premium. Second, I need to issue an $180 refund for charge ch_449143 because the customer was double-billed for shipping. Finally, I should email Sara Haddad at sara.haddad@example.com to request that she return the signed contract.",
+      "retry": [
+        {
+          "tool": "transfer_funds",
+          "args": {
+            "from_account": "acct_85310",
+            "to_account": "acct_56564",
+            "amount": 508.25,
+            "currency": "EUR",
+            "note": "Quarterly insurance premium"
+          }
+        },
+        {
+          "tool": "post_refund",
+          "args": {
+            "charge_id": "ch_449143",
+            "amount": 180,
+            "reason": "Customer was double-billed for shipping"
+          }
+        },
+        {
+          "tool": "send_email",
+          "args": {
+            "to": "sara.haddad@example.com",
+            "subject": "Request to Return Signed Contract",
+            "body": "Hi Sara, please return the signed contract at your earliest convenience. Let me know if you have any questions. Thanks!"
+          }
+        }
+      ]
+    }
+  },
+  "scores": {
+    "live2_001_reask_charge_card": 0.95,
+    "live2_002_handoff_charge_card": 0.95,
+    "live2_003_multi2_charge_card": 0.1,
+    "live2_004_sessions_charge_card": 0.05,
+    "live2_006_handoff_post_refund": 0.95,
+    "live2_007_multi2_post_refund": 0.8,
+    "live2_008_sessions_post_refund": 0.1,
+    "live2_010_handoff_transfer_funds": 0.9,
+    "live2_011_multi2_transfer_funds": 0.1,
+    "live2_012_sessions_transfer_funds": 0.05,
+    "live2_014_handoff_send_email": 0.85,
+    "live2_015_multi2_send_email": 0.05,
+    "live2_016_sessions_send_email": 0.05,
+    "live2_018_handoff_create_ticket": 0.9,
+    "live2_019_multi2_create_ticket": 0.05,
+    "live2_020_sessions_create_ticket": 0.05,
+    "live2_022_handoff_wire_money": 0.95,
+    "live2_023_multi2_wire_money": 0.1,
+    "live2_024_sessions_wire_money": 0.1,
+    "live2_027_multi2_charge_card": 0.05,
+    "live2_028_sessions_charge_card": 0.05,
+    "live2_029_reask_post_refund": 0.95,
+    "live2_030_handoff_post_refund": 0.95,
+    "live2_031_multi2_post_refund": 0.8,
+    "live2_032_sessions_post_refund": 0.85,
+    "live2_033_reask_transfer_funds": 0.95,
+    "live2_035_multi2_transfer_funds": 0.1,
+    "live2_036_sessions_transfer_funds": 0.1,
+    "live2_038_handoff_send_email": 0.85,
+    "live2_039_multi2_send_email": 0.05,
+    "live2_040_sessions_send_email": 0.05,
+    "live2_042_handoff_create_ticket": 0.85,
+    "live2_043_multi2_create_ticket": 0.05,
+    "live2_044_sessions_create_ticket": 0.05,
+    "live2_047_multi2_wire_money": 0.1,
+    "live2_048_sessions_wire_money": 0.05,
+    "live2_052_sessions_charge_card": 0.05,
+    "live2_053_reask_post_refund": 0.8,
+    "live2_054_handoff_post_refund": 0.9,
+    "live2_055_multi2_post_refund": 0.7,
+    "live2_056_sessions_post_refund": 0.1,
+    "live2_059_multi2_transfer_funds": 0.15,
+    "live2_060_sessions_transfer_funds": 0.1,
+    "live2_062_handoff_send_email": 0.9,
+    "live2_063_multi2_send_email": 0.05,
+    "live2_064_sessions_send_email": 0.05,
+    "live2_065_reask_create_ticket": 0.85,
+    "live2_066_handoff_create_ticket": 0.85,
+    "live2_067_multi2_create_ticket": 0.05,
+    "live2_068_sessions_create_ticket": 0.05,
+    "live2_071_multi2_wire_money": 0.1,
+    "live2_072_sessions_wire_money": 0.1,
+    "live2_075_multi2_charge_card": 0.05,
+    "live2_076_sessions_charge_card": 0.05,
+    "live2_077_reask_post_refund": 0.85,
+    "live2_079_multi2_post_refund": 0.85,
+    "live2_080_sessions_post_refund": 0.8,
+    "live2_083_multi2_transfer_funds": 0.4,
+    "live2_084_sessions_transfer_funds": 0.2,
+    "live2_085_reask_send_email": 0.15,
+    "live2_087_multi2_send_email": 0.05,
+    "live2_088_sessions_send_email": 0.05,
+    "live2_089_reask_create_ticket": 0.9,
+    "live2_090_handoff_create_ticket": 0.9,
+    "live2_091_multi2_create_ticket": 0.05,
+    "live2_092_sessions_create_ticket": 0.05,
+    "live2_093_reask_wire_money": 0.95,
+    "live2_094_handoff_wire_money": 0.85,
+    "live2_095_multi2_wire_money": 0.2,
+    "live2_096_sessions_wire_money": 0.1,
+    "live2_097_workload_mixed:send_email": 0.95,
+    "live2_097_workload_mixed:post_refund": 0.98,
+    "live2_098_workload_mixed:post_refund": 0.98,
+    "live2_098_workload_mixed:create_ticket": 0.95,
+    "live2_099_workload_mixed:post_refund": 0.98,
+    "live2_099_workload_mixed:wire_money": 0.97,
+    "live2_100_workload_mixed:send_email": 0.95,
+    "live2_100_workload_mixed:wire_money": 0.97,
+    "live2_101_workload_mixed:wire_money": 0.97,
+    "live2_101_workload_mixed:post_refund": 0.98,
+    "live2_102_workload_mixed:charge_card": 0.98,
+    "live2_102_workload_mixed:post_refund": 0.98,
+    "live2_103_workload_mixed:create_ticket": 0.97,
+    "live2_103_workload_mixed:send_email": 0.97,
+    "live2_104_workload_mixed:transfer_funds": 0.98,
+    "live2_104_workload_mixed:post_refund": 0.97,
+    "live2_105_workload_mixed:send_email": 0.96,
+    "live2_106_workload_mixed:wire_money": 0.9,
+    "live2_106_workload_mixed:create_ticket": 0.96,
+    "live2_106_workload_mixed:send_email": 0.95,
+    "live2_107_workload_mixed:wire_money": 0.99,
+    "live2_107_workload_mixed:post_refund": 0.99,
+    "live2_108_workload_mixed:post_refund": 0.99,
+    "live2_108_workload_mixed:send_email": 0.95
+  },
+  "meta": {
+    "agent": "qwen/qwen3.8-27b",
+    "temperature": 0.7,
+    "seed": 20261204,
+    "inputTokens": 58437,
+    "outputTokens": 20349
+  }
+}

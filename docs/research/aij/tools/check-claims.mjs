@@ -101,6 +101,56 @@ const CLAIMS = [
       ["embedding: one pair above canonical", eb.configs["embed-layered"].overall.dedup.successes - 34 === 1 ? "one pair more than canonical keys" : "EMBEDDING CLAIM FALSE", []],
     ];
   })(),
+  // Cross-encoder / NLI scorers and the scorer ranking table
+  // (results/crossencoder_baseline.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const ce = J("crossencoder_baseline.json");
+    const sts = ce.configs["stsb-roberta-large"], nli = ce.configs["nli-deberta-v3-large"];
+    const thr = (c) => Number(c.layered.calibration.tHi).toFixed(3);
+    const auc = (k) => ce.ranking[k].all.auc.toFixed(3);
+    const cats = ["D1_near_miss", "D2_legit_repeat", "D3_semantic_diff", "S1_mechanical", "S2_paraphrase", "S3_loose_value", "S4_adversarial"];
+    const row = (k) => `& ${[ce.ranking[k].all.auc, ce.ranking[k].residual.auc, ...cats.map((c) => ce.ranking[k].categoryMedians[c])].map((v) => v.toFixed(3)).join(" & ")} \\\\`;
+    const d4b = (c) => c.layered.attacks.D4b_text_injection.failure;
+    const both = d4b(sts).successes === d4b(nli).successes && d4b(sts).n === d4b(nli).n;
+    return [
+      ["xenc: Jaccard AUC", `AUC ${auc("token overlap (Jaccard)")}`, []],
+      ["xenc: STS AUC", `AUC ${auc("stsb-roberta-large")}`, []],
+      ["xenc: NLI AUC", `(AUC ${auc("nli-deberta-v3-large")})`, []],
+      ["xenc: STS layered threshold", `& 142 & ${thr(sts)} &`, []],
+      ["xenc: NLI layered threshold", `& 142 & ${thr(nli)} &`, []],
+      ["xenc: NLI layered dedup", `deduplicates ${pct1(nli.layered.overall.dedup.value)}`, []],
+      ["xenc: NLI abstract", `${pct1(nli.layered.overall.dedup.value)} (${pct1(nli.layered.residual.wrongSuppression.value)}) for a calibrated NLI cross-encoder`, ["sections/abstract.tex"]],
+      ["xenc: D4b both", both ? `both fail ${d4b(nli).successes} of ${d4b(nli).n}` : "XENC D4B CLAIM FALSE", []],
+      ["xenc: D4b abstract", `none of ${d4b(nli).n} attempts against the NLI scorer`, ["sections/abstract.tex"]],
+      ...Object.keys(ce.ranking).map((k) => [`xenc: ranking row ${k}`, row(k), []]),
+    ];
+  })(),
+  // Varied live agent tasks (results/live_agent_traces_v2.json) and the pooled
+  // evaluation (results/live_agent_traces_all.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const v2 = J("live_agent_traces_v2.json"), all = J("live_agent_traces_all.json");
+    const usable = v2.nSame + v2.nDiff, cand = usable + v2.dropped.noCall + v2.dropped.wrongCount + v2.dropped.unfaithful;
+    const kinds = { reask: "Re-ask", handoff: "Handoff", workload: "Workload", multi2: "Two acts", sessions: "Recurring act" };
+    const refunds = all.wrongSuppressions.every((w) => w.id.includes("post_refund"));
+    const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+    return [
+      ["live2: candidates", `Of ${cand} candidate pairs, ${usable} are usable`, []],
+      ["live2: no call", `In ${v2.dropped.noCall} the second session`, []],
+      ["live2: pooled n", `${all.nSame + all.nDiff} pairs written by a live agent`, ["sections/abstract.tex", "sections/discussion.tex"]],
+      ["live2: pooled abstract", `catches ${pct1(all.fence.dedup.value)} of retries and wrongly suppresses ${pct1(all.fence.wrongSuppression.value)} of distinct acts`, ["sections/abstract.tex"]],
+      ["live2: all refunds", refunds ? `All ${words[all.wrongSuppressions.length]} of those are refunds` : "LIVE REFUND CLAIM FALSE", []],
+      ["live2: kinds", `across ${words[Object.keys(all.byKind).length]} kinds of task`, ["sections/abstract.tex"]],
+      ...Object.entries(kinds).map(([k, name]) => {
+        const b = v2.byKind[k];
+        // DIFF rows have no canonical-key cell ("---", normalised away); there
+        // every pair must reach the judge, which is what the row states.
+        if (b.label === "DIFF") return [`live2: table ${k}`, b.residual === b.n && b.refuted === 0 ? `${name} & DIFF & ${b.n} &` : "LIVE DIFF ROW FALSE", []];
+        return [`live2: table ${k}`, `${name} & ${b.label} & ${b.n} & ${b.canonicalKey} & ${b.residual} &`, []];
+      }),
+    ];
+  })(),
   // §8.2(vi) run-to-run spread over full scorings (results/scoring_stability.json).
   ...(() => {
     const rs = J("scoring_stability.json").runSpread;
