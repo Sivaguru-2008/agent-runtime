@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE (audit 2026-12-03): generates SYNTHETIC traces from templates; they are not
+# agent output. For real agent-written retries see src/experiments/liveAgentTraces.js.
 """
 Realistic Multi-Turn Agent Execution Trace Generator.
 Simulates autonomous multi-turn agent interaction histories containing:

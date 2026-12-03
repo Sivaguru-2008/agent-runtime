@@ -13,7 +13,7 @@ node docs/research/tmlr/tools/package-anonymous.mjs
 
 `build.mjs` regenerates figures and tables from the results, checks every
 quoted interval and headline claim, runs the artifact verifier and an
-anonymity scan, then compiles `main.pdf`. Last build (2026-12-02): 57 pages,
+anonymity scan, then compiles `main.pdf`. Last build (2026-12-03): 56 pages,
 main text about 15 pages (references start on p. 16), the rest appendices;
 0 undefined references, 0 overfull lines, no identifying strings, empty PDF
 metadata.

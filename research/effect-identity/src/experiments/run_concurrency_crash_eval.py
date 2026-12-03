@@ -31,6 +31,7 @@ import os
 import hashlib
 import uuid
 import random
+import tempfile
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Tuple, Any
 
@@ -185,7 +186,7 @@ class RuntimeFence:
 
 def run_evaluation(num_trials_per_scenario: int = 100) -> dict:
     results = {}
-    test_db_dir = "audit/test_scratch"
+    test_db_dir = os.path.join(tempfile.gettempdir(), "crash_eval_scratch")
     os.makedirs(test_db_dir, exist_ok=True)
 
     print(f"Executing 10 Failure & Concurrency Injection Scenarios (N={num_trials_per_scenario} each)...")
@@ -645,7 +646,7 @@ def run_evaluation(num_trials_per_scenario: int = 100) -> dict:
     except: pass
 
     # Compute overall benchmark statistics
-    output_path = "audit/concurrency_crash_empirical_results.json"
+    output_path = "results/concurrency_crash_eval.json"
     with open(output_path, "w") as f:
         json.dump(results, f, indent=2)
 

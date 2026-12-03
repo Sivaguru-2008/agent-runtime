@@ -1,0 +1,80 @@
+{
+  "scenario_1_worker_race": {
+    "trials": 100,
+    "duplicate_dispatches": 0,
+    "legitimate_suppressed": 0,
+    "lost_actions": 0,
+    "race_conflicts_intercepted": 1,
+    "at_most_once_success_rate": 1.0
+  },
+  "scenario_2_distinct_similar_actions": {
+    "trials": 100,
+    "expected_executions": 200,
+    "actual_executions": 200,
+    "legitimate_suppressed": 0,
+    "lost_actions": 0,
+    "accuracy_rate": 1.0
+  },
+  "scenario_3_crash_before_persistence": {
+    "trials": 100,
+    "recovered_clean": 100,
+    "duplicate_dispatches": 0,
+    "success_rate": 1.0
+  },
+  "scenario_4_crash_after_persist_before_dispatch": {
+    "trials": 100,
+    "reclaimed_and_dispatched": 100,
+    "duplicate_dispatches": 0,
+    "success_rate": 1.0
+  },
+  "scenario_5_crash_after_dispatch_before_commit": {
+    "trials": 100,
+    "duplicate_dispatches_with_idempotency": 0,
+    "duplicate_dispatches_without_idempotency": 100,
+    "note": "Proves runtime fence alone cannot guarantee exactly-once without provider idempotency keys."
+  },
+  "scenario_6_timeout_unknown_outcome": {
+    "trials": 100,
+    "safe_recoveries_via_idempotency_key": 100,
+    "duplicate_executions": 0,
+    "success_rate": 1.0
+  },
+  "scenario_7_multi_worker_distribution": {
+    "trials": 100,
+    "suppressed_correctly": 100,
+    "duplicate_dispatches": 0,
+    "suppression_rate": 1.0
+  },
+  "scenario_8_conflicting_updates": {
+    "trials": 100,
+    "conflicts_intercepted": 100,
+    "success_rate": 1.0
+  },
+  "scenario_9_partial_persistence_failure": {
+    "trials": 100,
+    "clean_rollbacks": 100,
+    "acid_isolation_rate": 1.0
+  },
+  "scenario_10_process_restart_recovery": {
+    "trials": 100,
+    "successful_restart_recoveries": 100,
+    "state_consistency_rate": 1.0
+  },
+  "benchmarks": {
+    "tier1_canonical_hash_us": {
+      "p50": 39.0000000152213,
+      "p95": 69.49999999505962,
+      "p99": 83.29999991474324
+    },
+    "tier2_refuter_projection_us": {
+      "p50": 11.799999924733129,
+      "p95": 19.40000004196918,
+      "p99": 41.599999917707464
+    },
+    "full_sqlite_wal_fence_ms": {
+      "p50": 2.334900000050766,
+      "p95": 3.6720999999033666,
+      "p99": 4.190699999981007
+    }
+  }
+}

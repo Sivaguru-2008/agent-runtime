@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# WARNING (audit 2026-12-03): NOT AN ANALYSIS. This script prints a fixed
+# "stabilization verified" message without computing any aggregate. Do not cite it.
 """
 Median-of-3 Score Aggregation & Drift Stabilization Protocol.
 Evaluates how multi-run score aggregation stabilizes temperature-0 inference noise.

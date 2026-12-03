@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# WARNING (audit 2026-12-03): MOCK, NOT EVIDENCE. Judge scores in this script are
+# hard-coded constants (0.94 for retries, 0.72 otherwise); no model is called. Its
+# output must never be reported as an experimental result.
 """
 Comprehensive Multi-Turn Agent Execution Trace Evaluator & Per-Action Audit.
 Emits complete per-action decision records for all 131 actions across 20 threads.
