@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 /**
  * Minimal non-streaming Groq client (OpenAI-compatible /chat/completions).
  * Zero dependencies. Reads GROQ_API_KEY from apps/api/.env or the repo root
- * .env, same convention as agent-runtime. Retries on 429/5xx with backoff.
+ * .env, the same convention as the API app. Retries on 429/5xx with backoff.
  */
 
 const here = dirname(fileURLToPath(import.meta.url));

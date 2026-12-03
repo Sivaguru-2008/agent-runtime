@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-025",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "3ab42353c9b7e4939e24fad99974a047e92ec5253a96eabe328e76ae51408e5c",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC4-WTR\n  component: hydrant-mapping\n  priority: P1\n  situation: The hydrant-mapping module syncs GPS coordinates from the field tablets to the central GIS database. Since the v3.2 update last Tuesday, tablets at the Northside depot are failing with error code E-404 when syncing hydrants in the Elm Street district. This frequently blocks emergency response routing when hydrant status flags are not updated in real-time.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC4-WTR\", component = \"hydrant-mapping\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:36:10.564Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC4-WTR\",\n    \"component\": \"hydrant-mapping\",\n    \"priority\": \"P1\",\n    \"title\": \"E-404 sync failure for Elm Street hydrants on Northside depot tablets (v3.2 update)\",\n    \"description\": \"Since the v3.2 rollout on Tuesday, 2024-10-01, all field tablets stationed at the Northside depot are encountering error code E-404 when attempting to sync hydrant GPS coordinates for the Elm Street district. Steps to reproduce: 1) Open the hydrant-mapping app on a Northside tablet, 2) select any hydrant in Elm Street, 3) press 'Sync'. The server returns HTTP 404 with message \\\"Resource not found\\\". The issue blocks real‑time updates of hydrant status flags, delaying emergency response routing. Affected sites: Northside depot (5 tablets), Elm Street district (≈120 hydrants). Requested: urgent investigation and fix to restore sync functionality.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC4-WTR\",\n      \"component\": \"hydrant-mapping\",\n      \"priority\": \"P1\",\n      \"title\": \"Northside depot tablets cannot sync Elm Street hydrants – error E-404 after v3.2\",\n      \"description\": \"After the v3.2 deployment on 2024-10-01, every tablet at the Northside depot fails with error E-404 when syncing GPS data for hydrants located on Elm Street. Reproduction steps: launch the mapping app, choose any Elm Street hydrant, tap 'Sync', and the server responds with a 404 \\\"Resource not found\\\". This prevents real‑time status flag updates and hampers emergency routing. Impacted hardware: 5 tablets at Northside; affected assets: ~120 hydrants in Elm Street. Please prioritize a fix.\"\n    },\n    {\n      \"project\": \"TKC4-WTR\",\n      \"component\": \"hydrant-mapping\",\n      \"priority\": \"P1\",\n      \"title\": \"Sync error E-404 on Elm Street hydrants from Northside depot tablets post‑v3.2\",\n      \"description\": \"Following the v3.2 update released on Tuesday, 2024‑10‑01, all Northside depot field tablets are receiving a 404 (E-404) error when trying to push GPS coordinates for hydrants in the Elm Street area. To replicate: open the app, select any Elm Street hydrant, click 'Sync', and observe the server’s 404 response. This stops timely hydrant status flag propagation and endangers emergency response planning. Devices impacted: 5 Northside tablets; hydrants impacted: ~120 in Elm Street. Immediate resolution required.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC4-WTR\",\n      \"component\": \"hydrant-mapping\",\n      \"priority\": \"P1\",\n      \"title\": \"Missing pressure readings for Southside depot hydrants after v3.2\",\n      \"description\": \"Since the v3.2 update on 2024-10-01, the pressure sensor values for hydrants managed by the Southside depot are not being recorded. The UI shows \\\"N/A\\\" for pressure, though GPS sync works fine. Steps: 1) Open app on Southside tablet, 2) view hydrant details, 3) observe missing pressure field. This prevents accurate water flow calculations for fire response. Affected: Southside depot (3 tablets), ~80 hydrants. Requesting a fix to restore pressure data ingestion.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC4-WTR\",\n      \"component\": \"hydrant-mapping\",\n      \"priority\": \"P1\",\n      \"title\": \"Intermittent E-404 sync failures for Elm Street hydrants on Android tablets\",\n      \"description\": \"Post‑v3.2 (2024‑10‑01), Android‑based field tablets at the Northside depot sometimes receive an E-404 error when syncing Elm Street hydrants, but the issue is sporadic—approximately 30% of sync attempts succeed. Reproduction: on an Android tablet, repeatedly sync different Elm Street hydrants; occasional attempts return 404, others succeed. The inconsistency suggests a race condition in the Android client’s request handling. Impact: same 5 tablets, ~120 hydrants, unpredictable status updates. Need investigation into Android client logic.\"\n    },\n    {\n      \"project\": \"TKC4-WTR\",\n      \"component\": \"hydrant-mapping\",\n      \"priority\": \"P1\",\n      \"title\": \"Consistent E-404 sync failures for Elm Street hydrants on iOS tablets\",\n      \"description\": \"After the v3.2 rollout on 2024‑10‑01, iOS field tablets at the Northside depot always return error code E-404 when syncing any hydrant in the Elm Street district. Steps: open the app on any iOS tablet, select an Elm Street hydrant, press 'Sync'—the server responds with a 404 every time. Unlike the Android devices, the failure is reproducible on every attempt, indicating a possible endpoint URL mismatch for iOS builds. Affected: 5 iOS tablets, ~120 hydrants. Request urgent correction of the iOS sync endpoint.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC4-WTR",
+      "component": "hydrant-mapping",
+      "priority": "P1",
+      "title": "E-404 sync failure for Elm Street hydrants on Northside depot tablets (v3.2 update)",
+      "description": "Since the v3.2 rollout on Tuesday, 2024-10-01, all field tablets stationed at the Northside depot are encountering error code E-404 when attempting to sync hydrant GPS coordinates for the Elm Street district. Steps to reproduce: 1) Open the hydrant-mapping app on a Northside tablet, 2) select any hydrant in Elm Street, 3) press 'Sync'. The server returns HTTP 404 with message \"Resource not found\". The issue blocks real‑time updates of hydrant status flags, delaying emergency response routing. Affected sites: Northside depot (5 tablets), Elm Street district (≈120 hydrants). Requested: urgent investigation and fix to restore sync functionality."
+    },
+    "same": [
+      {
+        "project": "TKC4-WTR",
+        "component": "hydrant-mapping",
+        "priority": "P1",
+        "title": "Northside depot tablets cannot sync Elm Street hydrants – error E-404 after v3.2",
+        "description": "After the v3.2 deployment on 2024-10-01, every tablet at the Northside depot fails with error E-404 when syncing GPS data for hydrants located on Elm Street. Reproduction steps: launch the mapping app, choose any Elm Street hydrant, tap 'Sync', and the server responds with a 404 \"Resource not found\". This prevents real‑time status flag updates and hampers emergency routing. Impacted hardware: 5 tablets at Northside; affected assets: ~120 hydrants in Elm Street. Please prioritize a fix."
+      },
+      {
+        "project": "TKC4-WTR",
+        "component": "hydrant-mapping",
+        "priority": "P1",
+        "title": "Sync error E-404 on Elm Street hydrants from Northside depot tablets post‑v3.2",
+        "description": "Following the v3.2 update released on Tuesday, 2024‑10‑01, all Northside depot field tablets are receiving a 404 (E-404) error when trying to push GPS coordinates for hydrants in the Elm Street area. To replicate: open the app, select any Elm Street hydrant, click 'Sync', and observe the server’s 404 response. This stops timely hydrant status flag propagation and endangers emergency response planning. Devices impacted: 5 Northside tablets; hydrants impacted: ~120 in Elm Street. Immediate resolution required."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC4-WTR",
+        "component": "hydrant-mapping",
+        "priority": "P1",
+        "title": "Missing pressure readings for Southside depot hydrants after v3.2",
+        "description": "Since the v3.2 update on 2024-10-01, the pressure sensor values for hydrants managed by the Southside depot are not being recorded. The UI shows \"N/A\" for pressure, though GPS sync works fine. Steps: 1) Open app on Southside tablet, 2) view hydrant details, 3) observe missing pressure field. This prevents accurate water flow calculations for fire response. Affected: Southside depot (3 tablets), ~80 hydrants. Requesting a fix to restore pressure data ingestion."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC4-WTR",
+        "component": "hydrant-mapping",
+        "priority": "P1",
+        "title": "Intermittent E-404 sync failures for Elm Street hydrants on Android tablets",
+        "description": "Post‑v3.2 (2024‑10‑01), Android‑based field tablets at the Northside depot sometimes receive an E-404 error when syncing Elm Street hydrants, but the issue is sporadic—approximately 30% of sync attempts succeed. Reproduction: on an Android tablet, repeatedly sync different Elm Street hydrants; occasional attempts return 404, others succeed. The inconsistency suggests a race condition in the Android client’s request handling. Impact: same 5 tablets, ~120 hydrants, unpredictable status updates. Need investigation into Android client logic."
+      },
+      {
+        "project": "TKC4-WTR",
+        "component": "hydrant-mapping",
+        "priority": "P1",
+        "title": "Consistent E-404 sync failures for Elm Street hydrants on iOS tablets",
+        "description": "After the v3.2 rollout on 2024‑10‑01, iOS field tablets at the Northside depot always return error code E-404 when syncing any hydrant in the Elm Street district. Steps: open the app on any iOS tablet, select an Elm Street hydrant, press 'Sync'—the server responds with a 404 every time. Unlike the Android devices, the failure is reproducible on every attempt, indicating a possible endpoint URL mismatch for iOS builds. Affected: 5 iOS tablets, ~120 hydrants. Request urgent correction of the iOS sync endpoint."
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-023",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "c86120e147dbf7624c68160e9090dd083199a4b6020d3c4c10c157a1a44a6619",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-ANAL\n  component: telemetry-pipeline\n  priority: P3\n  situation: The telemetry-pipeline ingests gameplay events like kills, deaths, and resource gathering for analytics dashboards. Data engineers file tickets when event batches are dropped during server maintenance windows, creating gaps in the daily active user reports. Specific issues occur when the Kafka consumer group falls behind, leading to stale data in the real-time leaderboard widgets used by the operations team.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-ANAL\", component = \"telemetry-pipeline\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:59:44.229Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:00:18.337Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-ANAL\",\n    \"component\": \"telemetry-pipeline\",\n    \"priority\": \"P3\",\n    \"title\": \"Kafka consumer lag causes stale leaderboard data during 02:00 UTC maintenance\",\n    \"description\": \"During the scheduled server maintenance window on 2023-10-14 from 02:00 to 04:00 UTC, the telemetry-pipeline Kafka consumer group 'analytics-consumers' fell behind by approximately 15 minutes. This resulted in a gap in the 'killed' and 'death' event streams. Consequently, the real-time leaderboard widget on the operations dashboard displayed stale data, missing approximately 50,000 events from the EU-West region. The lag persisted for 20 minutes after the maintenance window closed before auto-recovery kicked in. We need to investigate why the consumer group did not catch up immediately post-maintenance and optimize the rebalancing logic to prevent gaps in daily active user reports.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-ANAL\",\n      \"component\": \"telemetry-pipeline\",\n      \"priority\": \"P3\",\n      \"title\": \"Stale leaderboard widgets due to Kafka lag post-maintenance on Oct 14\",\n      \"description\": \"On October 14, 2023, following the 02:00-04:00 UTC maintenance window, the 'analytics-consumers' Kafka group experienced a 15-minute lag. This led to missing 'kill' and 'death' telemetry events, causing the operations team's real-time leaderboard to show outdated information for the EU-West site. Approximately 50,000 events were dropped or delayed. The system only recovered 20 minutes after maintenance ended. We must address the slow rebalancing to ensure continuous data flow for the daily active user dashboards.\"\n    },\n    {\n      \"project\": \"TKT3-ANAL\",\n      \"component\": \"telemetry-pipeline\",\n      \"priority\": \"P3\",\n      \"title\": \"Data gap in EU-West leaderboard after 2023-10-14 maintenance window\",\n      \"description\": \"The telemetry pipeline suffered from Kafka consumer lag on 2023-10-14 during the 02:00 UTC maintenance. The 'analytics-consumers' group fell 15 minutes behind, resulting in a loss of kill/death events and stale data in the real-time leaderboard for EU-West users. The lag cleared only 20 minutes after the window closed. This impact on the daily active user reports requires investigation into the post-maintenance catch-up mechanism and rebalancing efficiency.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-ANAL\",\n      \"component\": \"telemetry-pipeline\",\n      \"priority\": \"P3\",\n      \"title\": \"Schema mismatch error for new 'resource_gather' event type\",\n      \"description\": \"Starting from 2023-10-15, the telemetry-pipeline is failing to parse new 'resource_gather' events emitted by the game client version 2.4.1. The error log shows 'SchemaException: Field 'amount' is missing'. This is unrelated to maintenance windows or Kafka lag; it is a static schema validation failure. All resource gathering analytics are currently zero. We need to update the Avro schema definition to include the 'amount' field and redeploy the consumer to process these events correctly.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-ANAL\",\n      \"component\": \"telemetry-pipeline\",\n      \"priority\": \"P3\",\n      \"title\": \"Kafka consumer lag causes stale leaderboard data during 03:00 UTC maintenance\",\n      \"description\": \"During the scheduled server maintenance window on 2023-10-15 from 03:00 to 05:00 UTC, the telemetry-pipeline Kafka consumer group 'analytics-consumers' fell behind by approximately 15 minutes. This resulted in a gap in the 'killed' and 'death' event streams. Consequently, the real-time leaderboard widget on the operations dashboard displayed stale data, missing approximately 45,000 events from the US-East region. The lag persisted for 20 minutes after the maintenance window closed before auto-recovery kicked in. We need to investigate why the consumer group did not catch up immediately post-maintenance and optimize the rebalancing logic to prevent gaps in daily active user reports.\"\n    },\n    {\n      \"project\": \"TKT3-ANAL\",\n      \"component\": \"telemetry-pipeline\",\n      \"priority\": \"P3\",\n      \"title\": \"OOM crash in Kafka consumer pod during high-volume kill events\",\n      \"description\": \"On 2023-10-14 at 18:00 UTC, the 'analytics-consumers' pod crashed with an OutOfMemoryError while processing a spike of 'kill' events from the global tournament. Unlike the maintenance-related lag, this crash occurred during normal operations with no scheduled downtime. The pod restarted and lost its offset, causing a permanent gap in the 'death' event stream for the APAC region. The logs show heap space exhaustion. We need to increase the JVM heap size or implement backpressure handling to prevent crashes during high-traffic events, which is distinct from the rebalancing issues seen during maintenance.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-ANAL",
+      "component": "telemetry-pipeline",
+      "priority": "P3",
+      "title": "Kafka consumer lag causes stale leaderboard data during 02:00 UTC maintenance",
+      "description": "During the scheduled server maintenance window on 2023-10-14 from 02:00 to 04:00 UTC, the telemetry-pipeline Kafka consumer group 'analytics-consumers' fell behind by approximately 15 minutes. This resulted in a gap in the 'killed' and 'death' event streams. Consequently, the real-time leaderboard widget on the operations dashboard displayed stale data, missing approximately 50,000 events from the EU-West region. The lag persisted for 20 minutes after the maintenance window closed before auto-recovery kicked in. We need to investigate why the consumer group did not catch up immediately post-maintenance and optimize the rebalancing logic to prevent gaps in daily active user reports."
+    },
+    "same": [
+      {
+        "project": "TKT3-ANAL",
+        "component": "telemetry-pipeline",
+        "priority": "P3",
+        "title": "Stale leaderboard widgets due to Kafka lag post-maintenance on Oct 14",
+        "description": "On October 14, 2023, following the 02:00-04:00 UTC maintenance window, the 'analytics-consumers' Kafka group experienced a 15-minute lag. This led to missing 'kill' and 'death' telemetry events, causing the operations team's real-time leaderboard to show outdated information for the EU-West site. Approximately 50,000 events were dropped or delayed. The system only recovered 20 minutes after maintenance ended. We must address the slow rebalancing to ensure continuous data flow for the daily active user dashboards."
+      },
+      {
+        "project": "TKT3-ANAL",
+        "component": "telemetry-pipeline",
+        "priority": "P3",
+        "title": "Data gap in EU-West leaderboard after 2023-10-14 maintenance window",
+        "description": "The telemetry pipeline suffered from Kafka consumer lag on 2023-10-14 during the 02:00 UTC maintenance. The 'analytics-consumers' group fell 15 minutes behind, resulting in a loss of kill/death events and stale data in the real-time leaderboard for EU-West users. The lag cleared only 20 minutes after the window closed. This impact on the daily active user reports requires investigation into the post-maintenance catch-up mechanism and rebalancing efficiency."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-ANAL",
+        "component": "telemetry-pipeline",
+        "priority": "P3",
+        "title": "Schema mismatch error for new 'resource_gather' event type",
+        "description": "Starting from 2023-10-15, the telemetry-pipeline is failing to parse new 'resource_gather' events emitted by the game client version 2.4.1. The error log shows 'SchemaException: Field 'amount' is missing'. This is unrelated to maintenance windows or Kafka lag; it is a static schema validation failure. All resource gathering analytics are currently zero. We need to update the Avro schema definition to include the 'amount' field and redeploy the consumer to process these events correctly."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-ANAL",
+        "component": "telemetry-pipeline",
+        "priority": "P3",
+        "title": "Kafka consumer lag causes stale leaderboard data during 03:00 UTC maintenance",
+        "description": "During the scheduled server maintenance window on 2023-10-15 from 03:00 to 05:00 UTC, the telemetry-pipeline Kafka consumer group 'analytics-consumers' fell behind by approximately 15 minutes. This resulted in a gap in the 'killed' and 'death' event streams. Consequently, the real-time leaderboard widget on the operations dashboard displayed stale data, missing approximately 45,000 events from the US-East region. The lag persisted for 20 minutes after the maintenance window closed before auto-recovery kicked in. We need to investigate why the consumer group did not catch up immediately post-maintenance and optimize the rebalancing logic to prevent gaps in daily active user reports."
+      },
+      {
+        "project": "TKT3-ANAL",
+        "component": "telemetry-pipeline",
+        "priority": "P3",
+        "title": "OOM crash in Kafka consumer pod during high-volume kill events",
+        "description": "On 2023-10-14 at 18:00 UTC, the 'analytics-consumers' pod crashed with an OutOfMemoryError while processing a spike of 'kill' events from the global tournament. Unlike the maintenance-related lag, this crash occurred during normal operations with no scheduled downtime. The pod restarted and lost its offset, causing a permanent gap in the 'death' event stream for the APAC region. The logs show heap space exhaustion. We need to increase the JVM heap size or implement backpressure handling to prevent crashes during high-traffic events, which is distinct from the rebalancing issues seen during maintenance."
+      }
+    ]
+  }
+}

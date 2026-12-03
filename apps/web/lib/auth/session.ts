@@ -34,7 +34,7 @@ function base64urlToBytes(b64url: string): Uint8Array {
   return bytes;
 }
 
-function bytesToBase64url(bytes: ArrayBuffer): string {
+function bytesToBase64url(bytes: ArrayBuffer | Uint8Array): string {
   const arr = new Uint8Array(bytes);
   let bin = "";
   for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]!);
@@ -85,6 +85,34 @@ export async function verifySessionToken(
   } catch {
     return null;
   }
+}
+
+/**
+ * Mint a signed session token valid for `ttlSeconds`.
+ */
+export async function createSessionToken(
+  claims: Pick<SessionClaims, "uid" | "email" | "founder">,
+  secret: string,
+  ttlSeconds: number = 86400 * 30,
+  now: number = Math.floor(Date.now() / 1000)
+): Promise<string> {
+  const fullClaims: SessionClaims = {
+    ...claims,
+    iat: now,
+    exp: now + ttlSeconds
+  };
+  const payloadJson = JSON.stringify(fullClaims);
+  const payloadB64 = bytesToBase64url(new TextEncoder().encode(payloadJson));
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
+  const sigB64 = bytesToBase64url(sigBuf);
+  return `${payloadB64}.${sigB64}`;
 }
 
 export { SESSION_COOKIE };

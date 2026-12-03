@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-5",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "0c6b5dd1f458c1bdabe7fd3e401cff9af606b85a42793fc0fde8693d2c9d777e",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: clinical research site coordination, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT5-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:10:11.232Z",
+      "error": "Unbalanced JSON in model output: [\n  {\n    \"project\": \"TKT5-CLIN\",\n    \"component\": \"subject-intake\",\n    \"priority\": \"P1\",\n    \"situation\": \"The subject",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:11:04.750Z",
+      "error": "Unbalanced JSON in model output: [\n  {\n    \"project\": \"TKT5-CRS\",\n    \"component\": \"consent-portal\",\n    \"priority\": \"P1\",\n    \"situation\": \"The eConsent",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:11:59.331Z",
+      "error": "Unbalanced JSON in model output: [\n  {\n    \"project\": \"TKT5-CRS\",\n    \"component\": \"subject-consent-scan\",\n    \"priority\": \"P1\",\n    \"situation\": \"This m",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T12:16:26.944Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT5-AB\",\n    \"component\": \"patient-enrollment\",\n    \"priority\": \"P2\",\n    \"situation\": \"The enrollment module (v3.4.1) is used by sites such as Boston Medical Center and Riverside Clinic to capture consent forms and baseline demographics. Recently, on 2026-09-15, Site B reported error code ENR-502 when uploading PDF consent files larger than 10 MB, causing a backlog of 12 participants. The AI agent files tickets to investigate the file‑size validation logic and to ensure the retry mechanism works across the Azure Blob storage gateway.\"\n  },\n  {\n    \"project\": \"TKT5-CDE\",\n    \"component\": \"ecr-data-sync\",\n    \"priority\": \"P1\",\n    \"situation\": \"The electronic case report (ECR) sync service (release 2.7.0) pushes data nightly from the local site database to the central repository. On 2026-10-03, the Chicago site experienced a sync failure with error 0xC001, resulting in a 48‑hour delay for 237 records, and the audit log shows a TLS handshake timeout. The AI agent must create a high‑priority ticket to troubleshoot the certificate rotation and restore the pipeline.\"\n  },\n  {\n    \"project\": \"TKT5-FGHI\",\n    \"component\": \"irb-approval-workflow\",\n    \"priority\": \"P3\",\n    \"situation\": \"IRB approval workflow (v1.9) routes amendment requests through a multi‑step reviewer queue. A recent ticket from the Seattle site on 2026-09-28 noted that amendment #A20260912 remains stuck at status \\\"Pending Review\\\" despite all reviewers having approved, and the UI shows error MSG-IRB-09. The AI agent logs this as a medium‑priority issue to examine the state‑machine transition logic.\"\n  },\n  {\n    \"project\": \"TKT5-JKLM\",\n    \"component\": \"site-monitoring-dashboard\",\n    \"priority\": \"P2\",\n    \"situation\": \"The monitoring dashboard (Angular 12, version 5.2.3) displays enrollment trends, query resolution times, and source document status for each site. On 2026-10-01, the Dallas site reported that the \\\"Open Queries\\\" widget shows a count of 0 while the backend API returns 27 open queries (error code QRY-404). The AI agent creates a ticket to investigate possible caching bugs in the dashboard service.\"\n  },\n  {\n    \"project\": \"TKT5-NOP\",\n    \"component\": \"lab-result-import\",\n    \"priority\": \"P4\",\n    \"situation\": \"Lab results are imported via the HL7 interface (v4.2) into the study database. The Miami site logged a warning on 2026-09-20 that result files with code \\\"LDL-C\\\" are being mapped to the wrong lab test ID, producing a discrepancy flag in 5 out of 34 records. The AI agent files a low‑priority ticket to review the mapping table and the recent patch applied on 2026-08-30.\"\n  },\n  {\n    \"project\": \"TKT5-QR\",\n    \"component\": \"medication-dispensing\",\n    \"priority\": \"P1\",\n    \"situation\": \"Medication dispensing (v6.0) integrates with the pharmacy barcode scanner to verify study drug lot numbers. On 2026-10-05, the Phoenix site encountered error DISP-101 when the scanner read a 2‑D code, causing a halt in drug administration for 8 participants. The AI agent escalates this as a critical ticket to address the scanner driver compatibility with Windows 11 build 22631.\"\n  },\n  {\n    \"project\": \"TKT5-STU\",\n    \"component\": \"adverse-event-notifier\",\n    \"priority\": \"P3\",\n    \"situation\": \"The adverse event notifier (microservice 0.9.8) sends email alerts to the safety team when SAE severity is graded ≥3. The Chicago site reported on 2026-09-22 that three SAEs triggered the \\\"Severity Updated\\\" event but no emails were sent; the logs contain error code NOTIF-ERR-07 indicating an SMTP throttling response. The AI agent logs a medium‑priority ticket to adjust the email rate‑limit settings.\"\n  },\n  {\n    \"project\": \"TKT5-VWX\",\n    \"component\": \"audit-trail-logger\",\n    \"priority\": \"P2\",\n    \"situation\": \"The audit‑trail logger (Java 11, version 3.1.4) records every user action in the compliance database. On 2026-09-27, the Los Angeles site discovered that edits made by user \\\"jdoe\\\" between 09:00‑10:15 UTC on 2026‑09‑26 are missing from the audit table, and the system error log shows exception AUD-500 \\\"Database connection pool exhausted\\\". The AI agent creates a ticket to investigate connection pool sizing and potential data loss.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT5-AB",
+      "component": "patient-enrollment",
+      "priority": "P2",
+      "situation": "The enrollment module (v3.4.1) is used by sites such as Boston Medical Center and Riverside Clinic to capture consent forms and baseline demographics. Recently, on 2026-09-15, Site B reported error code ENR-502 when uploading PDF consent files larger than 10 MB, causing a backlog of 12 participants. The AI agent files tickets to investigate the file‑size validation logic and to ensure the retry mechanism works across the Azure Blob storage gateway."
+    },
+    {
+      "project": "TKT5-CDE",
+      "component": "ecr-data-sync",
+      "priority": "P1",
+      "situation": "The electronic case report (ECR) sync service (release 2.7.0) pushes data nightly from the local site database to the central repository. On 2026-10-03, the Chicago site experienced a sync failure with error 0xC001, resulting in a 48‑hour delay for 237 records, and the audit log shows a TLS handshake timeout. The AI agent must create a high‑priority ticket to troubleshoot the certificate rotation and restore the pipeline."
+    },
+    {
+      "project": "TKT5-FGHI",
+      "component": "irb-approval-workflow",
+      "priority": "P3",
+      "situation": "IRB approval workflow (v1.9) routes amendment requests through a multi‑step reviewer queue. A recent ticket from the Seattle site on 2026-09-28 noted that amendment #A20260912 remains stuck at status \"Pending Review\" despite all reviewers having approved, and the UI shows error MSG-IRB-09. The AI agent logs this as a medium‑priority issue to examine the state‑machine transition logic."
+    },
+    {
+      "project": "TKT5-JKLM",
+      "component": "site-monitoring-dashboard",
+      "priority": "P2",
+      "situation": "The monitoring dashboard (Angular 12, version 5.2.3) displays enrollment trends, query resolution times, and source document status for each site. On 2026-10-01, the Dallas site reported that the \"Open Queries\" widget shows a count of 0 while the backend API returns 27 open queries (error code QRY-404). The AI agent creates a ticket to investigate possible caching bugs in the dashboard service."
+    },
+    {
+      "project": "TKT5-NOP",
+      "component": "lab-result-import",
+      "priority": "P4",
+      "situation": "Lab results are imported via the HL7 interface (v4.2) into the study database. The Miami site logged a warning on 2026-09-20 that result files with code \"LDL-C\" are being mapped to the wrong lab test ID, producing a discrepancy flag in 5 out of 34 records. The AI agent files a low‑priority ticket to review the mapping table and the recent patch applied on 2026-08-30."
+    },
+    {
+      "project": "TKT5-QR",
+      "component": "medication-dispensing",
+      "priority": "P1",
+      "situation": "Medication dispensing (v6.0) integrates with the pharmacy barcode scanner to verify study drug lot numbers. On 2026-10-05, the Phoenix site encountered error DISP-101 when the scanner read a 2‑D code, causing a halt in drug administration for 8 participants. The AI agent escalates this as a critical ticket to address the scanner driver compatibility with Windows 11 build 22631."
+    },
+    {
+      "project": "TKT5-STU",
+      "component": "adverse-event-notifier",
+      "priority": "P3",
+      "situation": "The adverse event notifier (microservice 0.9.8) sends email alerts to the safety team when SAE severity is graded ≥3. The Chicago site reported on 2026-09-22 that three SAEs triggered the \"Severity Updated\" event but no emails were sent; the logs contain error code NOTIF-ERR-07 indicating an SMTP throttling response. The AI agent logs a medium‑priority ticket to adjust the email rate‑limit settings."
+    },
+    {
+      "project": "TKT5-VWX",
+      "component": "audit-trail-logger",
+      "priority": "P2",
+      "situation": "The audit‑trail logger (Java 11, version 3.1.4) records every user action in the compliance database. On 2026-09-27, the Los Angeles site discovered that edits made by user \"jdoe\" between 09:00‑10:15 UTC on 2026‑09‑26 are missing from the audit table, and the system error log shows exception AUD-500 \"Database connection pool exhausted\". The AI agent creates a ticket to investigate connection pool sizing and potential data loss."
+    }
+  ]
+}

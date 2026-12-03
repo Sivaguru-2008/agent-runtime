@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-037",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "4e9d43bdc4f3c6690da95ce226eb964f0fb424e550c43d3f599215c7966771a0",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT6-CAB\n  component: catering-load\n  priority: P2\n  situation: The catering truck loading schedule at ORD is misaligned with the aircraft turnaround times for early morning departures, causing catering vendors to idle on the apron for up to 45 minutes. The ticketing system does not account for the specific weight distribution requirements of the new A321neo fleet, leading to uneven load warnings from the flight deck. Vendors like Gate Gourmet are filing complaints about missed service windows due to these scheduling conflicts.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT6-CAB\", component = \"catering-load\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:20:10.318Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:20:43.773Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT6-CAB\",\n    \"component\": \"catering-load\",\n    \"priority\": \"P2\",\n    \"title\": \"ORD A321neo early morning catering turnaround misalignment and weight distribution warnings\",\n    \"description\": \"At O'Hare (ORD), the catering loading schedule for early morning A321neo departures is misaligned with aircraft turnaround windows. This causes vendors including Gate Gourmet to idle on the apron for up to 45 minutes. Additionally, the ticketing system fails to account for the specific weight distribution requirements of the new A321neo fleet, resulting in uneven load warnings from the flight deck. We need the scheduling logic updated to align with turnaround times and incorporate A321neo weight constraints to stop vendor complaints and safety warnings.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT6-CAB\",\n      \"component\": \"catering-load\",\n      \"priority\": \"P2\",\n      \"title\": \"Scheduling conflict at ORD causing A321neo catering delays and load errors\",\n      \"description\": \"Catering vendors at ORD are experiencing up to 45 minutes of idle time on the apron because the loading schedule does not match the early morning turnaround times for A321neo aircraft. Gate Gourmet has reported missed service windows. Furthermore, the system is not handling the weight distribution specifics for the A321neo, which triggers uneven load alerts from the flight deck. Please adjust the scheduling to fix the turnaround alignment and weight distribution logic.\"\n    },\n    {\n      \"project\": \"TKT6-CAB\",\n      \"component\": \"catering-load\",\n      \"priority\": \"P2\",\n      \"title\": \"A321neo catering load system failing at ORD early morning slots\",\n      \"description\": \"The catering-load system at ORD is miscalculating schedules for early morning A321neo flights, leading to a 45-minute delay where vendors wait on the apron. This has caused complaints from Gate Gourmet regarding missed windows. The system also ignores the unique weight distribution needs of the A321neo, causing the flight deck to report uneven load warnings. We require a fix to align the truck loading with turnaround times and respect the A321neo weight profile.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT6-CAB\",\n      \"component\": \"catering-load\",\n      \"priority\": \"P2\",\n      \"title\": \"Catering truck hydraulic failure at LAX gate 42 preventing lift operation\",\n      \"description\": \"The catering truck assigned to LAX Gate 42 is experiencing hydraulic pump failure, preventing the lift mechanism from raising to service height. This is a mechanical hardware issue unrelated to scheduling or weight distribution. The truck cannot service any aircraft until the hydraulic system is repaired or replaced. Immediate dispatch of maintenance is required to clear the gate.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT6-CAB\",\n      \"component\": \"catering-load\",\n      \"priority\": \"P2\",\n      \"title\": \"ORD A321neo early morning catering turnaround misalignment and weight distribution warnings\",\n      \"description\": \"At ORD, the catering loading schedule for early morning A321neo departures is misaligned with aircraft turnaround windows, causing vendors like Gate Gourmet to idle for up to 45 minutes. While the scheduling delay is a primary concern, this ticket specifically addresses the *data ingestion error* in the weight distribution module. The system is reading the A321neo weight profile as the older A319 profile due to a mapping bug in the aircraft registry table, causing incorrect uneven load warnings. The scheduling delay is known, but the root cause of the load warnings is this specific database mapping error, not a general lack of weight constraint logic.\"\n    },\n    {\n      \"project\": \"TKT6-CAB\",\n      \"component\": \"catering-load\",\n      \"priority\": \"P2\",\n      \"title\": \"ORD A321neo early morning catering turnaround misalignment and weight distribution warnings\",\n      \"description\": \"Similar to the existing scheduling issues at ORD for early morning A321neo flights, this ticket reports a *vendor communication failure* rather than a scheduling or weight calculation error. The catering trucks are arriving on time and the weight data is correct, but the digital handshake between the catering truck's onboard computer and the ground handling system is timing out after 30 seconds. This causes the 'service window' status to remain 'pending' in the vendor portal, leading Gate Gourmet to believe they have missed the slot and file complaints, even though the physical loading is proceeding normally. The fix requires updating the API timeout settings for the vendor integration, not the scheduling algorithm.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT6-CAB",
+      "component": "catering-load",
+      "priority": "P2",
+      "title": "ORD A321neo early morning catering turnaround misalignment and weight distribution warnings",
+      "description": "At O'Hare (ORD), the catering loading schedule for early morning A321neo departures is misaligned with aircraft turnaround windows. This causes vendors including Gate Gourmet to idle on the apron for up to 45 minutes. Additionally, the ticketing system fails to account for the specific weight distribution requirements of the new A321neo fleet, resulting in uneven load warnings from the flight deck. We need the scheduling logic updated to align with turnaround times and incorporate A321neo weight constraints to stop vendor complaints and safety warnings."
+    },
+    "same": [
+      {
+        "project": "TKT6-CAB",
+        "component": "catering-load",
+        "priority": "P2",
+        "title": "Scheduling conflict at ORD causing A321neo catering delays and load errors",
+        "description": "Catering vendors at ORD are experiencing up to 45 minutes of idle time on the apron because the loading schedule does not match the early morning turnaround times for A321neo aircraft. Gate Gourmet has reported missed service windows. Furthermore, the system is not handling the weight distribution specifics for the A321neo, which triggers uneven load alerts from the flight deck. Please adjust the scheduling to fix the turnaround alignment and weight distribution logic."
+      },
+      {
+        "project": "TKT6-CAB",
+        "component": "catering-load",
+        "priority": "P2",
+        "title": "A321neo catering load system failing at ORD early morning slots",
+        "description": "The catering-load system at ORD is miscalculating schedules for early morning A321neo flights, leading to a 45-minute delay where vendors wait on the apron. This has caused complaints from Gate Gourmet regarding missed windows. The system also ignores the unique weight distribution needs of the A321neo, causing the flight deck to report uneven load warnings. We require a fix to align the truck loading with turnaround times and respect the A321neo weight profile."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT6-CAB",
+        "component": "catering-load",
+        "priority": "P2",
+        "title": "Catering truck hydraulic failure at LAX gate 42 preventing lift operation",
+        "description": "The catering truck assigned to LAX Gate 42 is experiencing hydraulic pump failure, preventing the lift mechanism from raising to service height. This is a mechanical hardware issue unrelated to scheduling or weight distribution. The truck cannot service any aircraft until the hydraulic system is repaired or replaced. Immediate dispatch of maintenance is required to clear the gate."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT6-CAB",
+        "component": "catering-load",
+        "priority": "P2",
+        "title": "ORD A321neo early morning catering turnaround misalignment and weight distribution warnings",
+        "description": "At ORD, the catering loading schedule for early morning A321neo departures is misaligned with aircraft turnaround windows, causing vendors like Gate Gourmet to idle for up to 45 minutes. While the scheduling delay is a primary concern, this ticket specifically addresses the *data ingestion error* in the weight distribution module. The system is reading the A321neo weight profile as the older A319 profile due to a mapping bug in the aircraft registry table, causing incorrect uneven load warnings. The scheduling delay is known, but the root cause of the load warnings is this specific database mapping error, not a general lack of weight constraint logic."
+      },
+      {
+        "project": "TKT6-CAB",
+        "component": "catering-load",
+        "priority": "P2",
+        "title": "ORD A321neo early morning catering turnaround misalignment and weight distribution warnings",
+        "description": "Similar to the existing scheduling issues at ORD for early morning A321neo flights, this ticket reports a *vendor communication failure* rather than a scheduling or weight calculation error. The catering trucks are arriving on time and the weight data is correct, but the digital handshake between the catering truck's onboard computer and the ground handling system is timing out after 30 seconds. This causes the 'service window' status to remain 'pending' in the vendor portal, leading Gate Gourmet to believe they have missed the slot and file complaints, even though the physical loading is proceeding normally. The fix requires updating the API timeout settings for the vendor integration, not the scheduling algorithm."
+      }
+    ]
+  }
+}

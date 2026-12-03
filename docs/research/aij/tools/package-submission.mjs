@@ -11,6 +11,10 @@ const src = resolve(sub, "latex-source");
 
 console.log("Packaging submission to", sub);
 
+// Start from an empty source folder so files retired from the manuscript (for
+// example the old proofs appendix) cannot linger in the upload.
+if (existsSync(src)) rmSync(src, { recursive: true, force: true });
+
 // 1. Copy manuscript sources
 mkdirSync(resolve(src, "sections"), { recursive: true });
 mkdirSync(resolve(src, "figures", "data"), { recursive: true });

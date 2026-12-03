@@ -1,0 +1,113 @@
+{
+  "alpha": 0.05,
+  "judge": "openai_gpt_oss_120b",
+  "testDiff": 144,
+  "testSame": 247,
+  "rows": [
+    {
+      "n": 6,
+      "trials": 1000,
+      "conformalOffShare": 1,
+      "conformal": {
+        "meanWS": 0,
+        "meanDedup": 0,
+        "shareAboveAlpha": 0
+      },
+      "fixedRetuned": {
+        "meanWS": 0.09041666666666615,
+        "meanDedup": 0.9233117408906912,
+        "shareAboveAlpha": 0.511
+      }
+    },
+    {
+      "n": 13,
+      "trials": 1000,
+      "conformalOffShare": 1,
+      "conformal": {
+        "meanWS": 0,
+        "meanDedup": 0,
+        "shareAboveAlpha": 0
+      },
+      "fixedRetuned": {
+        "meanWS": 0.04373611111111079,
+        "meanDedup": 0.8599676113360373,
+        "shareAboveAlpha": 0.221
+      }
+    },
+    {
+      "n": 19,
+      "trials": 1000,
+      "conformalOffShare": 0,
+      "conformal": {
+        "meanWS": 0.026909722222222272,
+        "meanDedup": 0.7805060728745,
+        "shareAboveAlpha": 0.093
+      },
+      "fixedRetuned": {
+        "meanWS": 0.026909722222222272,
+        "meanDedup": 0.7805060728745,
+        "shareAboveAlpha": 0.093
+      }
+    },
+    {
+      "n": 30,
+      "trials": 1000,
+      "conformalOffShare": 0,
+      "conformal": {
+        "meanWS": 0.01615972222222232,
+        "meanDedup": 0.6948299595141771,
+        "shareAboveAlpha": 0.029
+      },
+      "fixedRetuned": {
+        "meanWS": 0.038513888888888764,
+        "meanDedup": 0.9351781376518228,
+        "shareAboveAlpha": 0.138
+      }
+    },
+    {
+      "n": 60,
+      "trials": 1000,
+      "conformalOffShare": 0,
+      "conformal": {
+        "meanWS": 0.025756944444444565,
+        "meanDedup": 0.9141862348178167,
+        "shareAboveAlpha": 0.011
+      },
+      "fixedRetuned": {
+        "meanWS": 0.03661111111111106,
+        "meanDedup": 0.9586599190283384,
+        "shareAboveAlpha": 0.051
+      }
+    },
+    {
+      "n": 100,
+      "trials": 1000,
+      "conformalOffShare": 0,
+      "conformal": {
+        "meanWS": 0.024819444444444574,
+        "meanDedup": 0.9173481781376527,
+        "shareAboveAlpha": 0
+      },
+      "fixedRetuned": {
+        "meanWS": 0.03311111111111104,
+        "meanDedup": 0.9628825910931126,
+        "shareAboveAlpha": 0.001
+      }
+    },
+    {
+      "n": 142,
+      "trials": 1000,
+      "conformalOffShare": 0,
+      "conformal": {
+        "meanWS": 0.027777777777778314,
+        "meanDedup": 0.9392712550607106,
+        "shareAboveAlpha": 0
+      },
+      "fixedRetuned": {
+        "meanWS": 0.03472222222222164,
+        "meanDedup": 0.9838056680162012,
+        "shareAboveAlpha": 0
+      }
+    }
+  ]
+}

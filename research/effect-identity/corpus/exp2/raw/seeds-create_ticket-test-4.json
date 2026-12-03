@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-4",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "2dc6ce1c70d14689ebceb5f5cc040497bb25cd52ea294c508d849259d76a3bea",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: residential property management, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT4-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:55:18.727Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT4-PROP\",\n    \"component\": \"lease-pdf-generator\",\n    \"priority\": \"P2\",\n    \"situation\": \"The lease-pdf-generator component creates standardized PDF rental agreements for new tenants using templates in version 4.2.1. Issues often arise when the dynamic clause insertion fails for multi-unit properties, causing missing pet deposit sections. Recent tickets report that PDFs generated for the 'Maplewood Apartments' site on October 12th contained encoded null characters in the signature field, preventing notarization.\"\n  },\n  {\n    \"project\": \"TKT4-MAINT\",\n    \"component\": \"work-order-dispatch\",\n    \"priority\": \"P1\",\n    \"situation\": \"This service automatically routes maintenance requests to the nearest available vendor based on geographic coordinates and skill tags. Critical failures occur when the geolocation API times out, defaulting all jobs to the central office which causes 48-hour delays. A recent incident on November 3rd involved 15 urgent HVAC repair tickets for 'Sunset Heights' being misrouted to plumbing contractors due to a stale vendor cache.\"\n  },\n  {\n    \"project\": \"TKT4-BILL\",\n    \"component\": \"rent-invoice-sync\",\n    \"priority\": \"P3\",\n    \"situation\": \"The rent-invoice-sync module pushes nightly batch data from the property management database to the QuickBooks Online integration. Mismatches frequently occur when late fee calculations are applied after the nightly snapshot, resulting in duplicate invoice entries in the accounting ledger. Tenants at 'Riverside Lofts' reported receiving double notifications for their September rent, leading to a spike in customer support calls regarding error code QBO-409.\"\n  },\n  {\n    \"project\": \"TKT4-SEC\",\n    \"component\": \"entry-credential-mgmt\",\n    \"priority\": \"P1\",\n    \"situation\": \"This subsystem manages digital access codes for smart locks and garage doors across all managed residential complexes. Security vulnerabilities have been noted when temporary guest codes are not automatically expired after 24 hours, as seen in the 'Oak Park Residences' audit. Engineers must resolve issues where the API returns a 503 Service Unavailable error when synchronizing credentials with the August smart lock fleet during peak evening hours.\"\n  },\n  {\n    \"project\": \"TKT4-HR\",\n    \"component\": \"staff-time-tracking\",\n    \"priority\": \"P4\",\n    \"situation\": \"The staff-time-tracking component allows on-site property managers to log hours spent on inspections and tenant meetings. Minor bugs include the inability to categorize time spent on 'Emergency Repairs' versus 'Routine Maintenance' on the mobile app version 2.8. Several managers at 'Central City Flats' have filed tickets noting that their logged hours do not reflect overtime pay rules defined in the HR policy document v1.4.\"\n  },\n  {\n    \"project\": \"TKT4-FIN\",\n    \"component\": \"compliance-audit-log\",\n    \"priority\": \"P2\",\n    \"situation\": \"This immutable log records all financial transactions and manual adjustments for regulatory compliance with local housing authority standards. Data integrity issues arise when the log database exceeds 50GB, causing query timeouts that prevent auditors from generating quarterly reports. A recent ticket details that entries from the 'Metro Housing Authority' submission on January 15th are missing hash signatures, triggering a compliance warning flag.\"\n  },\n  {\n    \"project\": \"TKT4-APP\",\n    \"component\": \"tenant-portal-push\",\n    \"priority\": \"P3\",\n    \"situation\": \"The tenant-portal-push service sends real-time notifications about maintenance completions and rent due dates via APNs and FCM. High drop-off rates are observed when the message payload exceeds 4KB, causing silent failures on older iOS devices. Users from the 'Lakeview Terrace' community report that push notifications for water shutoff alerts on February 2nd were delayed by six hours due to a queue backlog in the notification worker pool.\"\n  },\n  {\n    \"project\": \"TKT4-DOC\",\n    \"component\": \"document-ocr-index\",\n    \"priority\": \"P4\",\n    \"situation\": \"This component uses OCR to scan and index resident identification documents and signed waivers for legal retention. Accuracy drops significantly for handwritten notes or low-resolution photos, leading to manual review queues that exceed 72 hours. Tickets often cite that the OCR engine fails to recognize dates in the MM/DD/YYYY format on documents uploaded from the 'Hillside Manor' mobile app, requiring re-submission by tenants.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT4-PROP",
+      "component": "lease-pdf-generator",
+      "priority": "P2",
+      "situation": "The lease-pdf-generator component creates standardized PDF rental agreements for new tenants using templates in version 4.2.1. Issues often arise when the dynamic clause insertion fails for multi-unit properties, causing missing pet deposit sections. Recent tickets report that PDFs generated for the 'Maplewood Apartments' site on October 12th contained encoded null characters in the signature field, preventing notarization."
+    },
+    {
+      "project": "TKT4-MAINT",
+      "component": "work-order-dispatch",
+      "priority": "P1",
+      "situation": "This service automatically routes maintenance requests to the nearest available vendor based on geographic coordinates and skill tags. Critical failures occur when the geolocation API times out, defaulting all jobs to the central office which causes 48-hour delays. A recent incident on November 3rd involved 15 urgent HVAC repair tickets for 'Sunset Heights' being misrouted to plumbing contractors due to a stale vendor cache."
+    },
+    {
+      "project": "TKT4-BILL",
+      "component": "rent-invoice-sync",
+      "priority": "P3",
+      "situation": "The rent-invoice-sync module pushes nightly batch data from the property management database to the QuickBooks Online integration. Mismatches frequently occur when late fee calculations are applied after the nightly snapshot, resulting in duplicate invoice entries in the accounting ledger. Tenants at 'Riverside Lofts' reported receiving double notifications for their September rent, leading to a spike in customer support calls regarding error code QBO-409."
+    },
+    {
+      "project": "TKT4-SEC",
+      "component": "entry-credential-mgmt",
+      "priority": "P1",
+      "situation": "This subsystem manages digital access codes for smart locks and garage doors across all managed residential complexes. Security vulnerabilities have been noted when temporary guest codes are not automatically expired after 24 hours, as seen in the 'Oak Park Residences' audit. Engineers must resolve issues where the API returns a 503 Service Unavailable error when synchronizing credentials with the August smart lock fleet during peak evening hours."
+    },
+    {
+      "project": "TKT4-HR",
+      "component": "staff-time-tracking",
+      "priority": "P4",
+      "situation": "The staff-time-tracking component allows on-site property managers to log hours spent on inspections and tenant meetings. Minor bugs include the inability to categorize time spent on 'Emergency Repairs' versus 'Routine Maintenance' on the mobile app version 2.8. Several managers at 'Central City Flats' have filed tickets noting that their logged hours do not reflect overtime pay rules defined in the HR policy document v1.4."
+    },
+    {
+      "project": "TKT4-FIN",
+      "component": "compliance-audit-log",
+      "priority": "P2",
+      "situation": "This immutable log records all financial transactions and manual adjustments for regulatory compliance with local housing authority standards. Data integrity issues arise when the log database exceeds 50GB, causing query timeouts that prevent auditors from generating quarterly reports. A recent ticket details that entries from the 'Metro Housing Authority' submission on January 15th are missing hash signatures, triggering a compliance warning flag."
+    },
+    {
+      "project": "TKT4-APP",
+      "component": "tenant-portal-push",
+      "priority": "P3",
+      "situation": "The tenant-portal-push service sends real-time notifications about maintenance completions and rent due dates via APNs and FCM. High drop-off rates are observed when the message payload exceeds 4KB, causing silent failures on older iOS devices. Users from the 'Lakeview Terrace' community report that push notifications for water shutoff alerts on February 2nd were delayed by six hours due to a queue backlog in the notification worker pool."
+    },
+    {
+      "project": "TKT4-DOC",
+      "component": "document-ocr-index",
+      "priority": "P4",
+      "situation": "This component uses OCR to scan and index resident identification documents and signed waivers for legal retention. Accuracy drops significantly for handwritten notes or low-resolution photos, leading to manual review queues that exceed 72 hours. Tickets often cite that the OCR engine fails to recognize dates in the MM/DD/YYYY format on documents uploaded from the 'Hillside Manor' mobile app, requiring re-submission by tenants."
+    }
+  ]
+}

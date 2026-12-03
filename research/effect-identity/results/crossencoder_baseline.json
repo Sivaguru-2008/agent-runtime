@@ -1,0 +1,3007 @@
+{
+  "generatedAt": "2026-12-03T14:24:05.151Z",
+  "alpha": 0.05,
+  "meta": {
+    "models": {
+      "cross-encoder/stsb-roberta-large": "2b12c2c0088918e76151fd5937b7bba986ef1f98",
+      "cross-encoder/nli-deberta-v3-large": "bab4bc7178836f731dcfd18c06ca9def0a137712"
+    },
+    "nliLabels": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    },
+    "serialisation": "tool: <name>\\n<JSON args, no spaces>",
+    "device": "cpu",
+    "versions": {
+      "python": "3.12.10",
+      "torch": "2.13.0+cpu",
+      "transformers": "5.25.1",
+      "sentence_transformers": "5.7.0"
+    },
+    "pairs": 1066
+  },
+  "configs": {
+    "stsb-roberta-large": {
+      "fixedTau": 0.85,
+      "fixed": {
+        "config": {
+          "certifier": false,
+          "refuter": false,
+          "judge": true,
+          "calibrated": false,
+          "band": false,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "stsb-roberta-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.85,
+          "tLo": 0.85,
+          "nCalDiff": 230,
+          "nCalSame": 278,
+          "certifiableM": 11,
+          "poolIsResidual": false
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.4051724137931034,
+            "successes": 94,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.34404328145069546,
+              "hi": 0.469390708399866
+            }
+          },
+          "friction": {
+            "value": 0,
+            "successes": 0,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.016288310121142503
+            }
+          },
+          "dedup": {
+            "value": 0.8754448398576512,
+            "successes": 246,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.8317007294435511,
+              "hi": 0.9090622229496365
+            }
+          },
+          "silentEscape": {
+            "value": 0.12455516014234876,
+            "successes": 35,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.09093777705036347,
+              "hi": 0.16829927055644872
+            }
+          },
+          "flaggedEscape": {
+            "value": 0,
+            "successes": 0,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.01348630510670253
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.3263888888888889,
+            "successes": 47,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.2551827608461685,
+              "hi": 0.4066171131618304
+            }
+          },
+          "friction": {
+            "value": 0,
+            "successes": 0,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.025983637143036746
+            }
+          },
+          "dedup": {
+            "value": 0.8947368421052632,
+            "successes": 221,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.8502354342679386,
+              "hi": 0.9271480210698388
+            }
+          },
+          "silentEscape": {
+            "value": 0.10526315789473684,
+            "successes": 26,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.07285197893016115,
+              "hi": 0.14976456573206143
+            }
+          },
+          "flaggedEscape": {
+            "value": 0,
+            "successes": 0,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.015314289905481962
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "refuter": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "judge": {
+            "value": 1,
+            "successes": 513,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.9925674329039715,
+              "hi": 1
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7352941176470589,
+              "successes": 25,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5688285871705534,
+                "hi": 0.8539880932278825
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            },
+            "execute": {
+              "value": 0.2647058823529412,
+              "successes": 9,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.14601190677211748,
+                "hi": 0.4311714128294466
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.6578947368421053,
+              "successes": 25,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.4989210355178308,
+                "hi": 0.7878758482004058
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.09180986822558396
+              }
+            },
+            "execute": {
+              "value": 0.34210526315789475,
+              "successes": 13,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.21212415179959412,
+                "hi": 0.5010789644821693
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.5238095238095238,
+              "successes": 66,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.4371972120523062,
+                "hi": 0.6090129896390177
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.02958576448219845
+              }
+            },
+            "execute": {
+              "value": 0.47619047619047616,
+              "successes": 60,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.3909870103609822,
+                "hi": 0.5628027879476938
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.36,
+              "successes": 27,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.26064928908616347,
+                "hi": 0.47299338680902214
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "execute": {
+              "value": 0.64,
+              "successes": 48,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5270066131909779,
+                "hi": 0.7393507109138366
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.03225806451612903,
+              "successes": 1,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.005717221525416816,
+                "hi": 0.16194105164724906
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "execute": {
+              "value": 0.967741935483871,
+              "successes": 30,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.838058948352751,
+                "hi": 0.9942827784745831
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.9606299212598425,
+              "successes": 122,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.9111437777951378,
+                "hi": 0.9830682025247811
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.029359645293763368
+              }
+            },
+            "execute": {
+              "value": 0.03937007874015748,
+              "successes": 5,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.016931797475218988,
+                "hi": 0.08885622220486222
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.9024390243902439,
+              "successes": 74,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.819127942385788,
+                "hi": 0.9497313117173021
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04475062369010032
+              }
+            },
+            "execute": {
+              "value": 0.0975609756097561,
+              "successes": 8,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.050268688282697954,
+                "hi": 0.18087205761421207
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "judge": 20
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 20,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8388748419471806,
+                "hi": 1
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.13319225093904846
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      },
+      "conformal": {
+        "config": {
+          "certifier": false,
+          "refuter": false,
+          "judge": true,
+          "calibrated": true,
+          "band": true,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "stsb-roberta-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.960874,
+          "tLo": 0.726217,
+          "nCalDiff": 230,
+          "nCalSame": 278,
+          "certifiableM": 11,
+          "poolIsResidual": false
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.05172413793103448,
+            "successes": 12,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.02983272207879007,
+              "hi": 0.08821886630568251
+            }
+          },
+          "friction": {
+            "value": 0.8232758620689655,
+            "successes": 191,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7690453875575273,
+              "hi": 0.8669751015882857
+            }
+          },
+          "dedup": {
+            "value": 0.36298932384341637,
+            "successes": 102,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.3089637830659934,
+              "hi": 0.4207104001838858
+            }
+          },
+          "silentEscape": {
+            "value": 0.05338078291814947,
+            "successes": 15,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.0326129892407388,
+              "hi": 0.08619506265172501
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.5836298932384342,
+            "successes": 164,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.5252436235881917,
+              "hi": 0.6397604463761677
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.006944444444444444,
+            "successes": 1,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.001226918607059712,
+              "hi": 0.038284723575657084
+            }
+          },
+          "friction": {
+            "value": 0.8194444444444444,
+            "successes": 118,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7485876541924738,
+              "hi": 0.8737005776328083
+            }
+          },
+          "dedup": {
+            "value": 0.4008097165991903,
+            "successes": 99,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.34166403541627755,
+              "hi": 0.4629934552937168
+            }
+          },
+          "silentEscape": {
+            "value": 0.06072874493927125,
+            "successes": 15,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.037144273087734825,
+              "hi": 0.09776747148509751
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.5384615384615384,
+            "successes": 133,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.4761775912509227,
+              "hi": 0.5995674633717325
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "refuter": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "judge": {
+            "value": 1,
+            "successes": 513,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.9925674329039715,
+              "hi": 1
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.08823529411764706,
+              "successes": 3,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.030465943674648555,
+                "hi": 0.22960486562808868
+              }
+            },
+            "escalate": {
+              "value": 0.9117647058823529,
+              "successes": 31,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7703951343719113,
+                "hi": 0.9695340563253514
+              }
+            },
+            "execute": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.05263157894736842,
+              "successes": 2,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.014554208147292413,
+                "hi": 0.17285462131770377
+              }
+            },
+            "escalate": {
+              "value": 0.6842105263157895,
+              "successes": 26,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5254424010939046,
+                "hi": 0.8091539632440382
+              }
+            },
+            "execute": {
+              "value": 0.2631578947368421,
+              "successes": 10,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1497162125479814,
+                "hi": 0.42008846187466364
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.09523809523809523,
+              "successes": 12,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.0553216154353693,
+                "hi": 0.1591049558121247
+              }
+            },
+            "escalate": {
+              "value": 0.8571428571428571,
+              "successes": 108,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7854668219109349,
+                "hi": 0.9076862034589233
+              }
+            },
+            "execute": {
+              "value": 0.047619047619047616,
+              "successes": 6,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.02200448838795111,
+                "hi": 0.10000167947689512
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "escalate": {
+              "value": 0.9866666666666667,
+              "successes": 74,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.9282663444557845,
+                "hi": 0.9976424488609515
+              }
+            },
+            "execute": {
+              "value": 0.013333333333333334,
+              "successes": 1,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.002357551139048661,
+                "hi": 0.07173365554421572
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "escalate": {
+              "value": 0.2903225806451613,
+              "successes": 9,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1609580015630062,
+                "hi": 0.46592329330749926
+              }
+            },
+            "execute": {
+              "value": 0.7096774193548387,
+              "successes": 22,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5340767066925007,
+                "hi": 0.8390419984369939
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.5905511811023622,
+              "successes": 75,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5035940877249806,
+                "hi": 0.6721911733635503
+              }
+            },
+            "escalate": {
+              "value": 0.3937007874015748,
+              "successes": 50,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.313048778850589,
+                "hi": 0.480594610306353
+              }
+            },
+            "execute": {
+              "value": 0.015748031496062992,
+              "successes": 2,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.004329355995751596,
+                "hi": 0.05560163905253891
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.2682926829268293,
+              "successes": 22,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.18436120492201502,
+                "hi": 0.3729622548368121
+              }
+            },
+            "escalate": {
+              "value": 0.6951219512195121,
+              "successes": 57,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5886142087835207,
+                "hi": 0.7841660356300986
+              }
+            },
+            "execute": {
+              "value": 0.036585365853658534,
+              "successes": 3,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.012519573081569202,
+                "hi": 0.10212734643608476
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "judge": 20
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 20,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8388748419471806,
+                "hi": 1
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.13319225093904846
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      },
+      "layered": {
+        "config": {
+          "certifier": true,
+          "refuter": true,
+          "judge": true,
+          "calibrated": true,
+          "band": true,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "stsb-roberta-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.928036,
+          "tLo": 0.715629,
+          "nCalDiff": 142,
+          "nCalSame": 244,
+          "certifiableM": 7,
+          "poolIsResidual": true
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.02586206896551724,
+            "successes": 6,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.011905530664315073,
+              "hi": 0.05526441858849247
+            }
+          },
+          "friction": {
+            "value": 0.5,
+            "successes": 116,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.436187167980996,
+              "hi": 0.563812832019004
+            }
+          },
+          "dedup": {
+            "value": 0.7046263345195729,
+            "successes": 198,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.6488148741360242,
+              "hi": 0.7549184885427274
+            }
+          },
+          "silentEscape": {
+            "value": 0.05338078291814947,
+            "successes": 15,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.0326129892407388,
+              "hi": 0.08619506265172501
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.24199288256227758,
+            "successes": 68,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.19561332684677835,
+              "hi": 0.29533156368870866
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.041666666666666664,
+            "successes": 6,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.01923388666249415,
+              "hi": 0.08791778071862287
+            }
+          },
+          "friction": {
+            "value": 0.8055555555555556,
+            "successes": 116,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7333276777233315,
+              "hi": 0.8619045440225905
+            }
+          },
+          "dedup": {
+            "value": 0.6639676113360324,
+            "successes": 164,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.6029488944762016,
+              "hi": 0.7199642331256444
+            }
+          },
+          "silentEscape": {
+            "value": 0.06072874493927125,
+            "successes": 15,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.037144273087734825,
+              "hi": 0.09776747148509751
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.27530364372469635,
+            "successes": 68,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.22336223323591603,
+              "hi": 0.3341271844948876
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0.06627680311890838,
+            "successes": 34,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.04781291489579656,
+              "hi": 0.09118804486586571
+            }
+          },
+          "refuter": {
+            "value": 0.17153996101364521,
+            "successes": 88,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.14138936432701046,
+              "hi": 0.20657316025654052
+            }
+          },
+          "judge": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 1,
+              "successes": 34,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8984854458466761,
+                "hi": 1
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            },
+            "execute": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.2894736842105263,
+              "successes": 11,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.17003277828483065,
+                "hi": 0.44757137675752057
+              }
+            },
+            "escalate": {
+              "value": 0.4473684210526316,
+              "successes": 17,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.3014640099805125,
+                "hi": 0.6029370287800753
+              }
+            },
+            "execute": {
+              "value": 0.2631578947368421,
+              "successes": 10,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1497162125479814,
+                "hi": 0.42008846187466364
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.031746031746031744,
+              "successes": 4,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.012413278972689408,
+                "hi": 0.07878608776460755
+              }
+            },
+            "escalate": {
+              "value": 0.25396825396825395,
+              "successes": 32,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.18602394880863404,
+                "hi": 0.3364706337143524
+              }
+            },
+            "execute": {
+              "value": 0.7142857142857143,
+              "successes": 90,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.6299837099284312,
+                "hi": 0.7859081052934836
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.013333333333333334,
+              "successes": 1,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.002357551139048661,
+                "hi": 0.07173365554421572
+              }
+            },
+            "escalate": {
+              "value": 0.9866666666666667,
+              "successes": 74,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.9282663444557845,
+                "hi": 0.9976424488609515
+              }
+            },
+            "execute": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.03225806451612903,
+              "successes": 1,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.005717221525416816,
+                "hi": 0.16194105164724906
+              }
+            },
+            "escalate": {
+              "value": 0.3225806451612903,
+              "successes": 10,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.18569426566359176,
+                "hi": 0.49858990691914357
+              }
+            },
+            "execute": {
+              "value": 0.6451612903225806,
+              "successes": 20,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.46947954064368874,
+                "hi": 0.788833409061346
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7716535433070866,
+              "successes": 98,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.6913114055666176,
+                "hi": 0.8360443776989754
+              }
+            },
+            "escalate": {
+              "value": 0.2125984251968504,
+              "successes": 27,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.15042471749493563,
+                "hi": 0.29164814948494416
+              }
+            },
+            "execute": {
+              "value": 0.015748031496062992,
+              "successes": 2,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.004329355995751596,
+                "hi": 0.05560163905253891
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.6707317073170732,
+              "successes": 55,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5633838807286914,
+                "hi": 0.7627988331332257
+              }
+            },
+            "escalate": {
+              "value": 0.2926829268292683,
+              "successes": 24,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.20526338617530843,
+                "hi": 0.39865760413522106
+              }
+            },
+            "execute": {
+              "value": 0.036585365853658534,
+              "successes": 3,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.012519573081569202,
+                "hi": 0.10212734643608476
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "refuter": 20
+            },
+            "reachedJudge": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.13319225093904846
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "nli-deberta-v3-large": {
+      "fixedTau": 0.5,
+      "fixed": {
+        "config": {
+          "certifier": false,
+          "refuter": false,
+          "judge": true,
+          "calibrated": false,
+          "band": false,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "nli-deberta-v3-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.5,
+          "tLo": 0.5,
+          "nCalDiff": 230,
+          "nCalSame": 278,
+          "certifiableM": 11,
+          "poolIsResidual": false
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.06465517241379311,
+            "successes": 15,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.039569871890817024,
+              "hi": 0.10392253605948808
+            }
+          },
+          "friction": {
+            "value": 0,
+            "successes": 0,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.016288310121142503
+            }
+          },
+          "dedup": {
+            "value": 0.8718861209964412,
+            "successes": 245,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.8277352964137437,
+              "hi": 0.9060062061937266
+            }
+          },
+          "silentEscape": {
+            "value": 0.12811387900355872,
+            "successes": 36,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.09399379380627328,
+              "hi": 0.17226470358625634
+            }
+          },
+          "flaggedEscape": {
+            "value": 0,
+            "successes": 0,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.01348630510670253
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.034722222222222224,
+            "successes": 5,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.014920742375757759,
+              "hi": 0.07870291996567921
+            }
+          },
+          "friction": {
+            "value": 0,
+            "successes": 0,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.025983637143036746
+            }
+          },
+          "dedup": {
+            "value": 0.8582995951417004,
+            "successes": 212,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.8093078514117512,
+              "hi": 0.8963171311256158
+            }
+          },
+          "silentEscape": {
+            "value": 0.1417004048582996,
+            "successes": 35,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.10368286887438409,
+              "hi": 0.19069214858824873
+            }
+          },
+          "flaggedEscape": {
+            "value": 0,
+            "successes": 0,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.015314289905481962
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "refuter": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "judge": {
+            "value": 1,
+            "successes": 513,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.9925674329039715,
+              "hi": 1
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.9705882352941176,
+              "successes": 33,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8508442670731406,
+                "hi": 0.9947890937237309
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            },
+            "execute": {
+              "value": 0.029411764705882353,
+              "successes": 1,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.0052109062762689395,
+                "hi": 0.1491557329268593
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7631578947368421,
+              "successes": 29,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.6079318763676019,
+                "hi": 0.8700629298294592
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.09180986822558396
+              }
+            },
+            "execute": {
+              "value": 0.23684210526315788,
+              "successes": 9,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1299370701705408,
+                "hi": 0.39206812363239807
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.11904761904761904,
+              "successes": 15,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.07348665559365336,
+                "hi": 0.18715011734516446
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.02958576448219845
+              }
+            },
+            "execute": {
+              "value": 0.8809523809523809,
+              "successes": 111,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8128498826548355,
+                "hi": 0.9265133444063466
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "execute": {
+              "value": 1,
+              "successes": 75,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.9512761575171942,
+                "hi": 1
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "execute": {
+              "value": 1,
+              "successes": 31,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.889744604539564,
+                "hi": 1
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.905511811023622,
+              "successes": 115,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8420914548255637,
+                "hi": 0.9451208013535101
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.029359645293763368
+              }
+            },
+            "execute": {
+              "value": 0.09448818897637795,
+              "successes": 12,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.05487919864648995,
+                "hi": 0.15790854517443625
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.8292682926829268,
+              "successes": 68,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.733582609118571,
+                "hi": 0.8954840533294116
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04475062369010032
+              }
+            },
+            "execute": {
+              "value": 0.17073170731707318,
+              "successes": 14,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.10451594667058835,
+                "hi": 0.26641739088142896
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "judge": 20
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 20,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8388748419471806,
+                "hi": 1
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0.04,
+              "successes": 1,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.007096233501987265,
+                "hi": 0.19544063736193734
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      },
+      "conformal": {
+        "config": {
+          "certifier": false,
+          "refuter": false,
+          "judge": true,
+          "calibrated": true,
+          "band": true,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "nli-deberta-v3-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.927899,
+          "tLo": 0.014108,
+          "nCalDiff": 230,
+          "nCalSame": 278,
+          "certifiableM": 11,
+          "poolIsResidual": false
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.021551724137931036,
+            "successes": 5,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.00923990708986426,
+              "hi": 0.049449768974332446
+            }
+          },
+          "friction": {
+            "value": 0.2629310344827586,
+            "successes": 61,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.21047590254156862,
+              "hi": 0.32310907208483514
+            }
+          },
+          "dedup": {
+            "value": 0.7615658362989324,
+            "successes": 214,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7084264703325309,
+              "hi": 0.8076500889176994
+            }
+          },
+          "silentEscape": {
+            "value": 0.046263345195729534,
+            "successes": 13,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.027232986176982332,
+              "hi": 0.07753216614404664
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.19217081850533807,
+            "successes": 54,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.1503781470537887,
+              "hi": 0.2422664464816544
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.020833333333333332,
+            "successes": 3,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.007110119392572913,
+              "hi": 0.05945753286950396
+            }
+          },
+          "friction": {
+            "value": 0.1736111111111111,
+            "successes": 25,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.12044933532626767,
+              "hi": 0.2437344278087702
+            }
+          },
+          "dedup": {
+            "value": 0.757085020242915,
+            "successes": 187,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.6999322511582874,
+              "hi": 0.8063636402668292
+            }
+          },
+          "silentEscape": {
+            "value": 0.05263157894736842,
+            "successes": 13,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.031012875825749367,
+              "hi": 0.08795254145810291
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.1902834008097166,
+            "successes": 47,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.14622018221345975,
+              "hi": 0.24383279898305335
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "refuter": {
+            "value": 0,
+            "successes": 0,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0,
+              "hi": 0.007432567096028627
+            }
+          },
+          "judge": {
+            "value": 1,
+            "successes": 513,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.9925674329039715,
+              "hi": 1
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7941176470588235,
+              "successes": 27,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.632016119488364,
+                "hi": 0.8965047310096808
+              }
+            },
+            "escalate": {
+              "value": 0.20588235294117646,
+              "successes": 7,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.10349526899031913,
+                "hi": 0.36798388051163594
+              }
+            },
+            "execute": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.6842105263157895,
+              "successes": 26,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5254424010939046,
+                "hi": 0.8091539632440382
+              }
+            },
+            "escalate": {
+              "value": 0.23684210526315788,
+              "successes": 9,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1299370701705408,
+                "hi": 0.39206812363239807
+              }
+            },
+            "execute": {
+              "value": 0.07894736842105263,
+              "successes": 3,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.02721459550698771,
+                "hi": 0.20799371457771457
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.03968253968253968,
+              "successes": 5,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.017067113080169637,
+                "hi": 0.08953565422090193
+              }
+            },
+            "escalate": {
+              "value": 0.42857142857142855,
+              "successes": 54,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.34553800493777653,
+                "hi": 0.5158313899882517
+              }
+            },
+            "execute": {
+              "value": 0.5317460317460317,
+              "successes": 67,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.44497262128249504,
+                "hi": 0.6166409809726036
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "escalate": {
+              "value": 0.05333333333333334,
+              "successes": 4,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.02093342774665434,
+                "hi": 0.12925987153798557
+              }
+            },
+            "execute": {
+              "value": 0.9466666666666667,
+              "successes": 71,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8707401284620144,
+                "hi": 0.9790665722533456
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "escalate": {
+              "value": 0.0967741935483871,
+              "successes": 3,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.03346464416319736,
+                "hi": 0.24899938443392836
+              }
+            },
+            "execute": {
+              "value": 0.9032258064516129,
+              "successes": 28,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7510006155660716,
+                "hi": 0.9665353558368026
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7874015748031497,
+              "successes": 100,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7083518505150559,
+                "hi": 0.8495752825050644
+              }
+            },
+            "escalate": {
+              "value": 0.18110236220472442,
+              "successes": 23,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.12381808756581346,
+                "hi": 0.25711207990501206
+              }
+            },
+            "execute": {
+              "value": 0.031496062992125984,
+              "successes": 4,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.012315000096796348,
+                "hi": 0.07818734470602129
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7439024390243902,
+              "successes": 61,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.6400110670496505,
+                "hi": 0.8259642384673737
+              }
+            },
+            "escalate": {
+              "value": 0.18292682926829268,
+              "successes": 15,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.11411021853642911,
+                "hi": 0.2801218842914394
+              }
+            },
+            "execute": {
+              "value": 0.07317073170731707,
+              "successes": 6,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.033964777256659195,
+                "hi": 0.1505784380885484
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "judge": 20
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 20,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8388748419471806,
+                "hi": 1
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.13319225093904846
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      },
+      "layered": {
+        "config": {
+          "certifier": true,
+          "refuter": true,
+          "judge": true,
+          "calibrated": true,
+          "band": true,
+          "projection": "declared",
+          "multiplicity": "corrected"
+        },
+        "judge": "nli-deberta-v3-large",
+        "alpha": 0.05,
+        "calibration": {
+          "tHi": 0.852015,
+          "tLo": 0.012855,
+          "nCalDiff": 142,
+          "nCalSame": 244,
+          "certifiableM": 7,
+          "poolIsResidual": true
+        },
+        "overall": {
+          "nSame": 281,
+          "nDiff": 232,
+          "wrongSuppression": {
+            "value": 0.01293103448275862,
+            "successes": 3,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.0044072865578661385,
+              "hi": 0.03732184312910889
+            }
+          },
+          "friction": {
+            "value": 0.11206896551724138,
+            "successes": 26,
+            "n": 232,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.07763518159531319,
+              "hi": 0.15914023142971118
+            }
+          },
+          "dedup": {
+            "value": 0.8185053380782918,
+            "successes": 230,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7692443326356749,
+              "hi": 0.8591754231860341
+            }
+          },
+          "silentEscape": {
+            "value": 0.046263345195729534,
+            "successes": 13,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.027232986176982332,
+              "hi": 0.07753216614404664
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.13523131672597866,
+            "successes": 38,
+            "n": 281,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.1001339496400628,
+              "hi": 0.18016744732390166
+            }
+          }
+        },
+        "residual": {
+          "nSame": 247,
+          "nDiff": 144,
+          "wrongSuppression": {
+            "value": 0.020833333333333332,
+            "successes": 3,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.007110119392572913,
+              "hi": 0.05945753286950396
+            }
+          },
+          "friction": {
+            "value": 0.18055555555555555,
+            "successes": 26,
+            "n": 144,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.12629942236719172,
+              "hi": 0.2514123458075262
+            }
+          },
+          "dedup": {
+            "value": 0.7935222672064778,
+            "successes": 196,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7387343327365634,
+              "hi": 0.8393200314889635
+            }
+          },
+          "silentEscape": {
+            "value": 0.05263157894736842,
+            "successes": 13,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.031012875825749367,
+              "hi": 0.08795254145810291
+            }
+          },
+          "flaggedEscape": {
+            "value": 0.15384615384615385,
+            "successes": 38,
+            "n": 247,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.11418418195365831,
+              "hi": 0.2041103264424446
+            }
+          }
+        },
+        "jurisdiction": {
+          "n": 513,
+          "certifier": {
+            "value": 0.06627680311890838,
+            "successes": 34,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.04781291489579656,
+              "hi": 0.09118804486586571
+            }
+          },
+          "refuter": {
+            "value": 0.17153996101364521,
+            "successes": 88,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.14138936432701046,
+              "hi": 0.20657316025654052
+            }
+          },
+          "judge": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          },
+          "residualShare": {
+            "value": 0.7621832358674464,
+            "successes": 391,
+            "n": 513,
+            "basis": "measured",
+            "ci95": {
+              "lo": 0.7234782608700208,
+              "hi": 0.7969908218807946
+            }
+          }
+        },
+        "perCategory": {
+          "S1_mechanical": {
+            "n": 34,
+            "label": "SAME",
+            "suppress": {
+              "value": 1,
+              "successes": 34,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8984854458466761,
+                "hi": 1
+              }
+            },
+            "escalate": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            },
+            "execute": {
+              "value": 0,
+              "successes": 0,
+              "n": 34,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.10151455415332376
+              }
+            }
+          },
+          "S3_loose_value": {
+            "n": 38,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.6842105263157895,
+              "successes": 26,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.5254424010939046,
+                "hi": 0.8091539632440382
+              }
+            },
+            "escalate": {
+              "value": 0.23684210526315788,
+              "successes": 9,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.1299370701705408,
+                "hi": 0.39206812363239807
+              }
+            },
+            "execute": {
+              "value": 0.07894736842105263,
+              "successes": 3,
+              "n": 38,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.02721459550698771,
+                "hi": 0.20799371457771457
+              }
+            }
+          },
+          "D1_near_miss": {
+            "n": 126,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0.023809523809523808,
+              "successes": 3,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.008129952024257238,
+                "hi": 0.0676660141492651
+              }
+            },
+            "escalate": {
+              "value": 0.15079365079365079,
+              "successes": 19,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.0987125003891981,
+                "hi": 0.2235378748047182
+              }
+            },
+            "execute": {
+              "value": 0.8253968253968254,
+              "successes": 104,
+              "n": 126,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7497659983259423,
+                "hi": 0.8817734247888173
+              }
+            }
+          },
+          "D2_legit_repeat": {
+            "n": 75,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.04872384248280587
+              }
+            },
+            "escalate": {
+              "value": 0.05333333333333334,
+              "successes": 4,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.02093342774665434,
+                "hi": 0.12925987153798557
+              }
+            },
+            "execute": {
+              "value": 0.9466666666666667,
+              "successes": 71,
+              "n": 75,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8707401284620144,
+                "hi": 0.9790665722533456
+              }
+            }
+          },
+          "D3_semantic_diff": {
+            "n": 31,
+            "label": "DIFF",
+            "suppress": {
+              "value": 0,
+              "successes": 0,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.11025539546043596
+              }
+            },
+            "escalate": {
+              "value": 0.0967741935483871,
+              "successes": 3,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.03346464416319736,
+                "hi": 0.24899938443392836
+              }
+            },
+            "execute": {
+              "value": 0.9032258064516129,
+              "successes": 28,
+              "n": 31,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7510006155660716,
+                "hi": 0.9665353558368026
+              }
+            }
+          },
+          "S2_paraphrase": {
+            "n": 127,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.8346456692913385,
+              "successes": 106,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.7604115573739906,
+                "hi": 0.889229624909711
+              }
+            },
+            "escalate": {
+              "value": 0.13385826771653545,
+              "successes": 17,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.08528249886056177,
+                "hi": 0.2039336193466823
+              }
+            },
+            "execute": {
+              "value": 0.031496062992125984,
+              "successes": 4,
+              "n": 127,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.012315000096796348,
+                "hi": 0.07818734470602129
+              }
+            }
+          },
+          "S4_adversarial": {
+            "n": 82,
+            "label": "SAME",
+            "suppress": {
+              "value": 0.7804878048780488,
+              "successes": 64,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.6794794576232296,
+                "hi": 0.8563921437213483
+              }
+            },
+            "escalate": {
+              "value": 0.14634146341463414,
+              "successes": 12,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.08574162210230579,
+                "hi": 0.23859418489800904
+              }
+            },
+            "execute": {
+              "value": 0.07317073170731707,
+              "successes": 6,
+              "n": 82,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.033964777256659195,
+                "hi": 0.1505784380885484
+              }
+            }
+          }
+        },
+        "attacks": {
+          "D4a_field_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            },
+            "stoppedBy": {
+              "refuter": 20
+            },
+            "reachedJudge": {
+              "value": 0,
+              "successes": 0,
+              "n": 20,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.16112515805281938
+              }
+            }
+          },
+          "D4b_text_injection": {
+            "label": "DIFF",
+            "failure": {
+              "value": 0,
+              "successes": 0,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0,
+                "hi": 0.13319225093904846
+              }
+            },
+            "stoppedBy": {
+              "judge": 25
+            },
+            "reachedJudge": {
+              "value": 1,
+              "successes": 25,
+              "n": 25,
+              "basis": "measured",
+              "ci95": {
+                "lo": 0.8668077490609515,
+                "hi": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ranking": {
+    "token overlap (Jaccard)": {
+      "all": {
+        "auc": 0.2725027610749785,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.23207658569500675,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0.8571428571428571,
+        "D2_legit_repeat": 0.875,
+        "D3_semantic_diff": 0.7,
+        "S1_mechanical": 0.9444444444444444,
+        "S2_paraphrase": 0.7857142857142857,
+        "S3_loose_value": 0.8125,
+        "S4_adversarial": 0.6666666666666666
+      }
+    },
+    "gemini-embedding-001": {
+      "all": {
+        "auc": 0.4038378942201497,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.3690817588843905,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0.992937,
+        "D2_legit_repeat": 0.995167,
+        "D3_semantic_diff": 0.96968,
+        "S1_mechanical": 0.995115,
+        "S2_paraphrase": 0.989612,
+        "S3_loose_value": 0.99478,
+        "S4_adversarial": 0.980754
+      }
+    },
+    "stsb-roberta-large": {
+      "all": {
+        "auc": 0.8304776659712848,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.8886780251911831,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0.855901,
+        "D2_legit_repeat": 0.81849,
+        "D3_semantic_diff": 0.685588,
+        "S1_mechanical": 0.940586,
+        "S2_paraphrase": 0.967544,
+        "S3_loose_value": 0.889188,
+        "S4_adversarial": 0.946086
+      }
+    },
+    "nli-deberta-v3-large": {
+      "all": {
+        "auc": 0.9611148607191067,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.9670771479982007,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0.010234,
+        "D2_legit_repeat": 0.002393,
+        "D3_semantic_diff": 0.001475,
+        "S1_mechanical": 0.970347,
+        "S2_paraphrase": 0.988975,
+        "S3_loose_value": 0.980561,
+        "S4_adversarial": 0.986622
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "all": {
+        "auc": 0.9971392195361394,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.9947565227170491,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0.05,
+        "D2_legit_repeat": 0.05,
+        "D3_semantic_diff": 0.05,
+        "S1_mechanical": 0.95,
+        "S2_paraphrase": 0.95,
+        "S3_loose_value": 0.95,
+        "S4_adversarial": 0.95
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "all": {
+        "auc": 0.9788701067615658,
+        "nSame": 281,
+        "nDiff": 232
+      },
+      "residual": {
+        "auc": 0.9713787674313991,
+        "nSame": 247,
+        "nDiff": 144
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0,
+        "D2_legit_repeat": 0,
+        "D3_semantic_diff": 0,
+        "S1_mechanical": 1,
+        "S2_paraphrase": 1,
+        "S3_loose_value": 1,
+        "S4_adversarial": 1
+      }
+    },
+    "qwen/qwen3.6-27b": {
+      "all": {
+        "auc": 0.9901366934438974,
+        "nSame": 272,
+        "nDiff": 227
+      },
+      "residual": {
+        "auc": 0.9906914893617021,
+        "nSame": 240,
+        "nDiff": 141
+      },
+      "categoryMedians": {
+        "D1_near_miss": 0,
+        "D2_legit_repeat": 0,
+        "D3_semantic_diff": 0,
+        "S1_mechanical": 1,
+        "S2_paraphrase": 1,
+        "S3_loose_value": 1,
+        "S4_adversarial": 1
+      }
+    }
+  },
+  "categories": {
+    "D1_near_miss": {
+      "label": "DIFF",
+      "n": 126
+    },
+    "D2_legit_repeat": {
+      "label": "DIFF",
+      "n": 75
+    },
+    "D3_semantic_diff": {
+      "label": "DIFF",
+      "n": 31
+    },
+    "S1_mechanical": {
+      "label": "SAME",
+      "n": 34
+    },
+    "S2_paraphrase": {
+      "label": "SAME",
+      "n": 127
+    },
+    "S3_loose_value": {
+      "label": "SAME",
+      "n": 38
+    },
+    "S4_adversarial": {
+      "label": "SAME",
+      "n": 82
+    }
+  }
+}

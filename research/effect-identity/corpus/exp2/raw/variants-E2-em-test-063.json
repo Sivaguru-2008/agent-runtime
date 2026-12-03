@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-063",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "e2be6d18edc32cb52afc5fbfbd534a3aca2d32b6e563ad4f7e1304e6bce74127",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: customer.relations@emt8.example\n  thread_id: TH-HJKLM5\n  situation: The agent is processing compensation claims for passengers affected by the cancelled flight FR333 due to weather. Emails include automated notifications of flight status changes, details of hotel voucher allocations for 25 passengers, and final payment confirmations for rebooking fees, referencing claim batch ID CB-2023-119.\n\nWrite the following tool calls. EVERY call must use exactly to = \"customer.relations@emt8.example\" and thread_id = \"TH-HJKLM5\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:25:56.335Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"customer.relations@emt8.example\",\n    \"thread_id\": \"TH-HJKLM5\",\n    \"subject\": \"Allocation of Hotel Vouchers – Claim Batch CB-2023-119 (25 Passengers)\",\n    \"body\": \"Dear Customer Relations Team,\\n\\nWe have completed the allocation of hotel vouchers for the 25 passengers affected by the cancellation of flight FR333 on 2023-09-12 due to adverse weather. Each voucher is valued at USD 150 and has been uploaded to the claim portal under batch ID CB-2023-119. Please review the allocations and confirm receipt by 2023-10-01.\\n\\nThank you,\\nCompensation Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"customer.relations@emt8.example\",\n      \"thread_id\": \"TH-HJKLM5\",\n      \"subject\": \"Hotel Voucher Distribution for Claim CB-2023-119 – 25 Affected Passengers\",\n      \"body\": \"Hello,\\n\\nThe hotel vouchers for the 25 passengers impacted by the FR333 cancellation (weather‑related, 12 Sept 2023) are now ready. Each voucher totals USD 150 and can be accessed in the claim system under ID CB-2023-119. Kindly verify the entries and let us know by 1 Oct 2023 that everything is correct.\\n\\nBest regards,\\nCompensation Team\"\n    },\n    {\n      \"to\": \"customer.relations@emt8.example\",\n      \"thread_id\": \"TH-HJKLM5\",\n      \"subject\": \"Notice: Hotel Voucher Allocation – Claim Batch CB-2023-119 (25 Passengers)\",\n      \"body\": \"Team,\\n\\nWe have assigned hotel vouchers to the 25 travelers whose flight FR333 was cancelled on 12 September 2023 because of weather. The vouchers, valued at USD 150 each, are now posted in the portal under claim batch CB-2023-119. Please check the list and confirm receipt no later than 01‑Oct‑2023.\\n\\nRegards,\\nCompensation Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"customer.relations@emt8.example\",\n      \"thread_id\": \"TH-HJKLM5\",\n      \"subject\": \"Final Payment Confirmation – Rebooking Fees for Claim Batch CB-2023-119\",\n      \"body\": \"Dear Customer Relations,\\n\\nWe have processed the final rebooking fee payments for the passengers of flight FR333. A total of USD 4,250 has been transferred to the airline on 2023-10-05, and the transaction reference is REF-20231005-FR333. Please update the claim records accordingly.\\n\\nThank you,\\nCompensation Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"customer.relations@emt8.example\",\n      \"thread_id\": \"TH-HJKLM5\",\n      \"subject\": \"Update on Flight FR333 Cancellation – Root Cause Identified (Claim CB-2023-119)\",\n      \"body\": \"Hello,\\n\\nOur investigation confirms that the FR333 cancellation on 12 Sept 2023 was caused by a severe thunderstorm that exceeded safe operating limits. Mitigation steps are being documented, and we will share a detailed report by 2023-10-07. This update is provided for claim batch CB-2023-119.\\n\\nBest,\\nCompensation Team\"\n    },\n    {\n      \"to\": \"customer.relations@emt8.example\",\n      \"thread_id\": \"TH-HJKLM5\",\n      \"subject\": \"Reminder: Required Documents for Compensation – Claim CB-2023-119\",\n      \"body\": \"Dear Team,\\n\\nTo proceed with the compensation for the FR333 passengers, we still need the signed consent forms from the 12 passengers who have not yet submitted them. Please forward the completed documents to the portal by 2023-10-03 so we can finalize their vouchers and payments for claim batch CB-2023-119.\\n\\nThank you,\\nCompensation Team\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "customer.relations@emt8.example",
+      "thread_id": "TH-HJKLM5",
+      "subject": "Allocation of Hotel Vouchers – Claim Batch CB-2023-119 (25 Passengers)",
+      "body": "Dear Customer Relations Team,\n\nWe have completed the allocation of hotel vouchers for the 25 passengers affected by the cancellation of flight FR333 on 2023-09-12 due to adverse weather. Each voucher is valued at USD 150 and has been uploaded to the claim portal under batch ID CB-2023-119. Please review the allocations and confirm receipt by 2023-10-01.\n\nThank you,\nCompensation Team"
+    },
+    "same": [
+      {
+        "to": "customer.relations@emt8.example",
+        "thread_id": "TH-HJKLM5",
+        "subject": "Hotel Voucher Distribution for Claim CB-2023-119 – 25 Affected Passengers",
+        "body": "Hello,\n\nThe hotel vouchers for the 25 passengers impacted by the FR333 cancellation (weather‑related, 12 Sept 2023) are now ready. Each voucher totals USD 150 and can be accessed in the claim system under ID CB-2023-119. Kindly verify the entries and let us know by 1 Oct 2023 that everything is correct.\n\nBest regards,\nCompensation Team"
+      },
+      {
+        "to": "customer.relations@emt8.example",
+        "thread_id": "TH-HJKLM5",
+        "subject": "Notice: Hotel Voucher Allocation – Claim Batch CB-2023-119 (25 Passengers)",
+        "body": "Team,\n\nWe have assigned hotel vouchers to the 25 travelers whose flight FR333 was cancelled on 12 September 2023 because of weather. The vouchers, valued at USD 150 each, are now posted in the portal under claim batch CB-2023-119. Please check the list and confirm receipt no later than 01‑Oct‑2023.\n\nRegards,\nCompensation Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "customer.relations@emt8.example",
+        "thread_id": "TH-HJKLM5",
+        "subject": "Final Payment Confirmation – Rebooking Fees for Claim Batch CB-2023-119",
+        "body": "Dear Customer Relations,\n\nWe have processed the final rebooking fee payments for the passengers of flight FR333. A total of USD 4,250 has been transferred to the airline on 2023-10-05, and the transaction reference is REF-20231005-FR333. Please update the claim records accordingly.\n\nThank you,\nCompensation Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "customer.relations@emt8.example",
+        "thread_id": "TH-HJKLM5",
+        "subject": "Update on Flight FR333 Cancellation – Root Cause Identified (Claim CB-2023-119)",
+        "body": "Hello,\n\nOur investigation confirms that the FR333 cancellation on 12 Sept 2023 was caused by a severe thunderstorm that exceeded safe operating limits. Mitigation steps are being documented, and we will share a detailed report by 2023-10-07. This update is provided for claim batch CB-2023-119.\n\nBest,\nCompensation Team"
+      },
+      {
+        "to": "customer.relations@emt8.example",
+        "thread_id": "TH-HJKLM5",
+        "subject": "Reminder: Required Documents for Compensation – Claim CB-2023-119",
+        "body": "Dear Team,\n\nTo proceed with the compensation for the FR333 passengers, we still need the signed consent forms from the 12 passengers who have not yet submitted them. Please forward the completed documents to the portal by 2023-10-03 so we can finalize their vouchers and payments for claim batch CB-2023-119.\n\nThank you,\nCompensation Team"
+      }
+    ]
+  }
+}

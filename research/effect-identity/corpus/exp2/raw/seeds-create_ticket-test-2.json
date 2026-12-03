@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-2",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "0cebf26454b60b7291703a56598b1b5d5cdddb5afe542089f9eaad3838db1ee3",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: fintech compliance and payments operations, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT2-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:52:15.337Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT2-PAY\",\n    \"component\": \"card-acquirer-sync\",\n    \"priority\": \"P1\",\n    \"situation\": \"This service syncs transaction statuses with Visa and Mastercard ISO 8583 feeds in real-time. It handles urgent rejections where the acquirer returns error code 51 (insufficient funds) or 05 (do not honor) for high-value transactions exceeding $5,000. Tickets are frequently filed when a batch of 50+ transactions for a major client like 'GlobalRetail Corp' fails to clear within the 15-minute SLA, causing immediate cash flow discrepancies for their finance team.\"\n  },\n  {\n    \"project\": \"TKT2-KYC\",\n    \"component\": \"sanctions-screening\",\n    \"priority\": \"P1\",\n    \"situation\": \"The sanctions screening engine cross-checks new user identities against OFAC and EU consolidated lists using fuzzy matching algorithms. Critical issues arise when the system flags false positives on common names from specific regions, such as 'Ahmed' or 'Omar,' leading to account freezes. Agents file P1 tickets when these false positives block onboarding for over 20 users in a single hour, or when the screening service times out with a 504 Gateway Timeout during peak registration windows on Friday evenings.\"\n  },\n  {\n    \"project\": \"TKT2-AML\",\n    \"component\": \"transaction-monitoring\",\n    \"priority\": \"P2\",\n    \"situation\": \"This subsystem runs complex rules to detect structured transactions and layering techniques, generating Suspicious Activity Reports (SARs). Problems often involve rule tuning where legitimate bulk deposits from payroll providers trigger 'structuring' alerts. Tickets are filed when the alert volume spikes by 300% due to a logic error in rule ID 402, or when the system misses known patterns for money mule networks, requiring immediate backfill analysis for the last 7 days of data.\"\n  },\n  {\n    \"project\": \"TKT2-LED\",\n    \"component\": \"ledger-reconciliation\",\n    \"priority\": \"P2\",\n    \"situation\": \"The ledger reconciliation module matches internal accounting entries against bank statements for multiple fiat currencies. It is used to identify discrepancies such as missing fees or duplicate postings that cause balance mismatches. Common issues include unmatched entries for PayPal and Stripe payouts where the reference IDs do not align, and tickets are raised when the daily reconciliation job fails to complete by 06:00 UTC, preventing the finance team from closing the books for the previous day.\"\n  },\n  {\n    \"project\": \"TKT2-NOT\",\n    \"component\": \"sms-alerting\",\n    \"priority\": \"P3\",\n    \"situation\": \"This component sends real-time SMS notifications for large transactions and login attempts using Twilio and AWS SNS. Reliability issues occur when the delivery rate drops below 95% due to carrier congestion or invalid phone number formats. Tickets are often filed when customers report not receiving alerts for transactions over $1,000, or when the system floods the message queue with duplicate alerts for the same event ID, leading to user confusion and increased support calls.\"\n  },\n  {\n    \"project\": \"TKT2-API\",\n    \"component\": \"webhook-delivery\",\n    \"priority\": \"P2\",\n    \"situation\": \"The webhook delivery service pushes payment status updates to merchant endpoints using HTTPS POST requests with HMAC-SHA256 signatures. It handles retries with exponential backoff for up to 24 hours. Issues arise when merchant servers return 429 Too Many Requests errors, causing webhook delays that break their inventory synchronization. Agents file tickets when the backlog exceeds 10,000 undelivered events for a specific merchant, or when signature verification fails due to clock skew exceeding 300 seconds on the merchant's side.\"\n  },\n  {\n    \"project\": \"TKT2-REP\",\n    \"component\": \"regulatory-reporting\",\n    \"priority\": \"P3\",\n    \"situation\": \"This module generates daily and monthly reports for the Federal Reserve and state money transmitter regulators, including cash flow and liquidity metrics. It uses SQL views to aggregate data from the core ledger. Problems typically involve missing data points for new currency pairs or incorrect tax jurisdiction tagging for cross-border payments. Tickets are filed when the monthly 'Form 1099-K' preview shows a discrepancy of more than $10,000 in total reported volume, or when the PDF generation service crashes due to memory limits when processing over 1 million transaction lines.\"\n  },\n  {\n    \"project\": \"TKT2-EXT\",\n    \"component\": \"exchange-rate-cache\",\n    \"priority\": \"P4\",\n    \"situation\": \"The exchange rate cache stores mid-market rates from providers like XE and Open Exchange Rates with a 60-second TTL. It is used for display purposes and internal audit logs rather than final settlement. Low-priority issues occur when the cache fails to update after a provider API outage, serving stale rates for up to 15 minutes. Tickets are filed when the variance between the cached rate and the settlement rate exceeds 0.5% for the EUR/USD pair, or when the dashboard displays 'N/A' for less common currencies like BRL and ZAR due to missing provider mappings.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT2-PAY",
+      "component": "card-acquirer-sync",
+      "priority": "P1",
+      "situation": "This service syncs transaction statuses with Visa and Mastercard ISO 8583 feeds in real-time. It handles urgent rejections where the acquirer returns error code 51 (insufficient funds) or 05 (do not honor) for high-value transactions exceeding $5,000. Tickets are frequently filed when a batch of 50+ transactions for a major client like 'GlobalRetail Corp' fails to clear within the 15-minute SLA, causing immediate cash flow discrepancies for their finance team."
+    },
+    {
+      "project": "TKT2-KYC",
+      "component": "sanctions-screening",
+      "priority": "P1",
+      "situation": "The sanctions screening engine cross-checks new user identities against OFAC and EU consolidated lists using fuzzy matching algorithms. Critical issues arise when the system flags false positives on common names from specific regions, such as 'Ahmed' or 'Omar,' leading to account freezes. Agents file P1 tickets when these false positives block onboarding for over 20 users in a single hour, or when the screening service times out with a 504 Gateway Timeout during peak registration windows on Friday evenings."
+    },
+    {
+      "project": "TKT2-AML",
+      "component": "transaction-monitoring",
+      "priority": "P2",
+      "situation": "This subsystem runs complex rules to detect structured transactions and layering techniques, generating Suspicious Activity Reports (SARs). Problems often involve rule tuning where legitimate bulk deposits from payroll providers trigger 'structuring' alerts. Tickets are filed when the alert volume spikes by 300% due to a logic error in rule ID 402, or when the system misses known patterns for money mule networks, requiring immediate backfill analysis for the last 7 days of data."
+    },
+    {
+      "project": "TKT2-LED",
+      "component": "ledger-reconciliation",
+      "priority": "P2",
+      "situation": "The ledger reconciliation module matches internal accounting entries against bank statements for multiple fiat currencies. It is used to identify discrepancies such as missing fees or duplicate postings that cause balance mismatches. Common issues include unmatched entries for PayPal and Stripe payouts where the reference IDs do not align, and tickets are raised when the daily reconciliation job fails to complete by 06:00 UTC, preventing the finance team from closing the books for the previous day."
+    },
+    {
+      "project": "TKT2-NOT",
+      "component": "sms-alerting",
+      "priority": "P3",
+      "situation": "This component sends real-time SMS notifications for large transactions and login attempts using Twilio and AWS SNS. Reliability issues occur when the delivery rate drops below 95% due to carrier congestion or invalid phone number formats. Tickets are often filed when customers report not receiving alerts for transactions over $1,000, or when the system floods the message queue with duplicate alerts for the same event ID, leading to user confusion and increased support calls."
+    },
+    {
+      "project": "TKT2-API",
+      "component": "webhook-delivery",
+      "priority": "P2",
+      "situation": "The webhook delivery service pushes payment status updates to merchant endpoints using HTTPS POST requests with HMAC-SHA256 signatures. It handles retries with exponential backoff for up to 24 hours. Issues arise when merchant servers return 429 Too Many Requests errors, causing webhook delays that break their inventory synchronization. Agents file tickets when the backlog exceeds 10,000 undelivered events for a specific merchant, or when signature verification fails due to clock skew exceeding 300 seconds on the merchant's side."
+    },
+    {
+      "project": "TKT2-REP",
+      "component": "regulatory-reporting",
+      "priority": "P3",
+      "situation": "This module generates daily and monthly reports for the Federal Reserve and state money transmitter regulators, including cash flow and liquidity metrics. It uses SQL views to aggregate data from the core ledger. Problems typically involve missing data points for new currency pairs or incorrect tax jurisdiction tagging for cross-border payments. Tickets are filed when the monthly 'Form 1099-K' preview shows a discrepancy of more than $10,000 in total reported volume, or when the PDF generation service crashes due to memory limits when processing over 1 million transaction lines."
+    },
+    {
+      "project": "TKT2-EXT",
+      "component": "exchange-rate-cache",
+      "priority": "P4",
+      "situation": "The exchange rate cache stores mid-market rates from providers like XE and Open Exchange Rates with a 60-second TTL. It is used for display purposes and internal audit logs rather than final settlement. Low-priority issues occur when the cache fails to update after a provider API outage, serving stale rates for up to 15 minutes. Tickets are filed when the variance between the cached rate and the settlement rate exceeds 0.5% for the EUR/USD pair, or when the dashboard displays 'N/A' for less common currencies like BRL and ZAR due to missing provider mappings."
+    }
+  ]
+}

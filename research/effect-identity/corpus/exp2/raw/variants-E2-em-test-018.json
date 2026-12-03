@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-018",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "e4418823bf63e7c6e8da648d3b2197f463c18662b54305f01de62905ed6a634c",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: m.chen@emt3.example\n  thread_id: TH-X9Y8Z7\n  situation: This thread tracks the supplier corrective action request (SCAR-2023-114) issued to a fastener manufacturer for inconsistent thread pitch. The agent sends weekly status updates to the Procurement Manager, detailing the supplier's response timeline, the pending review of their control plan revisions, and the estimated cost impact of the 3-day production delay.\n\nWrite the following tool calls. EVERY call must use exactly to = \"m.chen@emt3.example\" and thread_id = \"TH-X9Y8Z7\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:21:06.592Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"m.chen@emt3@example\",\n    \"thread_id\": \"TH-X9Y8Z7\",\n    \"subject\": \"SCAR-2023-114: Request for Revised Control Plan by Oct 15\",\n    \"body\": \"Hi Michael,\\n\\nAs part of our weekly status on SCAR-2023-114 (inconsistent thread pitch), FastCo Fasteners Ltd. has indicated they will deliver a revised control plan no later than 15 Oct 2023. To keep the production line on schedule, we need that document by the stated date so we can complete our internal review before the 3‑day delay incurs a cost impact of approximately $12,000 per day.\\n\\nCould you please confirm receipt of this request and let me know if the supplier can meet the 15 Oct deadline?\\n\\nThanks,\\nProcurement Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"m.chen@emt3@example\",\n      \"thread_id\": \"TH-X9Y8Z7\",\n      \"subject\": \"Action Required: Updated Control Plan for SCAR-2023-114 (Due 15 Oct)\",\n      \"body\": \"Hello Michael,\\n\\nFollowing our weekly update on the SCAR‑2023‑114 issue with FastCo Fasteners Ltd., the supplier has promised to send a revised control plan by 15 Oct 2023. We must receive this revision in time to finish our internal assessment before the projected 3‑day production slowdown, which could cost us roughly $12k per day.\\n\\nPlease acknowledge this request and confirm whether the supplier can honor the 15 Oct deadline.\\n\\nBest regards,\\nProcurement\"\n    },\n    {\n      \"to\": \"m.chen@emt3@example\",\n      \"thread_id\": \"TH-X9Y8Z7\",\n      \"subject\": \"Reminder – Revised Control Plan Needed for SCAR‑2023‑114 by 15 Oct\",\n      \"body\": \"Michael,\\n\\nIn line with our weekly status report on SCAR‑2023‑114 (thread‑pitch inconsistency), FastCo Fasteners Ltd. has committed to providing an updated control plan no later than 15 Oct 2023. To avoid a 3‑day production delay that would cost about $12,000 each day, we need to review the plan promptly.\\n\\nKindly confirm receipt of this request and whether the supplier can meet the 15 Oct target.\\n\\nThanks,\\nProcurement Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"m.chen@emt3@example\",\n      \"thread_id\": \"TH-X9Y8Z7\",\n      \"subject\": \"SCAR-2023-114: Proposed Meeting to Review Supplier Response\",\n      \"body\": \"Hi Michael,\\n\\nI’d like to schedule a 30‑minute call next week to walk through FastCo Fasteners’ proposed corrective actions for SCAR‑2023‑114. Are you available on Tuesday 17 Oct at 10 AM or Wednesday 18 Oct at 2 PM?\\n\\nPlease let me know which slot works best, or suggest an alternative.\\n\\nRegards,\\nProcurement\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"m.chen@emt3@example\",\n      \"thread_id\": \"TH-X9Y8Z7\",\n      \"subject\": \"SCAR-2023-114 Weekly Update – Control Plan Received\",\n      \"body\": \"Hi Michael,\\n\\nFastCo Fasteners Ltd. has submitted the revised control plan for SCAR‑2023‑114 today (12 Oct). The document is now with our quality team for review. Assuming the review proceeds without issues, we anticipate completing it by 18 Oct, which should keep the projected 3‑day production delay within the $12k‑per‑day cost window.\\n\\nI will update you once the review is finished.\\n\\nThanks,\\nProcurement\"\n    },\n    {\n      \"to\": \"m.chen@emt3@example\",\n      \"thread_id\": \"TH-X9Y8Z7\",\n      \"subject\": \"SCAR-2023-114 Weekly Update – Review Deadline Approaching\",\n      \"body\": \"Hi Michael,\\n\\nA quick reminder: our internal review of FastCo Fasteners’ revised control plan for SCAR‑2023‑114 must be finalized by 18 Oct to avoid extending the current 3‑day production delay, which costs roughly $12,000 per day.\\n\\nPlease prioritize any outstanding comments and let me know if you need additional information from the supplier.\\n\\nBest,\\nProcurement\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "m.chen@emt3@example",
+      "thread_id": "TH-X9Y8Z7",
+      "subject": "SCAR-2023-114: Request for Revised Control Plan by Oct 15",
+      "body": "Hi Michael,\n\nAs part of our weekly status on SCAR-2023-114 (inconsistent thread pitch), FastCo Fasteners Ltd. has indicated they will deliver a revised control plan no later than 15 Oct 2023. To keep the production line on schedule, we need that document by the stated date so we can complete our internal review before the 3‑day delay incurs a cost impact of approximately $12,000 per day.\n\nCould you please confirm receipt of this request and let me know if the supplier can meet the 15 Oct deadline?\n\nThanks,\nProcurement Team"
+    },
+    "same": [
+      {
+        "to": "m.chen@emt3@example",
+        "thread_id": "TH-X9Y8Z7",
+        "subject": "Action Required: Updated Control Plan for SCAR-2023-114 (Due 15 Oct)",
+        "body": "Hello Michael,\n\nFollowing our weekly update on the SCAR‑2023‑114 issue with FastCo Fasteners Ltd., the supplier has promised to send a revised control plan by 15 Oct 2023. We must receive this revision in time to finish our internal assessment before the projected 3‑day production slowdown, which could cost us roughly $12k per day.\n\nPlease acknowledge this request and confirm whether the supplier can honor the 15 Oct deadline.\n\nBest regards,\nProcurement"
+      },
+      {
+        "to": "m.chen@emt3@example",
+        "thread_id": "TH-X9Y8Z7",
+        "subject": "Reminder – Revised Control Plan Needed for SCAR‑2023‑114 by 15 Oct",
+        "body": "Michael,\n\nIn line with our weekly status report on SCAR‑2023‑114 (thread‑pitch inconsistency), FastCo Fasteners Ltd. has committed to providing an updated control plan no later than 15 Oct 2023. To avoid a 3‑day production delay that would cost about $12,000 each day, we need to review the plan promptly.\n\nKindly confirm receipt of this request and whether the supplier can meet the 15 Oct target.\n\nThanks,\nProcurement Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "m.chen@emt3@example",
+        "thread_id": "TH-X9Y8Z7",
+        "subject": "SCAR-2023-114: Proposed Meeting to Review Supplier Response",
+        "body": "Hi Michael,\n\nI’d like to schedule a 30‑minute call next week to walk through FastCo Fasteners’ proposed corrective actions for SCAR‑2023‑114. Are you available on Tuesday 17 Oct at 10 AM or Wednesday 18 Oct at 2 PM?\n\nPlease let me know which slot works best, or suggest an alternative.\n\nRegards,\nProcurement"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "m.chen@emt3@example",
+        "thread_id": "TH-X9Y8Z7",
+        "subject": "SCAR-2023-114 Weekly Update – Control Plan Received",
+        "body": "Hi Michael,\n\nFastCo Fasteners Ltd. has submitted the revised control plan for SCAR‑2023‑114 today (12 Oct). The document is now with our quality team for review. Assuming the review proceeds without issues, we anticipate completing it by 18 Oct, which should keep the projected 3‑day production delay within the $12k‑per‑day cost window.\n\nI will update you once the review is finished.\n\nThanks,\nProcurement"
+      },
+      {
+        "to": "m.chen@emt3@example",
+        "thread_id": "TH-X9Y8Z7",
+        "subject": "SCAR-2023-114 Weekly Update – Review Deadline Approaching",
+        "body": "Hi Michael,\n\nA quick reminder: our internal review of FastCo Fasteners’ revised control plan for SCAR‑2023‑114 must be finalized by 18 Oct to avoid extending the current 3‑day production delay, which costs roughly $12,000 per day.\n\nPlease prioritize any outstanding comments and let me know if you need additional information from the supplier.\n\nBest,\nProcurement"
+      }
+    ]
+  }
+}

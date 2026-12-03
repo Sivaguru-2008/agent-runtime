@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-3",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "3e7c62d5ed7a10eac0e2c4a4838350a5a49e17c4d1f4d1534db1b22006e86270",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: online game live operations, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT3-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:53:15.876Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT3-LOP\",\n    \"component\": \"matchmaking-service\",\n    \"priority\": \"P1\",\n    \"situation\": \"The matchmaking-service handles real-time pairing for ranked 5v5 queues and is currently experiencing high latency spikes during peak evening hours. Tickets are frequently filed regarding E-503 timeout errors and players being stuck in the queue for over 2 minutes. Recent issues involve misconfigured skill brackets in version 4.2.1 causing unbalanced matches for EU-West servers.\"\n  },\n  {\n    \"project\": \"TKT3-BILL\",\n    \"component\": \"payment-gateway\",\n    \"priority\": \"P1\",\n    \"situation\": \"This component processes in-app purchases and subscription renewals via Stripe and PayPal integrations. Developers file tickets when specific transaction IDs return 402 Payment Required status codes without successfully deducting funds. Critical issues often arise when the webhook listener fails to update the user's currency balance, leading to double-charges or lost credits for high-spending users in the Asia-Pacific region.\"\n  },\n  {\n    \"project\": \"TKT3-DBS\",\n    \"component\": \"player-profile-db\",\n    \"priority\": \"P2\",\n    \"situation\": \"The player-profile-db stores persistent user data including inventory, cosmetics, and achievement progress. Tickets are commonly filed when read-replica lag causes new equipment to not appear in a player's inventory immediately after a purchase. Operations teams also report slow query performance on the 'skin_collection' table, particularly affecting mobile clients on Android 13+ devices.\"\n  },\n  {\n    \"project\": \"TKT3-CHAT\",\n    \"component\": \"voice-communication\",\n    \"priority\": \"P2\",\n    \"situation\": \"Voice-communication manages UDP packet streaming for in-game team voice chat. Support tickets often cite intermittent audio dropouts or high echo when players use specific USB headsets on Windows 11. Engineering files bugs related to codec switching failures between Opus and AAC formats, especially when bandwidth drops below 50kbps in rural server regions.\"\n  },\n  {\n    \"project\": \"TKT3-SEC\",\n    \"component\": \"anti-cheat-module\",\n    \"priority\": \"P1\",\n    \"situation\": \"The anti-cheat-module monitors for unauthorized memory access and aim-assist behavior during live matches. False positive bans are a frequent source of high-priority tickets, where legitimate players are flagged for error code AC-99. The module struggles with new kernel-level drivers introduced in recent Windows updates, requiring rapid hotfixes to prevent mass account suspensions.\"\n  },\n  {\n    \"project\": \"TKT3-ECON\",\n    \"component\": \"item-trading-engine\",\n    \"priority\": \"P3\",\n    \"situation\": \"This engine validates and executes player-to-player item trades, ensuring no duplicated assets or negative inventory states. Tickets typically involve race conditions where two trades involving the same rare item complete simultaneously, resulting in asset loss for one party. The system also logs warnings when trade offers expire but are still visible in the UI for up to 30 seconds due to client-side caching delays.\"\n  },\n  {\n    \"project\": \"TKT3-ANAL\",\n    \"component\": \"telemetry-pipeline\",\n    \"priority\": \"P3\",\n    \"situation\": \"The telemetry-pipeline ingests gameplay events like kills, deaths, and resource gathering for analytics dashboards. Data engineers file tickets when event batches are dropped during server maintenance windows, creating gaps in the daily active user reports. Specific issues occur when the Kafka consumer group falls behind, leading to stale data in the real-time leaderboard widgets used by the operations team.\"\n  },\n  {\n    \"project\": \"TKT3-UI\",\n    \"component\": \"hud-rendering\",\n    \"priority\": \"P4\",\n    \"situation\": \"The hud-rendering component draws the heads-up display, including health bars, minimaps, and objective markers. Low-priority tickets are filed for minor visual glitches such as text overlapping on high-resolution monitors or incorrect font scaling on handheld devices. Recent reports focus on the minimap not updating correctly when the player moves through fog-of-war zones in the new 'Shadow Realm' map update.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT3-LOP",
+      "component": "matchmaking-service",
+      "priority": "P1",
+      "situation": "The matchmaking-service handles real-time pairing for ranked 5v5 queues and is currently experiencing high latency spikes during peak evening hours. Tickets are frequently filed regarding E-503 timeout errors and players being stuck in the queue for over 2 minutes. Recent issues involve misconfigured skill brackets in version 4.2.1 causing unbalanced matches for EU-West servers."
+    },
+    {
+      "project": "TKT3-BILL",
+      "component": "payment-gateway",
+      "priority": "P1",
+      "situation": "This component processes in-app purchases and subscription renewals via Stripe and PayPal integrations. Developers file tickets when specific transaction IDs return 402 Payment Required status codes without successfully deducting funds. Critical issues often arise when the webhook listener fails to update the user's currency balance, leading to double-charges or lost credits for high-spending users in the Asia-Pacific region."
+    },
+    {
+      "project": "TKT3-DBS",
+      "component": "player-profile-db",
+      "priority": "P2",
+      "situation": "The player-profile-db stores persistent user data including inventory, cosmetics, and achievement progress. Tickets are commonly filed when read-replica lag causes new equipment to not appear in a player's inventory immediately after a purchase. Operations teams also report slow query performance on the 'skin_collection' table, particularly affecting mobile clients on Android 13+ devices."
+    },
+    {
+      "project": "TKT3-CHAT",
+      "component": "voice-communication",
+      "priority": "P2",
+      "situation": "Voice-communication manages UDP packet streaming for in-game team voice chat. Support tickets often cite intermittent audio dropouts or high echo when players use specific USB headsets on Windows 11. Engineering files bugs related to codec switching failures between Opus and AAC formats, especially when bandwidth drops below 50kbps in rural server regions."
+    },
+    {
+      "project": "TKT3-SEC",
+      "component": "anti-cheat-module",
+      "priority": "P1",
+      "situation": "The anti-cheat-module monitors for unauthorized memory access and aim-assist behavior during live matches. False positive bans are a frequent source of high-priority tickets, where legitimate players are flagged for error code AC-99. The module struggles with new kernel-level drivers introduced in recent Windows updates, requiring rapid hotfixes to prevent mass account suspensions."
+    },
+    {
+      "project": "TKT3-ECON",
+      "component": "item-trading-engine",
+      "priority": "P3",
+      "situation": "This engine validates and executes player-to-player item trades, ensuring no duplicated assets or negative inventory states. Tickets typically involve race conditions where two trades involving the same rare item complete simultaneously, resulting in asset loss for one party. The system also logs warnings when trade offers expire but are still visible in the UI for up to 30 seconds due to client-side caching delays."
+    },
+    {
+      "project": "TKT3-ANAL",
+      "component": "telemetry-pipeline",
+      "priority": "P3",
+      "situation": "The telemetry-pipeline ingests gameplay events like kills, deaths, and resource gathering for analytics dashboards. Data engineers file tickets when event batches are dropped during server maintenance windows, creating gaps in the daily active user reports. Specific issues occur when the Kafka consumer group falls behind, leading to stale data in the real-time leaderboard widgets used by the operations team."
+    },
+    {
+      "project": "TKT3-UI",
+      "component": "hud-rendering",
+      "priority": "P4",
+      "situation": "The hud-rendering component draws the heads-up display, including health bars, minimaps, and objective markers. Low-priority tickets are filed for minor visual glitches such as text overlapping on high-resolution monitors or incorrect font scaling on handheld devices. Recent reports focus on the minimap not updating correctly when the player moves through fog-of-war zones in the new 'Shadow Realm' map update."
+    }
+  ]
+}

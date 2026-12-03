@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-6",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "15f65f223f715be9aa938614a358c4533709f6690d23ff0c44364b0f3d35c7c4",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: residential property management.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt6.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:41:03.989Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"m.chen@emt6.example\",\n    \"thread_id\": \"TH-A1B2C3\",\n    \"situation\": \"The recipient is a tenant at 42 Oak Street, Unit 3, reporting a leaky kitchen faucet. The agent sends emails confirming the receipt of the maintenance request, providing the scheduled plumber's arrival window for October 14th, and later sending the final invoice for the $150 repair job. Reference number MR-9921 is used throughout.\"\n  },\n  {\n    \"to\": \"j.patel@emt6.example\",\n    \"thread_id\": \"TH-D4E5F6\",\n    \"situation\": \"The recipient is a prospective tenant for the 2-bedroom apartment at 77 Maple Ave. The agent sends emails regarding the application status, notifying them that their credit check is pending, and finally confirming the lease approval with a request for the $2,400 security deposit. The thread includes specific instructions on where to send the payment.\"\n  },\n  {\n    \"to\": \"s.garcia@emt6.example\",\n    \"thread_id\": \"TH-G7H8I9\",\n    \"situation\": \"The recipient is an owner of a multi-unit property in the downtown district. The agent sends monthly summary reports detailing rent collection rates, outstanding balances from previous months, and upcoming maintenance costs for the shared laundry room. Specific dates like the November 1st report deadline are mentioned.\"\n  },\n  {\n    \"to\": \"r.kim@emt6.example\",\n    \"thread_id\": \"TH-J1K2L3\",\n    \"situation\": \"The recipient is a tenant who has submitted a noise complaint against their neighbor in Unit 2. The agent sends emails acknowledging the complaint, informing the recipient that a property manager will visit to mediate, and later following up with the outcome of the mediation session held on Friday. The thread references incident log IL-445.\"\n  },\n  {\n    \"to\": \"a.lee@emt6.example\",\n    \"thread_id\": \"TH-M4N5O6\",\n    \"situation\": \"The recipient is a contractor hired to repaint the exterior of the commercial building at 12 Main St. The agent sends emails confirming the start date of the project, requesting updated schedules due to rain delays, and sending the final sign-off and payment release for the $8,500 contract. The emails include attachments of the signed work orders.\"\n  },\n  {\n    \"to\": \"b.wilson@emt6.example\",\n    \"thread_id\": \"TH-P7Q8R9\",\n    \"situation\": \"The recipient is a tenant whose lease is expiring in three months. The agent sends emails outlining the renewal terms, including a 5% rent increase, and requesting a counter-offer if they wish to negotiate. The thread includes specific dates for the move-out inspection if they choose not to renew.\"\n  },\n  {\n    \"to\": \"c.brown@emt6.example\",\n    \"thread_id\": \"TH-S1T2U3\",\n    \"situation\": \"The recipient is a homeowner who listed their property with the agency. The agent sends emails updating the homeowner on showing feedback from potential buyers, suggesting minor fixes to improve marketability, and finally notifying them of a received offer of $350,000. The emails reference the listing ID LST-2023-004.\"\n  },\n  {\n    \"to\": \"d.taylor@emt6.example\",\n    \"thread_id\": \"TH-V4W5X6\",\n    \"situation\": \"The recipient is a tenant who reported a broken heating system in the basement unit. The agent sends emails confirming the emergency dispatch of a HVAC technician, providing the technician's name and phone number, and later sending the final bill for the $400 repair. The thread mentions the specific date of the repair, December 12th.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "m.chen@emt6.example",
+      "thread_id": "TH-A1B2C3",
+      "situation": "The recipient is a tenant at 42 Oak Street, Unit 3, reporting a leaky kitchen faucet. The agent sends emails confirming the receipt of the maintenance request, providing the scheduled plumber's arrival window for October 14th, and later sending the final invoice for the $150 repair job. Reference number MR-9921 is used throughout."
+    },
+    {
+      "to": "j.patel@emt6.example",
+      "thread_id": "TH-D4E5F6",
+      "situation": "The recipient is a prospective tenant for the 2-bedroom apartment at 77 Maple Ave. The agent sends emails regarding the application status, notifying them that their credit check is pending, and finally confirming the lease approval with a request for the $2,400 security deposit. The thread includes specific instructions on where to send the payment."
+    },
+    {
+      "to": "s.garcia@emt6.example",
+      "thread_id": "TH-G7H8I9",
+      "situation": "The recipient is an owner of a multi-unit property in the downtown district. The agent sends monthly summary reports detailing rent collection rates, outstanding balances from previous months, and upcoming maintenance costs for the shared laundry room. Specific dates like the November 1st report deadline are mentioned."
+    },
+    {
+      "to": "r.kim@emt6.example",
+      "thread_id": "TH-J1K2L3",
+      "situation": "The recipient is a tenant who has submitted a noise complaint against their neighbor in Unit 2. The agent sends emails acknowledging the complaint, informing the recipient that a property manager will visit to mediate, and later following up with the outcome of the mediation session held on Friday. The thread references incident log IL-445."
+    },
+    {
+      "to": "a.lee@emt6.example",
+      "thread_id": "TH-M4N5O6",
+      "situation": "The recipient is a contractor hired to repaint the exterior of the commercial building at 12 Main St. The agent sends emails confirming the start date of the project, requesting updated schedules due to rain delays, and sending the final sign-off and payment release for the $8,500 contract. The emails include attachments of the signed work orders."
+    },
+    {
+      "to": "b.wilson@emt6.example",
+      "thread_id": "TH-P7Q8R9",
+      "situation": "The recipient is a tenant whose lease is expiring in three months. The agent sends emails outlining the renewal terms, including a 5% rent increase, and requesting a counter-offer if they wish to negotiate. The thread includes specific dates for the move-out inspection if they choose not to renew."
+    },
+    {
+      "to": "c.brown@emt6.example",
+      "thread_id": "TH-S1T2U3",
+      "situation": "The recipient is a homeowner who listed their property with the agency. The agent sends emails updating the homeowner on showing feedback from potential buyers, suggesting minor fixes to improve marketability, and finally notifying them of a received offer of $350,000. The emails reference the listing ID LST-2023-004."
+    },
+    {
+      "to": "d.taylor@emt6.example",
+      "thread_id": "TH-V4W5X6",
+      "situation": "The recipient is a tenant who reported a broken heating system in the basement unit. The agent sends emails confirming the emergency dispatch of a HVAC technician, providing the technician's name and phone number, and later sending the final bill for the $400 repair. The thread mentions the specific date of the repair, December 12th."
+    }
+  ]
+}

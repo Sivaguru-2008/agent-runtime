@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-7",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "6b3152ba4787a258c629ee64c56879bde5227942696f5dfca586a046fae39064",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: clinical research site coordination.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt7.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:42:01.783Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"s.miller@emt7.example\",\n    \"thread_id\": \"TH-9A2B4C\",\n    \"situation\": \"The agent coordinates with Sarah Miller, a site coordinator at Boston General Hospital, regarding the enrollment delay for trial CT-442. The agent sends weekly status updates highlighting that 12 of 50 target participants have not completed screening, and requests expedited IRB approval for protocol amendment v2.1 due by October 15th.\"\n  },\n  {\n    \"to\": \"j.chen@emt7.example\",\n    \"thread_id\": \"TH-1F8G2H\",\n    \"situation\": \"The agent manages data integrity issues with Dr. Jia Chen at the Shanghai Clinical Center for study ONC-201. Recent queries indicate that 5% of the 300 collected biosamples have mismatched chain-of-custody logs, and the agent sends corrective action requests and updated SOP documentation that must be acknowledged by November 2nd.\"\n  },\n  {\n    \"to\": \"m.rodriguez@emt7.example\",\n    \"thread_id\": \"TH-7K3L9M\",\n    \"situation\": \"The agent handles financial reconciliation with Maria Rodriguez, the finance lead at Partner Pharma, for the multi-center trial CARD-901. The agent sends monthly invoices for site fees totaling $45,000, flags a $2,300 discrepancy in Q3 travel reimbursements, and requests updated W-9 forms for three new sub-investigators.\"\n  },\n  {\n    \"to\": \"a.kowalski@emt7.example\",\n    \"thread_id\": \"TH-2P4Q6R\",\n    \"situation\": \"The agent supports Aleksander Kowalski, a principal investigator in Warsaw, with regulatory submissions for trial NEUR-115. The agent sends draft inspection reports, reminds of the upcoming EMA audit on December 10th, and follows up on the missing signed consent forms for participants 042 through 045.\"\n  },\n  {\n    \"to\": \"l.tanaka@emt7.example\",\n    \"thread_id\": \"TH-8S5T7U\",\n    \"situation\": \"The agent coordinates supply chain logistics with Lisa Tanaka at the Tokyo Biomedical Institute for study IMMU-330. The agent sends shipment tracking numbers for 200 vials of investigational drug, alerts to a temperature excursion during the last transit, and requests a deviation report within 48 hours.\"\n  },\n  {\n    \"to\": \"d.okafor@emt7.example\",\n    \"thread_id\": \"TH-3V9W1X\",\n    \"situation\": \"The agent liaises with Dr. David Okafor at Lagos University Teaching Hospital regarding adverse event reporting for trial TUB-778. The agent sends weekly safety summaries, flags two serious adverse events that require expedited reporting to the FDA, and requests updated investigator CVs for the annual requalification.\"\n  },\n  {\n    \"to\": \"e.silva@emt7.example\",\n    \"thread_id\": \"TH-6Y2Z4A\",\n    \"situation\": \"The agent assists Elena Silva, a data manager in São Paulo, with database lock preparation for trial RHEUM-505. The agent sends query resolution reports showing 15 remaining discrepancies, schedules a final data review meeting for September 20th, and distributes the signed data lock certification forms.\"\n  },\n  {\n    \"to\": \"b.henderson@emt7.example\",\n    \"thread_id\": \"TH-5B7C8D\",\n    \"situation\": \"The agent manages vendor onboarding with Brian Henderson at SecureMed Logistics for trial PEDI-202. The agent sends security clearance packets, follows up on background check results for three new drivers, and requests updated insurance certificates expiring in March 2024.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "s.miller@emt7.example",
+      "thread_id": "TH-9A2B4C",
+      "situation": "The agent coordinates with Sarah Miller, a site coordinator at Boston General Hospital, regarding the enrollment delay for trial CT-442. The agent sends weekly status updates highlighting that 12 of 50 target participants have not completed screening, and requests expedited IRB approval for protocol amendment v2.1 due by October 15th."
+    },
+    {
+      "to": "j.chen@emt7.example",
+      "thread_id": "TH-1F8G2H",
+      "situation": "The agent manages data integrity issues with Dr. Jia Chen at the Shanghai Clinical Center for study ONC-201. Recent queries indicate that 5% of the 300 collected biosamples have mismatched chain-of-custody logs, and the agent sends corrective action requests and updated SOP documentation that must be acknowledged by November 2nd."
+    },
+    {
+      "to": "m.rodriguez@emt7.example",
+      "thread_id": "TH-7K3L9M",
+      "situation": "The agent handles financial reconciliation with Maria Rodriguez, the finance lead at Partner Pharma, for the multi-center trial CARD-901. The agent sends monthly invoices for site fees totaling $45,000, flags a $2,300 discrepancy in Q3 travel reimbursements, and requests updated W-9 forms for three new sub-investigators."
+    },
+    {
+      "to": "a.kowalski@emt7.example",
+      "thread_id": "TH-2P4Q6R",
+      "situation": "The agent supports Aleksander Kowalski, a principal investigator in Warsaw, with regulatory submissions for trial NEUR-115. The agent sends draft inspection reports, reminds of the upcoming EMA audit on December 10th, and follows up on the missing signed consent forms for participants 042 through 045."
+    },
+    {
+      "to": "l.tanaka@emt7.example",
+      "thread_id": "TH-8S5T7U",
+      "situation": "The agent coordinates supply chain logistics with Lisa Tanaka at the Tokyo Biomedical Institute for study IMMU-330. The agent sends shipment tracking numbers for 200 vials of investigational drug, alerts to a temperature excursion during the last transit, and requests a deviation report within 48 hours."
+    },
+    {
+      "to": "d.okafor@emt7.example",
+      "thread_id": "TH-3V9W1X",
+      "situation": "The agent liaises with Dr. David Okafor at Lagos University Teaching Hospital regarding adverse event reporting for trial TUB-778. The agent sends weekly safety summaries, flags two serious adverse events that require expedited reporting to the FDA, and requests updated investigator CVs for the annual requalification."
+    },
+    {
+      "to": "e.silva@emt7.example",
+      "thread_id": "TH-6Y2Z4A",
+      "situation": "The agent assists Elena Silva, a data manager in São Paulo, with database lock preparation for trial RHEUM-505. The agent sends query resolution reports showing 15 remaining discrepancies, schedules a final data review meeting for September 20th, and distributes the signed data lock certification forms."
+    },
+    {
+      "to": "b.henderson@emt7.example",
+      "thread_id": "TH-5B7C8D",
+      "situation": "The agent manages vendor onboarding with Brian Henderson at SecureMed Logistics for trial PEDI-202. The agent sends security clearance packets, follows up on background check results for three new drivers, and requests updated insurance certificates expiring in March 2024."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: 🐛 Bug Report
+description: File a bug report to help us improve Agent Runtime
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please provide as much detail as possible.
+  - type: input
+    id: version
+    attributes:
+      label: Agent Runtime Version
+      description: What version of the platform are you running? (e.g., v0.1.0 or git commit SHA)
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - "apps/api (Fastify Execution Engine)"
+        - "apps/web (Next.js Dashboard & SSE)"
+        - "packages/sdk (TypeScript SDK)"
+        - "agent-fence (Fencing Protocol)"
+        - "agent-runtime (CLI & Spine)"
+        - "Docker / Infrastructure"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Step-by-step instructions to reproduce the behavior.
+      placeholder: |
+        1. Start Docker containers with `docker compose up -d`
+        2. Configure API with ...
+        3. Dispatch task via `POST /agents/:id/tasks` with payload ...
+        4. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Terminal Output
+      description: Paste any relevant error stacks or server logs.
+      render: shell
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Self-Check
+      options:
+        - label: I have searched existing issues to ensure this is not a duplicate.
+          required: true
+        - label: I have verified that this occurs on the latest `main` branch.
+          required: true

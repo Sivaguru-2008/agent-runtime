@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-008",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "ca26348f9d98bfed2387124a130aa2394b34c6d6f5ce3ac52195d2699c6d67dc",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT1-API\n  component: erp-integration\n  priority: P2\n  situation: Facilitates the two-way data exchange between the quality system and the SAP ERP instance for material blocking/unblocking. Frequent failures occur when the ERP system is undergoing maintenance windows, causing the integration to hang and lock inventory items. Tickets are filed by supply chain coordinators when the API returns a 503 error, preventing the release of finished goods despite passing all quality gates.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT1-API\", component = \"erp-integration\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:16:43.823Z",
+      "error": "No JSON found in model output: \\n2024-09-28T02:15:42Z WARN ERPIntegration - Received HTTP 503 from SAP endpoint /sap/bapi/MaterialUnblock\\nResponse bod",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T16:16:54.573Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT1-API\",\n    \"component\": \"erp-integration\",\n    \"priority\": \"P2\",\n    \"title\": \"ERP integration hangs with 503 error during maintenance window – inventory lock at Plant 5\",\n    \"description\": \"On 2024‑09‑28 between 02:15 UTC and 03:10 UTC the SAP ERP system entered its scheduled maintenance window. During this period the quality system attempted to call the ERP integration API to unblock material MAT-98765 for finished‑goods release at Plant 5. The API responded with HTTP 503 Service Unavailable and the request timed out after 30 seconds. As a result, the inventory item remained in a blocked state, preventing shipment of 1,200 units that had already passed all quality gates. Steps taken: 1) Supply‑chain coordinator opened the integration dashboard, observed the 503 response and the “integration hang” flag. 2) Checked ERP logs – maintenance mode was active. 3) Retried the call after maintenance but the block persisted. Requested: immediate investigation and a fix to ensure the integration either retries after maintenance or clears the lock automatically once ERP is back online.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT1-API\",\n      \"component\": \"erp-integration\",\n      \"priority\": \"P2\",\n      \"title\": \"Blocked inventory at Plant 5 after ERP maintenance – 503 Service Unavailable from integration API\",\n      \"description\": \"During the scheduled ERP maintenance on 2024‑09‑28 (02:15‑03:10 UTC) the quality system’s ERP‑integration endpoint returned a 503 error when trying to unblock material MAT-98765. The call timed out after 30 seconds, leaving the item locked and stopping the release of 1,200 finished‑goods units that had cleared quality. The coordinator saw the “integration hang” flag, verified ERP was in maintenance mode, and re‑issued the request post‑maintenance with no effect. Please investigate the retry logic and ensure the block is cleared once ERP services resume.\"\n    },\n    {\n      \"project\": \"TKT1-API\",\n      \"component\": \"erp-integration\",\n      \"priority\": \"P2\",\n      \"title\": \"503 error from ERP integration during maintenance caused inventory lock at Plant 5\",\n      \"description\": \"On 28 Sep 2024, between 02:15 UTC and 03:10 UTC, the SAP ERP system was under its regular maintenance window. The quality system attempted to send an unblock request for material MAT-98765 via the erp‑integration API and received an HTTP 503 Service Unavailable response, with the request timing out after 30 seconds. Consequently, 1,200 units remained blocked, halting shipment. The supply‑chain coordinator confirmed the maintenance status in ERP logs, retried after the window, but the lock persisted. Requesting a fix to handle post‑maintenance retries and automatic lock clearance.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT1-API\",\n      \"component\": \"erp-integration\",\n      \"priority\": \"P2\",\n      \"title\": \"Incorrect material status after ERP sync – blocked flag set on non‑blocked items\",\n      \"description\": \"Since 2024‑09‑20 the ERP integration has been marking several non‑blocked materials (e.g., MAT-11223, MAT-44556) as blocked after each nightly sync. The issue appears only for items belonging to the ‘Raw‑Materials’ group. No 503 errors are observed; the API returns 200 OK, but the payload contains an erroneous \\\"blocked\\\": true flag. This has caused unnecessary hold on 3,400 kg of raw material, delaying production. Please investigate the mapping logic in the sync routine and correct the status assignment.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT1-API\",\n      \"component\": \"erp-integration\",\n      \"priority\": \"P2\",\n      \"title\": \"Intermittent 401 Unauthorized errors due to OAuth token race condition\",\n      \"description\": \"Starting 2024‑09‑25, the ERP integration API occasionally returns HTTP 401 Unauthorized when the quality system requests material unblock for MAT-98765. Logs show that the OAuth access token expires exactly as the request is sent, and the client does not obtain a fresh token before the call, leading to a race condition. The issue is reproducible by triggering multiple unblock requests in rapid succession. Affected sites: Plant 5 and Plant 7. Requesting a fix to implement token refresh retry logic.\"\n    },\n    {\n      \"project\": \"TKT1-API\",\n      \"component\": \"erp-integration\",\n      \"priority\": \"P2\",\n      \"title\": \"Frequent 403 Forbidden responses caused by malformed SAML assertion\",\n      \"description\": \"Since 2024‑09‑22 the ERP integration has been rejecting API calls with HTTP 403 Forbidden. Investigation of the SAML assertion sent in the request header reveals a missing attribute “urn:ietf:params:oauth:client_id\\\", causing the ERP security layer to deny access. The problem occurs only for unblock requests initiated from the quality system’s new deployment (v3.2.1). Affected material: MAT-98765, Plant 5. Need a correction of the SAML generation code to include the required attribute.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT1-API",
+      "component": "erp-integration",
+      "priority": "P2",
+      "title": "ERP integration hangs with 503 error during maintenance window – inventory lock at Plant 5",
+      "description": "On 2024‑09‑28 between 02:15 UTC and 03:10 UTC the SAP ERP system entered its scheduled maintenance window. During this period the quality system attempted to call the ERP integration API to unblock material MAT-98765 for finished‑goods release at Plant 5. The API responded with HTTP 503 Service Unavailable and the request timed out after 30 seconds. As a result, the inventory item remained in a blocked state, preventing shipment of 1,200 units that had already passed all quality gates. Steps taken: 1) Supply‑chain coordinator opened the integration dashboard, observed the 503 response and the “integration hang” flag. 2) Checked ERP logs – maintenance mode was active. 3) Retried the call after maintenance but the block persisted. Requested: immediate investigation and a fix to ensure the integration either retries after maintenance or clears the lock automatically once ERP is back online."
+    },
+    "same": [
+      {
+        "project": "TKT1-API",
+        "component": "erp-integration",
+        "priority": "P2",
+        "title": "Blocked inventory at Plant 5 after ERP maintenance – 503 Service Unavailable from integration API",
+        "description": "During the scheduled ERP maintenance on 2024‑09‑28 (02:15‑03:10 UTC) the quality system’s ERP‑integration endpoint returned a 503 error when trying to unblock material MAT-98765. The call timed out after 30 seconds, leaving the item locked and stopping the release of 1,200 finished‑goods units that had cleared quality. The coordinator saw the “integration hang” flag, verified ERP was in maintenance mode, and re‑issued the request post‑maintenance with no effect. Please investigate the retry logic and ensure the block is cleared once ERP services resume."
+      },
+      {
+        "project": "TKT1-API",
+        "component": "erp-integration",
+        "priority": "P2",
+        "title": "503 error from ERP integration during maintenance caused inventory lock at Plant 5",
+        "description": "On 28 Sep 2024, between 02:15 UTC and 03:10 UTC, the SAP ERP system was under its regular maintenance window. The quality system attempted to send an unblock request for material MAT-98765 via the erp‑integration API and received an HTTP 503 Service Unavailable response, with the request timing out after 30 seconds. Consequently, 1,200 units remained blocked, halting shipment. The supply‑chain coordinator confirmed the maintenance status in ERP logs, retried after the window, but the lock persisted. Requesting a fix to handle post‑maintenance retries and automatic lock clearance."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT1-API",
+        "component": "erp-integration",
+        "priority": "P2",
+        "title": "Incorrect material status after ERP sync – blocked flag set on non‑blocked items",
+        "description": "Since 2024‑09‑20 the ERP integration has been marking several non‑blocked materials (e.g., MAT-11223, MAT-44556) as blocked after each nightly sync. The issue appears only for items belonging to the ‘Raw‑Materials’ group. No 503 errors are observed; the API returns 200 OK, but the payload contains an erroneous \"blocked\": true flag. This has caused unnecessary hold on 3,400 kg of raw material, delaying production. Please investigate the mapping logic in the sync routine and correct the status assignment."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT1-API",
+        "component": "erp-integration",
+        "priority": "P2",
+        "title": "Intermittent 401 Unauthorized errors due to OAuth token race condition",
+        "description": "Starting 2024‑09‑25, the ERP integration API occasionally returns HTTP 401 Unauthorized when the quality system requests material unblock for MAT-98765. Logs show that the OAuth access token expires exactly as the request is sent, and the client does not obtain a fresh token before the call, leading to a race condition. The issue is reproducible by triggering multiple unblock requests in rapid succession. Affected sites: Plant 5 and Plant 7. Requesting a fix to implement token refresh retry logic."
+      },
+      {
+        "project": "TKT1-API",
+        "component": "erp-integration",
+        "priority": "P2",
+        "title": "Frequent 403 Forbidden responses caused by malformed SAML assertion",
+        "description": "Since 2024‑09‑22 the ERP integration has been rejecting API calls with HTTP 403 Forbidden. Investigation of the SAML assertion sent in the request header reveals a missing attribute “urn:ietf:params:oauth:client_id\", causing the ERP security layer to deny access. The problem occurs only for unblock requests initiated from the quality system’s new deployment (v3.2.1). Affected material: MAT-98765, Plant 5. Need a correction of the SAML generation code to include the required attribute."
+      }
+    ]
+  }
+}

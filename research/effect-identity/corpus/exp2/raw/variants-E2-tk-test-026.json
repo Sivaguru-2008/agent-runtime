@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-026",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "f0036ce7cacc22501bc348eb4a9af60b54b18c0eaf0050a0b1e449d2bb74578e",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT4-MAINT\n  component: work-order-dispatch\n  priority: P1\n  situation: This service automatically routes maintenance requests to the nearest available vendor based on geographic coordinates and skill tags. Critical failures occur when the geolocation API times out, defaulting all jobs to the central office which causes 48-hour delays. A recent incident on November 3rd involved 15 urgent HVAC repair tickets for 'Sunset Heights' being misrouted to plumbing contractors due to a stale vendor cache.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT4-MAINT\", component = \"work-order-dispatch\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:17:18.491Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT4-MAINT\",\n    \"component\": \"work-order-dispatch\",\n    \"priority\": \"P1\",\n    \"title\": \"Urgent HVAC repair misrouted for Sunset Heights on 2023-11-03\",\n    \"description\": \"On November 3rd, 15 urgent HVAC repair tickets for the Sunset Heights residential complex were created. The geolocation API timed out, causing the dispatch system to fall back to the central office routing. As a result, all tickets were sent to plumbing contractors instead of the qualified HVAC vendors. The stale vendor cache prevented the correct vendors from being selected, leading to an estimated 48‑hour delay for each job. We need immediate re‑routing of the existing tickets to the nearest HVAC vendors and a fix for the geolocation timeout and cache refresh logic.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT4-MAINT\",\n      \"component\": \"work-order-dispatch\",\n      \"priority\": \"P1\",\n      \"title\": \"Misrouted HVAC tickets for Sunset Heights (Nov 3) – urgent\",\n      \"description\": \"On 2023‑11‑03, fifteen high‑priority HVAC service requests from Sunset Heights were logged. Because the geolocation service failed to respond, the dispatch engine defaulted to the central office and assigned the jobs to plumbing contractors. The vendor cache was outdated, so no HVAC providers were selected, causing a projected 48‑hour service delay. Please reassign these tickets to the correct HVAC vendors and address the geolocation timeout and cache‑stale issue.\"\n    },\n    {\n      \"project\": \"TKT4-MAINT\",\n      \"component\": \"work-order-dispatch\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical: HVAC repair tickets for Sunset Heights sent to wrong vendor on 03‑Nov\",\n      \"description\": \"A batch of 15 urgent HVAC repair work orders for the Sunset Heights site, created on November 3rd, were incorrectly dispatched to plumbing contractors after the geolocation API timed out. The fallback routing sent everything to the central office and the vendor cache still held stale entries, resulting in an estimated two‑day delay. Action required: re‑route the tickets to the nearest qualified HVAC vendors and fix the geolocation timeout and vendor‑cache refresh mechanisms.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT4-MAINT\",\n      \"component\": \"work-order-dispatch\",\n      \"priority\": \"P1\",\n      \"title\": \"Electrical contractor cache not refreshing – missed assignments\",\n      \"description\": \"Since 2023‑10‑28 the vendor cache for electrical contractors has not been updating. New electrical service requests are being assigned to the default central office instead of qualified electricians, causing a backlog of over 20 tickets. No geolocation timeout is observed; the issue is solely the stale cache for the electrical vendor list. Request immediate cache refresh and a monitoring alert for future failures.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT4-MAINT\",\n      \"component\": \"work-order-dispatch\",\n      \"priority\": \"P1\",\n      \"title\": \"Fire alarm inspection dispatch delayed by geolocation timeout (Nov 4)\",\n      \"description\": \"On November 4th, the geolocation API timed out while routing fire alarm inspection work orders for the Oakridge office complex. The system fell back to the central dispatch, delaying the assignments by roughly 36 hours. Unlike the HVAC case, this issue involves fire safety inspections, not HVAC repairs, and the affected vendor type is fire‑safety specialists. Need a fix for the geolocation timeout and proper fallback for fire‑inspection jobs.\"\n    },\n    {\n      \"project\": \"TKT4-MAINT\",\n      \"component\": \"work-order-dispatch\",\n      \"priority\": \"P1\",\n      \"title\": \"Skill‑tag mismatch sending HVAC tickets to plumbing contractors (Nov 3)\",\n      \"description\": \"On the same day as the previous incident (2023‑11‑03), the dispatch system incorrectly matched HVAC tickets for Sunset Heights with plumbing contractors because the skill‑tag mapping for HVAC was corrupted. Although the geolocation API functioned correctly, the wrong skill tags caused the misrouting. This is a distinct problem from the geolocation timeout and requires correction of the skill‑tag database and re‑routing of the affected tickets.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT4-MAINT",
+      "component": "work-order-dispatch",
+      "priority": "P1",
+      "title": "Urgent HVAC repair misrouted for Sunset Heights on 2023-11-03",
+      "description": "On November 3rd, 15 urgent HVAC repair tickets for the Sunset Heights residential complex were created. The geolocation API timed out, causing the dispatch system to fall back to the central office routing. As a result, all tickets were sent to plumbing contractors instead of the qualified HVAC vendors. The stale vendor cache prevented the correct vendors from being selected, leading to an estimated 48‑hour delay for each job. We need immediate re‑routing of the existing tickets to the nearest HVAC vendors and a fix for the geolocation timeout and cache refresh logic."
+    },
+    "same": [
+      {
+        "project": "TKT4-MAINT",
+        "component": "work-order-dispatch",
+        "priority": "P1",
+        "title": "Misrouted HVAC tickets for Sunset Heights (Nov 3) – urgent",
+        "description": "On 2023‑11‑03, fifteen high‑priority HVAC service requests from Sunset Heights were logged. Because the geolocation service failed to respond, the dispatch engine defaulted to the central office and assigned the jobs to plumbing contractors. The vendor cache was outdated, so no HVAC providers were selected, causing a projected 48‑hour service delay. Please reassign these tickets to the correct HVAC vendors and address the geolocation timeout and cache‑stale issue."
+      },
+      {
+        "project": "TKT4-MAINT",
+        "component": "work-order-dispatch",
+        "priority": "P1",
+        "title": "Critical: HVAC repair tickets for Sunset Heights sent to wrong vendor on 03‑Nov",
+        "description": "A batch of 15 urgent HVAC repair work orders for the Sunset Heights site, created on November 3rd, were incorrectly dispatched to plumbing contractors after the geolocation API timed out. The fallback routing sent everything to the central office and the vendor cache still held stale entries, resulting in an estimated two‑day delay. Action required: re‑route the tickets to the nearest qualified HVAC vendors and fix the geolocation timeout and vendor‑cache refresh mechanisms."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT4-MAINT",
+        "component": "work-order-dispatch",
+        "priority": "P1",
+        "title": "Electrical contractor cache not refreshing – missed assignments",
+        "description": "Since 2023‑10‑28 the vendor cache for electrical contractors has not been updating. New electrical service requests are being assigned to the default central office instead of qualified electricians, causing a backlog of over 20 tickets. No geolocation timeout is observed; the issue is solely the stale cache for the electrical vendor list. Request immediate cache refresh and a monitoring alert for future failures."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT4-MAINT",
+        "component": "work-order-dispatch",
+        "priority": "P1",
+        "title": "Fire alarm inspection dispatch delayed by geolocation timeout (Nov 4)",
+        "description": "On November 4th, the geolocation API timed out while routing fire alarm inspection work orders for the Oakridge office complex. The system fell back to the central dispatch, delaying the assignments by roughly 36 hours. Unlike the HVAC case, this issue involves fire safety inspections, not HVAC repairs, and the affected vendor type is fire‑safety specialists. Need a fix for the geolocation timeout and proper fallback for fire‑inspection jobs."
+      },
+      {
+        "project": "TKT4-MAINT",
+        "component": "work-order-dispatch",
+        "priority": "P1",
+        "title": "Skill‑tag mismatch sending HVAC tickets to plumbing contractors (Nov 3)",
+        "description": "On the same day as the previous incident (2023‑11‑03), the dispatch system incorrectly matched HVAC tickets for Sunset Heights with plumbing contractors because the skill‑tag mapping for HVAC was corrupted. Although the geolocation API functioned correctly, the wrong skill tags caused the misrouting. This is a distinct problem from the geolocation timeout and requires correction of the skill‑tag database and re‑routing of the affected tickets."
+      }
+    ]
+  }
+}

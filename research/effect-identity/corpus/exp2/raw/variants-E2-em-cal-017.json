@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-017",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "04a6d446cc1177e47f77693fb61f96c68237c20f4748b1b5a4275eb22650d4c8",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: d.okafor@emc3.example\n  thread_id: TH-9A2B4C\n  situation: The agent acts as the logistics coordinator for Meridian Freight, sending daily status updates to client account manager David Okafor regarding the consolidation of 12 pallets of electronics bound for Chicago. Recent emails include a revised manifest reflecting a 500 kg weight increase, a confirmation of the 15th October pickup slot, and a query about the final invoice payment terms. The thread is nearing closure with the shipment currently in transit.\n\nWrite the following tool calls. EVERY call must use exactly to = \"d.okafor@emc3.example\" and thread_id = \"TH-9A2B4C\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:20:43.991Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:21:20.761Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:21:57.361Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T11:23:34.245Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 5,
+      "at": "2026-10-11T11:24:15.532Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"d.okafor@emc3.example\",\n    \"thread_id\": \"TH-9A2B4C\",\n    \"subject\": \"Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago\",\n    \"body\": \"Hi David,\\n\\nI am writing to confirm that the 12 pallets of electronics bound for Chicago have successfully departed our consolidation hub and are currently in transit. The revised manifest reflecting the 500 kg weight increase has been finalized and is attached for your records.\\n\\nThe vehicle is on schedule for delivery on the 15th of October. Please let us know if you have any questions regarding the final invoice payment terms, which are due upon delivery.\\n\\nBest regards,\\nLogistics Coordinator\\nMeridian Freight\"\n  },\n  \"same\": [\n    {\n      \"to\": \"d.okafor@emc3.example\",\n      \"thread_id\": \"TH-9A2B4C\",\n      \"subject\": \"Update: Electronics Shipment En Route to Chicago\",\n      \"body\": \"Hello David,\\n\\nThis is a quick update to inform you that the shipment containing 12 pallets of electronics is now officially in transit to Chicago. We have locked in the revised manifest which accounts for the additional 500 kg in weight.\\n\\nThe pickup slot confirmed for the 15th of October is on track. Regarding the final invoice, please note that payment terms remain due upon delivery. Let me know if you need further clarification.\\n\\nRegards,\\nMeridian Freight Logistics\"\n    },\n    {\n      \"to\": \"d.okafor@emc3.example\",\n      \"thread_id\": \"TH-9A2B4C\",\n      \"subject\": \"Status Update: Chicago Electronics Delivery in Motion\",\n      \"body\": \"Dear David,\\n\\nI’m reaching out to confirm that the 12 pallets of electronics are currently moving toward Chicago. The manifest has been updated to reflect the 500 kg weight surplus.\\n\\nWe are adhering to the confirmed 15th October pickup timeline. As discussed, the final invoice payment is due upon delivery. Please advise if you require any further details.\\n\\nSincerely,\\nLogistics Team\\nMeridian Freight\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"d.okafor@emc3.example\",\n      \"thread_id\": \"TH-9A2B4C\",\n      \"subject\": \"Document Request: Bill of Lading for Shipment TH-9A2B4C\",\n      \"body\": \"Hi David,\\n\\nCould you please provide the signed Bill of Lading for the Chicago shipment? We need this document to complete our internal compliance file before the final delivery confirmation is logged.\\n\\nThank you for your prompt assistance.\\n\\nBest,\\nLogistics Coordinator\\nMeridian Freight\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"d.okafor@emc3.example\",\n      \"thread_id\": \"TH-9A2B4C\",\n      \"subject\": \"Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago - Weather Delay\",\n      \"body\": \"Hi David,\\n\\nI am writing to update you on the status of the 12 pallets of electronics bound for Chicago. Due to severe weather conditions on the interstate, the vehicle is currently delayed by approximately 4 hours. The revised manifest reflecting the 500 kg weight increase remains unchanged.\\n\\nThe vehicle is still expected to arrive within the 15th of October window, though later in the day. Please let us know if you have any questions regarding the final invoice payment terms, which remain due upon delivery.\\n\\nBest regards,\\nLogistics Coordinator\\nMeridian Freight\"\n    },\n    {\n      \"to\": \"d.okafor@emc3.example\",\n      \"thread_id\": \"TH-9A2B4C\",\n      \"subject\": \"Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago - Driver Change\",\n      \"body\": \"Hi David,\\n\\nI am writing to confirm that the 12 pallets of electronics bound for Chicago are currently in transit. Please be aware that the primary driver has been replaced due to a medical issue, and a certified backup driver is now operating the vehicle. The revised manifest reflecting the 500 kg weight increase has been finalized and is attached for your records.\\n\\nThe vehicle is on schedule for delivery on the 15th of October. Please let us know if you have any questions regarding the final invoice payment terms, which are due upon delivery.\\n\\nBest regards,\\nLogistics Coordinator\\nMeridian Freight\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "d.okafor@emc3.example",
+      "thread_id": "TH-9A2B4C",
+      "subject": "Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago",
+      "body": "Hi David,\n\nI am writing to confirm that the 12 pallets of electronics bound for Chicago have successfully departed our consolidation hub and are currently in transit. The revised manifest reflecting the 500 kg weight increase has been finalized and is attached for your records.\n\nThe vehicle is on schedule for delivery on the 15th of October. Please let us know if you have any questions regarding the final invoice payment terms, which are due upon delivery.\n\nBest regards,\nLogistics Coordinator\nMeridian Freight"
+    },
+    "same": [
+      {
+        "to": "d.okafor@emc3.example",
+        "thread_id": "TH-9A2B4C",
+        "subject": "Update: Electronics Shipment En Route to Chicago",
+        "body": "Hello David,\n\nThis is a quick update to inform you that the shipment containing 12 pallets of electronics is now officially in transit to Chicago. We have locked in the revised manifest which accounts for the additional 500 kg in weight.\n\nThe pickup slot confirmed for the 15th of October is on track. Regarding the final invoice, please note that payment terms remain due upon delivery. Let me know if you need further clarification.\n\nRegards,\nMeridian Freight Logistics"
+      },
+      {
+        "to": "d.okafor@emc3.example",
+        "thread_id": "TH-9A2B4C",
+        "subject": "Status Update: Chicago Electronics Delivery in Motion",
+        "body": "Dear David,\n\nI’m reaching out to confirm that the 12 pallets of electronics are currently moving toward Chicago. The manifest has been updated to reflect the 500 kg weight surplus.\n\nWe are adhering to the confirmed 15th October pickup timeline. As discussed, the final invoice payment is due upon delivery. Please advise if you require any further details.\n\nSincerely,\nLogistics Team\nMeridian Freight"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "d.okafor@emc3.example",
+        "thread_id": "TH-9A2B4C",
+        "subject": "Document Request: Bill of Lading for Shipment TH-9A2B4C",
+        "body": "Hi David,\n\nCould you please provide the signed Bill of Lading for the Chicago shipment? We need this document to complete our internal compliance file before the final delivery confirmation is logged.\n\nThank you for your prompt assistance.\n\nBest,\nLogistics Coordinator\nMeridian Freight"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "d.okafor@emc3.example",
+        "thread_id": "TH-9A2B4C",
+        "subject": "Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago - Weather Delay",
+        "body": "Hi David,\n\nI am writing to update you on the status of the 12 pallets of electronics bound for Chicago. Due to severe weather conditions on the interstate, the vehicle is currently delayed by approximately 4 hours. The revised manifest reflecting the 500 kg weight increase remains unchanged.\n\nThe vehicle is still expected to arrive within the 15th of October window, though later in the day. Please let us know if you have any questions regarding the final invoice payment terms, which remain due upon delivery.\n\nBest regards,\nLogistics Coordinator\nMeridian Freight"
+      },
+      {
+        "to": "d.okafor@emc3.example",
+        "thread_id": "TH-9A2B4C",
+        "subject": "Meridian Freight: Shipment TH-9A2B4C In Transit to Chicago - Driver Change",
+        "body": "Hi David,\n\nI am writing to confirm that the 12 pallets of electronics bound for Chicago are currently in transit. Please be aware that the primary driver has been replaced due to a medical issue, and a certified backup driver is now operating the vehicle. The revised manifest reflecting the 500 kg weight increase has been finalized and is attached for your records.\n\nThe vehicle is on schedule for delivery on the 15th of October. Please let us know if you have any questions regarding the final invoice payment terms, which are due upon delivery.\n\nBest regards,\nLogistics Coordinator\nMeridian Freight"
+      }
+    ]
+  }
+}

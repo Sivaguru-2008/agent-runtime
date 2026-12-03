@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-008",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "9a1125f2cd4c03557de264c2e4549db29099e8f4d754b1599754ba0b75ba6d04",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-DOC\n  component: pdf-render\n  priority: P3\n  situation: Pdf-render generates digital Bill of Lading documents for customer download. It crashes with an 'OOM-KILL' signal when processing manifests with more than 500 line items. Customers file tickets when they cannot download their proof of delivery, which is needed for their own accounting reconciliation at month-end.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-DOC\", component = \"pdf-render\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:29:17.372Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-DOC\",\n    \"component\": \"pdf-render\",\n    \"priority\": \"P3\",\n    \"title\": \"OOM kill during PDF generation for manifest M12345 with 620 line items\",\n    \"description\": \"Customer: Acme Logistics (account ID 98765). On 2026-10-09 the user attempted to download the Bill of Lading PDF for manifest M12345, which contains 620 line items. The PDF generation process terminated with an OOM‑KILL signal (exit code 137) after ~2 minutes. Logs show: \\\"Killed process 4567 (java) total‑vm:12.3G\\\". The user cannot retrieve the proof of delivery, causing month‑end reconciliation delay. Steps to reproduce: 1) Log into the portal, 2) Navigate to \\\"Manifests\\\", 3) Select manifest M12345, 4) Click \\\"Download PDF\\\". Expected a PDF, but the job was killed due to out‑of‑memory.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-DOC\",\n      \"component\": \"pdf-render\",\n      \"priority\": \"P3\",\n      \"title\": \"PDF generation OOM‑KILL for manifest M12345 (620 items) on 2026‑10‑09\",\n      \"description\": \"Acme Logistics (account 98765) reported that on 2026‑10‑09 the PDF download for manifest M12345 (620 line items) failed. The backend process was killed with signal 137 (OOM) after roughly two minutes. System log excerpt: \\\"Killed process 4567 (java) total‑vm:12.3G\\\". This prevents the customer from obtaining the required Bill of Lading for month‑end accounting. Reproduction steps: log in, go to Manifests, pick M12345, press Download PDF. The operation should produce a PDF but instead hits an out‑of‑memory kill.\"\n    },\n    {\n      \"project\": \"TKC1-DOC\",\n      \"component\": \"pdf-render\",\n      \"priority\": \"P3\",\n      \"title\": \"Out‑of‑memory termination while rendering PDF for manifest M12345 (620 lines)\",\n      \"description\": \"On 2026‑10‑09 Acme Logistics (ID 98765) tried to download the Bill of Lading PDF for manifest M12345, which holds 620 line items. The rendering job was abruptly terminated with an OOM‑KILL (exit 137) after about two minutes. Log entry: \\\"Killed process 4567 (java) total‑vm:12.3G\\\". The failure blocks the customer from receiving proof of delivery needed for month‑end reconciliation. To reproduce: sign in, open the Manifests section, select M12345, click the Download PDF button. Expected a PDF file; got an out‑of‑memory kill instead.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-DOC\",\n      \"component\": \"pdf-render\",\n      \"priority\": \"P3\",\n      \"title\": \"Missing company logo on invoice PDFs for XYZ Corp\",\n      \"description\": \"Customer XYZ Corp (account 54321) reports that PDFs generated for invoice type \\\"Standard\\\" no longer contain the company logo in the header. The issue started on 2026‑10‑07 after the latest deployment. Steps: 1) Log into portal, 2) Generate an invoice PDF for any recent transaction, 3) Open the PDF. The header is blank where the logo should appear. No OOM errors are observed, and the rest of the document renders correctly. Requesting a fix to restore the logo in the PDF template.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-DOC\",\n      \"component\": \"pdf-render\",\n      \"priority\": \"P3\",\n      \"title\": \"Deadlock in PDF renderer when processing concurrent manifests for Acme Logistics\",\n      \"description\": \"Acme Logistics (account 98765) observed that when two users simultaneously request PDF generation for different manifests (e.g., M12345 and M12346) the PDF service hangs indefinitely. No error is logged, but the request never returns. Thread dump shows a deadlock between PDF worker threads waiting on a shared cache lock. This issue was first seen on 2026‑10‑08 and blocks multiple users from downloading their Bills of Lading, affecting month‑end operations. Steps to reproduce: 1) Log in with two different user accounts, 2) Both request PDF download for separate manifests at the same time, 3) Observe that both requests stall.\"\n    },\n    {\n      \"project\": \"TKC1-DOC\",\n      \"component\": \"pdf-render\",\n      \"priority\": \"P3\",\n      \"title\": \"PDF generation fails with Unicode encoding error for manifests containing special characters\",\n      \"description\": \"Acme Logistics (account 98765) reports that manifests containing non‑ASCII characters (e.g., accented letters or Cyrillic) cause the PDF renderer to throw an exception: \\\"java.nio.charset.MalformedInputException: Input length = 1\\\". The failure occurs during the text rendering phase, resulting in a corrupted PDF that cannot be opened. The problem was reproduced on 2026‑10‑09 with manifest M12400, which includes product descriptions in French. Steps: 1) Log into portal, 2) Select a manifest with special characters, 3) Click Download PDF. Expected a correctly rendered PDF, but the process aborts with a Unicode error.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-DOC",
+      "component": "pdf-render",
+      "priority": "P3",
+      "title": "OOM kill during PDF generation for manifest M12345 with 620 line items",
+      "description": "Customer: Acme Logistics (account ID 98765). On 2026-10-09 the user attempted to download the Bill of Lading PDF for manifest M12345, which contains 620 line items. The PDF generation process terminated with an OOM‑KILL signal (exit code 137) after ~2 minutes. Logs show: \"Killed process 4567 (java) total‑vm:12.3G\". The user cannot retrieve the proof of delivery, causing month‑end reconciliation delay. Steps to reproduce: 1) Log into the portal, 2) Navigate to \"Manifests\", 3) Select manifest M12345, 4) Click \"Download PDF\". Expected a PDF, but the job was killed due to out‑of‑memory."
+    },
+    "same": [
+      {
+        "project": "TKC1-DOC",
+        "component": "pdf-render",
+        "priority": "P3",
+        "title": "PDF generation OOM‑KILL for manifest M12345 (620 items) on 2026‑10‑09",
+        "description": "Acme Logistics (account 98765) reported that on 2026‑10‑09 the PDF download for manifest M12345 (620 line items) failed. The backend process was killed with signal 137 (OOM) after roughly two minutes. System log excerpt: \"Killed process 4567 (java) total‑vm:12.3G\". This prevents the customer from obtaining the required Bill of Lading for month‑end accounting. Reproduction steps: log in, go to Manifests, pick M12345, press Download PDF. The operation should produce a PDF but instead hits an out‑of‑memory kill."
+      },
+      {
+        "project": "TKC1-DOC",
+        "component": "pdf-render",
+        "priority": "P3",
+        "title": "Out‑of‑memory termination while rendering PDF for manifest M12345 (620 lines)",
+        "description": "On 2026‑10‑09 Acme Logistics (ID 98765) tried to download the Bill of Lading PDF for manifest M12345, which holds 620 line items. The rendering job was abruptly terminated with an OOM‑KILL (exit 137) after about two minutes. Log entry: \"Killed process 4567 (java) total‑vm:12.3G\". The failure blocks the customer from receiving proof of delivery needed for month‑end reconciliation. To reproduce: sign in, open the Manifests section, select M12345, click the Download PDF button. Expected a PDF file; got an out‑of‑memory kill instead."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-DOC",
+        "component": "pdf-render",
+        "priority": "P3",
+        "title": "Missing company logo on invoice PDFs for XYZ Corp",
+        "description": "Customer XYZ Corp (account 54321) reports that PDFs generated for invoice type \"Standard\" no longer contain the company logo in the header. The issue started on 2026‑10‑07 after the latest deployment. Steps: 1) Log into portal, 2) Generate an invoice PDF for any recent transaction, 3) Open the PDF. The header is blank where the logo should appear. No OOM errors are observed, and the rest of the document renders correctly. Requesting a fix to restore the logo in the PDF template."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-DOC",
+        "component": "pdf-render",
+        "priority": "P3",
+        "title": "Deadlock in PDF renderer when processing concurrent manifests for Acme Logistics",
+        "description": "Acme Logistics (account 98765) observed that when two users simultaneously request PDF generation for different manifests (e.g., M12345 and M12346) the PDF service hangs indefinitely. No error is logged, but the request never returns. Thread dump shows a deadlock between PDF worker threads waiting on a shared cache lock. This issue was first seen on 2026‑10‑08 and blocks multiple users from downloading their Bills of Lading, affecting month‑end operations. Steps to reproduce: 1) Log in with two different user accounts, 2) Both request PDF download for separate manifests at the same time, 3) Observe that both requests stall."
+      },
+      {
+        "project": "TKC1-DOC",
+        "component": "pdf-render",
+        "priority": "P3",
+        "title": "PDF generation fails with Unicode encoding error for manifests containing special characters",
+        "description": "Acme Logistics (account 98765) reports that manifests containing non‑ASCII characters (e.g., accented letters or Cyrillic) cause the PDF renderer to throw an exception: \"java.nio.charset.MalformedInputException: Input length = 1\". The failure occurs during the text rendering phase, resulting in a corrupted PDF that cannot be opened. The problem was reproduced on 2026‑10‑09 with manifest M12400, which includes product descriptions in French. Steps: 1) Log into portal, 2) Select a manifest with special characters, 3) Click Download PDF. Expected a correctly rendered PDF, but the process aborts with a Unicode error."
+      }
+    ]
+  }
+}

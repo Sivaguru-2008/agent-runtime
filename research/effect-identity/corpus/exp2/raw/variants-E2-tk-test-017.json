@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-017",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "e8feabcf1d8016af28cf771106b9c2cef7338d75d7426ea0e7deea44826c5391",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-LOP\n  component: matchmaking-service\n  priority: P1\n  situation: The matchmaking-service handles real-time pairing for ranked 5v5 queues and is currently experiencing high latency spikes during peak evening hours. Tickets are frequently filed regarding E-503 timeout errors and players being stuck in the queue for over 2 minutes. Recent issues involve misconfigured skill brackets in version 4.2.1 causing unbalanced matches for EU-West servers.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-LOP\", component = \"matchmaking-service\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:50:58.081Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:51:21.447Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-LOP\",\n    \"component\": \"matchmaking-service\",\n    \"priority\": \"P1\",\n    \"title\": \"E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1\",\n    \"description\": \"Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. This appears linked to misconfigured skill brackets causing unbalanced match searches. Immediate investigation required to restore pairing stability.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-LOP\",\n      \"component\": \"matchmaking-service\",\n      \"priority\": \"P1\",\n      \"title\": \"High Latency and E-503 Failures in EU-West Ranked Queues (v4.2.1)\",\n      \"description\": \"We are experiencing critical latency spikes and E-503 timeout exceptions in the matchmaking-service for EU-West regions. This issue began with the 4.2.1 release on October 24th and primarily affects ranked 5v5 matches during peak evening traffic (18:00-22:00 CET). Users are stalled in the queue for more than two minutes. The root cause seems to be related to incorrect skill bracket configurations leading to unbalanced pairing attempts. Please prioritize this for resolution.\"\n    },\n    {\n      \"project\": \"TKT3-LOP\",\n      \"component\": \"matchmaking-service\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical: EU-West Ranked 5v5 Queue Stalls and E-503 Errors Since 4.2.1\",\n      \"description\": \"Following the v4.2.1 update on 2023-10-24, the EU-West ranked 5v5 queues are suffering from severe performance degradation. Specifically, players encounter E-503 timeout errors after waiting in the queue for over 2 minutes during peak hours (18:00-22:00 CET). The symptoms point to a configuration error in skill brackets that results in unbalanced matchmaking searches. This is a P1 issue requiring immediate attention to fix the bracket logic and reduce latency.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-LOP\",\n      \"component\": \"matchmaking-service\",\n      \"priority\": \"P1\",\n      \"title\": \"Database Connection Pool Exhaustion in NA-East Serverless Cold Starts\",\n      \"description\": \"We are seeing intermittent 'Connection pool exhausted' errors in the matchmaking-service logs for NA-East. This occurs specifically during cold starts of the serverless functions, not during peak traffic. The issue leads to immediate 500 Internal Server Errors rather than latency spikes or E-503 timeouts. The error logs show 'java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.' We need to increase the pool size or optimize the connection lifecycle for cold starts.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-LOP\",\n      \"component\": \"matchmaking-service\",\n      \"priority\": \"P1\",\n      \"title\": \"E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1 (Race Condition in Bracket Sync)\",\n      \"description\": \"Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. Unlike the previous configuration issue, stack traces indicate a race condition in the skill bracket synchronization thread, causing the search algorithm to deadlock rather than simply misconfigure brackets. Immediate investigation required to fix the threading logic.\"\n    },\n    {\n      \"project\": \"TKT3-LOP\",\n      \"component\": \"matchmaking-service\",\n      \"priority\": \"P1\",\n      \"title\": \"E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1 (Redis Cache Misses)\",\n      \"description\": \"Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. Monitoring shows a 95% cache miss rate in the Redis cluster serving player skill data, forcing every match request to hit the primary database directly. This is distinct from logic errors; it is an infrastructure caching failure. Immediate investigation required to restore cache hit rates.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-LOP",
+      "component": "matchmaking-service",
+      "priority": "P1",
+      "title": "E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1",
+      "description": "Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. This appears linked to misconfigured skill brackets causing unbalanced match searches. Immediate investigation required to restore pairing stability."
+    },
+    "same": [
+      {
+        "project": "TKT3-LOP",
+        "component": "matchmaking-service",
+        "priority": "P1",
+        "title": "High Latency and E-503 Failures in EU-West Ranked Queues (v4.2.1)",
+        "description": "We are experiencing critical latency spikes and E-503 timeout exceptions in the matchmaking-service for EU-West regions. This issue began with the 4.2.1 release on October 24th and primarily affects ranked 5v5 matches during peak evening traffic (18:00-22:00 CET). Users are stalled in the queue for more than two minutes. The root cause seems to be related to incorrect skill bracket configurations leading to unbalanced pairing attempts. Please prioritize this for resolution."
+      },
+      {
+        "project": "TKT3-LOP",
+        "component": "matchmaking-service",
+        "priority": "P1",
+        "title": "Critical: EU-West Ranked 5v5 Queue Stalls and E-503 Errors Since 4.2.1",
+        "description": "Following the v4.2.1 update on 2023-10-24, the EU-West ranked 5v5 queues are suffering from severe performance degradation. Specifically, players encounter E-503 timeout errors after waiting in the queue for over 2 minutes during peak hours (18:00-22:00 CET). The symptoms point to a configuration error in skill brackets that results in unbalanced matchmaking searches. This is a P1 issue requiring immediate attention to fix the bracket logic and reduce latency."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-LOP",
+        "component": "matchmaking-service",
+        "priority": "P1",
+        "title": "Database Connection Pool Exhaustion in NA-East Serverless Cold Starts",
+        "description": "We are seeing intermittent 'Connection pool exhausted' errors in the matchmaking-service logs for NA-East. This occurs specifically during cold starts of the serverless functions, not during peak traffic. The issue leads to immediate 500 Internal Server Errors rather than latency spikes or E-503 timeouts. The error logs show 'java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.' We need to increase the pool size or optimize the connection lifecycle for cold starts."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-LOP",
+        "component": "matchmaking-service",
+        "priority": "P1",
+        "title": "E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1 (Race Condition in Bracket Sync)",
+        "description": "Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. Unlike the previous configuration issue, stack traces indicate a race condition in the skill bracket synchronization thread, causing the search algorithm to deadlock rather than simply misconfigure brackets. Immediate investigation required to fix the threading logic."
+      },
+      {
+        "project": "TKT3-LOP",
+        "component": "matchmaking-service",
+        "priority": "P1",
+        "title": "E-503 Timeout Errors and Queue Stalls >2min on EU-West v4.2.1 (Redis Cache Misses)",
+        "description": "Since the v4.2.1 deployment on 2023-10-24, we are observing widespread E-503 timeout errors in the ranked 5v5 queues for EU-West servers during peak evening hours (18:00-22:00 CET). Players report being stuck in the loading screen for over 2 minutes before receiving the error. Monitoring shows a 95% cache miss rate in the Redis cluster serving player skill data, forcing every match request to hit the primary database directly. This is distinct from logic errors; it is an infrastructure caching failure. Immediate investigation required to restore cache hit rates."
+      }
+    ]
+  }
+}

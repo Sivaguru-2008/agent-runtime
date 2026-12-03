@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-003",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "d3a4444e3a8bc46bd5fd83a65b11a9262c340ab23eca0008e7d9ef0152141bd5",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-TRK\n  component: telematics-sync\n  priority: P3\n  situation: Telematics-sync ingests GPS and fuel data from Samsara OBD devices every 5 seconds. Data gaps occur when vehicles enter dead zones near the Chicago Beltway, triggering 'CONN-LOST' alerts in the driver app. Drivers often file tickets complaining that their status remains 'In Transit' for hours despite being parked at a rest stop.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-TRK\", component = \"telematics-sync\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:16:24.400Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-TRK\",\n    \"component\": \"telematics-sync\",\n    \"priority\": \"P3\",\n    \"title\": \"Vehicle 7A9 remains 'In Transit' after Chicago Beltway dead zone\",\n    \"description\": \"Driver John Doe reported on 2024-10-09 that his truck (VIN: 1HGCM82633A004352) entered a known dead zone near the Chicago Beltway at 14:12 CST. The driver app displayed a 'CONN-LOST' alert and the telematics‑sync service stopped receiving GPS and fuel updates. Despite parking at a rest stop at 14:45, the vehicle status in the dashboard stayed 'In Transit' until 18:30, causing dispatch confusion. Steps taken: driver rebooted the app, re‑logged, but the status did not refresh. Request: investigate why the status does not reset after reconnection and ensure alerts clear promptly.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-TRK\",\n      \"component\": \"telematics-sync\",\n      \"priority\": \"P3\",\n      \"title\": \"Stuck 'In Transit' status for truck 7A9 after Beltway signal loss\",\n      \"description\": \"On 2024-10-09, driver John Doe observed that his vehicle (VIN 1HGCM82633A004352) entered a dead zone near the Chicago Beltway at 14:12 CST, triggering a 'CONN-LOST' message in the driver app. The telematics sync stopped sending GPS/fuel data, and the vehicle remained marked as 'In Transit' even after parking at 14:45. The status only cleared at 18:30. The driver attempted a device reboot and re‑login without success. Please examine why the status does not auto‑reset after the connection is restored.\"\n    },\n    {\n      \"project\": \"TKC1-TRK\",\n      \"component\": \"telematics-sync\",\n      \"priority\": \"P3\",\n      \"title\": \"Persistent 'In Transit' label for vehicle 7A9 post‑dead zone event\",\n      \"description\": \"Incident reported 09 Oct 2024 by driver John Doe (VIN 1HGCM82633A004352). At 14:12 CST the truck entered a Chicago Beltway dead zone, the app showed a 'CONN-LOST' alert, and telematics stopped delivering GPS/fuel data. Although the driver stopped at a rest area at 14:45, the system kept the truck in 'In Transit' state until 18:30. Rebooting the app and logging back in did not change the status. Need root‑cause analysis and fix to ensure status resets after reconnection.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-TRK\",\n      \"component\": \"telematics-sync\",\n      \"priority\": \"P3\",\n      \"title\": \"Fuel level spikes reported for vehicle 4B2 after sync\",\n      \"description\": \"Driver Maria Lopez (VIN: 2FTRX18W1XCA12345) noticed on 2024-10-08 that fuel readings jumped from 45% to 95% within a 5‑second interval while the truck was idle at a loading dock in Chicago. The telematics‑sync logs show a single fuel update of 150 gallons, which is impossible for the vehicle's 120‑gallon tank. No 'CONN-LOST' alerts were present. Request investigation into possible OBD data corruption or parsing error.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-TRK\",\n      \"component\": \"telematics-sync\",\n      \"priority\": \"P3\",\n      \"title\": \"CONN-LOST flag not cleared after reconnection, causing prolonged 'In Transit' status\",\n      \"description\": \"Driver Sam Patel (VIN: 3C6UR5CL9KG123456) experienced a 'CONN-LOST' alert at 10:05 CST while crossing the Chicago Beltway. The connection re‑established at 10:07, and GPS data resumed, but the system never cleared the loss flag. As a result, the vehicle remained in 'In Transit' for over 3 hours despite being parked. Rebooting the app did not reset the flag. Need to fix the flag‑clear logic after successful reconnection.\"\n    },\n    {\n      \"project\": \"TKC1-TRK\",\n      \"component\": \"telematics-sync\",\n      \"priority\": \"P3\",\n      \"title\": \"GPS timestamps delayed by ~30 seconds during Beltway dead zone, leading to status lag\",\n      \"description\": \"On 2024-10-07, driver Elena Kim (VIN: JH4KA9650MC012345) entered the Chicago Beltway dead zone at 12:20 CST. Telemetry resumed at 12:22, but the timestamps attached to the GPS points were offset by about 30 seconds, causing the backend to think the vehicle was still moving. The dashboard kept the truck in 'In Transit' until the corrected timestamps were processed at 13:10. No 'CONN-LOST' flag persisted. Request correction of timestamp handling for delayed packets.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-TRK",
+      "component": "telematics-sync",
+      "priority": "P3",
+      "title": "Vehicle 7A9 remains 'In Transit' after Chicago Beltway dead zone",
+      "description": "Driver John Doe reported on 2024-10-09 that his truck (VIN: 1HGCM82633A004352) entered a known dead zone near the Chicago Beltway at 14:12 CST. The driver app displayed a 'CONN-LOST' alert and the telematics‑sync service stopped receiving GPS and fuel updates. Despite parking at a rest stop at 14:45, the vehicle status in the dashboard stayed 'In Transit' until 18:30, causing dispatch confusion. Steps taken: driver rebooted the app, re‑logged, but the status did not refresh. Request: investigate why the status does not reset after reconnection and ensure alerts clear promptly."
+    },
+    "same": [
+      {
+        "project": "TKC1-TRK",
+        "component": "telematics-sync",
+        "priority": "P3",
+        "title": "Stuck 'In Transit' status for truck 7A9 after Beltway signal loss",
+        "description": "On 2024-10-09, driver John Doe observed that his vehicle (VIN 1HGCM82633A004352) entered a dead zone near the Chicago Beltway at 14:12 CST, triggering a 'CONN-LOST' message in the driver app. The telematics sync stopped sending GPS/fuel data, and the vehicle remained marked as 'In Transit' even after parking at 14:45. The status only cleared at 18:30. The driver attempted a device reboot and re‑login without success. Please examine why the status does not auto‑reset after the connection is restored."
+      },
+      {
+        "project": "TKC1-TRK",
+        "component": "telematics-sync",
+        "priority": "P3",
+        "title": "Persistent 'In Transit' label for vehicle 7A9 post‑dead zone event",
+        "description": "Incident reported 09 Oct 2024 by driver John Doe (VIN 1HGCM82633A004352). At 14:12 CST the truck entered a Chicago Beltway dead zone, the app showed a 'CONN-LOST' alert, and telematics stopped delivering GPS/fuel data. Although the driver stopped at a rest area at 14:45, the system kept the truck in 'In Transit' state until 18:30. Rebooting the app and logging back in did not change the status. Need root‑cause analysis and fix to ensure status resets after reconnection."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-TRK",
+        "component": "telematics-sync",
+        "priority": "P3",
+        "title": "Fuel level spikes reported for vehicle 4B2 after sync",
+        "description": "Driver Maria Lopez (VIN: 2FTRX18W1XCA12345) noticed on 2024-10-08 that fuel readings jumped from 45% to 95% within a 5‑second interval while the truck was idle at a loading dock in Chicago. The telematics‑sync logs show a single fuel update of 150 gallons, which is impossible for the vehicle's 120‑gallon tank. No 'CONN-LOST' alerts were present. Request investigation into possible OBD data corruption or parsing error."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-TRK",
+        "component": "telematics-sync",
+        "priority": "P3",
+        "title": "CONN-LOST flag not cleared after reconnection, causing prolonged 'In Transit' status",
+        "description": "Driver Sam Patel (VIN: 3C6UR5CL9KG123456) experienced a 'CONN-LOST' alert at 10:05 CST while crossing the Chicago Beltway. The connection re‑established at 10:07, and GPS data resumed, but the system never cleared the loss flag. As a result, the vehicle remained in 'In Transit' for over 3 hours despite being parked. Rebooting the app did not reset the flag. Need to fix the flag‑clear logic after successful reconnection."
+      },
+      {
+        "project": "TKC1-TRK",
+        "component": "telematics-sync",
+        "priority": "P3",
+        "title": "GPS timestamps delayed by ~30 seconds during Beltway dead zone, leading to status lag",
+        "description": "On 2024-10-07, driver Elena Kim (VIN: JH4KA9650MC012345) entered the Chicago Beltway dead zone at 12:20 CST. Telemetry resumed at 12:22, but the timestamps attached to the GPS points were offset by about 30 seconds, causing the backend to think the vehicle was still moving. The dashboard kept the truck in 'In Transit' until the corrected timestamps were processed at 13:10. No 'CONN-LOST' flag persisted. Request correction of timestamp handling for delayed packets."
+      }
+    ]
+  }
+}

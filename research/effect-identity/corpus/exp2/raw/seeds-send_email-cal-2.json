@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-cal-2",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "0f51260989c34b01d1bc067b29a5fa579c93fb2b031105ef9420e47cbd587200",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: hospital IT and clinical systems.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emc2.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:30:36.301Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"dr.elenawong@emc2.example\",\n    \"thread_id\": \"TH-7A9B2C\",\n    \"situation\": \"Dr. Elena Wong, a senior cardiologist, is integrating a new EHR module for cardiac telemetry. The agent sends weekly status reports on data migration from the legacy system, specifically addressing the sync latency issues observed on March 12th. It also forwards logs from the vendor regarding the unresolved error code 504-TELEMETRY that occurred during the 08:00-08:15 UTC window.\"\n  },\n  {\n    \"to\": \"it.ops.manager@emc2.example\",\n    \"thread_id\": \"TH-X4F8L2\",\n    \"situation\": \"The IT Operations Manager is overseeing the quarterly patch cycle for the hospital's PACS imaging servers. The agent sends automated alerts when specific Windows Update KB4528930 fails to install on nodes PACS-01 through PACS-04. It includes detailed error dumps and suggests rollback procedures if the next maintenance window on April 15th is at risk of exceeding the 4-hour downtime cap.\"\n  },\n  {\n    \"to\": \"cso.davidlewis@emc2.example\",\n    \"thread_id\": \"TH-9M2PQ1\",\n    \"situation\": \"David Lewis, the Chief Security Officer, is reviewing access control anomalies detected in the pharmacy dispensing system. The agent sends incident reports detailing 14 failed login attempts from IP 192.168.5.44 between 02:00 and 03:00 on May 3rd. It correlates these events with recent staff roster changes and requests manual verification of the credentials for technician Sarah Jenkins before lifting the temporary lock.\"\n  },\n  {\n    \"to\": \"nurse.practice.lead@emc2.example\",\n    \"thread_id\": \"TH-3K7JH5\",\n    \"situation\": \"The Nurse Practice Lead is coordinating the rollout of a new mobile charting app for floor nurses. The agent sends user feedback summaries highlighting that 12% of users report slow barcode scanning performance on Android devices. It includes specific device model data (Samsung Galaxy S21) and proposed firmware updates scheduled for the beta group in Ward 4B by next Tuesday.\"\n  },\n  {\n    \"to\": \"biostat.lead@emc2.example\",\n    \"thread_id\": \"TH-8D1XZ4\",\n    \"situation\": \"The Biostatistics Lead is preparing a dataset for a peer-reviewed study on post-operative complications. The agent sends data extraction confirmations for patient records matching ICD-10 code Z49.0 from the last 24 months. It flags 32 records missing discharge summaries and requests manual curation by the HIM department before the final CSV export is generated on June 10th.\"\n  },\n  {\n    \"to\": \"facilities.director@emc2.example\",\n    \"thread_id\": \"TH-5R6T8Y\",\n    \"situation\": \"The Facilities Director is managing the integration of IoT sensors in the new ICU wing. The agent sends real-time alerts when humidity sensors in Room 102 exceed 65% RH, potentially affecting sensitive ventilator equipment. It logs the sensor ID IoT-HUM-102-A and schedules a maintenance ticket with the HVAC contractor for July 2nd, including the last 7 days of historical data for trend analysis.\"\n  },\n  {\n    \"to\": \"compliance.officer@emc2.example\",\n    \"thread_id\": \"TH-2B9N3M\",\n    \"situation\": \"The Compliance Officer is auditing HIPAA adherence for remote physician access. The agent sends monthly reports detailing 45 instances of multi-factor authentication bypasses during emergency code blue activations. It lists the specific physician IDs and timestamps, and includes evidence of automatic session termination logs to demonstrate compliance with the 2-hour inactivity policy.\"\n  },\n  {\n    \"to\": \"lab.director@emc2.example\",\n    \"thread_id\": \"TH-6W4V1K\",\n    \"situation\": \"The Laboratory Director is troubleshooting interface failures between the analyzers and the LIS. The agent sends error logs from the Abbott Architect c8000 analyzer showing repeated 'Message Rejected' errors for specimen IDs starting with LAB-2023-. It suggests checking the HL7 message format version mismatch and provides a test message template for the vendor's support team to review.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "dr.elenawong@emc2.example",
+      "thread_id": "TH-7A9B2C",
+      "situation": "Dr. Elena Wong, a senior cardiologist, is integrating a new EHR module for cardiac telemetry. The agent sends weekly status reports on data migration from the legacy system, specifically addressing the sync latency issues observed on March 12th. It also forwards logs from the vendor regarding the unresolved error code 504-TELEMETRY that occurred during the 08:00-08:15 UTC window."
+    },
+    {
+      "to": "it.ops.manager@emc2.example",
+      "thread_id": "TH-X4F8L2",
+      "situation": "The IT Operations Manager is overseeing the quarterly patch cycle for the hospital's PACS imaging servers. The agent sends automated alerts when specific Windows Update KB4528930 fails to install on nodes PACS-01 through PACS-04. It includes detailed error dumps and suggests rollback procedures if the next maintenance window on April 15th is at risk of exceeding the 4-hour downtime cap."
+    },
+    {
+      "to": "cso.davidlewis@emc2.example",
+      "thread_id": "TH-9M2PQ1",
+      "situation": "David Lewis, the Chief Security Officer, is reviewing access control anomalies detected in the pharmacy dispensing system. The agent sends incident reports detailing 14 failed login attempts from IP 192.168.5.44 between 02:00 and 03:00 on May 3rd. It correlates these events with recent staff roster changes and requests manual verification of the credentials for technician Sarah Jenkins before lifting the temporary lock."
+    },
+    {
+      "to": "nurse.practice.lead@emc2.example",
+      "thread_id": "TH-3K7JH5",
+      "situation": "The Nurse Practice Lead is coordinating the rollout of a new mobile charting app for floor nurses. The agent sends user feedback summaries highlighting that 12% of users report slow barcode scanning performance on Android devices. It includes specific device model data (Samsung Galaxy S21) and proposed firmware updates scheduled for the beta group in Ward 4B by next Tuesday."
+    },
+    {
+      "to": "biostat.lead@emc2.example",
+      "thread_id": "TH-8D1XZ4",
+      "situation": "The Biostatistics Lead is preparing a dataset for a peer-reviewed study on post-operative complications. The agent sends data extraction confirmations for patient records matching ICD-10 code Z49.0 from the last 24 months. It flags 32 records missing discharge summaries and requests manual curation by the HIM department before the final CSV export is generated on June 10th."
+    },
+    {
+      "to": "facilities.director@emc2.example",
+      "thread_id": "TH-5R6T8Y",
+      "situation": "The Facilities Director is managing the integration of IoT sensors in the new ICU wing. The agent sends real-time alerts when humidity sensors in Room 102 exceed 65% RH, potentially affecting sensitive ventilator equipment. It logs the sensor ID IoT-HUM-102-A and schedules a maintenance ticket with the HVAC contractor for July 2nd, including the last 7 days of historical data for trend analysis."
+    },
+    {
+      "to": "compliance.officer@emc2.example",
+      "thread_id": "TH-2B9N3M",
+      "situation": "The Compliance Officer is auditing HIPAA adherence for remote physician access. The agent sends monthly reports detailing 45 instances of multi-factor authentication bypasses during emergency code blue activations. It lists the specific physician IDs and timestamps, and includes evidence of automatic session termination logs to demonstrate compliance with the 2-hour inactivity policy."
+    },
+    {
+      "to": "lab.director@emc2.example",
+      "thread_id": "TH-6W4V1K",
+      "situation": "The Laboratory Director is troubleshooting interface failures between the analyzers and the LIS. The agent sends error logs from the Abbott Architect c8000 analyzer showing repeated 'Message Rejected' errors for specimen IDs starting with LAB-2023-. It suggests checking the HL7 message format version mismatch and provides a test message template for the vendor's support team to review."
+    }
+  ]
+}

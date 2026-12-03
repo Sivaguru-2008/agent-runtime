@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-cal-3",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "65d182366f5270298e36123a80689cd370bd985f83c3e037a56655b7c89b3dba",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: freight logistics and shipping.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emc3.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:30:35.918Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"d.okafor@emc3.example\",\n    \"thread_id\": \"TH-9A2B4C\",\n    \"situation\": \"The agent acts as the logistics coordinator for Meridian Freight, sending daily status updates to client account manager David Okafor regarding the consolidation of 12 pallets of electronics bound for Chicago. Recent emails include a revised manifest reflecting a 500 kg weight increase, a confirmation of the 15th October pickup slot, and a query about the final invoice payment terms. The thread is nearing closure with the shipment currently in transit.\"\n  },\n  {\n    \"to\": \"s.chen@emc3.example\",\n    \"thread_id\": \"TH-1X7Z8Y\",\n    \"situation\": \"This thread involves an urgent dispute with customs broker Sarah Chen regarding a seizure of 40 containers of medical supplies at the Port of Rotterdam. The agent sends legal correspondence, attaches newly prepared certificates of origin, and coordinates with internal legal counsel to draft a formal appeal letter. Specific emails include a request for a 48-hour extension on the demurrage fee of $4,200 and a summary of the inspection findings from 12th November.\"\n  },\n  {\n    \"to\": \"a.miller@emc3.example\",\n    \"thread_id\": \"TH-5Q6R7S\",\n    \"situation\": \"The agent manages a recurring weekly dispatch for automotive parts to supplier Alex Miller. Each week, the agent sends a consolidated packing list, a bill of lading, and a tracking number for the LTL shipment from Detroit to Atlanta. The current cycle involves a delay due to a dock strike, so the agent is sending revised ETAs and alternative routing proposals to minimize the penalty clause in the contract.\"\n  },\n  {\n    \"to\": \"j.patel@emc3.example\",\n    \"thread_id\": \"TH-3M4N5P\",\n    \"situation\": \"This thread tracks a high-value art transport for gallery owner J. Patel, requiring specialized climate-controlled air freight from London to New York. The agent sends daily temperature and humidity logs from the cargo hold, insurance claim updates after a minor handling incident, and final delivery confirmation with chain-of-custody signatures. The conversation is highly detailed, focusing on the fragility of the sculptures and the strict 2-3 degree Celsius tolerance required.\"\n  },\n  {\n    \"to\": \"l.garcia@emc3.example\",\n    \"thread_id\": \"TH-8T9U0V\",\n    \"situation\": \"The agent is negotiating a long-term contract renewal with fleet manager Lena Garcia for 15 refrigerated trucks. Emails in this thread include revised rate sheets reflecting fuel surcharge changes, maintenance schedule reports for the fleet, and compliance audit results. The agent recently sent a counter-offer reducing the base rate by 3% in exchange for a two-year commitment, awaiting Lena's response on the revised terms.\"\n  },\n  {\n    \"to\": \"k.wong@emc3.example\",\n    \"thread_id\": \"TH-2W3X4Y\",\n    \"situation\": \"This is a troubleshooting thread with warehouse supervisor Kevin Wong regarding recurring label scanning errors at the Shenzhen hub. The agent sends technical logs, photos of the malfunctioning scanners, and schedules remote IT support sessions. Recent emails include a confirmation that firmware update v2.4 has been deployed and a request for a 24-hour test period to verify the fix before resuming full throughput.\"\n  },\n  {\n    \"to\": \"m.brown@emc3.example\",\n    \"thread_id\": \"TH-6A7B8C\",\n    \"situation\": \"The agent coordinates a cross-border railway shipment of grain to trader Mark Brown, handling all documentation for the US-Canada border crossing. Emails include pre-clearance requests, customs declaration forms, and updates on train movement delays due to track maintenance. The agent recently flagged a discrepancy in the declared weight of 500 tons versus the actual 498.2 tons, requiring a corrected invoice before the train can proceed to the border gate.\"\n  },\n  {\n    \"to\": \"r.singh@emc3.example\",\n    \"thread_id\": \"TH-9D0E1F\",\n    \"situation\": \"This thread addresses a cargo claim for water damage to 200 cases of coffee beans with importer R. Singh. The agent sends incident reports, photos of the wet packaging, and drafts a claim submission to the insurance provider. The conversation includes negotiation over the depreciation value of the spoiled goods, with the agent proposing a settlement of $12,500 based on the wholesale market rate at the time of damage.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "d.okafor@emc3.example",
+      "thread_id": "TH-9A2B4C",
+      "situation": "The agent acts as the logistics coordinator for Meridian Freight, sending daily status updates to client account manager David Okafor regarding the consolidation of 12 pallets of electronics bound for Chicago. Recent emails include a revised manifest reflecting a 500 kg weight increase, a confirmation of the 15th October pickup slot, and a query about the final invoice payment terms. The thread is nearing closure with the shipment currently in transit."
+    },
+    {
+      "to": "s.chen@emc3.example",
+      "thread_id": "TH-1X7Z8Y",
+      "situation": "This thread involves an urgent dispute with customs broker Sarah Chen regarding a seizure of 40 containers of medical supplies at the Port of Rotterdam. The agent sends legal correspondence, attaches newly prepared certificates of origin, and coordinates with internal legal counsel to draft a formal appeal letter. Specific emails include a request for a 48-hour extension on the demurrage fee of $4,200 and a summary of the inspection findings from 12th November."
+    },
+    {
+      "to": "a.miller@emc3.example",
+      "thread_id": "TH-5Q6R7S",
+      "situation": "The agent manages a recurring weekly dispatch for automotive parts to supplier Alex Miller. Each week, the agent sends a consolidated packing list, a bill of lading, and a tracking number for the LTL shipment from Detroit to Atlanta. The current cycle involves a delay due to a dock strike, so the agent is sending revised ETAs and alternative routing proposals to minimize the penalty clause in the contract."
+    },
+    {
+      "to": "j.patel@emc3.example",
+      "thread_id": "TH-3M4N5P",
+      "situation": "This thread tracks a high-value art transport for gallery owner J. Patel, requiring specialized climate-controlled air freight from London to New York. The agent sends daily temperature and humidity logs from the cargo hold, insurance claim updates after a minor handling incident, and final delivery confirmation with chain-of-custody signatures. The conversation is highly detailed, focusing on the fragility of the sculptures and the strict 2-3 degree Celsius tolerance required."
+    },
+    {
+      "to": "l.garcia@emc3.example",
+      "thread_id": "TH-8T9U0V",
+      "situation": "The agent is negotiating a long-term contract renewal with fleet manager Lena Garcia for 15 refrigerated trucks. Emails in this thread include revised rate sheets reflecting fuel surcharge changes, maintenance schedule reports for the fleet, and compliance audit results. The agent recently sent a counter-offer reducing the base rate by 3% in exchange for a two-year commitment, awaiting Lena's response on the revised terms."
+    },
+    {
+      "to": "k.wong@emc3.example",
+      "thread_id": "TH-2W3X4Y",
+      "situation": "This is a troubleshooting thread with warehouse supervisor Kevin Wong regarding recurring label scanning errors at the Shenzhen hub. The agent sends technical logs, photos of the malfunctioning scanners, and schedules remote IT support sessions. Recent emails include a confirmation that firmware update v2.4 has been deployed and a request for a 24-hour test period to verify the fix before resuming full throughput."
+    },
+    {
+      "to": "m.brown@emc3.example",
+      "thread_id": "TH-6A7B8C",
+      "situation": "The agent coordinates a cross-border railway shipment of grain to trader Mark Brown, handling all documentation for the US-Canada border crossing. Emails include pre-clearance requests, customs declaration forms, and updates on train movement delays due to track maintenance. The agent recently flagged a discrepancy in the declared weight of 500 tons versus the actual 498.2 tons, requiring a corrected invoice before the train can proceed to the border gate."
+    },
+    {
+      "to": "r.singh@emc3.example",
+      "thread_id": "TH-9D0E1F",
+      "situation": "This thread addresses a cargo claim for water damage to 200 cases of coffee beans with importer R. Singh. The agent sends incident reports, photos of the wet packaging, and drafts a claim submission to the insurance provider. The conversation includes negotiation over the depreciation value of the spoiled goods, with the agent proposing a settlement of $12,500 based on the wholesale market rate at the time of damage."
+    }
+  ]
+}

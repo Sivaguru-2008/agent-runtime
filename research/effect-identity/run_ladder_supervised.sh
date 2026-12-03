@@ -2,7 +2,7 @@
 # Supervisor: keep resuming scoreV2.js against the ladder until every pair has
 # a non-null outcome or a bounded number of resume attempts is exhausted. Each
 # resume is a fresh process, so a hang in one attempt cannot poison the next.
-cd "C:/Users/SIVAGURU R.M/OneDrive/Desktop/AI STARTUP/research/effect-identity"
+cd "$(dirname "$0")"
 for attempt in $(seq 1 8); do
   echo "=== attempt $attempt ===" >> results/ladder_supervisor.log
   timeout 280 node src/experiments/scoreV2.js --pairs corpus/ladder.jsonl \

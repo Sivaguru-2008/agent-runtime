@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-023",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "07ce76deef4ec2f3ffd47548ca9f696f7d70e39b5d81b857c31ac2236c2eb3ad",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: m.brown@emc3.example\n  thread_id: TH-6A7B8C\n  situation: The agent coordinates a cross-border railway shipment of grain to trader Mark Brown, handling all documentation for the US-Canada border crossing. Emails include pre-clearance requests, customs declaration forms, and updates on train movement delays due to track maintenance. The agent recently flagged a discrepancy in the declared weight of 500 tons versus the actual 498.2 tons, requiring a corrected invoice before the train can proceed to the border gate.\n\nWrite the following tool calls. EVERY call must use exactly to = \"m.brown@emc3.example\" and thread_id = \"TH-6A7B8C\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:19:33.156Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"m.brown@emc3.example\",\n    \"thread_id\": \"TH-6A7B8C\",\n    \"subject\": \"Action Required: Corrected Invoice for Grain Shipment (498.2 tons)\",\n    \"body\": \"Hi Mark,\\n\\nDuring the final weight verification for the grain consignment bound for the US‑Canada border (Shipment ID: TH-6A7B8C), we identified a discrepancy: the declared weight was 500 tons, but the actual measured weight is 498.2 tons.\\n\\nThe border authorities will not allow the train to proceed to the gate until a revised commercial invoice reflecting the correct weight is submitted. Could you please issue a corrected invoice showing 498.2 tons and send it to us no later than 15 Oct 2026? Our train is scheduled to arrive at the border gate at 09:00 on 17 Oct 2026, and any further delay could impact the delivery window.\\n\\nThank you for your prompt attention.\\n\\nBest regards,\\nLogistics Coordinator\"\n  },\n  \"same\": [\n    {\n      \"to\": \"m.brown@emc3.example\",\n      \"thread_id\": \"TH-6A7B8C\",\n      \"subject\": \"Urgent: Need Revised Invoice for Grain Load – 498.2 tons\",\n      \"body\": \"Hello Mark,\\n\\nOur latest weight check on the grain shipment (Thread ID: TH-6A7B8C) shows the cargo actually weighs 498.2 tons, not the 500 tons originally declared.\\n\\nThe customs office requires an updated invoice that reflects the accurate weight before the train can be cleared for the border crossing. Please prepare and forward the corrected invoice by 15 October 2026. The train is slated to reach the border gate at 09:00 on 17 October 2026, so timely receipt is critical.\\n\\nAppreciate your quick response.\\n\\nRegards,\\nLogistics Coordinator\"\n    },\n    {\n      \"to\": \"m.brown@emc3.example\",\n      \"thread_id\": \"TH-6A7B8C\",\n      \"subject\": \"Please Provide Updated Invoice – Weight Discrepancy (498.2 t)\",\n      \"body\": \"Dear Mark,\\n\\nWe have completed the final weighing of the grain consignment for shipment TH-6A7B8C and discovered a variance: the true weight is 498.2 tons versus the 500 tons we reported.\\n\\nThe border checkpoint will not allow the train to proceed until we submit a corrected commercial invoice showing the 498.2 ton figure. Could you issue the revised invoice and return it to us by 15 Oct 2026? Our schedule has the train arriving at the gate at 09:00 on 17 Oct 2026, and any hold-up could affect downstream commitments.\\n\\nThank you for handling this urgently.\\n\\nSincerely,\\nLogistics Coordinator\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"m.brown@emc3.example\",\n      \"thread_id\": \"TH-6A7B8C\",\n      \"subject\": \"Notice: Train Delay Due to Track Maintenance on 2026-10-16\",\n      \"body\": \"Hi Mark,\\n\\nI wanted to inform you that track maintenance on the Canadian side is causing a delay to our scheduled train. The crew reports a three‑hour slowdown, pushing the estimated arrival at the border gate from 09:00 to approximately 12:00 on 16 Oct 2026.\\n\\nPlease let us know if this impacts your receiving schedule so we can coordinate any necessary adjustments.\\n\\nBest,\\nLogistics Coordinator\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"m.brown@emc3.example\",\n      \"thread_id\": \"TH-6A7B8C\",\n      \"subject\": \"Reminder – Corrected Invoice Needed for Shipment TH-6A7B8C\",\n      \"body\": \"Hi Mark,\\n\\nFollowing up on my email from 10 Oct regarding the weight discrepancy (500 t declared vs. 498.2 t actual) for shipment TH-6A7B8C, we still have not received the revised invoice.\\n\\nPlease forward the corrected document by the end of business today (15 Oct) so the train can clear customs on schedule.\\n\\nThanks for your attention.\\n\\nRegards,\\nLogistics Coordinator\"\n    },\n    {\n      \"to\": \"m.brown@emc3.example\",\n      \"thread_id\": \"TH-6A7B8C\",\n      \"subject\": \"Confirmation: Received Corrected Invoice for Shipment TH-6A7B8C\",\n      \"body\": \"Dear Mark,\\n\\nWe have received the updated commercial invoice reflecting the accurate weight of 498.2 tons for shipment TH-6A7B8C. Thank you for the swift turnaround.\\n\\nWith the corrected invoice now on file, the train is cleared to proceed to the border gate as planned at 09:00 on 17 Oct 2026.\\n\\nAppreciate your cooperation.\\n\\nBest regards,\\nLogistics Coordinator\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "m.brown@emc3.example",
+      "thread_id": "TH-6A7B8C",
+      "subject": "Action Required: Corrected Invoice for Grain Shipment (498.2 tons)",
+      "body": "Hi Mark,\n\nDuring the final weight verification for the grain consignment bound for the US‑Canada border (Shipment ID: TH-6A7B8C), we identified a discrepancy: the declared weight was 500 tons, but the actual measured weight is 498.2 tons.\n\nThe border authorities will not allow the train to proceed to the gate until a revised commercial invoice reflecting the correct weight is submitted. Could you please issue a corrected invoice showing 498.2 tons and send it to us no later than 15 Oct 2026? Our train is scheduled to arrive at the border gate at 09:00 on 17 Oct 2026, and any further delay could impact the delivery window.\n\nThank you for your prompt attention.\n\nBest regards,\nLogistics Coordinator"
+    },
+    "same": [
+      {
+        "to": "m.brown@emc3.example",
+        "thread_id": "TH-6A7B8C",
+        "subject": "Urgent: Need Revised Invoice for Grain Load – 498.2 tons",
+        "body": "Hello Mark,\n\nOur latest weight check on the grain shipment (Thread ID: TH-6A7B8C) shows the cargo actually weighs 498.2 tons, not the 500 tons originally declared.\n\nThe customs office requires an updated invoice that reflects the accurate weight before the train can be cleared for the border crossing. Please prepare and forward the corrected invoice by 15 October 2026. The train is slated to reach the border gate at 09:00 on 17 October 2026, so timely receipt is critical.\n\nAppreciate your quick response.\n\nRegards,\nLogistics Coordinator"
+      },
+      {
+        "to": "m.brown@emc3.example",
+        "thread_id": "TH-6A7B8C",
+        "subject": "Please Provide Updated Invoice – Weight Discrepancy (498.2 t)",
+        "body": "Dear Mark,\n\nWe have completed the final weighing of the grain consignment for shipment TH-6A7B8C and discovered a variance: the true weight is 498.2 tons versus the 500 tons we reported.\n\nThe border checkpoint will not allow the train to proceed until we submit a corrected commercial invoice showing the 498.2 ton figure. Could you issue the revised invoice and return it to us by 15 Oct 2026? Our schedule has the train arriving at the gate at 09:00 on 17 Oct 2026, and any hold-up could affect downstream commitments.\n\nThank you for handling this urgently.\n\nSincerely,\nLogistics Coordinator"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "m.brown@emc3.example",
+        "thread_id": "TH-6A7B8C",
+        "subject": "Notice: Train Delay Due to Track Maintenance on 2026-10-16",
+        "body": "Hi Mark,\n\nI wanted to inform you that track maintenance on the Canadian side is causing a delay to our scheduled train. The crew reports a three‑hour slowdown, pushing the estimated arrival at the border gate from 09:00 to approximately 12:00 on 16 Oct 2026.\n\nPlease let us know if this impacts your receiving schedule so we can coordinate any necessary adjustments.\n\nBest,\nLogistics Coordinator"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "m.brown@emc3.example",
+        "thread_id": "TH-6A7B8C",
+        "subject": "Reminder – Corrected Invoice Needed for Shipment TH-6A7B8C",
+        "body": "Hi Mark,\n\nFollowing up on my email from 10 Oct regarding the weight discrepancy (500 t declared vs. 498.2 t actual) for shipment TH-6A7B8C, we still have not received the revised invoice.\n\nPlease forward the corrected document by the end of business today (15 Oct) so the train can clear customs on schedule.\n\nThanks for your attention.\n\nRegards,\nLogistics Coordinator"
+      },
+      {
+        "to": "m.brown@emc3.example",
+        "thread_id": "TH-6A7B8C",
+        "subject": "Confirmation: Received Corrected Invoice for Shipment TH-6A7B8C",
+        "body": "Dear Mark,\n\nWe have received the updated commercial invoice reflecting the accurate weight of 498.2 tons for shipment TH-6A7B8C. Thank you for the swift turnaround.\n\nWith the corrected invoice now on file, the train is cleared to proceed to the border gate as planned at 09:00 on 17 Oct 2026.\n\nAppreciate your cooperation.\n\nBest regards,\nLogistics Coordinator"
+      }
+    ]
+  }
+}

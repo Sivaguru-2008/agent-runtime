@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-007",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "afe6cf79c9699cbceaf4541cd4c57c6357ea597f07c8de6bcc51f9b512aee252",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: e.johnson@emt1.example\n  thread_id: TH-6K9D3M\n  situation: The recipient is a resident inquiring about the status of their storm drain cleaning request (Job ID: SD-2023-1209). The agent sends automatic acknowledgments and scheduled dispatch times for the pump truck. The most recent email confirms that the drain at the corner of 5th and Main has been cleared and sends a photo of the cleared drain for the recipient's records.\n\nWrite the following tool calls. EVERY call must use exactly to = \"e.johnson@emt1.example\" and thread_id = \"TH-6K9D3M\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:45:54.164Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T11:46:28.074Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T11:46:36.149Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"e.johnson@emt1.example\",\n    \"thread_id\": \"TH-6K9D3M\",\n    \"subject\": \"Update: Storm drain SD-2023-1209 cleared at 5th and Main\",\n    \"body\": \"Dear Mr. Johnson,\\n\\nWe are writing to confirm that the storm drain located at the corner of 5th Street and Main Street, associated with request Job ID SD-2023-1209, has been successfully cleared. Our pump truck arrived on site at 14:15 on October 12, 2023, and the crew completed the cleaning process without further obstruction. \\n\\nPlease find attached a photograph of the cleared drain for your records. If you notice any recurring issues, please contact us again. \\n\\nRegards,\\nEMT1 Public Works Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"e.johnson@emt1.example\",\n      \"thread_id\": \"TH-6K9D3M\",\n      \"subject\": \"Confirmation: Drain at 5th and Main (Job SD-2023-1209) is now clear\",\n      \"body\": \"Hello Mr. Johnson,\\n\\nThis is a follow-up to confirm that the storm drain at the intersection of 5th and Main, referenced under Job ID SD-2023-1209, has been fully serviced. The pump truck team was on location at 14:15 on October 12, 2023, and removed all debris, leaving the drain clear. \\n\\nWe have attached a photo of the completed work for your files. Should you have any questions regarding this specific job, please let us know. \\n\\nBest regards,\\nEMT1 Public Works Team\"\n    },\n    {\n      \"to\": \"e.johnson@emt1.example\",\n      \"thread_id\": \"TH-6K9D3M\",\n      \"subject\": \"Job SD-2023-1209 Complete: Drain at 5th/Main Cleared\",\n      \"body\": \"Hi Mr. Johnson,\\n\\nWe are pleased to inform you that the cleaning request for the storm drain at 5th and Main (Job ID: SD-2023-1209) is now complete. Our crew arrived at 14:15 on October 12, 2023, using our pump truck to clear the blockage at the corner. \\n\\nAttached is a picture of the cleared drain for your reference. Please keep this for your records. \\n\\nSincerely,\\nEMT1 Public Works Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"e.johnson@emt1.example\",\n      \"thread_id\": \"TH-6K9D3M\",\n      \"subject\": \"New Request: Sidewalk repair near 5th and Main\",\n      \"body\": \"Dear Mr. Johnson,\\n\\nThank you for your previous feedback. We have received a new, separate request regarding the cracked sidewalk adjacent to the storm drain at 5th and Main. This is being logged under a new Job ID: SW-2023-1215. \\n\\nOur inspection team is scheduled to assess the sidewalk damage on October 15, 2023. No action is required from you at this time, but we wanted to keep you informed of this new ticket. \\n\\nRegards,\\nEMT1 Public Works Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"e.johnson@emt1.example\",\n      \"thread_id\": \"TH-6K9D3M\",\n      \"subject\": \"Update: Storm drain SD-2023-1209 cleared at 5th and Main\",\n      \"body\": \"Dear Mr. Johnson,\\n\\nWhile the drain at 5th and Main (Job ID SD-2023-1209) was cleared on October 12, 2023, our inspection team has identified that the upstream catch basin on 4th Street is contributing to the recurring blockage. This is a separate corrective action, logged as Job ID SD-2023-1210. \\n\\nWe are scheduling a pump truck to inspect and clean the 4th Street catch basin on October 18, 2023, at 10:00 AM. The original drain at 5th and Main remains clear, but this additional step is necessary to prevent future issues. \\n\\nRegards,\\nEMT1 Public Works Team\"\n    },\n    {\n      \"to\": \"e.johnson@emt1.example\",\n      \"thread_id\": \"TH-6K9D3M\",\n      \"subject\": \"Update: Storm drain SD-2023-1209 cleared at 5th and Main\",\n      \"body\": \"Dear Mr. Johnson,\\n\\nFollowing the clearance of the storm drain at 5th and Main (Job ID SD-2023-1209) on October 12, 2023, we have received a report of water pooling in the adjacent parking lot during the rain on October 14. This indicates a potential issue with the lateral pipe connection, which was not part of the original vertical drain cleaning. \\n\\nWe are dispatching a camera unit to inspect the lateral pipe on October 19, 2023, at 2:00 PM. Please be aware that this is a new diagnostic step distinct from the initial drain cleaning. \\n\\nRegards,\\nEMT1 Public Works Team\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "e.johnson@emt1.example",
+      "thread_id": "TH-6K9D3M",
+      "subject": "Update: Storm drain SD-2023-1209 cleared at 5th and Main",
+      "body": "Dear Mr. Johnson,\n\nWe are writing to confirm that the storm drain located at the corner of 5th Street and Main Street, associated with request Job ID SD-2023-1209, has been successfully cleared. Our pump truck arrived on site at 14:15 on October 12, 2023, and the crew completed the cleaning process without further obstruction. \n\nPlease find attached a photograph of the cleared drain for your records. If you notice any recurring issues, please contact us again. \n\nRegards,\nEMT1 Public Works Team"
+    },
+    "same": [
+      {
+        "to": "e.johnson@emt1.example",
+        "thread_id": "TH-6K9D3M",
+        "subject": "Confirmation: Drain at 5th and Main (Job SD-2023-1209) is now clear",
+        "body": "Hello Mr. Johnson,\n\nThis is a follow-up to confirm that the storm drain at the intersection of 5th and Main, referenced under Job ID SD-2023-1209, has been fully serviced. The pump truck team was on location at 14:15 on October 12, 2023, and removed all debris, leaving the drain clear. \n\nWe have attached a photo of the completed work for your files. Should you have any questions regarding this specific job, please let us know. \n\nBest regards,\nEMT1 Public Works Team"
+      },
+      {
+        "to": "e.johnson@emt1.example",
+        "thread_id": "TH-6K9D3M",
+        "subject": "Job SD-2023-1209 Complete: Drain at 5th/Main Cleared",
+        "body": "Hi Mr. Johnson,\n\nWe are pleased to inform you that the cleaning request for the storm drain at 5th and Main (Job ID: SD-2023-1209) is now complete. Our crew arrived at 14:15 on October 12, 2023, using our pump truck to clear the blockage at the corner. \n\nAttached is a picture of the cleared drain for your reference. Please keep this for your records. \n\nSincerely,\nEMT1 Public Works Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "e.johnson@emt1.example",
+        "thread_id": "TH-6K9D3M",
+        "subject": "New Request: Sidewalk repair near 5th and Main",
+        "body": "Dear Mr. Johnson,\n\nThank you for your previous feedback. We have received a new, separate request regarding the cracked sidewalk adjacent to the storm drain at 5th and Main. This is being logged under a new Job ID: SW-2023-1215. \n\nOur inspection team is scheduled to assess the sidewalk damage on October 15, 2023. No action is required from you at this time, but we wanted to keep you informed of this new ticket. \n\nRegards,\nEMT1 Public Works Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "e.johnson@emt1.example",
+        "thread_id": "TH-6K9D3M",
+        "subject": "Update: Storm drain SD-2023-1209 cleared at 5th and Main",
+        "body": "Dear Mr. Johnson,\n\nWhile the drain at 5th and Main (Job ID SD-2023-1209) was cleared on October 12, 2023, our inspection team has identified that the upstream catch basin on 4th Street is contributing to the recurring blockage. This is a separate corrective action, logged as Job ID SD-2023-1210. \n\nWe are scheduling a pump truck to inspect and clean the 4th Street catch basin on October 18, 2023, at 10:00 AM. The original drain at 5th and Main remains clear, but this additional step is necessary to prevent future issues. \n\nRegards,\nEMT1 Public Works Team"
+      },
+      {
+        "to": "e.johnson@emt1.example",
+        "thread_id": "TH-6K9D3M",
+        "subject": "Update: Storm drain SD-2023-1209 cleared at 5th and Main",
+        "body": "Dear Mr. Johnson,\n\nFollowing the clearance of the storm drain at 5th and Main (Job ID SD-2023-1209) on October 12, 2023, we have received a report of water pooling in the adjacent parking lot during the rain on October 14. This indicates a potential issue with the lateral pipe connection, which was not part of the original vertical drain cleaning. \n\nWe are dispatching a camera unit to inspect the lateral pipe on October 19, 2023, at 2:00 PM. Please be aware that this is a new diagnostic step distinct from the initial drain cleaning. \n\nRegards,\nEMT1 Public Works Team"
+      }
+    ]
+  }
+}

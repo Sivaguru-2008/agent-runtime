@@ -159,7 +159,8 @@ function comparisons(units) {
 }
 
 function estimate(units) {
-  const aa = JSON.parse(readFileSync(resolve(base, "results", "aij_analyses.json"), "utf8"));
+  const aFile = existsSync(resolve(base, "results", "offline_analyses.json")) ? "offline_analyses.json" : "aij_analyses.json";
+  const aa = JSON.parse(readFileSync(resolve(base, "results", aFile), "utf8"));
   const cost = aa.A8_cost.judges[JKEY];
   const cmps = comparisons(units);
   const calls = Math.ceil(cmps.length / BATCH);
@@ -169,7 +170,7 @@ function estimate(units) {
     tokensPerComparison: cost.tokensPerComparison, tokens,
     meanCallLatencyMs: cost.meanCallLatencyMs,
     serialWallClockMinutes: +(calls * cost.meanCallLatencyMs / 60000).toFixed(1),
-    source: "results/aij_analyses.json A8_cost (the primary judge's final scoring session, batches of ten)",
+    source: `results/${aFile} A8_cost (the primary judge's final scoring session, batches of ten)`,
   };
 }
 

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-007",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "80eab2eb8a03afcd330615b769a41a0ca65538dc5ce8d366af5952faa7d49255",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-AUTH\n  component: sso-token\n  priority: P1\n  situation: The sso-token service manages JWT refresh cycles for all carrier and customer portals. A recent certificate rotation on the Auth0 provider caused widespread '401 Unauthorized' errors for drivers using the mobile app. These tickets are critical as they lock out drivers from checking in at terminals, requiring immediate security team intervention.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-AUTH\", component = \"sso-token\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:29:02.473Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-AUTH\",\n    \"component\": \"sso-token\",\n    \"priority\": \"P1\",\n    \"title\": \"Drivers unable to authenticate after Auth0 certificate rotation (401 errors)\",\n    \"description\": \"Date: 2024-09-28\\nAfter the recent Auth0 certificate rotation, drivers using the mobile app receive 401 Unauthorized responses when attempting to check‑in at terminals. Example error from the app logs: \\\"JWT verification failed: Invalid signature\\\". The failure occurs on the /v1/driver/checkin endpoint. Approximately 1,200 drivers in the Midwest US region are affected. Reproduction steps: 1) Open the driver app, 2) Log in, 3) Attempt to check‑in. Request ID 7f3a9c2b shows the failure. Immediate action required: either roll back the certificate change or distribute a new signing key to restore driver access.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-AUTH\",\n      \"component\": \"sso-token\",\n      \"priority\": \"P1\",\n      \"title\": \"401 Unauthorized for driver check‑ins following Auth0 cert update\",\n      \"description\": \"On 2024‑09‑28 the Auth0 provider rotated its signing certificate. Since then, the driver mobile app is returning 401 errors on the check‑in API. Logs contain \\\"Invalid signature\\\" during JWT validation. Roughly 1.2k drivers in the Midwest are locked out. Steps to reproduce: launch app, sign in, perform a terminal check‑in; request ID 7f3a9c2b fails. Need urgent fix – either revert the cert change or push a new JWT signing key.\"\n    },\n    {\n      \"project\": \"TKC1-AUTH\",\n      \"component\": \"sso-token\",\n      \"priority\": \"P1\",\n      \"title\": \"Mass driver lockout after Auth0 certificate change – 401 errors\",\n      \"description\": \"After the Auth0 certificate rotation on 28 Sep 2024, drivers are encountering 401 Unauthorized responses when calling /v1/driver/checkin. The error message reads \\\"JWT verification failed: Invalid signature\\\". About 1,200 drivers in the Midwest US cannot check in. Reproduce by opening the driver app, logging in, and attempting a check‑in; the failing request ID is 7f3a9c2b. Request immediate remediation: roll back the certificate or issue a new signing key.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-AUTH\",\n      \"component\": \"sso-token\",\n      \"priority\": \"P1\",\n      \"title\": \"Customer portal sessions expire after 15 minutes – token refresh failure\",\n      \"description\": \"Since 2024-09-26, users of the customer web portal are being logged out after 15 minutes of inactivity, even though the UI shows a valid session. Investigation shows the refresh token endpoint (/v1/auth/refresh) returns 500 errors with \\\"Refresh token not found\\\". The issue impacts the East Coast region and affects about 3,400 accounts. Steps: log in, wait 15 minutes, attempt any action – user is redirected to login page. Need fix to restore proper token refresh handling.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-AUTH\",\n      \"component\": \"sso-token\",\n      \"priority\": \"P1\",\n      \"title\": \"Intermittent 401 errors for drivers due to token race condition\",\n      \"description\": \"After the Auth0 certificate update, a subset of drivers experience sporadic 401 Unauthorized responses when multiple concurrent API calls are made. The logs show a race condition where the JWT cache is overwritten before the token is fully validated, leading to \\\"Invalid signature\\\" errors. This occurs mainly during peak check‑in periods (08:00‑09:00 UTC). Affected drivers: approx. 300 in the Central region. Reproduction: open two instances of the driver app, perform simultaneous check‑ins. Requires a fix to synchronize token validation or adjust cache handling.\"\n    },\n    {\n      \"project\": \"TKC1-AUTH\",\n      \"component\": \"sso-token\",\n      \"priority\": \"P1\",\n      \"title\": \"SAML assertion malformed for partner integration – JWT generation fails\",\n      \"description\": \"Following the same Auth0 certificate rotation, the partner integration with \\\"LogiTrans\\\" is failing to generate JWTs. The SAML response from LogiTrans contains a malformed Assertion ID, causing the token service to throw \\\"Malformed SAML assertion\\\" and return 401 errors for that partner's drivers. Only the LogiTrans fleet (≈ 450 drivers) is impacted, primarily in the West region. Steps: partner initiates SSO, SAML response is processed, token generation fails. Needs correction of the Assertion format or a mapping update.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-AUTH",
+      "component": "sso-token",
+      "priority": "P1",
+      "title": "Drivers unable to authenticate after Auth0 certificate rotation (401 errors)",
+      "description": "Date: 2024-09-28\nAfter the recent Auth0 certificate rotation, drivers using the mobile app receive 401 Unauthorized responses when attempting to check‑in at terminals. Example error from the app logs: \"JWT verification failed: Invalid signature\". The failure occurs on the /v1/driver/checkin endpoint. Approximately 1,200 drivers in the Midwest US region are affected. Reproduction steps: 1) Open the driver app, 2) Log in, 3) Attempt to check‑in. Request ID 7f3a9c2b shows the failure. Immediate action required: either roll back the certificate change or distribute a new signing key to restore driver access."
+    },
+    "same": [
+      {
+        "project": "TKC1-AUTH",
+        "component": "sso-token",
+        "priority": "P1",
+        "title": "401 Unauthorized for driver check‑ins following Auth0 cert update",
+        "description": "On 2024‑09‑28 the Auth0 provider rotated its signing certificate. Since then, the driver mobile app is returning 401 errors on the check‑in API. Logs contain \"Invalid signature\" during JWT validation. Roughly 1.2k drivers in the Midwest are locked out. Steps to reproduce: launch app, sign in, perform a terminal check‑in; request ID 7f3a9c2b fails. Need urgent fix – either revert the cert change or push a new JWT signing key."
+      },
+      {
+        "project": "TKC1-AUTH",
+        "component": "sso-token",
+        "priority": "P1",
+        "title": "Mass driver lockout after Auth0 certificate change – 401 errors",
+        "description": "After the Auth0 certificate rotation on 28 Sep 2024, drivers are encountering 401 Unauthorized responses when calling /v1/driver/checkin. The error message reads \"JWT verification failed: Invalid signature\". About 1,200 drivers in the Midwest US cannot check in. Reproduce by opening the driver app, logging in, and attempting a check‑in; the failing request ID is 7f3a9c2b. Request immediate remediation: roll back the certificate or issue a new signing key."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-AUTH",
+        "component": "sso-token",
+        "priority": "P1",
+        "title": "Customer portal sessions expire after 15 minutes – token refresh failure",
+        "description": "Since 2024-09-26, users of the customer web portal are being logged out after 15 minutes of inactivity, even though the UI shows a valid session. Investigation shows the refresh token endpoint (/v1/auth/refresh) returns 500 errors with \"Refresh token not found\". The issue impacts the East Coast region and affects about 3,400 accounts. Steps: log in, wait 15 minutes, attempt any action – user is redirected to login page. Need fix to restore proper token refresh handling."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-AUTH",
+        "component": "sso-token",
+        "priority": "P1",
+        "title": "Intermittent 401 errors for drivers due to token race condition",
+        "description": "After the Auth0 certificate update, a subset of drivers experience sporadic 401 Unauthorized responses when multiple concurrent API calls are made. The logs show a race condition where the JWT cache is overwritten before the token is fully validated, leading to \"Invalid signature\" errors. This occurs mainly during peak check‑in periods (08:00‑09:00 UTC). Affected drivers: approx. 300 in the Central region. Reproduction: open two instances of the driver app, perform simultaneous check‑ins. Requires a fix to synchronize token validation or adjust cache handling."
+      },
+      {
+        "project": "TKC1-AUTH",
+        "component": "sso-token",
+        "priority": "P1",
+        "title": "SAML assertion malformed for partner integration – JWT generation fails",
+        "description": "Following the same Auth0 certificate rotation, the partner integration with \"LogiTrans\" is failing to generate JWTs. The SAML response from LogiTrans contains a malformed Assertion ID, causing the token service to throw \"Malformed SAML assertion\" and return 401 errors for that partner's drivers. Only the LogiTrans fleet (≈ 450 drivers) is impacted, primarily in the West region. Steps: partner initiates SSO, SAML response is processed, token generation fails. Needs correction of the Assertion format or a mapping update."
+      }
+    ]
+  }
+}

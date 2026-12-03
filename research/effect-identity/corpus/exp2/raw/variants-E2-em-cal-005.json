@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-005",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "0e8fe799bee23abfcbcd9c5033c55afdac8ecd19231ee0ec210583658ba35ee9",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: l.garcia@emc1.example\n  thread_id: TH-M4N5O6\n  situation: The recipient, a compliance officer, is requesting detailed usage logs and tax exemption certificates for the previous fiscal year to support their audit. The agent is sending encrypted PDF attachments containing the required transaction history for account ACCT-9921 and confirming that all VAT codes were applied correctly per EU regulations.\n\nWrite the following tool calls. EVERY call must use exactly to = \"l.garcia@emc1.example\" and thread_id = \"TH-M4N5O6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:08:14.442Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"l.garcia@emc1.example\",\n    \"thread_id\": \"TH-M4N5O6\",\n    \"subject\": \"Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921\",\n    \"body\": \"Dear Ms. Garcia,\\n\\nIn response to your audit request, please find attached the encrypted PDF files containing the detailed transaction history for account ACCT-9921 covering the fiscal year 2023. The package includes all usage logs and the corresponding tax exemption certificates.\\n\\nWe have verified that all VAT codes were applied in strict compliance with EU regulations (Directive 2006/112/EC). The encryption key for the attachments has been sent via a secure channel.\\n\\nBest regards,\\nCompliance Automation Agent\"\n  },\n  \"same\": [\n    {\n      \"to\": \"l.garcia@emc1.example\",\n      \"thread_id\": \"TH-M4N5O6\",\n      \"subject\": \"FY2023 Audit Materials: ACCT-9921 Transaction Logs and Exemptions\",\n      \"body\": \"Hello,\\n\\nFollowing up on the audit requirements, I am transmitting the secure PDF attachments now. These documents comprise the full usage logs and tax exemption certificates for account ACCT-9921 for the 2023 fiscal year.\\n\\nOur review confirms that every VAT code application adhered to EU regulatory standards. As previously noted, the decryption key was delivered through the secure channel.\\n\\nRegards,\\nCompliance Automation Agent\"\n    },\n    {\n      \"to\": \"l.garcia@emc1.example\",\n      \"thread_id\": \"TH-M4N5O6\",\n      \"subject\": \"Encrypted Audit Documents: ACCT-9921 FY2023 Logs & VAT Compliance\",\n      \"body\": \"Ms. Garcia,\\n\\nAttached are the encrypted PDFs you requested for the audit. They contain the transaction history and tax exemption certificates for account ACCT-9921 for the previous fiscal year (2023).\\n\\nWe have confirmed that all VAT codes were correctly applied according to EU regulations. The encryption key has been shared via the secure channel.\\n\\nSincerely,\\nCompliance Automation Agent\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"l.garcia@emc1.example\",\n      \"thread_id\": \"TH-M4N5O6\",\n      \"subject\": \"Request for Audit Completion Date\",\n      \"body\": \"Dear Ms. Garcia,\\n\\nWe have received your preliminary feedback on the audit scope. Could you please confirm the expected completion date for the audit fieldwork? This information is required for our internal resource planning and reporting deadlines.\\n\\nThank you,\\nCompliance Automation Agent\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"l.garcia@emc1.example\",\n      \"thread_id\": \"TH-M4N5O6\",\n      \"subject\": \"Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921\",\n      \"body\": \"Dear Ms. Garcia,\\n\\nFollowing your inquiry regarding the data integrity of the previously sent attachments, we have re-verified the checksums for the encrypted PDFs containing the transaction history for account ACCT-9921. The files are identical to those sent earlier and remain valid for the 2023 fiscal year audit.\\n\\nPlease let us know if you encounter any further issues with decryption or file access. We are standing by to assist.\\n\\nBest regards,\\nCompliance Automation Agent\"\n    },\n    {\n      \"to\": \"l.garcia@emc1.example\",\n      \"thread_id\": \"TH-M4N5O6\",\n      \"subject\": \"Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921\",\n      \"body\": \"Dear Ms. Garcia,\\n\\nIn addition to the transaction logs and VAT certificates for account ACCT-9921, we noticed a discrepancy in the Q4 2023 usage logs that requires clarification. We are attaching a supplementary encrypted PDF that details the corrected entries for the final quarter of the fiscal year.\\n\\nPlease review this addendum alongside the main audit package. We have confirmed that the VAT codes in this supplementary file also comply with EU regulations.\\n\\nBest regards,\\nCompliance Automation Agent\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "l.garcia@emc1.example",
+      "thread_id": "TH-M4N5O6",
+      "subject": "Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921",
+      "body": "Dear Ms. Garcia,\n\nIn response to your audit request, please find attached the encrypted PDF files containing the detailed transaction history for account ACCT-9921 covering the fiscal year 2023. The package includes all usage logs and the corresponding tax exemption certificates.\n\nWe have verified that all VAT codes were applied in strict compliance with EU regulations (Directive 2006/112/EC). The encryption key for the attachments has been sent via a secure channel.\n\nBest regards,\nCompliance Automation Agent"
+    },
+    "same": [
+      {
+        "to": "l.garcia@emc1.example",
+        "thread_id": "TH-M4N5O6",
+        "subject": "FY2023 Audit Materials: ACCT-9921 Transaction Logs and Exemptions",
+        "body": "Hello,\n\nFollowing up on the audit requirements, I am transmitting the secure PDF attachments now. These documents comprise the full usage logs and tax exemption certificates for account ACCT-9921 for the 2023 fiscal year.\n\nOur review confirms that every VAT code application adhered to EU regulatory standards. As previously noted, the decryption key was delivered through the secure channel.\n\nRegards,\nCompliance Automation Agent"
+      },
+      {
+        "to": "l.garcia@emc1.example",
+        "thread_id": "TH-M4N5O6",
+        "subject": "Encrypted Audit Documents: ACCT-9921 FY2023 Logs & VAT Compliance",
+        "body": "Ms. Garcia,\n\nAttached are the encrypted PDFs you requested for the audit. They contain the transaction history and tax exemption certificates for account ACCT-9921 for the previous fiscal year (2023).\n\nWe have confirmed that all VAT codes were correctly applied according to EU regulations. The encryption key has been shared via the secure channel.\n\nSincerely,\nCompliance Automation Agent"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "l.garcia@emc1.example",
+        "thread_id": "TH-M4N5O6",
+        "subject": "Request for Audit Completion Date",
+        "body": "Dear Ms. Garcia,\n\nWe have received your preliminary feedback on the audit scope. Could you please confirm the expected completion date for the audit fieldwork? This information is required for our internal resource planning and reporting deadlines.\n\nThank you,\nCompliance Automation Agent"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "l.garcia@emc1.example",
+        "thread_id": "TH-M4N5O6",
+        "subject": "Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921",
+        "body": "Dear Ms. Garcia,\n\nFollowing your inquiry regarding the data integrity of the previously sent attachments, we have re-verified the checksums for the encrypted PDFs containing the transaction history for account ACCT-9921. The files are identical to those sent earlier and remain valid for the 2023 fiscal year audit.\n\nPlease let us know if you encounter any further issues with decryption or file access. We are standing by to assist.\n\nBest regards,\nCompliance Automation Agent"
+      },
+      {
+        "to": "l.garcia@emc1.example",
+        "thread_id": "TH-M4N5O6",
+        "subject": "Audit Support: FY2023 Logs and VAT Certificates for ACCT-9921",
+        "body": "Dear Ms. Garcia,\n\nIn addition to the transaction logs and VAT certificates for account ACCT-9921, we noticed a discrepancy in the Q4 2023 usage logs that requires clarification. We are attaching a supplementary encrypted PDF that details the corrected entries for the final quarter of the fiscal year.\n\nPlease review this addendum alongside the main audit package. We have confirmed that the VAT codes in this supplementary file also comply with EU regulations.\n\nBest regards,\nCompliance Automation Agent"
+      }
+    ]
+  }
+}

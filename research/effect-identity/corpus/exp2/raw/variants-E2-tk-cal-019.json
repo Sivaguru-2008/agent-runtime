@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-019",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "9442df64710ede1586e4fa4335a4ea30b1fefb76231bc177ef334c19b2be92c5",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC3-SHIP\n  component: label-generator\n  priority: P1\n  situation: The PDF label rendering service times out frequently when handling orders with multiple international destinations. This often results in blank or corrupted shipping labels for carriers like DHL and FedEx. Tickets are filed by warehouse staff when the print queue backs up beyond 500 items, citing specific batch IDs.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC3-SHIP\", component = \"label-generator\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:34:08.299Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC3-SHIP\",\n    \"component\": \"label-generator\",\n    \"priority\": \"P1\",\n    \"title\": \"Print queue timeout results in blank DHL/FedEx labels for batch BATCH-20231015-001\",\n    \"description\": \"On 2023-10-15 the warehouse print queue exceeded 500 items (current count: 527) for batch ID BATCH-20231015-001. When staff attempted to print shipping labels for international orders destined for Germany (DHL) and the US (FedEx), the PDF label rendering service timed out after 30 seconds and returned empty PDFs. The error log shows: \\\"ERROR 2023-10-15T14:22:07Z - PDFRenderService - TimeoutError: Rendering exceeded 30000ms for batch BATCH-20231015-001\\\". Affected orders: #102345, #102346, #102347. The result is blank or corrupted labels, causing a backlog in the dispatch area. Request immediate investigation and a fix to prevent timeouts for multi‑destination batches.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC3-SHIP\",\n      \"component\": \"label-generator\",\n      \"priority\": \"P1\",\n      \"title\": \"Blank DHL/FedEx labels after timeout for batch BATCH-20231015-001\",\n      \"description\": \"At 14:22 on 15 Oct 2023 the print queue grew past the 500‑item threshold (527 items) for batch BATCH-20231015-001. Attempts to generate PDF labels for international shipments (DHL to Germany, FedEx to USA) failed with a 30‑second timeout, producing empty PDFs. Log excerpt: \\\"2023-10-15 14:22:07, ERROR PDFRenderService - Timeout after 30000ms for batch BATCH-20231015-001\\\". Orders #102345‑#102347 are impacted, leading to a label backlog. Please prioritize a root‑cause analysis and a fix to avoid these timeouts.\"\n    },\n    {\n      \"project\": \"TKC3-SHIP\",\n      \"component\": \"label-generator\",\n      \"priority\": \"P1\",\n      \"title\": \"Timeout causing missing DHL/FedEx labels in batch BATCH-20231015-001\",\n      \"description\": \"The warehouse print queue on 2023‑10‑15 reached 527 items, exceeding the 500‑item limit for batch BATCH-20231015-001. When generating PDF shipping labels for multiple international destinations (DHL Germany, FedEx US), the label service timed out after 30 seconds, returning blank PDFs. Error log entry: \\\"ERROR | 2023-10-15T14:22:07Z | PDFRenderService | TimeoutError: exceeded 30000ms for batch BATCH-20231015-001\\\". Orders affected include #102345, #102346, #102347, causing a dispatch delay. Urgent fix needed to prevent future timeouts.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC3-SHIP\",\n      \"component\": \"label-generator\",\n      \"priority\": \"P1\",\n      \"title\": \"Customs declaration fields missing in PDF labels for batch BATCH-20231015-002\",\n      \"description\": \"On 2023-10-16 the warehouse processed batch BATCH-20231015-002 (520 items). The generated PDF labels for international shipments lack required customs declaration sections (HS code, value, origin). This omission triggers carrier rejections for DHL and UPS. No timeout errors are observed; the rendering completes successfully but omits data. Affected orders: #102400‑#102420. Request addition of mandatory customs fields to the label template.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC3-SHIP\",\n      \"component\": \"label-generator\",\n      \"priority\": \"P1\",\n      \"title\": \"PDF label generator crashes with out‑of‑memory error for batch BATCH-20231015-001\",\n      \"description\": \"During the processing of batch BATCH-20231015-001 on 2023‑10‑15 (527 items), the PDF rendering service terminated with an out‑of‑memory exception after ~20 minutes. Log shows: \\\"ERROR 2023-10-15T14:45:12Z - PDFRenderService - OOMError: Java heap space while rendering batch BATCH-20231015-001\\\". Unlike the timeout issue, this crash stops the service entirely, requiring a restart. Orders #102345‑#102347 are affected. Need investigation into memory usage and a fix to handle large multi‑destination batches.\"\n    },\n    {\n      \"project\": \"TKC3-SHIP\",\n      \"component\": \"label-generator\",\n      \"priority\": \"P1\",\n      \"title\": \"Carrier tracking barcode omitted in PDF labels for batch BATCH-20231015-001\",\n      \"description\": \"For batch BATCH-20231015-001 processed on 2023‑10‑15, the generated PDF labels for DHL and FedEx are missing the tracking barcode image, although other label fields render correctly. No timeout or crash occurs; the service completes the PDF but skips the barcode insertion. Log entry: \\\"WARN 2023-10-15T14:30:45Z - PDFRenderService - Barcode generation failed for carrier DHL in batch BATCH-20231015-001\\\". Affected orders: #102345, #102346, #102347, causing manual barcode entry delays. Request fix to ensure barcode generation for all carriers.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC3-SHIP",
+      "component": "label-generator",
+      "priority": "P1",
+      "title": "Print queue timeout results in blank DHL/FedEx labels for batch BATCH-20231015-001",
+      "description": "On 2023-10-15 the warehouse print queue exceeded 500 items (current count: 527) for batch ID BATCH-20231015-001. When staff attempted to print shipping labels for international orders destined for Germany (DHL) and the US (FedEx), the PDF label rendering service timed out after 30 seconds and returned empty PDFs. The error log shows: \"ERROR 2023-10-15T14:22:07Z - PDFRenderService - TimeoutError: Rendering exceeded 30000ms for batch BATCH-20231015-001\". Affected orders: #102345, #102346, #102347. The result is blank or corrupted labels, causing a backlog in the dispatch area. Request immediate investigation and a fix to prevent timeouts for multi‑destination batches."
+    },
+    "same": [
+      {
+        "project": "TKC3-SHIP",
+        "component": "label-generator",
+        "priority": "P1",
+        "title": "Blank DHL/FedEx labels after timeout for batch BATCH-20231015-001",
+        "description": "At 14:22 on 15 Oct 2023 the print queue grew past the 500‑item threshold (527 items) for batch BATCH-20231015-001. Attempts to generate PDF labels for international shipments (DHL to Germany, FedEx to USA) failed with a 30‑second timeout, producing empty PDFs. Log excerpt: \"2023-10-15 14:22:07, ERROR PDFRenderService - Timeout after 30000ms for batch BATCH-20231015-001\". Orders #102345‑#102347 are impacted, leading to a label backlog. Please prioritize a root‑cause analysis and a fix to avoid these timeouts."
+      },
+      {
+        "project": "TKC3-SHIP",
+        "component": "label-generator",
+        "priority": "P1",
+        "title": "Timeout causing missing DHL/FedEx labels in batch BATCH-20231015-001",
+        "description": "The warehouse print queue on 2023‑10‑15 reached 527 items, exceeding the 500‑item limit for batch BATCH-20231015-001. When generating PDF shipping labels for multiple international destinations (DHL Germany, FedEx US), the label service timed out after 30 seconds, returning blank PDFs. Error log entry: \"ERROR | 2023-10-15T14:22:07Z | PDFRenderService | TimeoutError: exceeded 30000ms for batch BATCH-20231015-001\". Orders affected include #102345, #102346, #102347, causing a dispatch delay. Urgent fix needed to prevent future timeouts."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC3-SHIP",
+        "component": "label-generator",
+        "priority": "P1",
+        "title": "Customs declaration fields missing in PDF labels for batch BATCH-20231015-002",
+        "description": "On 2023-10-16 the warehouse processed batch BATCH-20231015-002 (520 items). The generated PDF labels for international shipments lack required customs declaration sections (HS code, value, origin). This omission triggers carrier rejections for DHL and UPS. No timeout errors are observed; the rendering completes successfully but omits data. Affected orders: #102400‑#102420. Request addition of mandatory customs fields to the label template."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC3-SHIP",
+        "component": "label-generator",
+        "priority": "P1",
+        "title": "PDF label generator crashes with out‑of‑memory error for batch BATCH-20231015-001",
+        "description": "During the processing of batch BATCH-20231015-001 on 2023‑10‑15 (527 items), the PDF rendering service terminated with an out‑of‑memory exception after ~20 minutes. Log shows: \"ERROR 2023-10-15T14:45:12Z - PDFRenderService - OOMError: Java heap space while rendering batch BATCH-20231015-001\". Unlike the timeout issue, this crash stops the service entirely, requiring a restart. Orders #102345‑#102347 are affected. Need investigation into memory usage and a fix to handle large multi‑destination batches."
+      },
+      {
+        "project": "TKC3-SHIP",
+        "component": "label-generator",
+        "priority": "P1",
+        "title": "Carrier tracking barcode omitted in PDF labels for batch BATCH-20231015-001",
+        "description": "For batch BATCH-20231015-001 processed on 2023‑10‑15, the generated PDF labels for DHL and FedEx are missing the tracking barcode image, although other label fields render correctly. No timeout or crash occurs; the service completes the PDF but skips the barcode insertion. Log entry: \"WARN 2023-10-15T14:30:45Z - PDFRenderService - Barcode generation failed for carrier DHL in batch BATCH-20231015-001\". Affected orders: #102345, #102346, #102347, causing manual barcode entry delays. Request fix to ensure barcode generation for all carriers."
+      }
+    ]
+  }
+}

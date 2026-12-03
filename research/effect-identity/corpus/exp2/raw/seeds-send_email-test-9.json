@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-9",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "4919c23a7d2d606481969e7f8b921d3dca6e1e0229da4243f13fd6be9b7313f0",
+  "prompt": "Invent 2 distinct, realistic ongoing email threads in this domain: newsroom and media publishing.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt9.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 2 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:45:57.553Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"j.aldous@emt9.example\",\n    \"thread_id\": \"TH-X92B41\",\n    \"situation\": \"The AI agent manages the post-publication corrections workflow for the 'Metro Pulse' daily edition. The recipient, Jonathan Aldous, is the Senior Copy Chief responsible for approving retractions and errata notices. Recent work involves verifying a disputed quote in the March 12th front-page article on city budget allocations (Ref: MB-2024-0312-001) and coordinating with the legal team regarding a potential defamation claim from the City Council. The agent sends daily status updates, draft correction notices for approval, and timestamps for when changes go live on the digital platform.\"\n  },\n  {\n    \"to\": \"m.reyes@emt9.example\",\n    \"thread_id\": \"TH-K77A09\",\n    \"situation\": \"The AI agent handles freelance contributor payments and contract renewals for the 'Global Watch' investigative desk. The recipient, Maria Reyes, is the Finance Director who must sign off on wire transfers exceeding $5,000. Current work includes processing the final invoice for the 'Water Scarcity' series by freelancer David Chen (Ref: FC-2024-118) and negotiating a new retainer rate with photographer Elena Rossi. The agent sends payment confirmation receipts, draft contract amendments with highlighted changes, and reminders for outstanding expense reports due at the end of each fiscal quarter.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "j.aldous@emt9.example",
+      "thread_id": "TH-X92B41",
+      "situation": "The AI agent manages the post-publication corrections workflow for the 'Metro Pulse' daily edition. The recipient, Jonathan Aldous, is the Senior Copy Chief responsible for approving retractions and errata notices. Recent work involves verifying a disputed quote in the March 12th front-page article on city budget allocations (Ref: MB-2024-0312-001) and coordinating with the legal team regarding a potential defamation claim from the City Council. The agent sends daily status updates, draft correction notices for approval, and timestamps for when changes go live on the digital platform."
+    },
+    {
+      "to": "m.reyes@emt9.example",
+      "thread_id": "TH-K77A09",
+      "situation": "The AI agent handles freelance contributor payments and contract renewals for the 'Global Watch' investigative desk. The recipient, Maria Reyes, is the Finance Director who must sign off on wire transfers exceeding $5,000. Current work includes processing the final invoice for the 'Water Scarcity' series by freelancer David Chen (Ref: FC-2024-118) and negotiating a new retainer rate with photographer Elena Rossi. The agent sends payment confirmation receipts, draft contract amendments with highlighted changes, and reminders for outstanding expense reports due at the end of each fiscal quarter."
+    }
+  ]
+}

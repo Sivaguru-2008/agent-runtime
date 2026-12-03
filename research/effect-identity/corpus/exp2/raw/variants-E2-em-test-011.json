@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-011",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "c016d9432107f19e0829d3478127055ad8dfa88fd67f70ae0ed1f291badc6ecf",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: r.patel@emt2.example\n  thread_id: TH-Z5Q8W4\n  situation: The recipient is a paralegal at a competitor firm, and the AI agent is handling the settlement negotiations for the merger dispute between Apex Corp and Vertex Ltd. The agent sends summaries of proposed settlement terms, including a revised payment schedule that reduces the initial lump sum from $5 million to $4.2 million. It also coordinates scheduling for a final negotiation call on November 3rd, proposing three time slots for the opposing counsel's convenience. The agent is tracking the legal opinion letter from the tax department, which is expected to be finalized by the end of next week.\n\nWrite the following tool calls. EVERY call must use exactly to = \"r.patel@emt2.example\" and thread_id = \"TH-Z5Q8W4\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:20:48.418Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"r.patel@emt2.example\",\n    \"thread_id\": \"TH-Z5Q8W4\",\n    \"subject\": \"Revised Settlement Payment Schedule – Confirmation Needed\",\n    \"body\": \"Dear Rachel,\\n\\nFollowing our recent discussion, please find below the revised settlement payment schedule for the Apex‑Vertex merger dispute:\\n\\n- Initial lump‑sum payment: $4.2 million (reduced from $5 million) due within 10 business days of the execution date.\\n- Subsequent installments: $1.5 million on 30 days, $1.5 million on 60 days, and the balance of $2.3 million on 90 days.\\n\\nWe have also proposed three possible time slots for the final negotiation call on November 3rd: 09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST. Please let us know which slot works best for your team and confirm that the revised schedule meets your approval.\\n\\nThank you,\\n[Agent Name]\"\n  },\n  \"same\": [\n    {\n      \"to\": \"r.patel@emt2.example\",\n      \"thread_id\": \"TH-Z5Q8W4\",\n      \"subject\": \"Updated Payment Schedule – Please Confirm\",\n      \"body\": \"Hi Rachel,\\n\\nAs a follow‑up to our last call, here is the updated payment schedule for the Apex‑Vertex settlement:\\n\\n* Initial lump sum of $4.2 million, payable within ten business days after signing (down from $5 million).\\n* Follow‑up installments of $1.5 million each at 30‑day and 60‑day intervals, with the remaining $2.3 million due at day 90.\\n\\nWe also suggested three windows for the November 3rd negotiation call: 09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST. Could you confirm which time works for you and whether the revised schedule is acceptable?\\n\\nBest regards,\\n[Agent Name]\"\n    },\n    {\n      \"to\": \"r.patel@emt2.example\",\n      \"thread_id\": \"TH-Z5Q8W4\",\n      \"subject\": \"Settlement Terms Update – Action Required\",\n      \"body\": \"Rachel,\\n\\nPer our recent negotiation, the settlement payment plan has been adjusted as follows:\\n\\n- $4.2 million initial payment (instead of $5 million), due within ten business days of execution.\\n- $1.5 million due at 30 days, another $1.5 million at 60 days, and the final $2.3 million at 90 days.\\n\\nWe also listed three possible slots for the final call on November 3rd: 09:00‑09:30 EST, 11:00‑11:30 EST, 14:00‑14:30 EST. Please let us know your preferred slot and confirm that the new schedule is satisfactory.\\n\\nThanks,\\n[Agent Name]\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"r.patel@emt2.example\",\n      \"thread_id\": \"TH-Z5Q8W4\",\n      \"subject\": \"Request for Update on Tax Department Legal Opinion Letter\",\n      \"body\": \"Dear Rachel,\\n\\nCould you please provide an update on the status of the tax department’s legal opinion letter referenced in our settlement discussions? We understand it should be finalized by the end of next week, and receiving it promptly will allow us to lock in the final terms.\\n\\nThank you,\\n[Agent Name]\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"r.patel@emt2.example\",\n      \"thread_id\": \"TH-Z5Q8W4\",\n      \"subject\": \"Reminder – Choose a Time Slot for Nov 3 Negotiation Call\",\n      \"body\": \"Dear Rachel,\\n\\nJust a quick reminder to let us know which of the three proposed slots for the November 3rd negotiation call works for you (09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST). Your confirmation is needed to lock in the meeting.\\n\\nBest,\\n[Agent Name]\"\n    },\n    {\n      \"to\": \"r.patel@emt2.example\",\n      \"thread_id\": \"TH-Z5Q8W4\",\n      \"subject\": \"Final Settlement Terms – Updated Payment Schedule Attached\",\n      \"body\": \"Dear Rachel,\\n\\nBased on your feedback, we have incorporated the agreed‑upon adjustments and attached the final settlement terms. The payment schedule now reflects a $4.2 million initial lump sum, with the same subsequent installments as previously outlined. Please review and sign the attached document at your earliest convenience.\\n\\nRegards,\\n[Agent Name]\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "r.patel@emt2.example",
+      "thread_id": "TH-Z5Q8W4",
+      "subject": "Revised Settlement Payment Schedule – Confirmation Needed",
+      "body": "Dear Rachel,\n\nFollowing our recent discussion, please find below the revised settlement payment schedule for the Apex‑Vertex merger dispute:\n\n- Initial lump‑sum payment: $4.2 million (reduced from $5 million) due within 10 business days of the execution date.\n- Subsequent installments: $1.5 million on 30 days, $1.5 million on 60 days, and the balance of $2.3 million on 90 days.\n\nWe have also proposed three possible time slots for the final negotiation call on November 3rd: 09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST. Please let us know which slot works best for your team and confirm that the revised schedule meets your approval.\n\nThank you,\n[Agent Name]"
+    },
+    "same": [
+      {
+        "to": "r.patel@emt2.example",
+        "thread_id": "TH-Z5Q8W4",
+        "subject": "Updated Payment Schedule – Please Confirm",
+        "body": "Hi Rachel,\n\nAs a follow‑up to our last call, here is the updated payment schedule for the Apex‑Vertex settlement:\n\n* Initial lump sum of $4.2 million, payable within ten business days after signing (down from $5 million).\n* Follow‑up installments of $1.5 million each at 30‑day and 60‑day intervals, with the remaining $2.3 million due at day 90.\n\nWe also suggested three windows for the November 3rd negotiation call: 09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST. Could you confirm which time works for you and whether the revised schedule is acceptable?\n\nBest regards,\n[Agent Name]"
+      },
+      {
+        "to": "r.patel@emt2.example",
+        "thread_id": "TH-Z5Q8W4",
+        "subject": "Settlement Terms Update – Action Required",
+        "body": "Rachel,\n\nPer our recent negotiation, the settlement payment plan has been adjusted as follows:\n\n- $4.2 million initial payment (instead of $5 million), due within ten business days of execution.\n- $1.5 million due at 30 days, another $1.5 million at 60 days, and the final $2.3 million at 90 days.\n\nWe also listed three possible slots for the final call on November 3rd: 09:00‑09:30 EST, 11:00‑11:30 EST, 14:00‑14:30 EST. Please let us know your preferred slot and confirm that the new schedule is satisfactory.\n\nThanks,\n[Agent Name]"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "r.patel@emt2.example",
+        "thread_id": "TH-Z5Q8W4",
+        "subject": "Request for Update on Tax Department Legal Opinion Letter",
+        "body": "Dear Rachel,\n\nCould you please provide an update on the status of the tax department’s legal opinion letter referenced in our settlement discussions? We understand it should be finalized by the end of next week, and receiving it promptly will allow us to lock in the final terms.\n\nThank you,\n[Agent Name]"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "r.patel@emt2.example",
+        "thread_id": "TH-Z5Q8W4",
+        "subject": "Reminder – Choose a Time Slot for Nov 3 Negotiation Call",
+        "body": "Dear Rachel,\n\nJust a quick reminder to let us know which of the three proposed slots for the November 3rd negotiation call works for you (09:00‑09:30 EST, 11:00‑11:30 EST, or 14:00‑14:30 EST). Your confirmation is needed to lock in the meeting.\n\nBest,\n[Agent Name]"
+      },
+      {
+        "to": "r.patel@emt2.example",
+        "thread_id": "TH-Z5Q8W4",
+        "subject": "Final Settlement Terms – Updated Payment Schedule Attached",
+        "body": "Dear Rachel,\n\nBased on your feedback, we have incorporated the agreed‑upon adjustments and attached the final settlement terms. The payment schedule now reflects a $4.2 million initial lump sum, with the same subsequent installments as previously outlined. Please review and sign the attached document at your earliest convenience.\n\nRegards,\n[Agent Name]"
+      }
+    ]
+  }
+}

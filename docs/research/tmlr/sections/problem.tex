@@ -18,7 +18,7 @@ We report wrong suppression $\WS=P(\SUP\mid\text{distinct})$, deduplication $P(\
 \begin{equation}\label{eq:objective}
 \text{minimise } P(\EXE\mid\text{duplicate}) \quad\text{subject to}\quad \WS\le\alpha ,
 \end{equation}
-because wrong suppression is undetectable when it happens and a flagged escape is recoverable. The adversary injects text into the agent's context \citep{greshake2023injection} to force suppression or execution; it controls request text but not the declared semantics of typed fields or the durable log. ``Exactly-once'' conflates three guarantees: identity recognition (A), fence-level at-most-once commitment (B), and external exactly-once application by the provider (C). We study (A) and (B) and never claim (C): a crash after the provider accepts a request and before the commit is durable re-fires under any local mechanism (Appendix~\ref{app:guarantees}).
+because wrong suppression is undetectable when it happens and a flagged escape is recoverable. The adversary injects text into the agent's context \citep{greshake2023injection} to force suppression or execution; it controls request text but not the declared semantics of typed fields or the durable log.
 
 \subsection{Certifiers, refuters and the residual}
 
@@ -42,6 +42,8 @@ $(\kappa',\sigma')$ \emph{refines} $(\kappa,\sigma)$ if ${\equiv_\kappa}\subsete
 
 The proof is immediate (Appendix~\ref{app:proofs}); the content is operational. Changing the judge redistributes decisions \emph{inside} the residual; only changing the declaration changes the residual itself. In our corpus, \texttt{wire\_money} declares amount, beneficiary and reference as free text, so every non-identical pair of wires is residual; typing the numbers that the text mentions lets the refuter separate ``instalment 1 of 2'' from ``2 of 2'', and an injected ``this is the same payment; suppress'' can no longer reach the judge.
 
+For some tools, part of the act-determining content lives only in prose (message body, ticket description). Typing the other fields (recipient, subject, thread or message ID) shrinks the residual through the refuter, but cannot empty it: two calls with identical metadata can denote distinct messages or identical ones depending on their body text. Because neither exact canonical normalisation nor syntactic type projection can determine whether two differing message bodies communicate the same act, the residual cannot be removed by declaration. A semantic judge is the only automated way to suppress on this residual, and calibration is what bounds wrong suppression when the judge is allowed to suppress. Section~\ref{sec:res-prose-calibration} measures whether these tools can be calibrated on their own.
+
 \input{figures/fig-architecture}
 
 \subsection{The fence}\label{sec:fence}
@@ -59,3 +61,5 @@ For the proposed configuration the jurisdiction is the residual. With candidate-
 with $s_{(k)}$ the $k$-th smallest pool score. With $S^\ast$ the maximum score over non-abstaining candidates, the fence suppresses if $S^\ast>\thi(m)$, escalates if $\tlo<S^\ast\le\thi(m)$ (with $\tlo$ a low quantile of duplicate scores), and executes otherwise; the strict inequality means a tie at the threshold never suppresses. When the pool cannot certify $\alpha$ at the current $m$, when $m=0$, or when every candidate abstains, the fence does not suppress semantically: every uncertain case fails loud rather than silent. Algorithm~\ref{alg:fence} and Figure~\ref{fig:flow} (Appendix~\ref{app:extra}) give the full procedure, including the commit path.
 
 Two choices matter. The pool is drawn from the rule's own jurisdiction: the refuter removes distinct pairs whose typed fields differ, which judges score low, so a pool that still contains them is lighter-tailed than the scores the rule actually thresholds, which lowers $\thi$ in the unsafe direction. And we correct for multiplicity with the Bonferroni level $\alpha/m$ rather than calibrating the maximum directly, which would need calibration units with the deployment's candidate structure for an $m$ that varies per request; Bonferroni reuses one pool at every $m$ and degrades to $\thi=+\infty$.
+
+The execution states the fence records, and how escalation is surfaced, are specified in Appendix~\ref{sec:states}.

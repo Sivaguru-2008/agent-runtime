@@ -1,0 +1,34 @@
+{
+  "icc": 0.3672629114147832,
+  "n0": 2.1955162389944998,
+  "deff": 1.4390687745767718,
+  "pooled": {
+    "meanThi": 0.22025000000000006,
+    "meanWsPair": 0.04223347401638558,
+    "p05WsPair": 0.02109704641350211,
+    "p95WsPair": 0.08189655172413793,
+    "shareAboveAlpha": 0.185,
+    "meanDedup": 0.9942358386516514
+  },
+  "subsampled": {
+    "meanNCal": 104.14,
+    "meanThi": 0.5402499999999995,
+    "meanWsPair": 0.02694351388920399,
+    "p05WsPair": 0.00423728813559322,
+    "p95WsPair": 0.05660377358490566,
+    "shareAboveAlpha": 0.12,
+    "meanDedup": 0.9526272212587967
+  },
+  "clusterMax": {
+    "meanNCalClusters": 104.14,
+    "meanThi": 0.7717499999999986,
+    "p05Thi": 0.4,
+    "p95Thi": 0.85,
+    "meanWsCluster": 0.03744417266239049,
+    "p05WsCluster": 0.008547008547008548,
+    "p95WsCluster": 0.0967741935483871,
+    "shareClusterAboveAlpha": 0.335,
+    "meanWsPair": 0.016769584038331,
+    "meanDedup": 0.9153265910603282
+  }
+}

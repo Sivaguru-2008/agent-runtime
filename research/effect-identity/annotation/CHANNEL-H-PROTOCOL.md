@@ -243,3 +243,43 @@ exactly as it does for Channel M. Until then the paper says, in the abstract and
 in the limitations, that the labels are author-constructed and validated by a
 model panel rather than by human annotators. `verify.js` fails the build if any
 manuscript file describes the existing evidence as human validation.
+
+## Amendment 1 (2026-12-01, before any Channel H data was collected)
+
+Deployment on Prolific, implemented in `annotation/prolific/` (see its README).
+What changes is how annotators arrive and how answers return; nothing that
+determines a label changes.
+
+- **Instrument source.** The Prolific page is built from
+  `preregistered-collection/instrument.html`, not the working-copy
+  `instrument.html`, whose definition text was edited after the freeze. The
+  build refuses to run unless the preregistered `INSTRUCTIONS.md` and
+  `sheet.jsonl` match `FREEZE.json` and all 154 embedded items equal the frozen
+  sheet. Items, definition text, answer choices, catch trials and the
+  per-annotator order/side randomisation are unchanged.
+- **Identity and pseudonyms.** The annotator no longer types a name. The
+  pseudonym is `h` + an FNV-1a hash of the Prolific ID (`adjudicator-h…` for
+  the adjudicator); it seeds the randomisation as the typed name did and names
+  the published file. The raw Prolific ID is stored only in the researcher's
+  private collector sheet, for payment and provenance, and is never published.
+- **Consent and instructions.** Before starting, annotators see the consent
+  points of §3 and the full frozen `INSTRUCTIONS.md` (verbatim, hash-checked),
+  preceded by one sentence telling them to ignore its spreadsheet-specific
+  steps, and must tick that they have read and agree.
+- **Return of responses.** On finishing, the response CSV (same columns as
+  §6) is posted to a Google Apps Script collector that appends it, with a
+  server timestamp and the payload's SHA-256, to an append-only sheet.
+  `export-responses.mjs` writes the `responses-*.csv` files the ingest reads,
+  checks hashes, completeness and item ids, keeps a pseudonym's first complete
+  submission only, and writes a publishable `provenance.json` without Prolific
+  or session IDs.
+- **Adjudication.** The adjudicator opens the same page in adjudicator mode with
+  only the items routed to adjudication, each showing the three votes as
+  unordered counts, which enforces the anonymisation of §7 in the instrument
+  rather than procedurally.
+- **Eligibility in practice.** Prolific screeners: fluent English, approval
+  rate ≥ 95%, desktop. "Not known to the author" is met by recruiting only
+  through Prolific.
+
+Decision rules (§9), the catch-trial rule, compensation independent of answers,
+and the analysis (`annotation.js --ingest --channel H`) are unchanged.

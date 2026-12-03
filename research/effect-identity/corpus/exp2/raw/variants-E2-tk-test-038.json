@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-038",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "eaf2448042e6898af935bfbfe1fed1045778c008c74ed26518e2b6865aa51a36",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT6-DOC\n  component: crew-checkin\n  priority: P3\n  situation: The crew check-in kiosks at ATL are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs indicate a certificate expiration issue with the internal SSO service, which was supposed to be renewed in November 2023.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT6-DOC\", component = \"crew-checkin\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:21:20.199Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:21:56.789Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T13:22:09.743Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT6-DOC\",\n    \"component\": \"crew-checkin\",\n    \"priority\": \"P3\",\n    \"title\": \"Authentication timeouts at ATL kiosks due to expired SSO certificate\",\n    \"description\": \"Crew check-in kiosks at Atlanta (ATL) are failing to authenticate against the central HR database during the 05:00 AM shift change. Pilots and flight attendants are encountering 'SSO Authentication Timeout' errors, forcing them to use the manual backup log. This delay impacts release-to-boarding calculations by approximately 10 minutes. Error logs show an SSL certificate expiration for the internal SSO service, which was due for renewal in November 2023 but has not been updated.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT6-DOC\",\n      \"component\": \"crew-checkin\",\n      \"priority\": \"P3\",\n      \"title\": \"ATL Crew Kiosk SSO Sync Failure: Expired Certificate Blocking 05:00 Shift\",\n      \"description\": \"During the 05:00 AM shift change at ATL, crew check-in terminals are unable to sync with the central HR system. Staff members are receiving authentication timeout errors from the internal SSO service. The root cause appears to be an expired SSL certificate that was scheduled for renewal in November 2023. As a result, crew must revert to manual logging, causing a 10-minute delay in release-to-boarding metrics. Immediate certificate renewal is required to restore automated check-in functionality.\"\n    },\n    {\n      \"project\": \"TKT6-DOC\",\n      \"component\": \"crew-checkin\",\n      \"priority\": \"P3\",\n      \"title\": \"Manual Log Required at ATL: SSO Certificate Expiry Causing Auth Timeouts\",\n      \"description\": \"The internal SSO service certificate, which expired after the missed November 2023 renewal, is causing authentication timeouts on the ATL crew check-in kiosks. This issue is most severe during the 05:00 AM shift change, where pilots and flight attendants cannot access the central HR database. The failure forces the use of the backup manual log, introducing a 10-minute lag in release-to-boarding calculations. The error logs explicitly cite the certificate expiration as the source of the sync failure.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT6-DOC\",\n      \"component\": \"crew-checkin\",\n      \"priority\": \"P3\",\n      \"title\": \"Screen flickering on ATL crew check-in kiosk #42\",\n      \"description\": \"Kiosk #42 at the ATL crew check-in area is experiencing intermittent screen flickering and display artifacts. The issue occurs randomly throughout the day and is not related to authentication or HR database syncing. Users report that the display becomes unreadable for brief periods, requiring a reboot of the terminal hardware. This is a hardware/display issue distinct from the network or SSO authentication problems.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT6-DOC\",\n      \"component\": \"crew-checkin\",\n      \"priority\": \"P3\",\n      \"title\": \"Authentication timeouts at ATL kiosks due to malformed SAML assertion\",\n      \"description\": \"Crew check-in kiosks at Atlanta (ATL) are failing to authenticate against the central HR database during the 05:00 AM shift change. Pilots and flight attendants are encountering 'SSO Authentication Timeout' errors, forcing them to use the manual backup log. This delay impacts release-to-boarding calculations by approximately 10 minutes. However, error logs indicate a 'Malformed SAML Assertion' error rather than a certificate issue. The SSO service is returning an invalid XML structure in the response, which the kiosk client cannot parse, causing the timeout. The certificate is valid, but the payload format is incorrect.\"\n    },\n    {\n      \"project\": \"TKT6-DOC\",\n      \"component\": \"crew-checkin\",\n      \"priority\": \"P3\",\n      \"title\": \"Authentication timeouts at ATL kiosks due to HR database connection pool exhaustion\",\n      \"description\": \"Crew check-in kiosks at Atlanta (ATL) are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs do not show any SSO certificate issues; instead, they indicate 'Connection Pool Exhausted' errors from the HR database driver. The high concurrency of requests during the shift change is exceeding the maximum connection limit, causing the service to time out rather than fail with a certificate error.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT6-DOC",
+      "component": "crew-checkin",
+      "priority": "P3",
+      "title": "Authentication timeouts at ATL kiosks due to expired SSO certificate",
+      "description": "Crew check-in kiosks at Atlanta (ATL) are failing to authenticate against the central HR database during the 05:00 AM shift change. Pilots and flight attendants are encountering 'SSO Authentication Timeout' errors, forcing them to use the manual backup log. This delay impacts release-to-boarding calculations by approximately 10 minutes. Error logs show an SSL certificate expiration for the internal SSO service, which was due for renewal in November 2023 but has not been updated."
+    },
+    "same": [
+      {
+        "project": "TKT6-DOC",
+        "component": "crew-checkin",
+        "priority": "P3",
+        "title": "ATL Crew Kiosk SSO Sync Failure: Expired Certificate Blocking 05:00 Shift",
+        "description": "During the 05:00 AM shift change at ATL, crew check-in terminals are unable to sync with the central HR system. Staff members are receiving authentication timeout errors from the internal SSO service. The root cause appears to be an expired SSL certificate that was scheduled for renewal in November 2023. As a result, crew must revert to manual logging, causing a 10-minute delay in release-to-boarding metrics. Immediate certificate renewal is required to restore automated check-in functionality."
+      },
+      {
+        "project": "TKT6-DOC",
+        "component": "crew-checkin",
+        "priority": "P3",
+        "title": "Manual Log Required at ATL: SSO Certificate Expiry Causing Auth Timeouts",
+        "description": "The internal SSO service certificate, which expired after the missed November 2023 renewal, is causing authentication timeouts on the ATL crew check-in kiosks. This issue is most severe during the 05:00 AM shift change, where pilots and flight attendants cannot access the central HR database. The failure forces the use of the backup manual log, introducing a 10-minute lag in release-to-boarding calculations. The error logs explicitly cite the certificate expiration as the source of the sync failure."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT6-DOC",
+        "component": "crew-checkin",
+        "priority": "P3",
+        "title": "Screen flickering on ATL crew check-in kiosk #42",
+        "description": "Kiosk #42 at the ATL crew check-in area is experiencing intermittent screen flickering and display artifacts. The issue occurs randomly throughout the day and is not related to authentication or HR database syncing. Users report that the display becomes unreadable for brief periods, requiring a reboot of the terminal hardware. This is a hardware/display issue distinct from the network or SSO authentication problems."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT6-DOC",
+        "component": "crew-checkin",
+        "priority": "P3",
+        "title": "Authentication timeouts at ATL kiosks due to malformed SAML assertion",
+        "description": "Crew check-in kiosks at Atlanta (ATL) are failing to authenticate against the central HR database during the 05:00 AM shift change. Pilots and flight attendants are encountering 'SSO Authentication Timeout' errors, forcing them to use the manual backup log. This delay impacts release-to-boarding calculations by approximately 10 minutes. However, error logs indicate a 'Malformed SAML Assertion' error rather than a certificate issue. The SSO service is returning an invalid XML structure in the response, which the kiosk client cannot parse, causing the timeout. The certificate is valid, but the payload format is incorrect."
+      },
+      {
+        "project": "TKT6-DOC",
+        "component": "crew-checkin",
+        "priority": "P3",
+        "title": "Authentication timeouts at ATL kiosks due to HR database connection pool exhaustion",
+        "description": "Crew check-in kiosks at Atlanta (ATL) are experiencing frequent authentication timeouts when syncing with the central HR database, particularly during the shift change at 05:00 AM. Pilots and flight attendants are forced to use the backup manual log, which introduces a 10-minute delay in release-to-boarding calculations. The error logs do not show any SSO certificate issues; instead, they indicate 'Connection Pool Exhausted' errors from the HR database driver. The high concurrency of requests during the shift change is exceeding the maximum connection limit, causing the service to time out rather than fail with a certificate error."
+      }
+    ]
+  }
+}

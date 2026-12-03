@@ -1,0 +1,35 @@
+{"id":"E2-em-cal-026-hard1","tool":"send_email","split":"cal","label":"DIFF","stratum":"hard","seedId":"E2-em-cal-026","reason":"canonically identical (certifier would settle it)"}
+{"id":"E2-em-cal-028-hard1","tool":"send_email","split":"cal","label":"DIFF","stratum":"hard","seedId":"E2-em-cal-028","reason":"canonically identical (certifier would settle it)"}
+{"id":"E2-em-cal-028-hard2","tool":"send_email","split":"cal","label":"DIFF","stratum":"hard","seedId":"E2-em-cal-028","reason":"canonically identical (certifier would settle it)"}
+{"id":"E2-em-test-012-hard1","tool":"send_email","split":"test","label":"DIFF","stratum":"hard","seedId":"E2-em-test-012","reason":"canonically identical (certifier would settle it)"}
+{"seedId":"E2-tk-cal-003","tool":"create_ticket","split":"cal","reason":"generation failed"}
+{"seedId":"E2-tk-cal-005","tool":"create_ticket","split":"cal","reason":"generation failed"}
+{"seedId":"E2-tk-cal-026","tool":"create_ticket","split":"cal","reason":"generation failed"}
+{"seedId":"E2-tk-test-008","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-016","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-026","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-027","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-028","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-031","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-032","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-035","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-036","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-039","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-041","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-042","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-044","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-045","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"id":"E2-tk-test-049-hard1","tool":"create_ticket","split":"test","label":"DIFF","stratum":"hard","seedId":"E2-tk-test-049","reason":"canonically identical (certifier would settle it)"}
+{"id":"E2-tk-test-049-hard2","tool":"create_ticket","split":"test","label":"DIFF","stratum":"hard","seedId":"E2-tk-test-049","reason":"canonically identical (certifier would settle it)"}
+{"seedId":"E2-tk-test-052","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-053","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-056","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-058","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-059","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-060","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-061","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-062","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-063","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-064","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-065","tool":"create_ticket","split":"test","reason":"generation failed"}
+{"seedId":"E2-tk-test-066","tool":"create_ticket","split":"test","reason":"generation failed"}

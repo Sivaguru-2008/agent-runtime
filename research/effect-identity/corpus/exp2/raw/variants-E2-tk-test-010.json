@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-010",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "dbaf5983601f90021165e20cc33522128f748feddf9289c31631f2c4a710cea9",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT2-KYC\n  component: sanctions-screening\n  priority: P1\n  situation: The sanctions screening engine cross-checks new user identities against OFAC and EU consolidated lists using fuzzy matching algorithms. Critical issues arise when the system flags false positives on common names from specific regions, such as 'Ahmed' or 'Omar,' leading to account freezes. Agents file P1 tickets when these false positives block onboarding for over 20 users in a single hour, or when the screening service times out with a 504 Gateway Timeout during peak registration windows on Friday evenings.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT2-KYC\", component = \"sanctions-screening\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:53:53.768Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT2-KYC\",\n    \"component\": \"sanctions-screening\",\n    \"priority\": \"P1\",\n    \"title\": \"False Positive Sanctions Flags Blocking Onboarding of 25 Users on Friday Evening\",\n    \"description\": \"During the registration window on Friday 2026-10-04 between 18:00‑19:00 UTC, the sanctions‑screening engine flagged 25 new user accounts as matches to OFAC/EU lists despite the names being common (e.g., Ahmed Al‑Saadi, Omar Khalil). Each flagged account received an \\\"Account frozen due to sanctions match\\\" error and could not be activated. The UI displayed the error code 403 with message \\\"Sanctions match detected\\\". The issue persisted for the entire hour, affecting onboarding for more than 20 users in a single hour. Steps to reproduce: 1) Create a new user with a name containing \\\"Ahmed\\\" or \\\"Omar\\\"; 2) Submit registration; 3) Observe the false positive flag. Logs show fuzzy‑match scores of 88‑92, well above the threshold of 80. No 504 timeout was observed in this incident.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT2-KYC\",\n      \"component\": \"sanctions-screening\",\n      \"priority\": \"P1\",\n      \"title\": \"Onboarding Halted for 25 Registrations Due to Incorrect Sanctions Matches on Friday Night\",\n      \"description\": \"On Friday 2026-10-04 from 18:00 to 19:00 UTC, 25 new registrations were blocked because the sanctions screening module incorrectly matched common names like Ahmed and Omar to the OFAC/EU consolidated lists. Each affected user saw a \\\"Sanctions match detected\\\" (error 403) and the account was frozen. Reproducing the problem: create a profile with a name containing \\\"Ahmed\\\" or \\\"Omar\\\", submit, and the system returns a false positive with a fuzzy‑match score of 90+. The problem lasted the whole hour, impacting over 20 users.\"\n    },\n    {\n      \"project\": \"TKT2-KYC\",\n      \"component\": \"sanctions-screening\",\n      \"priority\": \"P1\",\n      \"title\": \"Friday Evening Spike: 25 Accounts Incorrectly Flagged by Sanctions Engine\",\n      \"description\": \"Between 18:00 and 19:00 UTC on 2026‑10‑04, the sanctions screening service incorrectly identified 25 incoming user profiles as sanctioned entities. The UI showed a 403 \\\"Sanctions match detected\\\" error for each case, freezing the accounts. The false positives involved common first names such as Ahmed and Omar, with fuzzy‑matching scores reported in logs at 87‑93, surpassing the 80‑point threshold. This blockage affected more than 20 users within a single hour.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT2-KYC\",\n      \"component\": \"sanctions-screening\",\n      \"priority\": \"P1\",\n      \"title\": \"New OFAC Entries Not Reflected in Screening Database\",\n      \"description\": \"The sanctions screening engine failed to load the latest OFAC list released on 2026‑10‑02. As a result, newly sanctioned individuals are not being detected, creating a compliance risk. The daily sync job logs show a \\\"File not found\\\" error for the update file. Manual verification of a test case (John Doe, SSN 123‑45‑6789) that should have been flagged returned a clean result. Request immediate investigation and re‑run of the list import process.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT2-KYC\",\n      \"component\": \"sanctions-screening\",\n      \"priority\": \"P1\",\n      \"title\": \"False Positive Flags for 'Ahmed' Names Causing 28 Account Freezes on Friday\",\n      \"description\": \"On Friday 2026‑10‑04 between 18:30‑19:15 UTC, 28 new registrations with the first name \\\"Ahmed\\\" were incorrectly matched to a sanctioned entity. The screening engine used a fuzzy‑matching threshold of 75, which is too permissive for this common name. Each account displayed error 403 \\\"Sanctions match detected\\\". Logs indicate match scores of 78‑82, below the intended safe threshold of 85. The issue is isolated to the name \\\"Ahmed\\\" and does not affect other names.\"\n    },\n    {\n      \"project\": \"TKT2-KYC\",\n      \"component\": \"sanctions-screening\",\n      \"priority\": \"P1\",\n      \"title\": \"Intermittent 504 Gateway Timeout Errors in Sanctions Screening During Friday Peak Registrations\",\n      \"description\": \"During the peak registration window on Friday 2026‑10‑04 (18:45‑19:30 UTC), the sanctions‑screening service returned a 504 Gateway Timeout for 22 user submissions. The frontend showed \\\"Registration failed: screening service unavailable\\\". Backend logs contain timeout entries: \\\"Error 504: Gateway Timeout after 30s\\\" from the load balancer. The problem appears only under high concurrency and does not affect normal‑load periods. Immediate investigation of service scaling and timeout settings is required.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT2-KYC",
+      "component": "sanctions-screening",
+      "priority": "P1",
+      "title": "False Positive Sanctions Flags Blocking Onboarding of 25 Users on Friday Evening",
+      "description": "During the registration window on Friday 2026-10-04 between 18:00‑19:00 UTC, the sanctions‑screening engine flagged 25 new user accounts as matches to OFAC/EU lists despite the names being common (e.g., Ahmed Al‑Saadi, Omar Khalil). Each flagged account received an \"Account frozen due to sanctions match\" error and could not be activated. The UI displayed the error code 403 with message \"Sanctions match detected\". The issue persisted for the entire hour, affecting onboarding for more than 20 users in a single hour. Steps to reproduce: 1) Create a new user with a name containing \"Ahmed\" or \"Omar\"; 2) Submit registration; 3) Observe the false positive flag. Logs show fuzzy‑match scores of 88‑92, well above the threshold of 80. No 504 timeout was observed in this incident."
+    },
+    "same": [
+      {
+        "project": "TKT2-KYC",
+        "component": "sanctions-screening",
+        "priority": "P1",
+        "title": "Onboarding Halted for 25 Registrations Due to Incorrect Sanctions Matches on Friday Night",
+        "description": "On Friday 2026-10-04 from 18:00 to 19:00 UTC, 25 new registrations were blocked because the sanctions screening module incorrectly matched common names like Ahmed and Omar to the OFAC/EU consolidated lists. Each affected user saw a \"Sanctions match detected\" (error 403) and the account was frozen. Reproducing the problem: create a profile with a name containing \"Ahmed\" or \"Omar\", submit, and the system returns a false positive with a fuzzy‑match score of 90+. The problem lasted the whole hour, impacting over 20 users."
+      },
+      {
+        "project": "TKT2-KYC",
+        "component": "sanctions-screening",
+        "priority": "P1",
+        "title": "Friday Evening Spike: 25 Accounts Incorrectly Flagged by Sanctions Engine",
+        "description": "Between 18:00 and 19:00 UTC on 2026‑10‑04, the sanctions screening service incorrectly identified 25 incoming user profiles as sanctioned entities. The UI showed a 403 \"Sanctions match detected\" error for each case, freezing the accounts. The false positives involved common first names such as Ahmed and Omar, with fuzzy‑matching scores reported in logs at 87‑93, surpassing the 80‑point threshold. This blockage affected more than 20 users within a single hour."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT2-KYC",
+        "component": "sanctions-screening",
+        "priority": "P1",
+        "title": "New OFAC Entries Not Reflected in Screening Database",
+        "description": "The sanctions screening engine failed to load the latest OFAC list released on 2026‑10‑02. As a result, newly sanctioned individuals are not being detected, creating a compliance risk. The daily sync job logs show a \"File not found\" error for the update file. Manual verification of a test case (John Doe, SSN 123‑45‑6789) that should have been flagged returned a clean result. Request immediate investigation and re‑run of the list import process."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT2-KYC",
+        "component": "sanctions-screening",
+        "priority": "P1",
+        "title": "False Positive Flags for 'Ahmed' Names Causing 28 Account Freezes on Friday",
+        "description": "On Friday 2026‑10‑04 between 18:30‑19:15 UTC, 28 new registrations with the first name \"Ahmed\" were incorrectly matched to a sanctioned entity. The screening engine used a fuzzy‑matching threshold of 75, which is too permissive for this common name. Each account displayed error 403 \"Sanctions match detected\". Logs indicate match scores of 78‑82, below the intended safe threshold of 85. The issue is isolated to the name \"Ahmed\" and does not affect other names."
+      },
+      {
+        "project": "TKT2-KYC",
+        "component": "sanctions-screening",
+        "priority": "P1",
+        "title": "Intermittent 504 Gateway Timeout Errors in Sanctions Screening During Friday Peak Registrations",
+        "description": "During the peak registration window on Friday 2026‑10‑04 (18:45‑19:30 UTC), the sanctions‑screening service returned a 504 Gateway Timeout for 22 user submissions. The frontend showed \"Registration failed: screening service unavailable\". Backend logs contain timeout entries: \"Error 504: Gateway Timeout after 30s\" from the load balancer. The problem appears only under high concurrency and does not affect normal‑load periods. Immediate investigation of service scaling and timeout settings is required."
+      }
+    ]
+  }
+}

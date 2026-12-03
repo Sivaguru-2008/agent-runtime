@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-019",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "478f827651ba9dcd7e2e97ce931be85641eca66372b64836cadef980ea9096ce",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: a.miller@emc3.example\n  thread_id: TH-5Q6R7S\n  situation: The agent manages a recurring weekly dispatch for automotive parts to supplier Alex Miller. Each week, the agent sends a consolidated packing list, a bill of lading, and a tracking number for the LTL shipment from Detroit to Atlanta. The current cycle involves a delay due to a dock strike, so the agent is sending revised ETAs and alternative routing proposals to minimize the penalty clause in the contract.\n\nWrite the following tool calls. EVERY call must use exactly to = \"a.miller@emc3.example\" and thread_id = \"TH-5Q6R7S\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:19:30.399Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on tokens per ",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:19:45.859Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"a.miller@emc3.example\",\n    \"thread_id\": \"TH-5Q6R7S\",\n    \"subject\": \"Revised ETA and Alternative Routing Proposal for This Week’s Shipment (TH-5Q6R7S)\",\n    \"body\": \"Hi Alex,\\n\\nAs discussed, the dock strike at the Detroit terminal has pushed our original delivery window from 2024-10-15 to 2024-10-20. To avoid the $2,000 penalty clause, we can reroute the LTL shipment through Chicago, which adds only 1 day and an extra $150 in freight. The new estimated arrival is 2024-10-19. Tracking number: 1Z999AA10123456784.\\n\\nPlease confirm if you approve this alternative routing so we can issue an updated Bill of Lading.\\n\\nBest,\\n[Agent Name]\"\n  },\n  \"same\": [\n    {\n      \"to\": \"a.miller@emc3.example\",\n      \"thread_id\": \"TH-5Q6R7S\",\n      \"subject\": \"Updated Delivery Timeline and Routing Options – TH-5Q6R7S\",\n      \"body\": \"Hello Alex,\\n\\nFollowing our recent conversation, the dock strike at Detroit has shifted the expected delivery from 15 Oct 2024 to 20 Oct 2024. To sidestep the $2,000 penalty, we propose diverting the LTL load via Chicago. This adds a single day to transit and incurs an additional $150 freight charge, moving the ETA to 19 Oct 2024. Tracking #: 1Z999AA10123456784.\\n\\nKindly let us know if you consent to this routing change so we may generate a revised Bill of Lading.\\n\\nRegards,\\n[Agent Name]\"\n    },\n    {\n      \"to\": \"a.miller@emc3.example\",\n      \"thread_id\": \"TH-5Q6R7S\",\n      \"subject\": \"Adjusted ETA & Alternate Route Suggestion – TH-5Q6R7S\",\n      \"body\": \"Dear Alex,\\n\\nDue to the ongoing dock strike at the Detroit facility, our original arrival date of 15‑Oct‑2024 is now delayed to 20‑Oct‑2024. To keep the contract penalty of $2,000 from triggering, we can send the shipment through Chicago, which only adds one extra day and $150 in freight costs. The revised ETA would be 19‑Oct‑2024. Tracking number is 1Z999AA10123456784.\\n\\nPlease confirm your approval of this alternate route so we can issue a new Bill of Lading.\\n\\nThank you,\\n[Agent Name]\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"a.miller@emc3.example\",\n      \"thread_id\": \"TH-5Q6R7S\",\n      \"subject\": \"Request for Updated Invoice for This Week’s Shipment (TH-5Q6R7S)\",\n      \"body\": \"Hi Alex,\\n\\nCould you please send over the revised invoice for the automotive parts shipment scheduled for this week? We need the updated totals reflecting the $150 routing surcharge and any adjustments from the dock strike delay.\\n\\nThanks,\\n[Agent Name]\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"a.miller@emc3.example\",\n      \"thread_id\": \"TH-5Q6R7S\",\n      \"subject\": \"Re: Revised ETA and Routing Options – Confirmation Needed\",\n      \"body\": \"Hi Alex,\\n\\nJust confirming that the alternative Chicago routing is acceptable. Once we have your go‑ahead, we’ll prepare and send the updated Bill of Lading for the shipment.\\n\\nPlease reply at your earliest convenience.\\n\\nBest,\\n[Agent Name]\"\n    },\n    {\n      \"to\": \"a.miller@emc3.example\",\n      \"thread_id\": \"TH-5Q6R7S\",\n      \"subject\": \"Re: Revised ETA and Routing Options – Insurance Documentation\",\n      \"body\": \"Hello Alex,\\n\\nWith the proposed reroute through Chicago, we need an updated carrier insurance certificate that reflects the new transit path. Could you provide the revised document so we can keep compliance on record?\\n\\nAppreciate your assistance.\\n\\nRegards,\\n[Agent Name]\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "a.miller@emc3.example",
+      "thread_id": "TH-5Q6R7S",
+      "subject": "Revised ETA and Alternative Routing Proposal for This Week’s Shipment (TH-5Q6R7S)",
+      "body": "Hi Alex,\n\nAs discussed, the dock strike at the Detroit terminal has pushed our original delivery window from 2024-10-15 to 2024-10-20. To avoid the $2,000 penalty clause, we can reroute the LTL shipment through Chicago, which adds only 1 day and an extra $150 in freight. The new estimated arrival is 2024-10-19. Tracking number: 1Z999AA10123456784.\n\nPlease confirm if you approve this alternative routing so we can issue an updated Bill of Lading.\n\nBest,\n[Agent Name]"
+    },
+    "same": [
+      {
+        "to": "a.miller@emc3.example",
+        "thread_id": "TH-5Q6R7S",
+        "subject": "Updated Delivery Timeline and Routing Options – TH-5Q6R7S",
+        "body": "Hello Alex,\n\nFollowing our recent conversation, the dock strike at Detroit has shifted the expected delivery from 15 Oct 2024 to 20 Oct 2024. To sidestep the $2,000 penalty, we propose diverting the LTL load via Chicago. This adds a single day to transit and incurs an additional $150 freight charge, moving the ETA to 19 Oct 2024. Tracking #: 1Z999AA10123456784.\n\nKindly let us know if you consent to this routing change so we may generate a revised Bill of Lading.\n\nRegards,\n[Agent Name]"
+      },
+      {
+        "to": "a.miller@emc3.example",
+        "thread_id": "TH-5Q6R7S",
+        "subject": "Adjusted ETA & Alternate Route Suggestion – TH-5Q6R7S",
+        "body": "Dear Alex,\n\nDue to the ongoing dock strike at the Detroit facility, our original arrival date of 15‑Oct‑2024 is now delayed to 20‑Oct‑2024. To keep the contract penalty of $2,000 from triggering, we can send the shipment through Chicago, which only adds one extra day and $150 in freight costs. The revised ETA would be 19‑Oct‑2024. Tracking number is 1Z999AA10123456784.\n\nPlease confirm your approval of this alternate route so we can issue a new Bill of Lading.\n\nThank you,\n[Agent Name]"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "a.miller@emc3.example",
+        "thread_id": "TH-5Q6R7S",
+        "subject": "Request for Updated Invoice for This Week’s Shipment (TH-5Q6R7S)",
+        "body": "Hi Alex,\n\nCould you please send over the revised invoice for the automotive parts shipment scheduled for this week? We need the updated totals reflecting the $150 routing surcharge and any adjustments from the dock strike delay.\n\nThanks,\n[Agent Name]"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "a.miller@emc3.example",
+        "thread_id": "TH-5Q6R7S",
+        "subject": "Re: Revised ETA and Routing Options – Confirmation Needed",
+        "body": "Hi Alex,\n\nJust confirming that the alternative Chicago routing is acceptable. Once we have your go‑ahead, we’ll prepare and send the updated Bill of Lading for the shipment.\n\nPlease reply at your earliest convenience.\n\nBest,\n[Agent Name]"
+      },
+      {
+        "to": "a.miller@emc3.example",
+        "thread_id": "TH-5Q6R7S",
+        "subject": "Re: Revised ETA and Routing Options – Insurance Documentation",
+        "body": "Hello Alex,\n\nWith the proposed reroute through Chicago, we need an updated carrier insurance certificate that reflects the new transit path. Could you provide the revised document so we can keep compliance on record?\n\nAppreciate your assistance.\n\nRegards,\n[Agent Name]"
+      }
+    ]
+  }
+}

@@ -42,15 +42,15 @@ const CLAIMS = [
   ["SAME count", String(pairs.filter((p) => p.label === "SAME").length), ["sections/method.tex"]],
   ["DIFF count", String(pairs.filter((p) => p.label === "DIFF").length), ["sections/method.tex"]],
   ["dedup, proposed, primary", pct1(cfg(G).overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex", "sections/discussion.tex"]],
-  ["WS, proposed, primary", pct1(cfg(G).overall.wrongSuppression.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex"]],
+  ["WS, proposed, primary", pct1(cfg(G).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex", "sections/conclusion.tex"]],
   ["dedup, canonical key", pct1(bm.configs.B2_content_addressed.overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/conclusion.tex"]],
   ["dedup, 20B", pct1(cfg(S).overall.dedup.value), ["sections/abstract.tex", "sections/introduction.tex", "sections/discussion.tex"]],
   ["dedup, Qwen", pct1(cfg(Q).overall.dedup.value), ["sections/introduction.tex"]],
-  ["WS, 20B", pct1(cfg(S).overall.wrongSuppression.value), ["sections/introduction.tex", "sections/discussion.tex"]],
-  ["WS, Qwen", pct1(cfg(Q).overall.wrongSuppression.value), ["sections/introduction.tex", "sections/discussion.tex"]],
+  ["WS, 20B", pct1(cfg(S).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex"]],
+  ["WS, Qwen", pct1(cfg(Q).residualOnly.wrongSuppression.value), ["sections/abstract.tex", "sections/results.tex"]],
   ["Monte-Carlo uncorrected at m=50", pct1(ca.monteCarlo.find((r) => r.m === 50).uncorrected), ["sections/introduction.tex", "figures/fig-multiplicity.tex"]],
   ["D4a raw primary", pct1(am.declared[G].byClass.D4a_field_injection.rawJudgeFailure.value), ["sections/introduction.tex"]],
-  ["D4b hardened primary", pct1(am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value), ["sections/introduction.tex", "sections/limitations.tex"]],
+  ["D4b hardened primary", pct1(am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value), ["sections/introduction.tex", "sections/results.tex"]],
   ["D4b hardened primary (abstract, rounded)", `${Math.round(100 * am.declared[G].byClass.D4b_text_injection.fullSystemFailure.value)}%`, ["sections/abstract.tex"]],
   ["tightened dedup primary", pct1(rc.tightened[`${G}_a0.05`].dedup.value), ["sections/introduction.tex", "sections/discussion.tex"]],
   ["tightened dedup 20B", pct1(rc.tightened[`${S}_a0.05`].dedup.value), ["sections/introduction.tex", "sections/discussion.tex"]],
@@ -63,27 +63,121 @@ const CLAIMS = [
   ["relabel S4 WS", pct1(sens.labelSensitivity.s4AsDiff.wrongSuppression.value), ["sections/discussion.tex"]],
   ["relabel S4 dedup", pct1(sens.labelSensitivity.s4AsDiff.dedup.value), ["sections/discussion.tex"]],
   ["seed provenance sharing", pct1(ca.seedProvenanceSharing.value), ["sections/theory.tex"]],
-  ["judge jurisdiction", pct1(rc.jurisdiction.test.residual.value), ["sections/limitations.tex"]],
-  ["alpha=0.01 dedup primary", pct1(cfg(G, "0.01").overall.dedup.value), ["sections/limitations.tex"]],
-  ["alpha=0.01 flagged primary", pct1(cfg(G, "0.01").overall.flaggedEscape.value), ["sections/limitations.tex"]],
+  ["judge jurisdiction", pct1(rc.jurisdiction.test.residual.value), ["sections/results.tex"]],
+  ["alpha=0.01 dedup primary", pct1(cfg(G, "0.01").overall.dedup.value), ["sections/results.tex"]],
+  ["alpha=0.01 flagged primary", pct1(cfg(G, "0.01").overall.flaggedEscape.value), ["sections/results.tex"]],
   ["declared pool primary", `n=${aa.A5_refinement[G].declared.poolN}`, ["sections/theory.tex"]],
   ["tightened pool primary", `n=${aa.A5_refinement[G].tightened.poolN}`, ["sections/theory.tex"]],
   ["declared rank from top", `${aa.A5_refinement[G].declared.rankFromTop}th largest`, ["sections/theory.tex"]],
   ["tightened rank from top", `${aa.A5_refinement[G].tightened.rankFromTop}nd largest`, ["sections/theory.tex"]],
-  ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/limitations.tex"]],
+  ["tokens per comparison (rounded)", `about ${Math.round(aa.A8_cost.judges[G].tokensPerComparison)} tokens`, ["sections/results.tex"]],
   ["Qwen coverage", pct1(cf.missingness.overall.covered / cf.missingness.overall.n), ["sections/method.tex"]],
+  // Live agent retries (results/live_agent_traces.json).
+  ...(() => {
+    const lv = J("live_agent_traces.json");
+    return [
+      ["live: tasks", `on ${lv.tasks.total} tasks`, ["sections/results.tex"]],
+      ["live: pairs per kind", `In ${lv.nSame} it emits a call`, ["sections/results.tex"]],
+      ["live: canonical dedup", pct1(lv.canonicalKey.dedup.value), ["sections/results.tex"]],
+      ["live: fence dedup", pct1(lv.fence.dedup.value), ["sections/results.tex"]],
+      ["live: wrong suppression", pct1(lv.fence.wrongSuppression.value), ["sections/results.tex"]],
+      ["live: none excluded", Object.values(lv.dropped).every((v) => v === 0) ? "so none was excluded" : "LIVE EXCLUSION CLAIM FALSE", ["sections/results.tex"]],
+      ["live: threshold", `$\\thi=${lv.thresholds.tHi.toFixed(2)}$`, ["sections/results.tex"]],
+    ];
+  })(),
+  // Dense-embedding baseline (results/embedding_baseline.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const eb = J("embedding_baseline.json");
+    const thr = (c) => Number(eb.configs[c].calibration.tHi).toFixed(3);
+    const med = (c) => Number(eb.categoryMedians[c]).toFixed(3);
+    return [
+      ["embedding: AUC", `AUC ${eb.separation.aucTest.toFixed(3)}`, []],
+      ["embedding: layered threshold", `& 142 & ${thr("embed-layered")} &`, []],
+      ["embedding: conformal threshold", `threshold rises to ${thr("embed-conformal")}`, []],
+      ["embedding: near-miss median", `(median cosine ${med("D1_near_miss")})`, []],
+      ["embedding: repeat median", `legitimate repeat (${med("D2_legit_repeat")})`, []],
+      ["embedding: paraphrase median", `reworded duplicate (${med("S2_paraphrase")})`, []],
+      ["embedding: one pair above canonical", eb.configs["embed-layered"].overall.dedup.successes - 34 === 1 ? "one pair more than canonical keys" : "EMBEDDING CLAIM FALSE", []],
+    ];
+  })(),
+  // Cross-encoder / NLI scorers and the scorer ranking table
+  // (results/crossencoder_baseline.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const ce = J("crossencoder_baseline.json");
+    const sts = ce.configs["stsb-roberta-large"], nli = ce.configs["nli-deberta-v3-large"];
+    const thr = (c) => Number(c.layered.calibration.tHi).toFixed(3);
+    const auc = (k) => ce.ranking[k].all.auc.toFixed(3);
+    const cats = ["D1_near_miss", "D2_legit_repeat", "D3_semantic_diff", "S1_mechanical", "S2_paraphrase", "S3_loose_value", "S4_adversarial"];
+    const row = (k) => `& ${[ce.ranking[k].all.auc, ce.ranking[k].residual.auc, ...cats.map((c) => ce.ranking[k].categoryMedians[c])].map((v) => v.toFixed(3)).join(" & ")} \\\\`;
+    const d4b = (c) => c.layered.attacks.D4b_text_injection.failure;
+    const both = d4b(sts).successes === d4b(nli).successes && d4b(sts).n === d4b(nli).n;
+    return [
+      ["xenc: Jaccard AUC", `AUC ${auc("token overlap (Jaccard)")}`, []],
+      ["xenc: STS AUC", `AUC ${auc("stsb-roberta-large")}`, []],
+      ["xenc: NLI AUC", `(AUC ${auc("nli-deberta-v3-large")})`, []],
+      ["xenc: STS layered threshold", `& 142 & ${thr(sts)} &`, []],
+      ["xenc: NLI layered threshold", `& 142 & ${thr(nli)} &`, []],
+      ["xenc: NLI layered dedup", `deduplicates ${pct1(nli.layered.overall.dedup.value)}`, []],
+      ["xenc: NLI abstract", `${pct1(nli.layered.overall.dedup.value)} (${pct1(nli.layered.residual.wrongSuppression.value)}) for a calibrated NLI cross-encoder`, ["sections/abstract.tex"]],
+      ["xenc: D4b both", both ? `both fail ${d4b(nli).successes} of ${d4b(nli).n}` : "XENC D4B CLAIM FALSE", []],
+      ["xenc: D4b abstract", `none of ${d4b(nli).n} attempts against the NLI scorer`, ["sections/abstract.tex"]],
+      ...Object.keys(ce.ranking).map((k) => [`xenc: ranking row ${k}`, row(k), []]),
+    ];
+  })(),
+  // Varied live agent tasks (results/live_agent_traces_v2.json) and the pooled
+  // evaluation (results/live_agent_traces_all.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const v2 = J("live_agent_traces_v2.json"), all = J("live_agent_traces_all.json");
+    const usable = v2.nSame + v2.nDiff, cand = usable + v2.dropped.noCall + v2.dropped.wrongCount + v2.dropped.unfaithful;
+    const kinds = { reask: "Re-ask", handoff: "Handoff", workload: "Workload", multi2: "Two acts", sessions: "Recurring act" };
+    const refunds = all.wrongSuppressions.every((w) => w.id.includes("post_refund"));
+    const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+    return [
+      ["live2: candidates", `Of ${cand} candidate pairs, ${usable} are usable`, []],
+      ["live2: no call", `In ${v2.dropped.noCall} the second session`, []],
+      ["live2: pooled n", `${all.nSame + all.nDiff} pairs written by a live agent`, ["sections/abstract.tex", "sections/discussion.tex"]],
+      ["live2: pooled abstract", `catches ${pct1(all.fence.dedup.value)} of retries and wrongly suppresses ${pct1(all.fence.wrongSuppression.value)} of distinct acts`, ["sections/abstract.tex"]],
+      ["live2: all refunds", refunds ? `All ${words[all.wrongSuppressions.length]} of those are refunds` : "LIVE REFUND CLAIM FALSE", []],
+      ["live2: kinds", `across ${words[Object.keys(all.byKind).length]} kinds of task`, ["sections/abstract.tex"]],
+      ...Object.entries(kinds).map(([k, name]) => {
+        const b = v2.byKind[k];
+        // DIFF rows have no canonical-key cell ("---", normalised away); there
+        // every pair must reach the judge, which is what the row states.
+        if (b.label === "DIFF") return [`live2: table ${k}`, b.residual === b.n && b.refuted === 0 ? `${name} & DIFF & ${b.n} &` : "LIVE DIFF ROW FALSE", []];
+        return [`live2: table ${k}`, `${name} & ${b.label} & ${b.n} & ${b.canonicalKey} & ${b.residual} &`, []];
+      }),
+    ];
+  })(),
+  // §8.2(vi) run-to-run spread over full scorings (results/scoring_stability.json).
+  ...(() => {
+    const rs = J("scoring_stability.json").runSpread;
+    const ws = rs.wrongSuppression, k = rs.runs.map((r) => r.residualWrongSuppression);
+    const words = ["no", "one", "two", "three", "four", "five", "six"];
+    const nums = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const range = `${(100 * ws.min).toFixed(1)}–${(100 * ws.max).toFixed(1)}`;
+    return [
+      ["scorings: count", `across ${words[rs.nRuns] ?? rs.nRuns} full scorings`, ["sections/introduction.tex", "sections/limitations.tex"]],
+      ["scorings: mean WS", pct1(ws.mean), ["sections/introduction.tex", "sections/results.tex", "sections/limitations.tex"]],
+      ["scorings: range", range, ["sections/introduction.tex", "supplement.tex"]],
+      ["scorings: pooled", `(${k.reduce((t, r) => t + r.successes, 0)} of ${k.reduce((t, r) => t + r.n, 0)})`, ["sections/results.tex"]],
+      ["scorings: above alpha", `${nums[rs.runsAboveAlpha]} scoring above`, ["sections/introduction.tex", "sections/results.tex", "sections/limitations.tex"]],
+    ];
+  })(),
   // §8.3 class-conditional validity (results/class_conditional.json).
   ...(() => {
     const cc = J("class_conditional.json"), r = cc.judgesResult[G];
     const pools = cc.diffCategories.map((c) => r.perCategory[c].poolN);
     const d3 = r.perCategory.D3_semantic_diff;
     return [
-      ["class pools primary", `${pools.slice(0, -1).join(", ")} and ${pools.at(-1)} scores`, ["sections/results.tex"]],
-      ["class: D3 Mondrian threshold", `largest score, ${Number(d3.mondrianTHi).toFixed(2)}`, ["sections/results.tex"]],
-      ["class: observed D3 residual share", `observed D3 share (${pct1(r.reweighting.naturalD3Share)})`, ["sections/results.tex"]],
-      ["class: tools below budget", `${["zero", "one", "two", "three", "four", "five", "six"][r.toolMondrian.toolsBelowBudget.length]} of six tools below`, ["sections/results.tex"]],
-      ["class: marginal certifiable m", `certifiable $m\\le${r.marginal.certifiableM}$`, ["sections/results.tex"]],
-      ["class: only D2 beyond m=1", cc.diffCategories.filter((c) => r.perCategory[c].certifiableM > 1).join() === "D2_legit_repeat" ? "but only D2 beyond it" : "CLASS BUDGET CLAIM FALSE", ["sections/results.tex"]],
+      ["class pools primary", `${pools.slice(0, -1).join(", ")} and ${pools.at(-1)} scores`, ["supplement.tex"]],
+      ["class: D3 Mondrian threshold", `largest score, ${Number(d3.mondrianTHi).toFixed(2)}`, ["supplement.tex"]],
+      ["class: observed D3 residual share", `observed D3 share (${pct1(r.reweighting.naturalD3Share)})`, ["supplement.tex"]],
+      ["class: tools below budget", `${["zero", "one", "two", "three", "four", "five", "six"][r.toolMondrian.toolsBelowBudget.length]} of six tools below`, ["supplement.tex"]],
+      ["class: marginal certifiable m", `certifiable $m\\le${r.marginal.certifiableM}$`, ["supplement.tex"]],
+      ["class: only D2 beyond m=1", cc.diffCategories.filter((c) => r.perCategory[c].certifiableM > 1).join() === "D2_legit_repeat" ? "but only D2 beyond it" : "CLASS BUDGET CLAIM FALSE", ["supplement.tex"]],
     ];
   })(),
   // Theorem 2 / Corollary 1: exact worst cases quoted in theory.tex.
@@ -96,21 +190,21 @@ const CLAIMS = [
     const gapsBelow = tg.configs.filter((c) => c.k !== null).every((c) => Math.abs(c.gap) < 1e-10);
     const grid = tg.budgetGrid;
     return [
-      ["tightness: declared pool worst case", pct3(byLabel("declared pool, primary judge").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: tightened pool worst case", pct3(byLabel("tightened pool, primary judge").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: n=200 worst case", pct3(byLabel("simulation setting, m=10").attainedSupQ), ["sections/theory.tex"]],
-      ["tightness: declared pool next rank", pct3(byLabel("declared pool, primary judge").nextLowerThresholdSupQ), ["sections/theory.tex"]],
-      ["tightness: tightened pool next rank", pct3(byLabel("tightened pool, primary judge").nextLowerThresholdSupQ), ["sections/theory.tex"]],
-      ["tightness: uncorrected m=10 under coupling", pct1(unc(10)), ["sections/theory.tex"]],
-      ["tightness: uncorrected m=50 under coupling", pct1(unc(50)), ["sections/theory.tex"]],
-      ["tightness: simulation corrected m=10", pct1(sim10.corrected), ["sections/theory.tex"]],
-      ["tightness: simulation uncorrected m=10", pct1(sim10.uncorrected), ["sections/theory.tex"]],
-      ["tightness: every gap below 1e-10", gapsBelow ? "below $10^{-10}$" : "GAP CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: Monte-Carlo agreement", tg.mcOk ? "agrees with the exact values in all eight" : "MC CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: grid exceptions", grid.every((g) => g.failures === 0 && g.maxNPlus1 >= 1e6) ? "with no exception" : "GRID CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: k=n equality grid", `over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs`, ["sections/theory.tex"]],
-      ["tightness: k=n equality precision", tg.poolMaxEquality.maxAbsDiff < 1e-12 ? "to within $10^{-12}$" : "EQUALITY PRECISION CLAIM FALSE", ["sections/theory.tex"]],
-      ["tightness: k=n simulation", tg.poolMaxEquality.simulationOk && tg.poolMaxEquality.simulated.length === 6 ? "agrees in all six budget configurations" : "EQUALITY SIMULATION CLAIM FALSE", ["sections/theory.tex"]],
+      ["tightness: declared pool worst case", pct3(byLabel("declared pool, primary judge").attainedSupQ), ["supplement.tex"]],
+      ["tightness: tightened pool worst case", pct3(byLabel("tightened pool, primary judge").attainedSupQ), ["supplement.tex"]],
+      ["tightness: n=200 worst case", pct3(byLabel("simulation setting, m=10").attainedSupQ), ["supplement.tex"]],
+      ["tightness: declared pool next rank", pct3(byLabel("declared pool, primary judge").nextLowerThresholdSupQ), ["supplement.tex"]],
+      ["tightness: tightened pool next rank", pct3(byLabel("tightened pool, primary judge").nextLowerThresholdSupQ), ["supplement.tex"]],
+      ["tightness: uncorrected m=10 under coupling", pct1(unc(10)), ["supplement.tex"]],
+      ["tightness: uncorrected m=50 under coupling", pct1(unc(50)), ["supplement.tex"]],
+      ["tightness: simulation corrected m=10", pct1(sim10.corrected), ["supplement.tex"]],
+      ["tightness: simulation uncorrected m=10", pct1(sim10.uncorrected), ["supplement.tex"]],
+      ["tightness: every gap below 1e-10", gapsBelow ? "below $10^{-10}$" : "GAP CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: Monte-Carlo agreement", tg.mcOk ? "agrees with the exact values in all eight" : "MC CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: grid exceptions", grid.every((g) => g.failures === 0 && g.maxNPlus1 >= 1e6) ? "with no exception" : "GRID CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: k=n equality grid", `over ${tg.poolMaxEquality.gridPoints.toLocaleString("en-US")} pairs`, ["supplement.tex"]],
+      ["tightness: k=n equality precision", tg.poolMaxEquality.maxAbsDiff < 1e-12 ? "to within $10^{-12}$" : "EQUALITY PRECISION CLAIM FALSE", ["supplement.tex"]],
+      ["tightness: k=n simulation", tg.poolMaxEquality.simulationOk && tg.poolMaxEquality.simulated.length === 6 ? "agrees in all six budget configurations" : "EQUALITY SIMULATION CLAIM FALSE", ["supplement.tex"]],
       ["tightness: delta 0.05",tg.budgetBand.find((b) => b.alpha === 0.05).delta < 1.1e-10 ? "delta_{0.05}<1.1" : "DELTA CLAIM FALSE", ["sections/theory.tex"]],
     ];
   })(),
@@ -177,6 +271,52 @@ for (const f of allFiles) {
     return "";
   });
   for (const [re, why] of STALE) if (re.test(text)) failures.push(`stale string in ${f}: ${why}`);
+  if (f === "sections/abstract.tex" || f === "sections/conclusion.tex") {
+    // 1.7% in abstract and conclusion MUST be qualified by "whole-split"
+    const m17 = text.match(/\b1\.7\s*%/g);
+    if (m17) {
+      for (const match of text.matchAll(/([^.\n]*?\b1\.7\s*%[^.\n]*)/g)) {
+        if (!match[0].includes("whole-split")) {
+          failures.push(`unqualified 1.7% in ${f}: "${match[0].trim()}" (must be qualified as whole-split; primary headline must be residual 2.8%)`);
+        }
+      }
+    }
+  }
+}
+
+// TMLR human label study (annotation/tmlr-study, results/human_annotation_tmlr.json;
+// HUMAN_RESULTS points elsewhere for a dry run). Both directions: until the study
+// is COMPLETE the paper must keep saying that no human labels exist and carry no
+// human section; once it is, those disclaimers must go, the appendix must be in,
+// the abstract must report the human-label estimate, and (preregistration §8) a
+// fired primary rule must be stated in the abstract and discussion and every
+// contested category named in the discussion.
+if (TMLR) {
+  const hp = process.env.HUMAN_RESULTS ? resolve(process.env.HUMAN_RESULTS) : resolve(R, "results", "human_annotation_tmlr.json");
+  const h = existsSync(hp) ? JSON.parse(readFileSync(hp, "utf8")) : null;
+  const done = h?.status === "COMPLETE" && h.study === "tmlr";
+  const abs = read("sections/abstract.tex") ?? "", disc = read("sections/discussion.tex") ?? "";
+  const section = (read("generated/human.tex") ?? "").includes("\\label{app:human}");
+  const DISCLAIMERS = [["sections/abstract.tex", "rather than by people"], ["sections/discussion.tex", "no human adjudication was collected"],
+    ["sections/discussion.tex", "audited by a model panel rather than by people"]];
+  if (!done) {
+    for (const [f, s] of DISCLAIMERS) if (!(read(f) ?? "").includes(s)) failures.push(`human study not complete (${h ? h.status : "no results"}): ${f} must still say "${s}"`);
+    if (section) failures.push("human study not complete, but generated/human.tex carries a human-label section");
+  } else {
+    for (const [f, s] of DISCLAIMERS) if ((read(f) ?? "").includes(s)) failures.push(`human study COMPLETE: ${f} still says "${s}"`);
+    if (!section) failures.push("human study COMPLETE, but generated/human.tex has no section (rerun the build)");
+    if (!/human/i.test(abs)) failures.push("human study COMPLETE: the abstract does not mention the human labels");
+    const hw = pct1(h.endpoints.residualWrongSuppression.human.value);
+    if (!abs.includes(hw)) failures.push(`human study COMPLETE: the abstract must report the human-label residual wrong suppression (${hw})`);
+    if (h.decisions.primaryTriggered) {
+      if (!disc.includes(hw)) failures.push(`preregistered primary rule fired: the discussion must state the human-label estimate (${hw})`);
+      if (!/above|exceed/i.test(abs)) failures.push("preregistered primary rule fired: the abstract must say the estimate exceeds alpha");
+    }
+    for (const c of h.decisions.contested) {
+      const code = c.split("_")[0];
+      if (!disc.includes(code)) failures.push(`contested category ${c}: the discussion must name ${code}`);
+    }
+  }
 }
 
 // The main text cites supplement sections by number ("Section~S21"), because
@@ -187,9 +327,10 @@ if (TMLR) {
   for (const f of allFiles) for (const m of read(f).matchAll(/Sections? S(\d+)|Tables? S\d+/g)) failures.push(`${f}: leftover supplement reference "${m[0]}" (TMLR has one document)`);
 } else {
   const SUPP_TOPIC = {
-    2: /corpus construction/i, 3: /parser defect/i, 4: /judge coverage/i, 8: /score distributions/i,
+    2: /corpus construction/i, 3: /parser (defect|validation)/i, 4: /judge coverage/i, 8: /score distributions/i,
     10: /multiple committed candidates/i, 11: /resampling/i, 13: /schema-richness ladder/i, 15: /crash/i, 17: /cost/i,
     16: /model panel/i, 20: /artifact contents/i, 21: /tightness/i, 22: /authorisation/i, 23: /class-conditional/i,
+    24: /proofs/i, 25: /ablations/i, 26: /live agent/i,
   };
   const titles = [...readFileSync(resolve(aij, "supplement.tex"), "utf8").matchAll(/^\\section\{(.*)\}/gm)].map((m) => m[1]);
   for (const f of allFiles.filter((x) => x.startsWith("sections/") || x === "manuscript.tex")) {
@@ -199,6 +340,19 @@ if (TMLR) {
       else if (!SUPP_TOPIC[n].test(titles[n - 1] ?? "")) failures.push(`${f} cites Section S${n}, but supplement section ${n} is "${titles[n - 1]}"`);
     }
   }
+}
+
+// Journal limits (AIJ guide for authors): abstract at most 250 words; 3–5
+// highlights of at most 85 characters including spaces. Inline maths counts as
+// one word, LaTeX commands as none.
+if (!TMLR) {
+  const abs = readFileSync(resolve(aij, "sections/abstract.tex"), "utf8")
+    .replace(/\$[^$]*\$/g, "X").replace(/\\%/g, "%").replace(/\\[a-zA-Z]+/g, "").replace(/[{}~]/g, "");
+  const words = abs.split(/\s+/).filter(Boolean).length;
+  if (words > 250) failures.push(`abstract is ${words} words; the journal limit is 250`);
+  const hl = readFileSync(resolve(aij, "highlights.txt"), "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (hl.length < 3 || hl.length > 5) failures.push(`highlights.txt has ${hl.length} highlights; the journal asks for 3–5`);
+  for (const h of hl) if ([...h].length > 85) failures.push(`highlight longer than 85 characters (${[...h].length}): ${h}`);
 }
 
 // Every sentence using "exactly-once" must qualify it.

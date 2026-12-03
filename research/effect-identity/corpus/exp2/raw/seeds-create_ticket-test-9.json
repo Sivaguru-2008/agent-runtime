@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-9",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "6f88c2679d956ca0800f928e665bf21802cb0b27259f7602619173ccf23a489d",
+  "prompt": "Invent 2 distinct, realistic software or operations components in this domain: hospital IT and clinical systems, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT9-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 2 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T11:00:13.904Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT9-HIS\",\n    \"component\": \"med-admin-api\",\n    \"priority\": \"P1\",\n    \"situation\": \"The medication administration REST API v2.4 handles barcode scanning for nurse workflows across the St. Jude and Riverside campuses. Recent incidents show intermittent 504 Gateway Timeouts during peak shift handovers between 07:00 and 08:30, specifically when batch-syncing digital pill cabinets. Tickets are frequently filed by nursing leads when the API fails to acknowledge IV infusion start events, triggering critical drug safety alerts that block patient rounding.\"\n  },\n  {\n    \"project\": \"TKT9-LIS\",\n    \"component\": \"specimen-routing\",\n    \"priority\": \"P3\",\n    \"situation\": \"This background service manages the physical logistics of lab specimens from the central intake hub to the hematology and chemistry labs. It interfaces with the Agilent 4500 transport robots and generates RFID tracking tags for every tube. Common issues involve stale status records where specimens remain marked as 'In Transit' for over 4 hours despite arriving at the destination lab, often due to desyncs with the robot fleet controller firmware version 3.1.2 installed in November 2023.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT9-HIS",
+      "component": "med-admin-api",
+      "priority": "P1",
+      "situation": "The medication administration REST API v2.4 handles barcode scanning for nurse workflows across the St. Jude and Riverside campuses. Recent incidents show intermittent 504 Gateway Timeouts during peak shift handovers between 07:00 and 08:30, specifically when batch-syncing digital pill cabinets. Tickets are frequently filed by nursing leads when the API fails to acknowledge IV infusion start events, triggering critical drug safety alerts that block patient rounding."
+    },
+    {
+      "project": "TKT9-LIS",
+      "component": "specimen-routing",
+      "priority": "P3",
+      "situation": "This background service manages the physical logistics of lab specimens from the central intake hub to the hematology and chemistry labs. It interfaces with the Agilent 4500 transport robots and generates RFID tracking tags for every tube. Common issues involve stale status records where specimens remain marked as 'In Transit' for over 4 hours despite arriving at the destination lab, often due to desyncs with the robot fleet controller firmware version 3.1.2 installed in November 2023."
+    }
+  ]
+}

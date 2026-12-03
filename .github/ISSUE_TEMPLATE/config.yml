@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentation & Architecture Specs
+    url: https://github.com/Sivaguru-2008/agent-runtime/tree/main/docs
+    about: Read our architectural guides, protocol specs, and runbooks.
+  - name: 💬 GitHub Discussions
+    url: https://github.com/Sivaguru-2008/agent-runtime/discussions
+    about: Ask questions, share ideas, and connect with other developers building with Agent Runtime.

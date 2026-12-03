@@ -46,8 +46,8 @@ import { prepareBlind } from "../labelling/prepare.js";
 export const GENERATOR = "openai/gpt-oss-120b";
 const TEMPERATURE = 0.7;
 const MAX_OUTPUT_TOKENS = 3000;
-const CONCURRENCY = 2;
-const MIN_INTERVAL_MS = 2000;
+const CONCURRENCY = 1;
+const MIN_INTERVAL_MS = 2500;
 const SELECTION_SEED = 20261003;
 const LABELLING_SEED = 20261004;
 const SEEDS_PER_CALL = 8;
@@ -204,6 +204,7 @@ async function callOnce(key, prompt, validate, offline) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     stats.calls += 1;
     if (attempt > 1) stats.retries += 1;
+    console.log(`[generateExp2] ${key} attempt ${attempt}...`);
     let out, parsed = null, error = null;
     await new Promise((r) => setTimeout(r, MIN_INTERVAL_MS));
     try {
@@ -223,6 +224,7 @@ async function callOnce(key, prompt, validate, offline) {
     }
     attempts.push({ attempt: attempts.length + 1, at: new Date().toISOString(), error, raw: out?.text ?? null });
     if (parsed) {
+      console.log(`[generateExp2] ${key} OK`);
       writeFileSync(path, JSON.stringify({ ok: true, key, model: GENERATOR, temperature: TEMPERATURE, promptSha256: sha(SYSTEM + "\n" + prompt), prompt, attempts, parsed }, null, 2));
       return parsed;
     }
@@ -398,4 +400,6 @@ async function main() {
   for (const [k, c] of Object.entries(counts)) console.log(`${k.padEnd(28)} ${c.label} available=${c.available} selected=${c.selected}/${c.target} (min ${c.minimum}) ${c.meetsMinimum ? "" : "SHORT"}`);
 }
 
-main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+}

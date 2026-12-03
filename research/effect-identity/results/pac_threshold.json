@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-12-03T05:17:54.480Z",
+  "judge": "openai_gpt_oss_120b",
+  "alpha": 0.05,
+  "delta": 0.05,
+  "m": 1,
+  "poolN": 142,
+  "kPac": 140,
+  "pac": {
+    "tHi": 0.85,
+    "tLo": 0.85,
+    "residualWrongSuppression": {
+      "value": 0.013888888888888888,
+      "successes": 2,
+      "n": 144,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.0038171346628682636,
+        "hi": 0.04922251255952857
+      }
+    },
+    "residualDedup": {
+      "value": 0.8502024291497976,
+      "successes": 210,
+      "n": 247,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.8003515298331035,
+        "hi": 0.8893271254152836
+      }
+    },
+    "wrongSuppression": {
+      "value": 0.008620689655172414,
+      "successes": 2,
+      "n": 232,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.0023672963054105784,
+        "hi": 0.030881560192953607
+      }
+    },
+    "dedup": {
+      "value": 0.8683274021352313,
+      "successes": 244,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.8237793429619855,
+        "hi": 0.9029407098597673
+      }
+    },
+    "silentEscape": {
+      "value": 0.13167259786476868,
+      "successes": 37,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.09705929014023257,
+        "hi": 0.17622065703801443
+      }
+    },
+    "flaggedEscape": {
+      "value": 0,
+      "successes": 0,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0,
+        "hi": 0.01348630510670253
+      }
+    }
+  },
+  "marginal": {
+    "tHi": 0.8,
+    "tLo": 0.8,
+    "residualWrongSuppression": {
+      "value": 0.027777777777777776,
+      "successes": 4,
+      "n": 144,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.01085411795640967,
+        "hi": 0.06924153934534726
+      }
+    },
+    "residualDedup": {
+      "value": 0.9392712550607287,
+      "successes": 232,
+      "n": 247,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.9022325285149025,
+        "hi": 0.9628557269122652
+      }
+    },
+    "wrongSuppression": {
+      "value": 0.017241379310344827,
+      "successes": 4,
+      "n": 232,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.006724744395396217,
+        "hi": 0.04348465848018965
+      }
+    },
+    "dedup": {
+      "value": 0.9466192170818505,
+      "successes": 266,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.9138049373482748,
+        "hi": 0.967387010759261
+      }
+    },
+    "silentEscape": {
+      "value": 0.05338078291814947,
+      "successes": 15,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0.0326129892407388,
+        "hi": 0.08619506265172501
+      }
+    },
+    "flaggedEscape": {
+      "value": 0,
+      "successes": 0,
+      "n": 281,
+      "basis": "measured",
+      "ci95": {
+        "lo": 0,
+        "hi": 0.01348630510670253
+      }
+    }
+  }
+}

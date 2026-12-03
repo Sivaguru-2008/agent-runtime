@@ -39,15 +39,27 @@ const RESULT_FILES = [
   "human_annotation.json", "seed_split.json",
   // The panel analysis as originally published (commit 226a355), preserved
   // verbatim so the long-form manuscript's quotes of it stay traceable, and the
-  // analyses added in the AIJ revision.
-  "human_annotation.published-20260825.json", "aij_analyses.json",
+  // extended offline analyses.
+  "human_annotation.published-20260825.json", "offline_analyses.json",
   "authz_v1.json",
-  // AIJ revision, Phase 2: class-conditional validity (§8.10, Table S27).
+  // Revision Phase 2: class-conditional validity (§8.10, Table S27).
   "class_conditional.json",
-  // TMLR revision: scoring-context stability.
+  // Revision: scoring-context stability.
   "scoring_stability.json",
-  // Branch aij-revision-mclive: the multi-candidate experiment on an admitted judge.
+  // Multi-candidate experiment on an admitted judge.
   "multi_candidate_live.json",
+  // AIJ revision: an LLM agent's own crash-and-resume retries.
+  "live_agent_traces.json",
+  // TMLR audit: calibration-conditional (PAC-style) threshold on the nominal split.
+  "pac_threshold.json",
+  // TMLR revision: dense-embedding scorer (gemini-embedding-001) through the judge pipeline.
+  "embedding_baseline.json",
+  // TMLR revision: cross-encoder (STS) and NLI scorers, and the varied live-agent
+  // task set (v2) with its pooled evaluation.
+  "crossencoder_baseline.json", "live_agent_traces_v2.json", "live_agent_traces_all.json",
+  // TMLR revision: post-hoc fourth judge from another lab and provider, and
+  // Experiment 3 (realistic payment schemas).
+  "cross_provider.json", "exp3_payment_schemas.json", "residual_calibration_exp2.json",
 ];
 const normaliseTex = (s) => s
   .replace(/\$\^?\{?\\dagger\}?\$/g, "†").replace(/\\dagger/g, "†")
@@ -78,6 +90,13 @@ for (const f of RESULT_FILES) {
     process.exit(2);
   }
   collectRates(JSON.parse(readFileSync(p, "utf8")), f.replace(/\.json$/, ""), rates);
+}
+// The TMLR human label study (humanStudyTmlr.js --analyse). It exists only once
+// responses are collected, so it is optional; HUMAN_RESULTS points elsewhere
+// for a dry run.
+{
+  const p = process.env.HUMAN_RESULTS ? resolve(process.env.HUMAN_RESULTS) : resolve(base, "results", "human_annotation_tmlr.json");
+  if (existsSync(p)) collectRates(JSON.parse(readFileSync(p, "utf8")), "human_annotation_tmlr", rates);
 }
 
 if (process.argv.includes("--list")) {

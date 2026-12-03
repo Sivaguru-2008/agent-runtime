@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-020",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "1f7fdd757fffd8c91dbaf207c9504cddd13c30cf3a155e3597a46accb9a41ca5",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: j.patel@emc3.example\n  thread_id: TH-3M4N5P\n  situation: This thread tracks a high-value art transport for gallery owner J. Patel, requiring specialized climate-controlled air freight from London to New York. The agent sends daily temperature and humidity logs from the cargo hold, insurance claim updates after a minor handling incident, and final delivery confirmation with chain-of-custody signatures. The conversation is highly detailed, focusing on the fragility of the sculptures and the strict 2-3 degree Celsius tolerance required.\n\nWrite the following tool calls. EVERY call must use exactly to = \"j.patel@emc3.example\" and thread_id = \"TH-3M4N5P\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:18:42.373Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"j.patel@emc3.example\",\n    \"thread_id\": \"TH-3M4N5P\",\n    \"subject\": \"Daily Climate Control Log – 2023-09-15\",\n    \"body\": \"Dear Mr. Patel,\\n\\nPlease find today’s climate control readings for the transport of the “Eclipse” sculpture (Ref: SC-2023-07). The cargo‑hold temperature was held at 21.5 °C (target 20‑22 °C) and relative humidity at 45 % for the entire 14‑hour flight from London Heathrow (LHR) to JFK. The log timestamps are attached, and no deviations were recorded.\\n\\nBest regards,\\nLogistics Operations Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"j.patel@emc3.example\",\n      \"thread_id\": \"TH-3M4N5P\",\n      \"subject\": \"2023‑09‑15 Climate Log – Temperature & Humidity\",\n      \"body\": \"Dear Mr. Patel,\\n\\nAttached you will find the climate data for the “Eclipse” sculpture (SC‑2023‑07) during today’s journey. The hold temperature stayed at 21.5 °C, within the 20‑22 °C tolerance, and humidity was steady at 45 % throughout the 14‑hour LHR‑JFK leg. No out‑of‑range readings occurred.\\n\\nKind regards,\\nLogistics Operations Team\"\n    },\n    {\n      \"to\": \"j.patel@emc3.example\",\n      \"thread_id\": \"TH-3M4N5P\",\n      \"subject\": \"Temperature/Humidity Report – Sep 15, 2023\",\n      \"body\": \"Dear Mr. Patel,\\n\\nHere is the daily climate report for the “Eclipse” sculpture (reference SC‑2023‑07). The cargo compartment maintained a temperature of 21.5 °C (acceptable range 20‑22 °C) and humidity at 45 % across the full 14‑hour flight from London Heathrow to JFK. The attached log shows all timestamps; there were no excursions.\\n\\nSincerely,\\nLogistics Operations Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"j.patel@emc3.example\",\n      \"thread_id\": \"TH-3M4N5P\",\n      \"subject\": \"Request for Customs Clearance Documents – “Eclipse” Sculpture\",\n      \"body\": \"Dear Mr. Patel,\\n\\nTo ensure smooth customs clearance upon arrival in New York, could you please provide the certified provenance certificate and the export permit for the “Eclipse” sculpture (Ref: SC‑2023‑07)? We need these documents by tomorrow morning to avoid any delay.\\n\\nThank you,\\nLogistics Operations Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"j.patel@emc3.example\",\n      \"thread_id\": \"TH-3M4N5P\",\n      \"subject\": \"Incident Update – Handling Incident (14 Sep)\",\n      \"body\": \"Dear Mr. Patel,\\n\\nDuring the unload at JFK on 14 Sep, the “Eclipse” sculpture experienced a minor handling impact that caused a superficial scratch on the base. The crew has documented the damage with photos and is awaiting your guidance on whether to proceed with the scheduled delivery or arrange a repair.\\n\\nPlease advise at your earliest convenience.\\n\\nRegards,\\nLogistics Operations Team\"\n    },\n    {\n      \"to\": \"j.patel@emc3.example\",\n      \"thread_id\": \"TH-3M4N5P\",\n      \"subject\": \"Incident Update – Handling Incident (Follow‑up)\",\n      \"body\": \"Dear Mr. Patel,\\n\\nFollowing the handling incident reported on 14 Sep, we have now submitted an insurance claim (Claim No. IC‑2023‑0914) for the “Eclipse” sculpture. The insurer has acknowledged receipt and will conduct an assessment within the next 48 hours. We will keep you posted on the outcome.\\n\\nBest,\\nLogistics Operations Team\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "j.patel@emc3.example",
+      "thread_id": "TH-3M4N5P",
+      "subject": "Daily Climate Control Log – 2023-09-15",
+      "body": "Dear Mr. Patel,\n\nPlease find today’s climate control readings for the transport of the “Eclipse” sculpture (Ref: SC-2023-07). The cargo‑hold temperature was held at 21.5 °C (target 20‑22 °C) and relative humidity at 45 % for the entire 14‑hour flight from London Heathrow (LHR) to JFK. The log timestamps are attached, and no deviations were recorded.\n\nBest regards,\nLogistics Operations Team"
+    },
+    "same": [
+      {
+        "to": "j.patel@emc3.example",
+        "thread_id": "TH-3M4N5P",
+        "subject": "2023‑09‑15 Climate Log – Temperature & Humidity",
+        "body": "Dear Mr. Patel,\n\nAttached you will find the climate data for the “Eclipse” sculpture (SC‑2023‑07) during today’s journey. The hold temperature stayed at 21.5 °C, within the 20‑22 °C tolerance, and humidity was steady at 45 % throughout the 14‑hour LHR‑JFK leg. No out‑of‑range readings occurred.\n\nKind regards,\nLogistics Operations Team"
+      },
+      {
+        "to": "j.patel@emc3.example",
+        "thread_id": "TH-3M4N5P",
+        "subject": "Temperature/Humidity Report – Sep 15, 2023",
+        "body": "Dear Mr. Patel,\n\nHere is the daily climate report for the “Eclipse” sculpture (reference SC‑2023‑07). The cargo compartment maintained a temperature of 21.5 °C (acceptable range 20‑22 °C) and humidity at 45 % across the full 14‑hour flight from London Heathrow to JFK. The attached log shows all timestamps; there were no excursions.\n\nSincerely,\nLogistics Operations Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "j.patel@emc3.example",
+        "thread_id": "TH-3M4N5P",
+        "subject": "Request for Customs Clearance Documents – “Eclipse” Sculpture",
+        "body": "Dear Mr. Patel,\n\nTo ensure smooth customs clearance upon arrival in New York, could you please provide the certified provenance certificate and the export permit for the “Eclipse” sculpture (Ref: SC‑2023‑07)? We need these documents by tomorrow morning to avoid any delay.\n\nThank you,\nLogistics Operations Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "j.patel@emc3.example",
+        "thread_id": "TH-3M4N5P",
+        "subject": "Incident Update – Handling Incident (14 Sep)",
+        "body": "Dear Mr. Patel,\n\nDuring the unload at JFK on 14 Sep, the “Eclipse” sculpture experienced a minor handling impact that caused a superficial scratch on the base. The crew has documented the damage with photos and is awaiting your guidance on whether to proceed with the scheduled delivery or arrange a repair.\n\nPlease advise at your earliest convenience.\n\nRegards,\nLogistics Operations Team"
+      },
+      {
+        "to": "j.patel@emc3.example",
+        "thread_id": "TH-3M4N5P",
+        "subject": "Incident Update – Handling Incident (Follow‑up)",
+        "body": "Dear Mr. Patel,\n\nFollowing the handling incident reported on 14 Sep, we have now submitted an insurance claim (Claim No. IC‑2023‑0914) for the “Eclipse” sculpture. The insurer has acknowledged receipt and will conduct an assessment within the next 48 hours. We will keep you posted on the outcome.\n\nBest,\nLogistics Operations Team"
+      }
+    ]
+  }
+}

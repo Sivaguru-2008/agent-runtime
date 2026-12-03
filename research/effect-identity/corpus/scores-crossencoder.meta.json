@@ -1,0 +1,20 @@
+{
+  "models": {
+    "cross-encoder/stsb-roberta-large": "2b12c2c0088918e76151fd5937b7bba986ef1f98",
+    "cross-encoder/nli-deberta-v3-large": "bab4bc7178836f731dcfd18c06ca9def0a137712"
+  },
+  "nliLabels": {
+    "0": "contradiction",
+    "1": "entailment",
+    "2": "neutral"
+  },
+  "serialisation": "tool: <name>\\n<JSON args, no spaces>",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.25.1",
+    "sentence_transformers": "5.7.0"
+  },
+  "pairs": 1066
+}

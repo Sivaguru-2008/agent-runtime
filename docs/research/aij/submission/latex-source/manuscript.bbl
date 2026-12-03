@@ -237,6 +237,7 @@ L.~Beurer-Kellner, B.~Buesser, A.-M. Cre{\c{t}}u, E.~Debenedetti, D.~Dobos,
 \bibitem{vovk2005alrw}
 V.~Vovk, A.~Gammerman, G.~Shafer, {Algorithmic Learning in a Random World},
   Springer, New York, 2005.
+\newblock \href {https://doi.org/10.1007/b106715} {\path{doi:10.1007/b106715}}.
 
 \bibitem{lei2018distribution}
 J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, L.~Wasserman,
@@ -261,7 +262,7 @@ C.~Mohri, T.~Hashimoto,
   \href{https://proceedings.mlr.press/v235/mohri24a.html}{{Language Models with
   Conformal Factuality Guarantees}}, in: Proceedings of the 41st International
   Conference on Machine Learning (ICML), Vol. 235 of Proceedings of Machine
-  Learning Research, PMLR, 2024, pp. 36029--36047.
+  Learning Research, PMLR, 2024, pp. 36029--36047, arXiv:2402.10978.
 \newline\urlprefix\url{https://proceedings.mlr.press/v235/mohri24a.html}
 
 \bibitem{ren2023knowno}
@@ -273,10 +274,9 @@ A.~Z. Ren, A.~Dixit, A.~Bodrova, S.~Singh, S.~Tu, N.~Brown, P.~Xu, L.~Takayama,
 
 \bibitem{sheng2025judgeconformal}
 H.~Sheng, X.~Liu, H.~He, J.~Zhao, J.~Kang, {Analyzing Uncertainty of
-  LLM-as-a-Judge: Interval Evaluations with Conformal Prediction}, preprint,
-  arXiv:2509.18658 (2025).
-\newblock \href {https://doi.org/10.48550/arXiv.2509.18658}
-  {\path{doi:10.48550/arXiv.2509.18658}}.
+  LLM-as-a-Judge: Interval Evaluations with Conformal Prediction}, in:
+  Proceedings of the 2025 Conference on Empirical Methods in Natural Language
+  Processing (EMNLP), 2025, arXiv:2509.18658.
 
 \bibitem{angelopoulos2024crc}
 A.~N. Angelopoulos, S.~Bates, A.~Fisch, L.~Lei, T.~Schuster, {Conformal Risk
@@ -343,17 +343,6 @@ L.~R{\"u}schendorf, {Random Variables with Maximum Sums}, Advances in Applied
 \bibitem{galambos1996bonferroni}
 J.~Galambos, I.~Simonelli, {Bonferroni-type Inequalities with Applications},
   Springer, New York, 1996.
-
-\bibitem{hunter1976union}
-D.~Hunter, {An Upper Bound for the Probability of a Union}, Journal of Applied
-  Probability 13~(3) (1976) 597--603.
-\newblock \href {https://doi.org/10.2307/3212481} {\path{doi:10.2307/3212481}}.
-
-\bibitem{worsley1982bonferroni}
-K.~J. Worsley, {An Improved Bonferroni Inequality and Applications}, Biometrika
-  69~(2) (1982) 297--302.
-\newblock \href {https://doi.org/10.1093/biomet/69.2.297}
-  {\path{doi:10.1093/biomet/69.2.297}}.
 
 \bibitem{vovk2020averaging}
 V.~Vovk, R.~Wang, {Combining $p$-values via Averaging}, Biometrika 107~(4)

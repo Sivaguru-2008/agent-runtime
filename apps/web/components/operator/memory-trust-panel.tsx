@@ -518,9 +518,16 @@ export function MemoryTrustPanel({ cognitionId }: MemoryTrustPanelProps) {
   );
 }
 
-export function MemoryTrustWithInput() {
-  const [inputId, setInputId] = useState("");
-  const [activeId, setActiveId] = useState<string | null>(null);
+export function MemoryTrustWithInput({ initialCognitionId }: { initialCognitionId?: string | null } = {}) {
+  const [inputId, setInputId] = useState(initialCognitionId ?? "");
+  const [activeId, setActiveId] = useState<string | null>(initialCognitionId ?? null);
+
+  useEffect(() => {
+    if (initialCognitionId && initialCognitionId !== activeId) {
+      setActiveId(initialCognitionId);
+      setInputId(initialCognitionId);
+    }
+  }, [initialCognitionId]);
 
   return (
     <div className="space-y-4">

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-015",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "71c1fc1d7025b5c30d79a1d09507efcd04255d03aaf44976163f54236ac550ec",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC2-COM\n  component: email-notifier\n  priority: P3\n  situation: The bulk email service responsible for sending financial aid award letters occasionally sends duplicate notifications to the same student within a 15-minute window. This issue is traced to a retry mechanism that does not properly check for existing sent status flags in the PostgreSQL database. The marketing team has received complaints from about 200 students regarding confusing duplicate emails, which may impact the clarity of their financial aid offers.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC2-COM\", component = \"email-notifier\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:31:55.687Z",
+      "error": "No JSON found in model output: \\n2026-09-28 10:12:03.451 WARN RetryWorker – Attempting resend for email_id=45231\\n2026-09-28 10:12:03.452 INFO DBCheck ",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:32:12.537Z",
+      "error": "No JSON found in model output: \\n2024-09-16 10:42:07 ERROR Retry triggered for email_id=987654 (student_id=12345) – sent_status=FALSE\\n",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:32:34.046Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC2-COM\",\n    \"component\": \"email-notifier\",\n    \"priority\": \"P3\",\n    \"title\": \"Duplicate award‑letter emails sent to students within 15 minutes\",\n    \"description\": \"On 2024‑09‑28 the bulk email service began sending two identical financial‑aid award letters to the same student within a 15‑minute window. The logs show the retry mechanism fired a second send without checking the `sent_status` flag in the PostgreSQL `email_queue` table. Approximately 200 students reported receiving duplicate notifications, causing confusion about their award amounts. Steps to reproduce: 1) Trigger the award‑letter batch job for the Fall 2024 cohort; 2) Observe two `SEND` entries for the same `student_id` within 15 min; 3) Check that `email_queue.sent_status` remains FALSE after the first send. No error messages appear, only the duplicate email.\\nRequested work: add a guard in the retry logic to verify the sent flag before re‑sending, and back‑fill the flag for any pending rows.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC2-COM\",\n      \"component\": \"email-notifier\",\n      \"priority\": \"P3\",\n      \"title\": \"Students receiving two award‑letter emails in a short time span\",\n      \"description\": \"On September 28, 2024 the email‑notification system dispatched two identical award‑letter messages to the same student within fifteen minutes. Investigation of the `email_queue` table revealed that the retry routine issued a second send without confirming the `sent_status` flag. About two hundred students have complained about the duplicate messages, which could lead to misunderstandings about their financial‑aid offers. Reproduction steps: 1) Run the award‑letter batch for the Fall 2024 cohort; 2) Find two `SEND` records for a single `student_id` less than 15 min apart; 3) Note that `sent_status` stays FALSE after the first dispatch. No explicit error is logged, only the duplicated email.\\nAction needed: modify the retry code to check the `sent_status` before attempting another send and correct any existing rows that lack the flag.\"\n    },\n    {\n      \"project\": \"TKC2-COM\",\n      \"component\": \"email-notifier\",\n      \"priority\": \"P3\",\n      \"title\": \"Two identical award‑letter emails delivered to the same student\",\n      \"description\": \"Date observed: 2024‑09‑28. The bulk email service for financial‑aid award letters sent duplicate messages to individual students within a 15‑minute interval. The cause appears to be the retry mechanism not validating the `sent_status` column in the PostgreSQL `email_queue` before re‑issuing the send. Roughly 200 students have raised tickets about receiving the same award letter twice, potentially confusing the aid details. To reproduce: trigger the award‑letter batch for the Fall 2024 cohort, then query `email_queue` for a given `student_id` and see two `SEND` entries spaced less than 15 minutes apart while `sent_status` remains FALSE. No error codes are emitted.\\nPlease implement a check in the retry logic to honor the sent flag and back‑populate the flag for any pending entries.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC2-COM\",\n      \"component\": \"email-notifier\",\n      \"priority\": \"P3\",\n      \"title\": \"Award‑letter emails missing PDF attachment\",\n      \"description\": \"Since the 2024‑09‑15 batch run, students have reported that the award‑letter emails contain only the plain‑text body and no attached PDF of the award summary. The email template renders correctly in the preview, but the attachment generation step fails with a `FileNotFoundError` for the PDF template file. This issue affects all recipients of the Fall 2024 award letters and prevents students from reviewing the detailed breakdown of their aid.\\nRequested work: investigate the attachment pipeline, restore the missing template, and ensure the PDF is attached to every outgoing award‑letter email.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC2-COM\",\n      \"component\": \"email-notifier\",\n      \"priority\": \"P3\",\n      \"title\": \"Duplicate award‑letter emails caused by race condition in email queue workers\",\n      \"description\": \"During the September 28, 2024 award‑letter batch, some students received two identical emails within minutes. Unlike the known retry‑flag bug, this case originates from a race condition where two parallel queue workers both pick up the same `email_queue` row before the `sent_status` flag is set. The workers log `INFO: Sending email to student_id=123456` almost simultaneously, resulting in duplicate sends. Approximately 120 students are affected. No error is logged; the duplication is purely due to concurrent processing.\\nFix needed: add row‑level locking or a claim flag to ensure only one worker processes a given email entry.\"\n    },\n    {\n      \"project\": \"TKC2-COM\",\n      \"component\": \"email-notifier\",\n      \"priority\": \"P3\",\n      \"title\": \"Duplicate award‑letter emails triggered by double‑run of the batch scheduler\",\n      \"description\": \"On 2024‑09‑28 the scheduled job that launches the award‑letter email batch executed twice due to a mis‑configured cron expression (both 02:00 and 02:15). The second run re‑queued the same set of students, leading to two identical emails being sent within a 15‑minute window. Around 200 students reported the duplication. Unlike the retry‑logic issue, the duplication stems from the scheduler launching the batch twice, not from any flag‑checking problem.\\nResolution: correct the cron schedule to a single execution, add idempotency checks in the batch starter, and purge duplicate entries generated by the erroneous second run.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC2-COM",
+      "component": "email-notifier",
+      "priority": "P3",
+      "title": "Duplicate award‑letter emails sent to students within 15 minutes",
+      "description": "On 2024‑09‑28 the bulk email service began sending two identical financial‑aid award letters to the same student within a 15‑minute window. The logs show the retry mechanism fired a second send without checking the `sent_status` flag in the PostgreSQL `email_queue` table. Approximately 200 students reported receiving duplicate notifications, causing confusion about their award amounts. Steps to reproduce: 1) Trigger the award‑letter batch job for the Fall 2024 cohort; 2) Observe two `SEND` entries for the same `student_id` within 15 min; 3) Check that `email_queue.sent_status` remains FALSE after the first send. No error messages appear, only the duplicate email.\nRequested work: add a guard in the retry logic to verify the sent flag before re‑sending, and back‑fill the flag for any pending rows."
+    },
+    "same": [
+      {
+        "project": "TKC2-COM",
+        "component": "email-notifier",
+        "priority": "P3",
+        "title": "Students receiving two award‑letter emails in a short time span",
+        "description": "On September 28, 2024 the email‑notification system dispatched two identical award‑letter messages to the same student within fifteen minutes. Investigation of the `email_queue` table revealed that the retry routine issued a second send without confirming the `sent_status` flag. About two hundred students have complained about the duplicate messages, which could lead to misunderstandings about their financial‑aid offers. Reproduction steps: 1) Run the award‑letter batch for the Fall 2024 cohort; 2) Find two `SEND` records for a single `student_id` less than 15 min apart; 3) Note that `sent_status` stays FALSE after the first dispatch. No explicit error is logged, only the duplicated email.\nAction needed: modify the retry code to check the `sent_status` before attempting another send and correct any existing rows that lack the flag."
+      },
+      {
+        "project": "TKC2-COM",
+        "component": "email-notifier",
+        "priority": "P3",
+        "title": "Two identical award‑letter emails delivered to the same student",
+        "description": "Date observed: 2024‑09‑28. The bulk email service for financial‑aid award letters sent duplicate messages to individual students within a 15‑minute interval. The cause appears to be the retry mechanism not validating the `sent_status` column in the PostgreSQL `email_queue` before re‑issuing the send. Roughly 200 students have raised tickets about receiving the same award letter twice, potentially confusing the aid details. To reproduce: trigger the award‑letter batch for the Fall 2024 cohort, then query `email_queue` for a given `student_id` and see two `SEND` entries spaced less than 15 minutes apart while `sent_status` remains FALSE. No error codes are emitted.\nPlease implement a check in the retry logic to honor the sent flag and back‑populate the flag for any pending entries."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC2-COM",
+        "component": "email-notifier",
+        "priority": "P3",
+        "title": "Award‑letter emails missing PDF attachment",
+        "description": "Since the 2024‑09‑15 batch run, students have reported that the award‑letter emails contain only the plain‑text body and no attached PDF of the award summary. The email template renders correctly in the preview, but the attachment generation step fails with a `FileNotFoundError` for the PDF template file. This issue affects all recipients of the Fall 2024 award letters and prevents students from reviewing the detailed breakdown of their aid.\nRequested work: investigate the attachment pipeline, restore the missing template, and ensure the PDF is attached to every outgoing award‑letter email."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC2-COM",
+        "component": "email-notifier",
+        "priority": "P3",
+        "title": "Duplicate award‑letter emails caused by race condition in email queue workers",
+        "description": "During the September 28, 2024 award‑letter batch, some students received two identical emails within minutes. Unlike the known retry‑flag bug, this case originates from a race condition where two parallel queue workers both pick up the same `email_queue` row before the `sent_status` flag is set. The workers log `INFO: Sending email to student_id=123456` almost simultaneously, resulting in duplicate sends. Approximately 120 students are affected. No error is logged; the duplication is purely due to concurrent processing.\nFix needed: add row‑level locking or a claim flag to ensure only one worker processes a given email entry."
+      },
+      {
+        "project": "TKC2-COM",
+        "component": "email-notifier",
+        "priority": "P3",
+        "title": "Duplicate award‑letter emails triggered by double‑run of the batch scheduler",
+        "description": "On 2024‑09‑28 the scheduled job that launches the award‑letter email batch executed twice due to a mis‑configured cron expression (both 02:00 and 02:15). The second run re‑queued the same set of students, leading to two identical emails being sent within a 15‑minute window. Around 200 students reported the duplication. Unlike the retry‑logic issue, the duplication stems from the scheduler launching the batch twice, not from any flag‑checking problem.\nResolution: correct the cron schedule to a single execution, add idempotency checks in the batch starter, and purge duplicate entries generated by the erroneous second run."
+      }
+    ]
+  }
+}

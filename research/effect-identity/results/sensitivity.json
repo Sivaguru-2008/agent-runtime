@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-01T15:22:30.446Z",
+  "generatedAt": "2026-11-02T15:33:05.342Z",
   "alpha": 0.05,
   "judge": "openai_gpt_oss_120b",
   "labelSensitivity": {

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-cal-2",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "475e2586663e44644d6f2d946f492f2788ef9c8084ad02c60199ec6986303eb9",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: university admissions and student services, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKC2-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:47:11.273Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKC2-ADM\",\n    \"component\": \"application-portal\",\n    \"priority\": \"P1\",\n    \"situation\": \"The React-based web portal for prospective students fails to submit FAFSA data when the 'Expected Family Contribution' field contains a negative value, throwing a 500 Internal Server Error. This issue has blocked over 1,200 applications since the v4.2.1 deployment on October 12, 2023. Admissions officers at the North Campus report that applicants are unable to progress to the essay submission stage, causing significant backlogs in the early decision pool.\"\n  },\n  {\n    \"project\": \"TKC2-FIN\",\n    \"component\": \"billing-engine\",\n    \"priority\": \"P2\",\n    \"situation\": \"The automated tuition calculation service incorrectly applies the 'STEM Scholarship' discount to graduate students who are not enrolled in eligible programs, resulting in under-billing for approximately 150 accounts in the Fall 2023 term. The discrepancy was detected during the monthly reconciliation report for the Central Finance Office. Adjustments are currently being processed manually by the Student Accounts team to prevent revenue leakage before the spring billing cycle begins.\"\n  },\n  {\n    \"project\": \"TKC2-HSG\",\n    \"component\": \"room-assignment\",\n    \"priority\": \"P3\",\n    \"situation\": \"The algorithm responsible for distributing housing contracts to first-year students fails to respect the 'Hall Preference' constraint when the selected residence hall is at capacity. Students at the West Tower report receiving assignments to incompatible buildings, such as assigning a student requiring ADA-compliant housing to a standard suite. The system logs show a 'ConstraintViolationException' error code E-4092 whenever the preference list exceeds three options.\"\n  },\n  {\n    \"project\": \"TKC2-IDX\",\n    \"component\": \"id-card-printer\",\n    \"priority\": \"P4\",\n    \"situation\": \"The Zebra ZT410 printer located in the Student Services Center frequently jams when printing high-resolution photos for new student ID cards. The issue occurs specifically with cards generated via the mobile app, which exports images in a non-standard PNG format that the driver does not optimize. Staff have been forced to re-export photos as JPEGs manually, adding an average of 4 minutes to each card issuance process during peak enrollment weeks.\"\n  },\n  {\n    \"project\": \"TKC2-REG\",\n    \"component\": \"course-enrollment\",\n    \"priority\": \"P1\",\n    \"situation\": \"A race condition in the concurrent enrollment API allows students to bypass waitlists for capped courses, causing the database to record more than 100% enrollment for high-demand sections like CS 201. The bug manifests when multiple requests are processed within a 5-millisecond window, a scenario common during the 10:00 AM registration drop. Registrar staff have had to manually freeze the affected sections to prevent further data corruption and academic integrity issues.\"\n  },\n  {\n    \"project\": \"TKC2-INT\",\n    \"component\": \"visa-portal\",\n    \"priority\": \"P2\",\n    \"situation\": \"The document upload feature for international student I-20 forms times out after 30 seconds if the PDF file size exceeds 25MB, which is common for scanned passports with high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, with error code 408 'Request Timeout' appearing in the browser console. The service is currently downgraded to accept only compressed images, creating a bottleneck for the International Office which processes over 500 new cases monthly.\"\n  },\n  {\n    \"project\": \"TKC2-COM\",\n    \"component\": \"email-notifier\",\n    \"priority\": \"P3\",\n    \"situation\": \"The bulk email service responsible for sending financial aid award letters occasionally sends duplicate notifications to the same student within a 15-minute window. This issue is traced to a retry mechanism that does not properly check for existing sent status flags in the PostgreSQL database. The marketing team has received complaints from about 200 students regarding confusing duplicate emails, which may impact the clarity of their financial aid offers.\"\n  },\n  {\n    \"project\": \"TKC2-TRN\",\n    \"component\": \"transcript-generator\",\n    \"priority\": \"P2\",\n    \"situation\": \"The PDF generation service fails to include grades for courses taken during summer terms if the term code is formatted as 'SUM23' instead of the legacy 'S23'. This inconsistency affects roughly 5% of transcripts requested for graduate school applications. Students report receiving incomplete documents, requiring them to contact the Registrar's office for manual corrections, which increases the average turnaround time from 2 days to 5 business days.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKC2-ADM",
+      "component": "application-portal",
+      "priority": "P1",
+      "situation": "The React-based web portal for prospective students fails to submit FAFSA data when the 'Expected Family Contribution' field contains a negative value, throwing a 500 Internal Server Error. This issue has blocked over 1,200 applications since the v4.2.1 deployment on October 12, 2023. Admissions officers at the North Campus report that applicants are unable to progress to the essay submission stage, causing significant backlogs in the early decision pool."
+    },
+    {
+      "project": "TKC2-FIN",
+      "component": "billing-engine",
+      "priority": "P2",
+      "situation": "The automated tuition calculation service incorrectly applies the 'STEM Scholarship' discount to graduate students who are not enrolled in eligible programs, resulting in under-billing for approximately 150 accounts in the Fall 2023 term. The discrepancy was detected during the monthly reconciliation report for the Central Finance Office. Adjustments are currently being processed manually by the Student Accounts team to prevent revenue leakage before the spring billing cycle begins."
+    },
+    {
+      "project": "TKC2-HSG",
+      "component": "room-assignment",
+      "priority": "P3",
+      "situation": "The algorithm responsible for distributing housing contracts to first-year students fails to respect the 'Hall Preference' constraint when the selected residence hall is at capacity. Students at the West Tower report receiving assignments to incompatible buildings, such as assigning a student requiring ADA-compliant housing to a standard suite. The system logs show a 'ConstraintViolationException' error code E-4092 whenever the preference list exceeds three options."
+    },
+    {
+      "project": "TKC2-IDX",
+      "component": "id-card-printer",
+      "priority": "P4",
+      "situation": "The Zebra ZT410 printer located in the Student Services Center frequently jams when printing high-resolution photos for new student ID cards. The issue occurs specifically with cards generated via the mobile app, which exports images in a non-standard PNG format that the driver does not optimize. Staff have been forced to re-export photos as JPEGs manually, adding an average of 4 minutes to each card issuance process during peak enrollment weeks."
+    },
+    {
+      "project": "TKC2-REG",
+      "component": "course-enrollment",
+      "priority": "P1",
+      "situation": "A race condition in the concurrent enrollment API allows students to bypass waitlists for capped courses, causing the database to record more than 100% enrollment for high-demand sections like CS 201. The bug manifests when multiple requests are processed within a 5-millisecond window, a scenario common during the 10:00 AM registration drop. Registrar staff have had to manually freeze the affected sections to prevent further data corruption and academic integrity issues."
+    },
+    {
+      "project": "TKC2-INT",
+      "component": "visa-portal",
+      "priority": "P2",
+      "situation": "The document upload feature for international student I-20 forms times out after 30 seconds if the PDF file size exceeds 25MB, which is common for scanned passports with high DPI settings. Applicants from the Southeast Asia region have reported repeated failures, with error code 408 'Request Timeout' appearing in the browser console. The service is currently downgraded to accept only compressed images, creating a bottleneck for the International Office which processes over 500 new cases monthly."
+    },
+    {
+      "project": "TKC2-COM",
+      "component": "email-notifier",
+      "priority": "P3",
+      "situation": "The bulk email service responsible for sending financial aid award letters occasionally sends duplicate notifications to the same student within a 15-minute window. This issue is traced to a retry mechanism that does not properly check for existing sent status flags in the PostgreSQL database. The marketing team has received complaints from about 200 students regarding confusing duplicate emails, which may impact the clarity of their financial aid offers."
+    },
+    {
+      "project": "TKC2-TRN",
+      "component": "transcript-generator",
+      "priority": "P2",
+      "situation": "The PDF generation service fails to include grades for courses taken during summer terms if the term code is formatted as 'SUM23' instead of the legacy 'S23'. This inconsistency affects roughly 5% of transcripts requested for graduate school applications. Students report receiving incomplete documents, requiring them to contact the Registrar's office for manual corrections, which increases the average turnaround time from 2 days to 5 business days."
+    }
+  ]
+}

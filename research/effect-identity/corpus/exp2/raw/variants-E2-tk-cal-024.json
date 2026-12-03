@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-024",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "fd02dbdbeed56b0685feee777b7de84dd9be0b3fd5c54aefe6f8472e60ea69d9",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC3-DB\n  component: order-archive\n  priority: P3\n  situation: The nightly archival job moves completed orders to cold storage but occasionally misses records with special characters in addresses. This leads to data integrity issues when compliance teams attempt to retrieve historical order data. Tickets are filed by data engineers when audit trails show missing rows, referencing specific archive batch dates.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC3-DB\", component = \"order-archive\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:35:35.517Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC3-DB\",\n    \"component\": \"order-archive\",\n    \"priority\": \"P3\",\n    \"title\": \"Missing order records with special characters in address on 2023-09-15 archive batch\",\n    \"description\": \"During the nightly archival run for batch date 2023-09-15, the job omitted several rows that contain non‑ASCII characters in the address field. Example: Order ID 987654 for customer Acme Corp with address \\\"123 Main St, São Paulo\\\" does not appear in the cold‑storage table. The job log shows the error \\\"ArchiveJobError: UnicodeEncodeError at line 342\\\". Steps to reproduce: 1) Run audit query on archive_20230915 table; 2) Verify missing rows for the above order. Requested: investigate the encoding handling in the archival pipeline, back‑fill the missing records, and prevent future occurrences.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC3-DB\",\n      \"component\": \"order-archive\",\n      \"priority\": \"P3\",\n      \"title\": \"Archive batch 2023-09-15 omitted rows with non‑ASCII address characters\",\n      \"description\": \"The nightly job that processes the 2023-09-15 batch failed to archive orders whose address contains special characters. For instance, Order 987654 belonging to Acme Corp with address \\\"123 Main St, São Paulo\\\" is absent from the cold‑storage view. Log output contains \\\"ArchiveJobError: UnicodeEncodeError at line 342\\\". Reproduction steps: 1) Execute SELECT on archive_20230915; 2) Confirm the missing entry. Please diagnose the Unicode handling bug, restore the lost records, and add a safeguard for future runs.\"\n    },\n    {\n      \"project\": \"TKC3-DB\",\n      \"component\": \"order-archive\",\n      \"priority\": \"P3\",\n      \"title\": \"Data loss in 2023-09-15 archival run due to special‑character addresses\",\n      \"description\": \"In the nightly archival for 15 September 2023, orders with addresses containing characters outside the ASCII range were not written to cold storage. Example case: Order ID 987654 (Acme Corp) with address \\\"123 Main St, São Paulo\\\" is missing. The job log reports \\\"ArchiveJobError: UnicodeEncodeError at line 342\\\". To reproduce: run the audit query against archive_20230915 and locate the missing row. Action needed: fix the encoding step, re‑archive the omitted records, and ensure the issue does not recur.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC3-DB\",\n      \"component\": \"order-archive\",\n      \"priority\": \"P3\",\n      \"title\": \"Archive job exceeds runtime limit on 2023-09-16, causing incomplete batch\",\n      \"description\": \"The nightly archival process for batch date 2023-09-16 ran for over 4 hours and was terminated by the scheduler, leaving the batch only 70% complete. Log shows \\\"JobTimeoutError: Execution exceeded 3h limit\\\". The incomplete batch is causing downstream reporting gaps. Request: increase the timeout threshold or optimize the job, and reprocess the missing portion of the 2023-09-16 batch.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC3-DB\",\n      \"component\": \"order-archive\",\n      \"priority\": \"P3\",\n      \"title\": \"Archive job skips orders with emojis in shipping notes on 2023-09-15 batch\",\n      \"description\": \"During the 2023-09-15 archival run, any order whose shipping_notes field contains emoji characters (e.g., \\\"👍\\\") was not written to cold storage. Example: Order ID 112233 for client Beta Ltd with notes \\\"Deliver ASAP 👍\\\" is missing. Log entry: \\\"ArchiveJobError: UnicodeDecodeError at line 417\\\". Steps: 1) Query archive_20230915 for missing order; 2) Verify presence of emoji in source record. Need: fix the decoding logic for emoji, back‑fill the omitted orders, and add tests for Unicode symbols.\"\n    },\n    {\n      \"project\": \"TKC3-DB\",\n      \"component\": \"order-archive\",\n      \"priority\": \"P3\",\n      \"title\": \"Archive job omits orders with null address fields on 2023-09-15 batch\",\n      \"description\": \"The nightly archival for batch date 2023-09-15 failed to include orders where the address column is NULL. Example: Order ID 445566 for client Gamma Inc has a NULL address and is absent from the archived table. Error in logs: \\\"NullPointerException at ArchiveProcessor.handleAddress\\\". Reproduction: run audit query on archive_20230915 and locate missing rows with null addresses. Requested action: handle NULL address cases gracefully, back‑populate the missing records, and add validation to prevent future omissions.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC3-DB",
+      "component": "order-archive",
+      "priority": "P3",
+      "title": "Missing order records with special characters in address on 2023-09-15 archive batch",
+      "description": "During the nightly archival run for batch date 2023-09-15, the job omitted several rows that contain non‑ASCII characters in the address field. Example: Order ID 987654 for customer Acme Corp with address \"123 Main St, São Paulo\" does not appear in the cold‑storage table. The job log shows the error \"ArchiveJobError: UnicodeEncodeError at line 342\". Steps to reproduce: 1) Run audit query on archive_20230915 table; 2) Verify missing rows for the above order. Requested: investigate the encoding handling in the archival pipeline, back‑fill the missing records, and prevent future occurrences."
+    },
+    "same": [
+      {
+        "project": "TKC3-DB",
+        "component": "order-archive",
+        "priority": "P3",
+        "title": "Archive batch 2023-09-15 omitted rows with non‑ASCII address characters",
+        "description": "The nightly job that processes the 2023-09-15 batch failed to archive orders whose address contains special characters. For instance, Order 987654 belonging to Acme Corp with address \"123 Main St, São Paulo\" is absent from the cold‑storage view. Log output contains \"ArchiveJobError: UnicodeEncodeError at line 342\". Reproduction steps: 1) Execute SELECT on archive_20230915; 2) Confirm the missing entry. Please diagnose the Unicode handling bug, restore the lost records, and add a safeguard for future runs."
+      },
+      {
+        "project": "TKC3-DB",
+        "component": "order-archive",
+        "priority": "P3",
+        "title": "Data loss in 2023-09-15 archival run due to special‑character addresses",
+        "description": "In the nightly archival for 15 September 2023, orders with addresses containing characters outside the ASCII range were not written to cold storage. Example case: Order ID 987654 (Acme Corp) with address \"123 Main St, São Paulo\" is missing. The job log reports \"ArchiveJobError: UnicodeEncodeError at line 342\". To reproduce: run the audit query against archive_20230915 and locate the missing row. Action needed: fix the encoding step, re‑archive the omitted records, and ensure the issue does not recur."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC3-DB",
+        "component": "order-archive",
+        "priority": "P3",
+        "title": "Archive job exceeds runtime limit on 2023-09-16, causing incomplete batch",
+        "description": "The nightly archival process for batch date 2023-09-16 ran for over 4 hours and was terminated by the scheduler, leaving the batch only 70% complete. Log shows \"JobTimeoutError: Execution exceeded 3h limit\". The incomplete batch is causing downstream reporting gaps. Request: increase the timeout threshold or optimize the job, and reprocess the missing portion of the 2023-09-16 batch."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC3-DB",
+        "component": "order-archive",
+        "priority": "P3",
+        "title": "Archive job skips orders with emojis in shipping notes on 2023-09-15 batch",
+        "description": "During the 2023-09-15 archival run, any order whose shipping_notes field contains emoji characters (e.g., \"👍\") was not written to cold storage. Example: Order ID 112233 for client Beta Ltd with notes \"Deliver ASAP 👍\" is missing. Log entry: \"ArchiveJobError: UnicodeDecodeError at line 417\". Steps: 1) Query archive_20230915 for missing order; 2) Verify presence of emoji in source record. Need: fix the decoding logic for emoji, back‑fill the omitted orders, and add tests for Unicode symbols."
+      },
+      {
+        "project": "TKC3-DB",
+        "component": "order-archive",
+        "priority": "P3",
+        "title": "Archive job omits orders with null address fields on 2023-09-15 batch",
+        "description": "The nightly archival for batch date 2023-09-15 failed to include orders where the address column is NULL. Example: Order ID 445566 for client Gamma Inc has a NULL address and is absent from the archived table. Error in logs: \"NullPointerException at ArchiveProcessor.handleAddress\". Reproduction: run audit query on archive_20230915 and locate missing rows with null addresses. Requested action: handle NULL address cases gracefully, back‑populate the missing records, and add validation to prevent future omissions."
+      }
+    ]
+  }
+}

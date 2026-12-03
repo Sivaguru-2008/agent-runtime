@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-026",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "99ef1f67a6a85634096a0cb30666f5d011c9958e0d86cd600df4927c39afa0b0",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC4-SAN\n  component: sewer-blockage-detection\n  priority: P2\n  situation: This component processes data from acoustic sensors installed in main sewer lines to predict blockages. Users in the Westside Maintenance Department report that the alert threshold is too sensitive, generating 50+ false positives daily for the Route 9 corridor. The current firmware version 2.1.4 on the sensor boxes requires recalibration to reduce noise from high-traffic arterial roads.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC4-SAN\", component = \"sewer-blockage-detection\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:16:36.906Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC4-SAN\",\n    \"component\": \"sewer-blockage-detection\",\n    \"priority\": \"P2\",\n    \"title\": \"Excessive false positives on Route 9 corridor sensors\",\n    \"description\": \"Since 2024‑09‑15 the Westside Maintenance Department has logged more than 50 false‑positive blockage alerts per day from the acoustic sensors deployed along the Route 9 corridor. The alerts trigger at a threshold that appears overly sensitive to traffic‑induced vibrations. All affected sensor boxes are running firmware version 2.1.4. Operators report that the false alerts occur especially during rush‑hour periods on arterial roads adjacent to the sewer line. Requesting a recalibration of the detection algorithm and a possible firmware tweak to reduce noise‑induced alerts.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC4-SAN\",\n      \"component\": \"sewer-blockage-detection\",\n      \"priority\": \"P2\",\n      \"title\": \"High volume of false blockage alerts on Route 9 sensors\",\n      \"description\": \"Beginning on 15 Sept 2024, the Westside Maintenance team has observed over 50 erroneous blockage warnings each day from the acoustic sensor network on Route 9. The current firmware (v2.1.4) seems to flag normal traffic vibrations as potential blockages, especially during peak traffic times on nearby arterial streets. We need the detection thresholds adjusted and the firmware possibly updated to suppress these noise‑driven false positives.\"\n    },\n    {\n      \"project\": \"TKC4-SAN\",\n      \"component\": \"sewer-blockage-detection\",\n      \"priority\": \"P2\",\n      \"title\": \"Route 9 sensor alerts generating 50+ false positives daily\",\n      \"description\": \"As of 15 September 2024, the Westside Maintenance Department reports that the acoustic sensors along Route 9 are producing more than fifty false blockage alerts per day. All devices are on firmware 2.1.4 and appear to be overly sensitive to vibrations from high‑traffic roads, leading to alerts during rush hour. Please adjust the sensitivity settings and consider a firmware revision to eliminate these spurious alerts.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC4-SAN\",\n      \"component\": \"sewer-blockage-detection\",\n      \"priority\": \"P2\",\n      \"title\": \"Battery depletion causing sensor outages on Main St corridor\",\n      \"description\": \"Field crews have reported that several acoustic sensor units installed along the Main St corridor are experiencing sudden power loss after 3‑4 days of operation. The devices show a battery voltage drop below the minimum operating threshold, resulting in data gaps and missed blockage detections. The issue started on 2024‑10‑01 and affects sensors with serial numbers SN‑A123, SN‑A127, and SN‑A130. Requesting battery replacement or firmware power‑management update.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC4-SAN\",\n      \"component\": \"sewer-blockage-detection\",\n      \"priority\": \"P2\",\n      \"title\": \"Intermittent sensor reboot on Route 9 after firmware 2.1.4 update\",\n      \"description\": \"Since the rollout of firmware version 2.1.4 on 2024‑09‑10, several acoustic sensor boxes on the Route 9 corridor have begun rebooting unpredictably every 2‑4 hours. Log files show a reboot code 0x0A and loss of connectivity to the central server, causing temporary blind spots in blockage monitoring. No false‑positive alerts have been observed, but data continuity is compromised. Requesting investigation into the reboot trigger and a stable firmware release.\"\n    },\n    {\n      \"project\": \"TKC4-SAN\",\n      \"component\": \"sewer-blockage-detection\",\n      \"priority\": \"P2\",\n      \"title\": \"Acoustic noise near Highway 101 causing missed blockage alerts on Route 9\",\n      \"description\": \"Operators have noticed that during heavy traffic on Highway 101, which runs parallel to the Route 9 sewer line, the acoustic sensors fail to raise alerts for actual blockages that are later confirmed by manual inspection. Unlike the false‑positive issue, this is a false‑negative problem where high‑frequency traffic noise masks blockage signatures. The problem was first recorded on 2024‑09‑20 and affects sensors with firmware 2.1.4. Requesting algorithm adjustment to improve detection sensitivity in high‑noise environments.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC4-SAN",
+      "component": "sewer-blockage-detection",
+      "priority": "P2",
+      "title": "Excessive false positives on Route 9 corridor sensors",
+      "description": "Since 2024‑09‑15 the Westside Maintenance Department has logged more than 50 false‑positive blockage alerts per day from the acoustic sensors deployed along the Route 9 corridor. The alerts trigger at a threshold that appears overly sensitive to traffic‑induced vibrations. All affected sensor boxes are running firmware version 2.1.4. Operators report that the false alerts occur especially during rush‑hour periods on arterial roads adjacent to the sewer line. Requesting a recalibration of the detection algorithm and a possible firmware tweak to reduce noise‑induced alerts."
+    },
+    "same": [
+      {
+        "project": "TKC4-SAN",
+        "component": "sewer-blockage-detection",
+        "priority": "P2",
+        "title": "High volume of false blockage alerts on Route 9 sensors",
+        "description": "Beginning on 15 Sept 2024, the Westside Maintenance team has observed over 50 erroneous blockage warnings each day from the acoustic sensor network on Route 9. The current firmware (v2.1.4) seems to flag normal traffic vibrations as potential blockages, especially during peak traffic times on nearby arterial streets. We need the detection thresholds adjusted and the firmware possibly updated to suppress these noise‑driven false positives."
+      },
+      {
+        "project": "TKC4-SAN",
+        "component": "sewer-blockage-detection",
+        "priority": "P2",
+        "title": "Route 9 sensor alerts generating 50+ false positives daily",
+        "description": "As of 15 September 2024, the Westside Maintenance Department reports that the acoustic sensors along Route 9 are producing more than fifty false blockage alerts per day. All devices are on firmware 2.1.4 and appear to be overly sensitive to vibrations from high‑traffic roads, leading to alerts during rush hour. Please adjust the sensitivity settings and consider a firmware revision to eliminate these spurious alerts."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC4-SAN",
+        "component": "sewer-blockage-detection",
+        "priority": "P2",
+        "title": "Battery depletion causing sensor outages on Main St corridor",
+        "description": "Field crews have reported that several acoustic sensor units installed along the Main St corridor are experiencing sudden power loss after 3‑4 days of operation. The devices show a battery voltage drop below the minimum operating threshold, resulting in data gaps and missed blockage detections. The issue started on 2024‑10‑01 and affects sensors with serial numbers SN‑A123, SN‑A127, and SN‑A130. Requesting battery replacement or firmware power‑management update."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC4-SAN",
+        "component": "sewer-blockage-detection",
+        "priority": "P2",
+        "title": "Intermittent sensor reboot on Route 9 after firmware 2.1.4 update",
+        "description": "Since the rollout of firmware version 2.1.4 on 2024‑09‑10, several acoustic sensor boxes on the Route 9 corridor have begun rebooting unpredictably every 2‑4 hours. Log files show a reboot code 0x0A and loss of connectivity to the central server, causing temporary blind spots in blockage monitoring. No false‑positive alerts have been observed, but data continuity is compromised. Requesting investigation into the reboot trigger and a stable firmware release."
+      },
+      {
+        "project": "TKC4-SAN",
+        "component": "sewer-blockage-detection",
+        "priority": "P2",
+        "title": "Acoustic noise near Highway 101 causing missed blockage alerts on Route 9",
+        "description": "Operators have noticed that during heavy traffic on Highway 101, which runs parallel to the Route 9 sewer line, the acoustic sensors fail to raise alerts for actual blockages that are later confirmed by manual inspection. Unlike the false‑positive issue, this is a false‑negative problem where high‑frequency traffic noise masks blockage signatures. The problem was first recorded on 2024‑09‑20 and affects sensors with firmware 2.1.4. Requesting algorithm adjustment to improve detection sensitivity in high‑noise environments."
+      }
+    ]
+  }
+}

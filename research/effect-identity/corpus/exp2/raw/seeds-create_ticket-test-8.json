@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-test-8",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "afad65ff02751b31ab94dd3db98c63b60e7b89c3bced0111707616037ac6e308",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: B2B SaaS billing and subscriptions, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKT8-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:59:21.151Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKT8-BILL\",\n    \"component\": \"invoice-generation\",\n    \"priority\": \"P1\",\n    \"situation\": \"The invoice generation service processes PDF and XML outputs for all recurring customer invoices. It currently fails with error code E-402 'TaxCalcTimeout' when processing invoices for customers in the EU region during peak billing cycles. This issue affects the Q3 billing run for major accounts like Acme Corp and Globex, requiring immediate investigation to prevent delayed payments.\"\n  },\n  {\n    \"project\": \"TKT8-CHRG\",\n    \"component\": \"payment-processor\",\n    \"priority\": \"P1\",\n    \"situation\": \"This component handles the integration with Stripe and PayPal for capturing subscription payments. Recent logs from v2.4.1 show intermittent 502 Bad Gateway errors from the Stripe API when processing high-volume batches. The failure is impacting real-time charge confirmations for enterprise clients, leading to manual reconciliation tasks for the finance team.\"\n  },\n  {\n    \"project\": \"TKT8-SUBS\",\n    \"component\": \"plan-upgrader\",\n    \"priority\": \"P2\",\n    \"situation\": \"The plan upgrader module manages mid-cycle proration calculations when customers upgrade their subscription tiers. It occasionally miscalculates the prorated credit amount by 1-2 cents due to floating-point precision issues in the legacy Java codebase. This discrepancy triggers support tickets from customers who notice small differences between their expected and actual invoice amounts.\"\n  },\n  {\n    \"project\": \"TKT8-PRIC\",\n    \"component\": \"price-list-sync\",\n    \"priority\": \"P3\",\n    \"situation\": \"This service synchronizes price list changes from the CRM to the billing engine via nightly batch jobs. It frequently logs warning W-105 'StalePriceVersion' when the CRM cache is not refreshed before the sync window. While rarely causing hard failures, it can lead to stale pricing data being applied to new subscriptions created just after the sync completes.\"\n  },\n  {\n    \"project\": \"TKT8-DISC\",\n    \"component\": \"discount-engine\",\n    \"priority\": \"P2\",\n    \"situation\": \"The discount engine applies promotional codes, loyalty credits, and negotiated enterprise discounts to invoices. It recently encountered an infinite loop bug when applying overlapping discount types (e.g., percentage and fixed amount) on the same line item. This issue was identified in staging tests for the Black Friday campaign and must be resolved before the production rollout scheduled for November 1st.\"\n  },\n  {\n    \"project\": \"TKT8-TAX\",\n    \"component\": \"tax-calculator\",\n    \"priority\": \"P1\",\n    \"situation\": \"This component calculates VAT, GST, and sales tax based on customer location and product type using the Avalara API. It is currently returning incorrect jurisdiction codes for customers in Canadian provinces, leading to under-reporting of tax liabilities. The error is specific to the v3.1 update and has been flagged by the compliance team as a critical regulatory risk.\"\n  },\n  {\n    \"project\": \"TKT8-PORT\",\n    \"component\": \"customer-portal\",\n    \"priority\": \"P3\",\n    \"situation\": \"The self-service customer portal allows users to view invoices, update payment methods, and download past statements. It experiences slow load times (over 5 seconds) for accounts with more than 100 historical invoices. Performance degradation is most noticeable during month-end close when support agents assist customers with billing questions, causing increased hold times.\"\n  },\n  {\n    \"project\": \"TKT8-EXP\",\n    \"component\": \"data-export\",\n    \"priority\": \"P4\",\n    \"situation\": \"This module enables finance teams to export billing data to CSV and Excel formats for external accounting software. It occasionally truncates long invoice numbers in the exported files, leading to data integrity issues in QuickBooks and Xero integrations. The problem is intermittent and only occurs when exporting datasets larger than 50,000 rows, making it difficult to reproduce consistently.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKT8-BILL",
+      "component": "invoice-generation",
+      "priority": "P1",
+      "situation": "The invoice generation service processes PDF and XML outputs for all recurring customer invoices. It currently fails with error code E-402 'TaxCalcTimeout' when processing invoices for customers in the EU region during peak billing cycles. This issue affects the Q3 billing run for major accounts like Acme Corp and Globex, requiring immediate investigation to prevent delayed payments."
+    },
+    {
+      "project": "TKT8-CHRG",
+      "component": "payment-processor",
+      "priority": "P1",
+      "situation": "This component handles the integration with Stripe and PayPal for capturing subscription payments. Recent logs from v2.4.1 show intermittent 502 Bad Gateway errors from the Stripe API when processing high-volume batches. The failure is impacting real-time charge confirmations for enterprise clients, leading to manual reconciliation tasks for the finance team."
+    },
+    {
+      "project": "TKT8-SUBS",
+      "component": "plan-upgrader",
+      "priority": "P2",
+      "situation": "The plan upgrader module manages mid-cycle proration calculations when customers upgrade their subscription tiers. It occasionally miscalculates the prorated credit amount by 1-2 cents due to floating-point precision issues in the legacy Java codebase. This discrepancy triggers support tickets from customers who notice small differences between their expected and actual invoice amounts."
+    },
+    {
+      "project": "TKT8-PRIC",
+      "component": "price-list-sync",
+      "priority": "P3",
+      "situation": "This service synchronizes price list changes from the CRM to the billing engine via nightly batch jobs. It frequently logs warning W-105 'StalePriceVersion' when the CRM cache is not refreshed before the sync window. While rarely causing hard failures, it can lead to stale pricing data being applied to new subscriptions created just after the sync completes."
+    },
+    {
+      "project": "TKT8-DISC",
+      "component": "discount-engine",
+      "priority": "P2",
+      "situation": "The discount engine applies promotional codes, loyalty credits, and negotiated enterprise discounts to invoices. It recently encountered an infinite loop bug when applying overlapping discount types (e.g., percentage and fixed amount) on the same line item. This issue was identified in staging tests for the Black Friday campaign and must be resolved before the production rollout scheduled for November 1st."
+    },
+    {
+      "project": "TKT8-TAX",
+      "component": "tax-calculator",
+      "priority": "P1",
+      "situation": "This component calculates VAT, GST, and sales tax based on customer location and product type using the Avalara API. It is currently returning incorrect jurisdiction codes for customers in Canadian provinces, leading to under-reporting of tax liabilities. The error is specific to the v3.1 update and has been flagged by the compliance team as a critical regulatory risk."
+    },
+    {
+      "project": "TKT8-PORT",
+      "component": "customer-portal",
+      "priority": "P3",
+      "situation": "The self-service customer portal allows users to view invoices, update payment methods, and download past statements. It experiences slow load times (over 5 seconds) for accounts with more than 100 historical invoices. Performance degradation is most noticeable during month-end close when support agents assist customers with billing questions, causing increased hold times."
+    },
+    {
+      "project": "TKT8-EXP",
+      "component": "data-export",
+      "priority": "P4",
+      "situation": "This module enables finance teams to export billing data to CSV and Excel formats for external accounting software. It occasionally truncates long invoice numbers in the exported files, leading to data integrity issues in QuickBooks and Xero integrations. The problem is intermittent and only occurs when exporting datasets larger than 50,000 rows, making it difficult to reproduce consistently."
+    }
+  ]
+}

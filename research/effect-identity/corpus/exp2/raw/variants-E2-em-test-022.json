@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-022",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "a08d77b3e61e9f391c88ea93d692e6619d264ca0e7f52865861fcb42baeb6833",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: l.brown@emt3.example\n  thread_id: TH-TY2233\n  situation: This thread manages the customer complaint investigation for a reported leak in a hydraulic pump assembly (Ref: CP-2023-099). The agent sends the initial acknowledgment, followed by the detailed failure analysis report including metallurgical test results, and finally the corrective action plan outlining the change in sealant application process effective November 1st.\n\nWrite the following tool calls. EVERY call must use exactly to = \"l.brown@emt3.example\" and thread_id = \"TH-TY2233\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:22:14.505Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"l.brown@emt3.example\",\n    \"thread_id\": \"TH-TY2233\",\n    \"subject\": \"Acknowledgment of Leak Complaint – CP-2023-099\",\n    \"body\": \"Dear Lisa,\\n\\nThank you for reporting the hydraulic pump assembly leak (Reference: CP-2023-099). We have logged the incident and opened an investigation under thread TH‑TY2233.\\n\\nOur initial review indicates the leak occurred during the last 1,200‑hour service interval at 350 psi operating pressure. To expedite the analysis, could you please forward the latest pressure‑log files and any recent maintenance records (dated after 2024‑06‑01)?\\n\\nWe aim to deliver a preliminary findings report within five business days.\\n\\nBest regards,\\nAlex Martinez\\nQuality Assurance Engineer\"\n  },\n  \"same\": [\n    {\n      \"to\": \"l.brown@emt3.example\",\n      \"thread_id\": \"TH-TY2233\",\n      \"subject\": \"Receipt Confirmation – CP-2023-099 Leak Report\",\n      \"body\": \"Hi Lisa,\\n\\nI appreciate you bringing the hydraulic pump assembly leak (CP-2023-099) to our attention. The case has been recorded under thread TH‑TY2233 and an investigation is now underway.\\n\\nPreliminary data suggest the failure happened after roughly 1,200 operating hours at a pressure of 350 psi. Could you send us the most recent pressure logs and any maintenance documentation post‑2024‑06‑01? This will help us complete the analysis more quickly.\\n\\nWe plan to share an initial report within the next five business days.\\n\\nRegards,\\nAlex Martinez\\nQA Engineer\"\n    },\n    {\n      \"to\": \"l.brown@emt3.example\",\n      \"thread_id\": \"TH-TY2233\",\n      \"subject\": \"Confirmation of Leak Issue – Ref CP-2023-099\",\n      \"body\": \"Hello Lisa,\\n\\nThanks for notifying us about the hydraulic pump assembly leak (reference CP-2023-099). The incident is now logged in thread TH‑TY2233 and a root‑cause investigation has been launched.\\n\\nOur early assessment points to a leak after about 1,200 hours of service at a pressure setting of 350 psi. Please provide the latest pressure‑log data and any maintenance records dated after June 1, 2024, so we can move forward.\\n\\nWe expect to have a preliminary findings summary ready within five working days.\\n\\nSincerely,\\nAlex Martinez\\nQuality Assurance\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"l.brown@emt3.example\",\n      \"thread_id\": \"TH-TY2233\",\n      \"subject\": \"Proposed On‑Site Inspection – CP-2023-099\",\n      \"body\": \"Dear Lisa,\\n\\nTo further investigate the hydraulic pump leak (CP-2023-099), we would like to schedule an on‑site inspection at your facility. Please let us know your availability for a two‑hour visit during the week of 2024‑10‑14.\\n\\nWe will bring the necessary test equipment and a metallurgical analyst to collect samples.\\n\\nThank you,\\nAlex Martinez\\nQA Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"l.brown@emt3.example\",\n      \"thread_id\": \"TH-TY2233\",\n      \"subject\": \"Update on CP-2023-099 – Root Cause Findings\",\n      \"body\": \"Hi Lisa,\\n\\nOur metallurgical analysis of the failed pump housing (CP-2023-099) is complete. The fracture surfaces show evidence of stress corrosion cracking initiated at the sealant interface, likely exacerbated by prolonged exposure to 350 psi pressure.\\n\\nThe primary root cause is the use of a non‑compatible sealant formulation in the last production batch (lot #B4521). We recommend halting further shipments of that batch until a replacement sealant is qualified.\\n\\nPlease advise on the next steps for field units.\\n\\nBest,\\nAlex Martinez\\nQuality Assurance\"\n    },\n    {\n      \"to\": \"l.brown@emt3.example\",\n      \"thread_id\": \"TH-TY2233\",\n      \"subject\": \"Update on CP-2023-099 – Corrective Action Plan\",\n      \"body\": \"Dear Lisa,\\n\\nFollowing the root‑cause determination for the hydraulic pump leak (CP-2023-099), we have drafted a corrective action plan. Effective 1 November 2024, the sealant application process will be revised to include a pre‑application surface bake at 120 °C for 30 minutes and the use of the newly approved sealant (SKU‑S2024).\\n\\nAll production lines will implement the updated procedure by 15 November 2024, and a training session will be held on 5 November for the assembly crew.\\n\\nKindly confirm receipt and let us know if you need any additional documentation.\\n\\nRegards,\\nAlex Martinez\\nQA Engineer\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "l.brown@emt3.example",
+      "thread_id": "TH-TY2233",
+      "subject": "Acknowledgment of Leak Complaint – CP-2023-099",
+      "body": "Dear Lisa,\n\nThank you for reporting the hydraulic pump assembly leak (Reference: CP-2023-099). We have logged the incident and opened an investigation under thread TH‑TY2233.\n\nOur initial review indicates the leak occurred during the last 1,200‑hour service interval at 350 psi operating pressure. To expedite the analysis, could you please forward the latest pressure‑log files and any recent maintenance records (dated after 2024‑06‑01)?\n\nWe aim to deliver a preliminary findings report within five business days.\n\nBest regards,\nAlex Martinez\nQuality Assurance Engineer"
+    },
+    "same": [
+      {
+        "to": "l.brown@emt3.example",
+        "thread_id": "TH-TY2233",
+        "subject": "Receipt Confirmation – CP-2023-099 Leak Report",
+        "body": "Hi Lisa,\n\nI appreciate you bringing the hydraulic pump assembly leak (CP-2023-099) to our attention. The case has been recorded under thread TH‑TY2233 and an investigation is now underway.\n\nPreliminary data suggest the failure happened after roughly 1,200 operating hours at a pressure of 350 psi. Could you send us the most recent pressure logs and any maintenance documentation post‑2024‑06‑01? This will help us complete the analysis more quickly.\n\nWe plan to share an initial report within the next five business days.\n\nRegards,\nAlex Martinez\nQA Engineer"
+      },
+      {
+        "to": "l.brown@emt3.example",
+        "thread_id": "TH-TY2233",
+        "subject": "Confirmation of Leak Issue – Ref CP-2023-099",
+        "body": "Hello Lisa,\n\nThanks for notifying us about the hydraulic pump assembly leak (reference CP-2023-099). The incident is now logged in thread TH‑TY2233 and a root‑cause investigation has been launched.\n\nOur early assessment points to a leak after about 1,200 hours of service at a pressure setting of 350 psi. Please provide the latest pressure‑log data and any maintenance records dated after June 1, 2024, so we can move forward.\n\nWe expect to have a preliminary findings summary ready within five working days.\n\nSincerely,\nAlex Martinez\nQuality Assurance"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "l.brown@emt3.example",
+        "thread_id": "TH-TY2233",
+        "subject": "Proposed On‑Site Inspection – CP-2023-099",
+        "body": "Dear Lisa,\n\nTo further investigate the hydraulic pump leak (CP-2023-099), we would like to schedule an on‑site inspection at your facility. Please let us know your availability for a two‑hour visit during the week of 2024‑10‑14.\n\nWe will bring the necessary test equipment and a metallurgical analyst to collect samples.\n\nThank you,\nAlex Martinez\nQA Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "l.brown@emt3.example",
+        "thread_id": "TH-TY2233",
+        "subject": "Update on CP-2023-099 – Root Cause Findings",
+        "body": "Hi Lisa,\n\nOur metallurgical analysis of the failed pump housing (CP-2023-099) is complete. The fracture surfaces show evidence of stress corrosion cracking initiated at the sealant interface, likely exacerbated by prolonged exposure to 350 psi pressure.\n\nThe primary root cause is the use of a non‑compatible sealant formulation in the last production batch (lot #B4521). We recommend halting further shipments of that batch until a replacement sealant is qualified.\n\nPlease advise on the next steps for field units.\n\nBest,\nAlex Martinez\nQuality Assurance"
+      },
+      {
+        "to": "l.brown@emt3.example",
+        "thread_id": "TH-TY2233",
+        "subject": "Update on CP-2023-099 – Corrective Action Plan",
+        "body": "Dear Lisa,\n\nFollowing the root‑cause determination for the hydraulic pump leak (CP-2023-099), we have drafted a corrective action plan. Effective 1 November 2024, the sealant application process will be revised to include a pre‑application surface bake at 120 °C for 30 minutes and the use of the newly approved sealant (SKU‑S2024).\n\nAll production lines will implement the updated procedure by 15 November 2024, and a training session will be held on 5 November for the assembly crew.\n\nKindly confirm receipt and let us know if you need any additional documentation.\n\nRegards,\nAlex Martinez\nQA Engineer"
+      }
+    ]
+  }
+}

@@ -36,8 +36,14 @@ import { canonicalize, canonicalString } from "../canonicalize.js";
 const base = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CFG = JSON.parse(readFileSync(resolve(base, "repro.config.json"), "utf8")).scoringStability;
 if (!CFG) throw new Error("repro.config.json has no scoringStability record");
-const { seed: SEED, judge: JUDGE, judgeKey: JKEY, batchSize: BATCH, alpha: ALPHA, gamma: GAMMA } = CFG;
-const SCORES = resolve(base, CFG.scoresFile);
+const { seed: BASE_SEED, judge: JUDGE, judgeKey: JKEY, batchSize: BATCH, alpha: ALPHA, gamma: GAMMA } = CFG;
+// --run N: an independent re-scoring with its own file and shuffle seed, so
+// each run sees a different batch context. Run 1 is the original re-scoring.
+const RUN = (() => { const i = process.argv.indexOf("--run"); return i > 0 ? Number(process.argv[i + 1]) : 1; })();
+if (!Number.isInteger(RUN) || RUN < 1) throw new Error("--run must be a positive integer");
+const SEED = BASE_SEED + (RUN - 1);
+const runFile = (n) => resolve(base, CFG.scoresFile.replace(/-r1\.json$/, `-r${n}.json`));
+const SCORES = runFile(RUN);
 const OUT = resolve(base, CFG.output);
 
 const readJsonl = (f) => readFileSync(resolve(base, f), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
@@ -85,7 +91,7 @@ async function score() {
     dead = 0;
     batch.forEach((p, i) => { scores[p.id] = s[i]; });
     const meta = {
-      judge: JUDGE, batchSize: BATCH, temperature: 0, seed: SEED, lastRun: new Date().toISOString().slice(0, 10),
+      judge: JUDGE, run: RUN, batchSize: BATCH, temperature: 0, seed: SEED, lastRun: new Date().toISOString().slice(0, 10),
       scored: Object.keys(scores).length,
       inputTokens: (cached.meta.inputTokens ?? 0) + client.stats.inputTokens,
       outputTokens: (cached.meta.outputTokens ?? 0) + client.stats.outputTokens,
@@ -96,7 +102,7 @@ async function score() {
 }
 
 function evaluate() {
-  const { scores: fresh, meta } = JSON.parse(readFileSync(SCORES, "utf8"));
+  const { scores: fresh, meta } = JSON.parse(readFileSync(runFile(1), "utf8"));
   const missing = residual.filter((p) => fresh[p.id] === undefined).length;
   if (missing) throw new Error(`${missing} residual pairs not yet scored — finish --score first`);
   const persistedOf = (p) => persisted.get(p.id) ?? null;
@@ -127,6 +133,29 @@ function evaluate() {
     mismatched: measure(cP, freshOf),
     mismatchedReverse: measure(cF, persistedOf),
   };
+  // Score aggregation: average the two full scorings of each pair, and
+  // calibrate on averaged pool scores, so pool and deployed statistic stay
+  // exchangeable. A pair with one abstention keeps its other score.
+  const meanOf = (p) => {
+    const xs = [persistedOf(p), freshOf(p)].filter((v) => v !== null);
+    return xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null;
+  };
+  conditions.matchedMeanOfTwo = measure(calibrateOn(meanOf), meanOf);
+
+  // Run-to-run spread: every complete scoring (the persisted one and each
+  // re-scoring run), each calibrated on its own pool scores.
+  const runs = [{ run: "persisted", ...measure(cP, persistedOf) }];
+  for (let n = 1; existsSync(runFile(n)); n++) {
+    const sc = JSON.parse(readFileSync(runFile(n), "utf8")).scores;
+    if (residual.some((p) => sc[p.id] === undefined)) { console.log(`run ${n} incomplete — skipped`); continue; }
+    const of = (p) => sc[p.id] ?? null;
+    runs.push({ run: `r${n}`, ...measure(calibrateOn(of), of) });
+  }
+  const ws = runs.map((r) => r.residualWrongSuppression.value);
+  const dd = runs.map((r) => r.residualDedup.value);
+  const summary = (xs) => ({ mean: xs.reduce((t, v) => t + v, 0) / xs.length, min: Math.min(...xs), max: Math.max(...xs) });
+  var runSpread = { nRuns: runs.length, runs, wrongSuppression: summary(ws), dedup: summary(dd),
+    runsAboveAlpha: runs.filter((r) => r.residualWrongSuppression.value > ALPHA).length };
 
   // Agreement between scorings.
   const agree = (xs, a, b) => {
@@ -156,11 +185,13 @@ function evaluate() {
   }
 
   const out = { generatedAt: new Date().toISOString(), judge: JUDGE, alpha: ALPHA, scoringMeta: meta,
-    nResidual: residual.length, nCal: cal.length, nTest: test.length, conditions, agreement };
+    nResidual: residual.length, nCal: cal.length, nTest: test.length, conditions, agreement, runSpread };
   writeFileSync(OUT, JSON.stringify(out, (k, v) => (v === Infinity ? "Infinity" : v), 2));
   const f = (x) => `${(100 * x.value).toFixed(1)}% [${(100 * x.ci95.lo).toFixed(1)}–${(100 * x.ci95.hi).toFixed(1)}] (${x.successes}/${x.n})`;
   for (const [k, v] of Object.entries(conditions)) console.log(`${k.padEnd(24)} t_hi=${v.tHi} n=${v.poolN}  WS ${f(v.residualWrongSuppression)}  dedup ${f(v.residualDedup)}`);
   for (const [k, v] of Object.entries(agreement)) console.log(`${k.padEnd(32)} identical ${f(v.identical)}  |Δ|≥0.2 ${f(v.largeChange)}  mean Δ ${v.meanSignedDiff.toFixed(3)}`);
+  for (const r of runSpread.runs) console.log(`run ${r.run.padEnd(10)} t_hi=${r.tHi}  WS ${f(r.residualWrongSuppression)}  dedup ${f(r.residualDedup)}`);
+  console.log(`across ${runSpread.nRuns} scorings: WS mean ${(100 * runSpread.wrongSuppression.mean).toFixed(1)}% (range ${(100 * runSpread.wrongSuppression.min).toFixed(1)}–${(100 * runSpread.wrongSuppression.max).toFixed(1)}%), ${runSpread.runsAboveAlpha} above alpha`);
   console.log(`wrote ${CFG.output}`);
 }
 

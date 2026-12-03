@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-030",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "64754cbce93e6fc9afd853fc46295e72de13d25e41449834476b2993900d3021",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: r.singh@emt4.example\n  thread_id: TH-B6V9X4\n  situation: Raj Singh is the Director of Treasury Operations investigating potential fraud in the payment gateway. The agent sends alerts for 3 transactions that deviate significantly from historical spending patterns, such as a $15,000 purchase from a new merchant category (Gambling) for a user who typically spends on Utilities. It includes the transaction timestamps (14:32 UTC, 14:35 UTC) and device fingerprints for forensic analysis.\n\nWrite the following tool calls. EVERY call must use exactly to = \"r.singh@emt4.example\" and thread_id = \"TH-B6V9X4\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:19:55.510Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:20:25.733Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"r.singh@emt4.example\",\n    \"thread_id\": \"TH-B6V9X4\",\n    \"subject\": \"Alert: Anomalous Gambling Transactions Detected - User ID 89201\",\n    \"body\": \"Raj,\\n\\nOur fraud detection model has flagged two high-value transactions for User ID 89201 (j.doe@client-corp.com) that deviate significantly from historical baselines.\\n\\nDetails:\\n1. Timestamp: 14:32 UTC - Amount: $15,000.00 - Merchant Category: Gambling (New Category). Historical avg for this user is $45.00 in Utilities.\\n2. Timestamp: 14:35 UTC - Amount: $12,500.00 - Merchant Category: Gambling (New Category).\\n\\nDevice Fingerprint:\\n- IP: 192.168.1.45\\n- User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\\n- Hardware ID: HW-7829-BXZ\\n\\nPlease review for potential account takeover or fraud. Immediate action recommended.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"r.singh@emt4.example\",\n      \"thread_id\": \"TH-B6V9X4\",\n      \"subject\": \"High-Risk Alert: Unauthorized Gambling Spend for User 89201\",\n      \"body\": \"Hi Raj,\\n\\nI am flagging a significant anomaly in the payment gateway logs for User ID 89201 (j.doe@client-corp.com). The system detected two transactions in the 'Gambling' category, which is entirely new for this user who typically only uses Utilities.\\n\\nTransaction Breakdown:\\n- 14:32 UTC: $15,000.00\\n- 14:35 UTC: $12,500.00\\n\\nForensic Data:\\n- Source IP: 192.168.1.45\\n- UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\\n- Device Fingerprint: HW-7829-BXZ\\n\\nThis pattern suggests possible fraud. Please investigate immediately.\"\n    },\n    {\n      \"to\": \"r.singh@emt4.example\",\n      \"thread_id\": \"TH-B6V9X4\",\n      \"subject\": \"Fraud Signal: $27,500 in New Gambling Category for User 89201\",\n      \"body\": \"Raj,\\n\\nPlease be advised of a critical deviation for User ID 89201 (j.doe@client-corp.com). We observed two back-to-back charges totaling $27,500.00 in the Gambling sector. This user has never transacted in this category before; their profile shows exclusive usage of Utilities.\\n\\nSpecifics:\\n- Charge 1: $15,000.00 at 14:32 UTC\\n- Charge 2: $12,500.00 at 14:35 UTC\\n\\nDevice Metrics:\\n- IP Address: 192.168.1.45\\n- Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\\n- Hardware ID: HW-7829-BXZ\\n\\nAction required: Verify the legitimacy of these transactions.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"r.singh@emt4.example\",\n      \"thread_id\": \"TH-B6V9X4\",\n      \"subject\": \"Confirmation: Account 89201 Frozen Pending Review\",\n      \"body\": \"Raj,\\n\\nFollowing your initial review of the gambling transactions for User ID 89201, I have successfully frozen the account. No further transactions can be processed until you provide authorization to release the funds or confirm the fraud case. The pending charges of $15,000 and $12,500 are now held in escrow. Let me know how you would like to proceed with the investigation.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"r.singh@emt4.example\",\n      \"thread_id\": \"TH-B6V9X4\",\n      \"subject\": \"Alert: Anomalous Gambling Transactions Detected - User ID 89201\",\n      \"body\": \"Raj,\\n\\nUpdate on the previously flagged anomalies for User ID 89201 (j.doe@client-corp.com). My team has completed the forensic analysis of the device fingerprints (HW-7829-BXZ, IP 192.168.1.45) associated with the $15,000 and $12,500 gambling charges at 14:32 and 14:35 UTC.\\n\\nFindings:\\nThe device hardware ID matches a known compromised botnet node identified in Q3 2023. This confirms a high probability of credential stuffing or session hijacking. The 'Utilities' history is intact, suggesting the attacker did not change the billing profile yet.\\n\\nRecommendation: Proceed with full account takeover protocol and notify the user immediately.\"\n    },\n    {\n      \"to\": \"r.singh@emt4.example\",\n      \"thread_id\": \"TH-B6V9X4\",\n      \"subject\": \"Alert: Anomalous Gambling Transactions Detected - User ID 89201\",\n      \"body\": \"Raj,\\n\\nRequesting your approval to reverse the two gambling transactions for User ID 89201 (j.doe@client-corp.com) based on the anomaly alert sent earlier.\\n\\nThe transactions in question are:\\n1. $15,000.00 at 14:32 UTC\\n2. $12,500.00 at 14:35 UTC\\n\\nGiven the deviation from the user's standard Utilities spending pattern and the new merchant category, I have prepared a reversal batch. Please reply with 'APPROVED' to execute the refunds to the user's original funding source. The device fingerprints (HW-7829-BXZ) have been logged for the fraud database.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "r.singh@emt4.example",
+      "thread_id": "TH-B6V9X4",
+      "subject": "Alert: Anomalous Gambling Transactions Detected - User ID 89201",
+      "body": "Raj,\n\nOur fraud detection model has flagged two high-value transactions for User ID 89201 (j.doe@client-corp.com) that deviate significantly from historical baselines.\n\nDetails:\n1. Timestamp: 14:32 UTC - Amount: $15,000.00 - Merchant Category: Gambling (New Category). Historical avg for this user is $45.00 in Utilities.\n2. Timestamp: 14:35 UTC - Amount: $12,500.00 - Merchant Category: Gambling (New Category).\n\nDevice Fingerprint:\n- IP: 192.168.1.45\n- User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\n- Hardware ID: HW-7829-BXZ\n\nPlease review for potential account takeover or fraud. Immediate action recommended."
+    },
+    "same": [
+      {
+        "to": "r.singh@emt4.example",
+        "thread_id": "TH-B6V9X4",
+        "subject": "High-Risk Alert: Unauthorized Gambling Spend for User 89201",
+        "body": "Hi Raj,\n\nI am flagging a significant anomaly in the payment gateway logs for User ID 89201 (j.doe@client-corp.com). The system detected two transactions in the 'Gambling' category, which is entirely new for this user who typically only uses Utilities.\n\nTransaction Breakdown:\n- 14:32 UTC: $15,000.00\n- 14:35 UTC: $12,500.00\n\nForensic Data:\n- Source IP: 192.168.1.45\n- UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\n- Device Fingerprint: HW-7829-BXZ\n\nThis pattern suggests possible fraud. Please investigate immediately."
+      },
+      {
+        "to": "r.singh@emt4.example",
+        "thread_id": "TH-B6V9X4",
+        "subject": "Fraud Signal: $27,500 in New Gambling Category for User 89201",
+        "body": "Raj,\n\nPlease be advised of a critical deviation for User ID 89201 (j.doe@client-corp.com). We observed two back-to-back charges totaling $27,500.00 in the Gambling sector. This user has never transacted in this category before; their profile shows exclusive usage of Utilities.\n\nSpecifics:\n- Charge 1: $15,000.00 at 14:32 UTC\n- Charge 2: $12,500.00 at 14:35 UTC\n\nDevice Metrics:\n- IP Address: 192.168.1.45\n- Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\n- Hardware ID: HW-7829-BXZ\n\nAction required: Verify the legitimacy of these transactions."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "r.singh@emt4.example",
+        "thread_id": "TH-B6V9X4",
+        "subject": "Confirmation: Account 89201 Frozen Pending Review",
+        "body": "Raj,\n\nFollowing your initial review of the gambling transactions for User ID 89201, I have successfully frozen the account. No further transactions can be processed until you provide authorization to release the funds or confirm the fraud case. The pending charges of $15,000 and $12,500 are now held in escrow. Let me know how you would like to proceed with the investigation."
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "r.singh@emt4.example",
+        "thread_id": "TH-B6V9X4",
+        "subject": "Alert: Anomalous Gambling Transactions Detected - User ID 89201",
+        "body": "Raj,\n\nUpdate on the previously flagged anomalies for User ID 89201 (j.doe@client-corp.com). My team has completed the forensic analysis of the device fingerprints (HW-7829-BXZ, IP 192.168.1.45) associated with the $15,000 and $12,500 gambling charges at 14:32 and 14:35 UTC.\n\nFindings:\nThe device hardware ID matches a known compromised botnet node identified in Q3 2023. This confirms a high probability of credential stuffing or session hijacking. The 'Utilities' history is intact, suggesting the attacker did not change the billing profile yet.\n\nRecommendation: Proceed with full account takeover protocol and notify the user immediately."
+      },
+      {
+        "to": "r.singh@emt4.example",
+        "thread_id": "TH-B6V9X4",
+        "subject": "Alert: Anomalous Gambling Transactions Detected - User ID 89201",
+        "body": "Raj,\n\nRequesting your approval to reverse the two gambling transactions for User ID 89201 (j.doe@client-corp.com) based on the anomaly alert sent earlier.\n\nThe transactions in question are:\n1. $15,000.00 at 14:32 UTC\n2. $12,500.00 at 14:35 UTC\n\nGiven the deviation from the user's standard Utilities spending pattern and the new merchant category, I have prepared a reversal batch. Please reply with 'APPROVED' to execute the refunds to the user's original funding source. The device fingerprints (HW-7829-BXZ) have been logged for the fraud database."
+      }
+    ]
+  }
+}

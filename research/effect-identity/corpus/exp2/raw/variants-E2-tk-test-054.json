@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-054",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "5d84bf4dc81e74ecad1a8afa36287c7d814df9c37090b67684023e80bb674b50",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT8-TAX\n  component: tax-calculator\n  priority: P1\n  situation: This component calculates VAT, GST, and sales tax based on customer location and product type using the Avalara API. It is currently returning incorrect jurisdiction codes for customers in Canadian provinces, leading to under-reporting of tax liabilities. The error is specific to the v3.1 update and has been flagged by the compliance team as a critical regulatory risk.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT8-TAX\", component = \"tax-calculator\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:43:42.766Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:44:06.250Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT8-TAX\",\n    \"component\": \"tax-calculator\",\n    \"priority\": \"P1\",\n    \"title\": \"VAT jurisdiction codes incorrect for Canadian provinces in v3.1\",\n    \"description\": \"Since the v3.1 update deployed on 2023-10-24, the tax-calculator is returning incorrect jurisdiction codes for customers located in Ontario and Quebec. Specifically, requests to the Avalara API are being tagged with 'US-Federal' instead of the correct 'CA-ON' or 'CA-QC' codes. This results in under-reporting of GST/HST liabilities. Error log shows: 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal'. Affected customer: Acme Corp (Site: Toronto). Compliance has flagged this as a critical regulatory risk.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT8-TAX\",\n      \"component\": \"tax-calculator\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical: Wrong tax jurisdictions for ON and QC customers post-v3.1\",\n      \"description\": \"The compliance team has identified a critical issue where the tax-calculator is misidentifying Canadian provinces following the v3.1 release on 2023-10-24. Customers in Ontario and Quebec are being assigned 'US-Federal' jurisdiction codes by the Avalara integration rather than 'CA-ON' or 'CA-QC'. This leads to significant under-reporting of tax liabilities. The error is consistent for customer Acme Corp (Toronto site) and manifests as 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal' in the logs.\"\n    },\n    {\n      \"project\": \"TKT8-TAX\",\n      \"component\": \"tax-calculator\",\n      \"priority\": \"P1\",\n      \"title\": \"Avalara API returning US-Federal codes for Canadian provinces (v3.1 bug)\",\n      \"description\": \"Post-deployment of v3.1 (2023-10-24), the tax-calculator component is failing to map customer locations in Ontario and Quebec to the correct Avalara jurisdiction codes. Instead of 'CA-ON' or 'CA-QC', the system is sending 'US-Federal', causing compliance violations and under-reported tax liabilities. This was observed in the Acme Corp account (Toronto). The specific error logged is 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal'. Immediate fix required to address regulatory risk.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT8-TAX\",\n      \"component\": \"tax-calculator\",\n      \"priority\": \"P1\",\n      \"title\": \"Avalara API timeouts causing 502 errors during peak hours\",\n      \"description\": \"The tax-calculator is experiencing frequent 502 Bad Gateway errors when calling the Avalara API between 14:00 and 16:00 UTC. This is causing transaction failures for all customers, not just specific regions. The error is unrelated to jurisdiction codes; the API is simply timing out after 30 seconds. Logs show 'ConnectionTimeout: Avalara API did not respond within 30s'. This is a performance issue, not a data accuracy issue.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT8-TAX\",\n      \"component\": \"tax-calculator\",\n      \"priority\": \"P1\",\n      \"title\": \"VAT jurisdiction codes incorrect for Canadian provinces in v3.1 (Rounding Error)\",\n      \"description\": \"While the jurisdiction codes for Ontario and Quebec are now correct since the v3.1 patch, the tax amounts calculated for these regions are still under-reported by roughly 0.5%. The issue is not the jurisdiction code itself, but a floating-point rounding error in the tax rate multiplication for GST/HST combined rates. Customers in Ontario (Acme Corp, Toronto) are seeing final tax amounts that are $0.02 to $0.05 lower than expected. Logs show: 'CalculationDiscrepancy: Expected 13.00, Received 12.98'. This is a calculation logic bug, not a jurisdiction mapping issue.\"\n    },\n    {\n      \"project\": \"TKT8-TAX\",\n      \"component\": \"tax-calculator\",\n      \"priority\": \"P1\",\n      \"title\": \"VAT jurisdiction codes incorrect for Canadian provinces in v3.1 (Caching Stale Data)\",\n      \"description\": \"The tax-calculator is returning outdated jurisdiction mappings for customers in British Columbia and Alberta. While Ontario and Quebec are fixed, BC and AB customers are still receiving pre-v3.1 jurisdiction codes from the local cache. The cache is not invalidating properly when the Avalara master data updates. This causes incorrect tax calculations for western Canadian customers. Error log: 'CacheMismatch: Local code CA-BC-2022 vs Remote code CA-BC-2023'. This is a cache invalidation failure, distinct from the direct API mapping error in the original ticket.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT8-TAX",
+      "component": "tax-calculator",
+      "priority": "P1",
+      "title": "VAT jurisdiction codes incorrect for Canadian provinces in v3.1",
+      "description": "Since the v3.1 update deployed on 2023-10-24, the tax-calculator is returning incorrect jurisdiction codes for customers located in Ontario and Quebec. Specifically, requests to the Avalara API are being tagged with 'US-Federal' instead of the correct 'CA-ON' or 'CA-QC' codes. This results in under-reporting of GST/HST liabilities. Error log shows: 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal'. Affected customer: Acme Corp (Site: Toronto). Compliance has flagged this as a critical regulatory risk."
+    },
+    "same": [
+      {
+        "project": "TKT8-TAX",
+        "component": "tax-calculator",
+        "priority": "P1",
+        "title": "Critical: Wrong tax jurisdictions for ON and QC customers post-v3.1",
+        "description": "The compliance team has identified a critical issue where the tax-calculator is misidentifying Canadian provinces following the v3.1 release on 2023-10-24. Customers in Ontario and Quebec are being assigned 'US-Federal' jurisdiction codes by the Avalara integration rather than 'CA-ON' or 'CA-QC'. This leads to significant under-reporting of tax liabilities. The error is consistent for customer Acme Corp (Toronto site) and manifests as 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal' in the logs."
+      },
+      {
+        "project": "TKT8-TAX",
+        "component": "tax-calculator",
+        "priority": "P1",
+        "title": "Avalara API returning US-Federal codes for Canadian provinces (v3.1 bug)",
+        "description": "Post-deployment of v3.1 (2023-10-24), the tax-calculator component is failing to map customer locations in Ontario and Quebec to the correct Avalara jurisdiction codes. Instead of 'CA-ON' or 'CA-QC', the system is sending 'US-Federal', causing compliance violations and under-reported tax liabilities. This was observed in the Acme Corp account (Toronto). The specific error logged is 'InvalidJurisdictionCode: Expected CA-ON, received US-Federal'. Immediate fix required to address regulatory risk."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT8-TAX",
+        "component": "tax-calculator",
+        "priority": "P1",
+        "title": "Avalara API timeouts causing 502 errors during peak hours",
+        "description": "The tax-calculator is experiencing frequent 502 Bad Gateway errors when calling the Avalara API between 14:00 and 16:00 UTC. This is causing transaction failures for all customers, not just specific regions. The error is unrelated to jurisdiction codes; the API is simply timing out after 30 seconds. Logs show 'ConnectionTimeout: Avalara API did not respond within 30s'. This is a performance issue, not a data accuracy issue."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT8-TAX",
+        "component": "tax-calculator",
+        "priority": "P1",
+        "title": "VAT jurisdiction codes incorrect for Canadian provinces in v3.1 (Rounding Error)",
+        "description": "While the jurisdiction codes for Ontario and Quebec are now correct since the v3.1 patch, the tax amounts calculated for these regions are still under-reported by roughly 0.5%. The issue is not the jurisdiction code itself, but a floating-point rounding error in the tax rate multiplication for GST/HST combined rates. Customers in Ontario (Acme Corp, Toronto) are seeing final tax amounts that are $0.02 to $0.05 lower than expected. Logs show: 'CalculationDiscrepancy: Expected 13.00, Received 12.98'. This is a calculation logic bug, not a jurisdiction mapping issue."
+      },
+      {
+        "project": "TKT8-TAX",
+        "component": "tax-calculator",
+        "priority": "P1",
+        "title": "VAT jurisdiction codes incorrect for Canadian provinces in v3.1 (Caching Stale Data)",
+        "description": "The tax-calculator is returning outdated jurisdiction mappings for customers in British Columbia and Alberta. While Ontario and Quebec are fixed, BC and AB customers are still receiving pre-v3.1 jurisdiction codes from the local cache. The cache is not invalidating properly when the Avalara master data updates. This causes incorrect tax calculations for western Canadian customers. Error log: 'CacheMismatch: Local code CA-BC-2022 vs Remote code CA-BC-2023'. This is a cache invalidation failure, distinct from the direct API mapping error in the original ticket."
+      }
+    ]
+  }
+}

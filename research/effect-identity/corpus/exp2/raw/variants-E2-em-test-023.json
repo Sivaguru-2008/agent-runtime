@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-023",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "0f4863f256babfd77f17d7a73317b21c7237ec9f3f302490d54fa041322ec495",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: a.lee@emt3.example\n  thread_id: TH-ZX5566\n  situation: The agent handles the approval workflow for new supplier qualifications with the Quality Systems Manager. Emails include the submission of the supplier's ISO 9001 certificate, the internal audit checklist completion status, and the final sign-off request after the on-site inspection revealed minor documentation gaps that have since been rectified.\n\nWrite the following tool calls. EVERY call must use exactly to = \"a.lee@emt3.example\" and thread_id = \"TH-ZX5566\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:08:08.208Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:08:15.802Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"a.lee@emt3.example\",\n    \"thread_id\": \"TH-ZX5566\",\n    \"subject\": \"Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)\",\n    \"body\": \"Hi Alex,\\n\\nFollowing the on-site inspection conducted on Oct 12, I am writing to confirm that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\\n\\nPlease proceed with the final sign-off for the supplier qualification file. Once you approve, I will update the ERP status to 'Active' and notify the procurement team.\\n\\nBest regards,\\n\\nJordan Smith\\nQuality Systems Coordinator\"\n  },\n  \"same\": [\n    {\n      \"to\": \"a.lee@emt3.example\",\n      \"thread_id\": \"TH-ZX5566\",\n      \"subject\": \"Request for Final Approval: Apex Components Supplier Qualification\",\n      \"body\": \"Hello Alex,\\n\\nI am reaching out to request your final sign-off on the Apex Components qualification. As noted after the Oct 12 site visit, the initial documentation gaps concerning torque wrench calibration logs have been resolved. The vendor has supplied the corrected records, and I have confirmed they meet all requirements on our internal audit checklist.\\n\\nCould you please approve the file so I can activate the supplier status in the ERP system and inform procurement?\\n\\nThanks,\\n\\nJordan Smith\\nQuality Systems Coordinator\"\n    },\n    {\n      \"to\": \"a.lee@emt3.example\",\n      \"thread_id\": \"TH-ZX5566\",\n      \"subject\": \"Apex Components: Documentation Gaps Rectified - Ready for Sign-Off\",\n      \"body\": \"Hi Alex,\\n\\nThe minor discrepancies found during the Oct 12 on-site inspection for Apex Components have been addressed. Specifically, the calibration logs for the torque wrenches were missing, but the supplier has since provided the updated documentation. I have reviewed these against our internal audit checklist and confirmed compliance.\\n\\nI am now requesting your final sign-off to complete the qualification process. Upon your approval, I will mark the supplier as active in the ERP and notify the buying team.\\n\\nRegards,\\n\\nJordan Smith\\nQuality Systems Coordinator\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"a.lee@emt3.example\",\n      \"thread_id\": \"TH-ZX5566\",\n      \"subject\": \"Reminder: Internal Audit Checklist Due for Q3 Review\",\n      \"body\": \"Hi Alex,\\n\\nJust a quick reminder that the internal audit checklists for the Q3 supplier reviews are due for your signature by end of day tomorrow. I have uploaded the pending files to the shared drive under 'Q3 Compliance' for your review.\\n\\nPlease let me know if you need any clarification on the specific findings.\\n\\nThanks,\\n\\nJordan\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"a.lee@emt3.example\",\n      \"thread_id\": \"TH-ZX5566\",\n      \"subject\": \"Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)\",\n      \"body\": \"Hi Alex,\\n\\nFollowing the on-site inspection conducted on Oct 12, I am writing to inform you that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\\n\\nPlease note that while the documentation is now complete, the physical inspection of the new warehouse facility is still pending for next week. I will send a separate request for sign-off on that portion once the visit is complete.\\n\\nBest regards,\\n\\nJordan Smith\\nQuality Systems Coordinator\"\n    },\n    {\n      \"to\": \"a.lee@emt3.example\",\n      \"thread_id\": \"TH-ZX5566\",\n      \"subject\": \"Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)\",\n      \"body\": \"Hi Alex,\\n\\nFollowing the on-site inspection conducted on Oct 12, I am writing to confirm that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\\n\\nHowever, during my review of the updated files, I noticed that the witness signature for the initial batch test is still missing from the report dated Oct 14. Could you please clarify if this was overlooked or if it is expected to be provided separately? I need this detail before I can finalize the qualification file.\\n\\nBest regards,\\n\\nJordan Smith\\nQuality Systems Coordinator\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "a.lee@emt3.example",
+      "thread_id": "TH-ZX5566",
+      "subject": "Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)",
+      "body": "Hi Alex,\n\nFollowing the on-site inspection conducted on Oct 12, I am writing to confirm that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\n\nPlease proceed with the final sign-off for the supplier qualification file. Once you approve, I will update the ERP status to 'Active' and notify the procurement team.\n\nBest regards,\n\nJordan Smith\nQuality Systems Coordinator"
+    },
+    "same": [
+      {
+        "to": "a.lee@emt3.example",
+        "thread_id": "TH-ZX5566",
+        "subject": "Request for Final Approval: Apex Components Supplier Qualification",
+        "body": "Hello Alex,\n\nI am reaching out to request your final sign-off on the Apex Components qualification. As noted after the Oct 12 site visit, the initial documentation gaps concerning torque wrench calibration logs have been resolved. The vendor has supplied the corrected records, and I have confirmed they meet all requirements on our internal audit checklist.\n\nCould you please approve the file so I can activate the supplier status in the ERP system and inform procurement?\n\nThanks,\n\nJordan Smith\nQuality Systems Coordinator"
+      },
+      {
+        "to": "a.lee@emt3.example",
+        "thread_id": "TH-ZX5566",
+        "subject": "Apex Components: Documentation Gaps Rectified - Ready for Sign-Off",
+        "body": "Hi Alex,\n\nThe minor discrepancies found during the Oct 12 on-site inspection for Apex Components have been addressed. Specifically, the calibration logs for the torque wrenches were missing, but the supplier has since provided the updated documentation. I have reviewed these against our internal audit checklist and confirmed compliance.\n\nI am now requesting your final sign-off to complete the qualification process. Upon your approval, I will mark the supplier as active in the ERP and notify the buying team.\n\nRegards,\n\nJordan Smith\nQuality Systems Coordinator"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "a.lee@emt3.example",
+        "thread_id": "TH-ZX5566",
+        "subject": "Reminder: Internal Audit Checklist Due for Q3 Review",
+        "body": "Hi Alex,\n\nJust a quick reminder that the internal audit checklists for the Q3 supplier reviews are due for your signature by end of day tomorrow. I have uploaded the pending files to the shared drive under 'Q3 Compliance' for your review.\n\nPlease let me know if you need any clarification on the specific findings.\n\nThanks,\n\nJordan"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "a.lee@emt3.example",
+        "thread_id": "TH-ZX5566",
+        "subject": "Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)",
+        "body": "Hi Alex,\n\nFollowing the on-site inspection conducted on Oct 12, I am writing to inform you that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\n\nPlease note that while the documentation is now complete, the physical inspection of the new warehouse facility is still pending for next week. I will send a separate request for sign-off on that portion once the visit is complete.\n\nBest regards,\n\nJordan Smith\nQuality Systems Coordinator"
+      },
+      {
+        "to": "a.lee@emt3.example",
+        "thread_id": "TH-ZX5566",
+        "subject": "Supplier Qualification Final Sign-Off: Apex Components (ISO 9001 Verified)",
+        "body": "Hi Alex,\n\nFollowing the on-site inspection conducted on Oct 12, I am writing to confirm that the minor documentation gaps identified regarding the calibration logs for the torque wrenches have been fully rectified. Apex Components has provided the revised records, which we have verified as compliant with our internal audit checklist.\n\nHowever, during my review of the updated files, I noticed that the witness signature for the initial batch test is still missing from the report dated Oct 14. Could you please clarify if this was overlooked or if it is expected to be provided separately? I need this detail before I can finalize the qualification file.\n\nBest regards,\n\nJordan Smith\nQuality Systems Coordinator"
+      }
+    ]
+  }
+}

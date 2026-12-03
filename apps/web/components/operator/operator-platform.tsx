@@ -29,7 +29,8 @@
  * or operational diagnosis. No decorative charts.
  */
 
-import { useState } from "react";
+import { useState, Suspense, useEffect, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { MetricsOverview } from "./metrics-overview";
 import { WorkerHealthDashboard } from "./worker-health-dashboard";
 import { LeaseOwnershipPanel } from "./lease-ownership-panel";
@@ -40,7 +41,6 @@ import { FunnelCard } from "./funnel-card";
 import { ReplayExperience } from "../replay/replay-experience";
 import { MemoryTrustWithInput } from "./memory-trust-panel";
 import { operatorApi, type DeadLetterEntry } from "../../services/operator-api";
-import { useEffect, useCallback } from "react";
 import { AlertTriangle, Activity, Server, Shield, Skull, Search, GitBranch, Zap, Play, Brain, TrendingUp } from "lucide-react";
 import { FrontendDiagnostics } from "../dashboard/frontend-diagnostics";
 import { ExplainModeToggle } from "../explain/explain-mode-toggle";
@@ -203,10 +203,26 @@ function TabExplainHeader({ tab }: { tab: Tab }) {
 
 // ── Main Platform ─────────────────────────────────────────────────────────
 
-export function OperatorPlatform() {
-  const [activeTab, setActiveTab] = useState<Tab>("replay");
-  const [diagnosisId, setDiagnosisId] = useState<string | null>(null);
-  const [failureId, setFailureId] = useState<string | null>(null);
+function OperatorPlatformContent() {
+  const searchParams = useSearchParams();
+  const urlTab = searchParams.get("tab") as Tab | null;
+  const urlId = searchParams.get("id") || searchParams.get("cognitionId") || searchParams.get("executionId") || null;
+
+  const [activeTab, setActiveTab] = useState<Tab>(urlTab ?? "replay");
+  const [diagnosisId, setDiagnosisId] = useState<string | null>(urlTab === "diagnosis" ? urlId : null);
+  const [failureId, setFailureId] = useState<string | null>(urlTab === "failure" ? urlId : null);
+  const [replayCognitionId, setReplayCognitionId] = useState<string | null>(
+    urlTab === "replay" || urlTab === "memory-trust" || !urlTab ? urlId : null
+  );
+
+  useEffect(() => {
+    if (urlTab) setActiveTab(urlTab);
+    if (urlId) {
+      if (urlTab === "diagnosis") setDiagnosisId(urlId);
+      if (urlTab === "failure") setFailureId(urlId);
+      if (urlTab === "replay" || urlTab === "memory-trust" || !urlTab) setReplayCognitionId(urlId);
+    }
+  }, [urlTab, urlId]);
 
   const navigateToDiagnosis = (executionId: string) => {
     setDiagnosisId(executionId);
@@ -273,7 +289,7 @@ export function OperatorPlatform() {
       <div className={`px-6 py-6 ${activeTab === "replay" ? "max-w-[1600px]" : "max-w-6xl"}`}>
         <TabExplainHeader tab={activeTab} />
         {activeTab === "replay" && (
-          <ReplayExperience />
+          <ReplayExperience initialCognitionId={replayCognitionId} />
         )}
 
         {activeTab === "overview" && (
@@ -305,7 +321,7 @@ export function OperatorPlatform() {
                 <ExecutionDrilldown executionId={diagnosisId} />
               </div>
             )
-            : <ExecutionDrilldownWithInput />
+            : <ExecutionDrilldownWithInput initialExecutionId={diagnosisId} />
         )}
 
         {activeTab === "failure" && (
@@ -329,7 +345,7 @@ export function OperatorPlatform() {
         )}
 
         {activeTab === "memory-trust" && (
-          <MemoryTrustWithInput />
+          <MemoryTrustWithInput initialCognitionId={replayCognitionId} />
         )}
 
         {activeTab === "funnel" && (
@@ -337,5 +353,13 @@ export function OperatorPlatform() {
         )}
       </div>
     </div>
+  );
+}
+
+export function OperatorPlatform() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-zinc-950 p-6 text-zinc-400">Loading operator platform...</div>}>
+      <OperatorPlatformContent />
+    </Suspense>
   );
 }

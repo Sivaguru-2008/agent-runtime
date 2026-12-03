@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-002",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "688da1e61b127f81d60bcbcd3003a69663bb1606d70574c49153899ec804b5e8",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT1-LAB\n  component: spectrometer-calib\n  priority: P2\n  situation: Manages the daily auto-calibration routine for the FTIR spectrometer in the materials lab. Users report that the drift correction algorithm fails to converge if ambient humidity exceeds 65%, leading to invalid batch certifications. The issue tracker sees requests to extend the calibration window or adjust the baseline subtraction parameters for new resin types.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT1-LAB\", component = \"spectrometer-calib\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:37:39.592Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT1-LAB\",\n    \"component\": \"spectrometer-calib\",\n    \"priority\": \"P2\",\n    \"title\": \"Drift correction fails to converge when humidity exceeds 65% – batch 2023‑09‑15 invalid\",\n    \"description\": \"During the routine auto‑calibration of the FTIR spectrometer on 15 Sep 2023, the drift correction algorithm stopped after 12 iterations with the log entry \\\"ERROR: Drift correction did not converge\\\". The ambient humidity recorded by the lab sensor was 68 % (outside the 45‑65 % design range). The affected batch was processed for customer \\\"PolyTech Materials\\\" at the Materials Lab, and the certification was marked invalid. Steps to reproduce: 1) Set humidity to >65 % in the environmental chamber, 2) run auto‑calibration, 3) observe the error. No other error messages appear. Request: investigate the algorithm’s humidity handling and provide a fix or a mitigation plan.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT1-LAB\",\n      \"component\": \"spectrometer-calib\",\n      \"priority\": \"P2\",\n      \"title\": \"Calibration drift algorithm non‑convergent under high humidity (>65%) – affected batch 2023‑09‑15\",\n      \"description\": \"On 15 September 2023 the FTIR auto‑calibration stopped after 12 cycles with the message \\\"ERROR: Drift correction did not converge\\\". Lab humidity was logged at 68 %, exceeding the 45‑65 % limit. The batch belonging to PolyTech Materials was consequently rejected. Reproduction steps: 1) increase chamber humidity above 65 %, 2) initiate auto‑calibration, 3) capture the error. No additional logs are generated. Please analyze the humidity‑sensitivity of the drift correction routine and propose a correction.\"\n    },\n    {\n      \"project\": \"TKT1-LAB\",\n      \"component\": \"spectrometer-calib\",\n      \"priority\": \"P2\",\n      \"title\": \"High humidity causing drift correction divergence – batch certification error on 15 Sep 2023\",\n      \"description\": \"During the scheduled auto‑calibration on 15 Sep 2023, the drift correction process failed to converge, stopping after 12 iterations with \\\"ERROR: Drift correction did not converge\\\". The environment recorded 68 % relative humidity, above the specified 45‑65 % range. This resulted in an invalid certification for the PolyTech Materials batch. To reproduce: set humidity >65 %, run the calibration, and observe the same error. No other warnings appear. Need a fix for the algorithm’s handling of high humidity conditions.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT1-LAB\",\n      \"component\": \"spectrometer-calib\",\n      \"priority\": \"P2\",\n      \"title\": \"Request to extend auto‑calibration window to 48 h for new resin batches\",\n      \"description\": \"The materials lab has introduced a new line of high‑viscosity resin (Resin‑Z) that requires a longer stabilization period before calibration. Current auto‑calibration window is limited to 24 h, causing premature calibration attempts and failed baseline checks. Please extend the calibration window to 48 h for this resin type and update the scheduling script accordingly. No error logs are involved; this is a configuration change request.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT1-LAB\",\n      \"component\": \"spectrometer-calib\",\n      \"priority\": \"P2\",\n      \"title\": \"Baseline subtraction offset error for epoxy resin type X during auto‑calibration\",\n      \"description\": \"When running the auto‑calibration on 02 Oct 2023 with epoxy resin type X, the baseline subtraction step reports an offset of +0.42 % instead of the expected ±0.05 % tolerance. The log shows \\\"WARN: Baseline offset exceeds threshold\\\" followed by a successful drift correction. The batch was processed for customer \\\"Advanced Composites\\\" and the certification was delayed pending manual verification. Steps to reproduce: 1) load resin X, 2) start auto‑calibration, 3) observe baseline offset warning. The humidity was within normal range (55 %). Request investigation of the baseline subtraction parameters for this resin.\"\n    },\n    {\n      \"project\": \"TKT1-LAB\",\n      \"component\": \"spectrometer-calib\",\n      \"priority\": \"P2\",\n      \"title\": \"Drift correction algorithm intermittent failure on low‑temperature runs\",\n      \"description\": \"On 08 Oct 2023 the FTIR spectrometer performed an auto‑calibration at 8 °C ambient temperature. The drift correction stopped after 9 iterations with \\\"ERROR: Drift correction did not converge\\\". Unlike the high‑humidity issue, the humidity was normal (48 %). This failure appears only when the lab temperature drops below 10 °C. Reproduction steps: 1) set lab temperature to ≤8 °C, 2) run auto‑calibration, 3) observe drift convergence error. No other warnings are logged. Need a fix for temperature‑related convergence problems.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT1-LAB",
+      "component": "spectrometer-calib",
+      "priority": "P2",
+      "title": "Drift correction fails to converge when humidity exceeds 65% – batch 2023‑09‑15 invalid",
+      "description": "During the routine auto‑calibration of the FTIR spectrometer on 15 Sep 2023, the drift correction algorithm stopped after 12 iterations with the log entry \"ERROR: Drift correction did not converge\". The ambient humidity recorded by the lab sensor was 68 % (outside the 45‑65 % design range). The affected batch was processed for customer \"PolyTech Materials\" at the Materials Lab, and the certification was marked invalid. Steps to reproduce: 1) Set humidity to >65 % in the environmental chamber, 2) run auto‑calibration, 3) observe the error. No other error messages appear. Request: investigate the algorithm’s humidity handling and provide a fix or a mitigation plan."
+    },
+    "same": [
+      {
+        "project": "TKT1-LAB",
+        "component": "spectrometer-calib",
+        "priority": "P2",
+        "title": "Calibration drift algorithm non‑convergent under high humidity (>65%) – affected batch 2023‑09‑15",
+        "description": "On 15 September 2023 the FTIR auto‑calibration stopped after 12 cycles with the message \"ERROR: Drift correction did not converge\". Lab humidity was logged at 68 %, exceeding the 45‑65 % limit. The batch belonging to PolyTech Materials was consequently rejected. Reproduction steps: 1) increase chamber humidity above 65 %, 2) initiate auto‑calibration, 3) capture the error. No additional logs are generated. Please analyze the humidity‑sensitivity of the drift correction routine and propose a correction."
+      },
+      {
+        "project": "TKT1-LAB",
+        "component": "spectrometer-calib",
+        "priority": "P2",
+        "title": "High humidity causing drift correction divergence – batch certification error on 15 Sep 2023",
+        "description": "During the scheduled auto‑calibration on 15 Sep 2023, the drift correction process failed to converge, stopping after 12 iterations with \"ERROR: Drift correction did not converge\". The environment recorded 68 % relative humidity, above the specified 45‑65 % range. This resulted in an invalid certification for the PolyTech Materials batch. To reproduce: set humidity >65 %, run the calibration, and observe the same error. No other warnings appear. Need a fix for the algorithm’s handling of high humidity conditions."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT1-LAB",
+        "component": "spectrometer-calib",
+        "priority": "P2",
+        "title": "Request to extend auto‑calibration window to 48 h for new resin batches",
+        "description": "The materials lab has introduced a new line of high‑viscosity resin (Resin‑Z) that requires a longer stabilization period before calibration. Current auto‑calibration window is limited to 24 h, causing premature calibration attempts and failed baseline checks. Please extend the calibration window to 48 h for this resin type and update the scheduling script accordingly. No error logs are involved; this is a configuration change request."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT1-LAB",
+        "component": "spectrometer-calib",
+        "priority": "P2",
+        "title": "Baseline subtraction offset error for epoxy resin type X during auto‑calibration",
+        "description": "When running the auto‑calibration on 02 Oct 2023 with epoxy resin type X, the baseline subtraction step reports an offset of +0.42 % instead of the expected ±0.05 % tolerance. The log shows \"WARN: Baseline offset exceeds threshold\" followed by a successful drift correction. The batch was processed for customer \"Advanced Composites\" and the certification was delayed pending manual verification. Steps to reproduce: 1) load resin X, 2) start auto‑calibration, 3) observe baseline offset warning. The humidity was within normal range (55 %). Request investigation of the baseline subtraction parameters for this resin."
+      },
+      {
+        "project": "TKT1-LAB",
+        "component": "spectrometer-calib",
+        "priority": "P2",
+        "title": "Drift correction algorithm intermittent failure on low‑temperature runs",
+        "description": "On 08 Oct 2023 the FTIR spectrometer performed an auto‑calibration at 8 °C ambient temperature. The drift correction stopped after 9 iterations with \"ERROR: Drift correction did not converge\". Unlike the high‑humidity issue, the humidity was normal (48 %). This failure appears only when the lab temperature drops below 10 °C. Reproduction steps: 1) set lab temperature to ≤8 °C, 2) run auto‑calibration, 3) observe drift convergence error. No other warnings are logged. Need a fix for temperature‑related convergence problems."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-018",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "ae68f533c2dd816b4202b8e7049af7d41c8b39a478b43b9e6a097b50cecbf385",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC3-INV\n  component: inventory-sync\n  priority: P2\n  situation: Real-time stock levels occasionally desynchronize between the central database and regional warehouses due to race conditions in the update queue. Common symptoms include negative inventory counts (error INV-005) appearing on the merchant dashboard. Issues are typically reported after large-scale promotional events or during system maintenance windows.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC3-INV\", component = \"inventory-sync\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:35:21.361Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC3-INV\",\n    \"component\": \"inventory-sync\",\n    \"priority\": \"P2\",\n    \"title\": \"Negative inventory count (INV-005) after Black Friday promotion for SKU 12345 at West Coast warehouse\",\n    \"description\": \"During the Black Friday promotion on 2024-09-15, SKU 12345 was sold 150 units at the West Coast warehouse. The central database recorded the correct depletion, but the merchant dashboard displayed a negative inventory of -20 units (error code INV-005). Steps to reproduce: 1) Open the dashboard for West Coast warehouse after the promotion. 2) Locate SKU 12345. 3) Observe the negative count. The issue appears only for this SKU and this warehouse; other locations show correct numbers. Request: investigate the race condition in the update queue that caused the desynchronization and restore the correct stock level.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC3-INV\",\n      \"component\": \"inventory-sync\",\n      \"priority\": \"P2\",\n      \"title\": \"INV-005: Negative stock shown for SKU 12345 post‑Black Friday at West Coast site\",\n      \"description\": \"On 15 Sep 2024, after the Black Friday sales burst, SKU 12345 at the West Coast warehouse reported a stock of -20 on the merchant UI (error INV-005). The central DB logged a proper reduction of 150 units, yet the UI shows a deficit. Reproduction steps: open the West Coast dashboard, filter for SKU 12345, and note the negative figure. Only this SKU and location are affected; other SKUs sync correctly. Please debug the queue race that produced the mismatch and correct the inventory count.\"\n    },\n    {\n      \"project\": \"TKC3-INV\",\n      \"component\": \"inventory-sync\",\n      \"priority\": \"P2\",\n      \"title\": \"Negative count (INV-005) for SKU 12345 after large promotion at West Coast warehouse\",\n      \"description\": \"After the 2024‑09‑15 Black Friday promotion, the West Coast warehouse displayed a -20 inventory for SKU 12345, triggering error INV-005. The central system shows the expected 150‑unit depletion, but the merchant dashboard is out of sync. To reproduce: navigate to the West Coast inventory view, locate SKU 12345, and observe the negative value. No other SKUs exhibit this problem. Need investigation into the update‑queue race condition and a rollback of the incorrect stock level.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC3-INV\",\n      \"component\": \"inventory-sync\",\n      \"priority\": \"P2\",\n      \"title\": \"New product onboarding fails to sync (INV-012) for SKU 77777 in Central warehouse\",\n      \"description\": \"After importing a batch of new products on 2024-10-02, SKU 77777 does not appear in the Central warehouse inventory. The sync process logs error code INV-012 and skips the record. Steps: 1) Run the bulk import tool with the CSV containing SKU 77777. 2) Check the Central warehouse inventory view – the SKU is missing. 3) Review the sync logs – see INV-012 entries. Request: add the missing product to the inventory and fix the import pipeline to prevent future omissions.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC3-INV\",\n      \"component\": \"inventory-sync\",\n      \"priority\": \"P2\",\n      \"title\": \"Inflated inventory levels (INV-006) after bulk price update for SKU 98765 at East warehouse\",\n      \"description\": \"Following a bulk price update on 2024-09-20, SKU 98765 at the East warehouse shows an inventory of 1,200 units, whereas the central database records only 800 units. The discrepancy appears to be caused by duplicate increment events in the update queue, resulting in error code INV-006. Reproduction: view East warehouse inventory for SKU 98765 after the price change and note the inflated count. This issue is isolated to this SKU and warehouse; other items sync correctly. Please investigate the race condition that duplicated the stock increment and correct the inventory.\"\n    },\n    {\n      \"project\": \"TKC3-INV\",\n      \"component\": \"inventory-sync\",\n      \"priority\": \"P2\",\n      \"title\": \"Stale stock view (INV-007) due to delayed sync for SKU 54321 at Central warehouse during maintenance\",\n      \"description\": \"During the scheduled maintenance window on 2024-09-18, SKU 54321 at the Central warehouse displayed outdated stock levels for several hours, causing order fulfillment errors. The sync logs show a deadlock in the update worker, flagged with error INV-007, which prevented timely propagation of inventory changes. Steps to reproduce: check the Central warehouse dashboard for SKU 54321 during the maintenance period and compare against the central DB – the dashboard lags by up to 4 hours. Other SKUs were unaffected. Request: resolve the deadlock issue in the sync worker and ensure real‑time updates resume after maintenance.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC3-INV",
+      "component": "inventory-sync",
+      "priority": "P2",
+      "title": "Negative inventory count (INV-005) after Black Friday promotion for SKU 12345 at West Coast warehouse",
+      "description": "During the Black Friday promotion on 2024-09-15, SKU 12345 was sold 150 units at the West Coast warehouse. The central database recorded the correct depletion, but the merchant dashboard displayed a negative inventory of -20 units (error code INV-005). Steps to reproduce: 1) Open the dashboard for West Coast warehouse after the promotion. 2) Locate SKU 12345. 3) Observe the negative count. The issue appears only for this SKU and this warehouse; other locations show correct numbers. Request: investigate the race condition in the update queue that caused the desynchronization and restore the correct stock level."
+    },
+    "same": [
+      {
+        "project": "TKC3-INV",
+        "component": "inventory-sync",
+        "priority": "P2",
+        "title": "INV-005: Negative stock shown for SKU 12345 post‑Black Friday at West Coast site",
+        "description": "On 15 Sep 2024, after the Black Friday sales burst, SKU 12345 at the West Coast warehouse reported a stock of -20 on the merchant UI (error INV-005). The central DB logged a proper reduction of 150 units, yet the UI shows a deficit. Reproduction steps: open the West Coast dashboard, filter for SKU 12345, and note the negative figure. Only this SKU and location are affected; other SKUs sync correctly. Please debug the queue race that produced the mismatch and correct the inventory count."
+      },
+      {
+        "project": "TKC3-INV",
+        "component": "inventory-sync",
+        "priority": "P2",
+        "title": "Negative count (INV-005) for SKU 12345 after large promotion at West Coast warehouse",
+        "description": "After the 2024‑09‑15 Black Friday promotion, the West Coast warehouse displayed a -20 inventory for SKU 12345, triggering error INV-005. The central system shows the expected 150‑unit depletion, but the merchant dashboard is out of sync. To reproduce: navigate to the West Coast inventory view, locate SKU 12345, and observe the negative value. No other SKUs exhibit this problem. Need investigation into the update‑queue race condition and a rollback of the incorrect stock level."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC3-INV",
+        "component": "inventory-sync",
+        "priority": "P2",
+        "title": "New product onboarding fails to sync (INV-012) for SKU 77777 in Central warehouse",
+        "description": "After importing a batch of new products on 2024-10-02, SKU 77777 does not appear in the Central warehouse inventory. The sync process logs error code INV-012 and skips the record. Steps: 1) Run the bulk import tool with the CSV containing SKU 77777. 2) Check the Central warehouse inventory view – the SKU is missing. 3) Review the sync logs – see INV-012 entries. Request: add the missing product to the inventory and fix the import pipeline to prevent future omissions."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC3-INV",
+        "component": "inventory-sync",
+        "priority": "P2",
+        "title": "Inflated inventory levels (INV-006) after bulk price update for SKU 98765 at East warehouse",
+        "description": "Following a bulk price update on 2024-09-20, SKU 98765 at the East warehouse shows an inventory of 1,200 units, whereas the central database records only 800 units. The discrepancy appears to be caused by duplicate increment events in the update queue, resulting in error code INV-006. Reproduction: view East warehouse inventory for SKU 98765 after the price change and note the inflated count. This issue is isolated to this SKU and warehouse; other items sync correctly. Please investigate the race condition that duplicated the stock increment and correct the inventory."
+      },
+      {
+        "project": "TKC3-INV",
+        "component": "inventory-sync",
+        "priority": "P2",
+        "title": "Stale stock view (INV-007) due to delayed sync for SKU 54321 at Central warehouse during maintenance",
+        "description": "During the scheduled maintenance window on 2024-09-18, SKU 54321 at the Central warehouse displayed outdated stock levels for several hours, causing order fulfillment errors. The sync logs show a deadlock in the update worker, flagged with error INV-007, which prevented timely propagation of inventory changes. Steps to reproduce: check the Central warehouse dashboard for SKU 54321 during the maintenance period and compare against the central DB – the dashboard lags by up to 4 hours. Other SKUs were unaffected. Request: resolve the deadlock issue in the sync worker and ensure real‑time updates resume after maintenance."
+      }
+    ]
+  }
+}

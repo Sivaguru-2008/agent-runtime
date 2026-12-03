@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-013",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "345e7b8b7e0b1479accbe149205fc8f911c4fcd5d2274dd131471448aa91c7b7",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT2-NOT\n  component: sms-alerting\n  priority: P3\n  situation: This component sends real-time SMS notifications for large transactions and login attempts using Twilio and AWS SNS. Reliability issues occur when the delivery rate drops below 95% due to carrier congestion or invalid phone number formats. Tickets are often filed when customers report not receiving alerts for transactions over $1,000, or when the system floods the message queue with duplicate alerts for the same event ID, leading to user confusion and increased support calls.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT2-NOT\", component = \"sms-alerting\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:45:14.787Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT2-NOT\",\n    \"component\": \"sms-alerting\",\n    \"priority\": \"P3\",\n    \"title\": \"Duplicate SMS alerts triggered for single high-value transaction event\",\n    \"description\": \"Customer ID 8842-19-B reported receiving four identical SMS notifications for a single $1,200.00 purchase made at 14:03 UTC on 2023-10-12. The Twilio logs show four separate send requests generated for Event ID evt_99210. Investigation indicates the AWS SNS subscription handler is re-processing the same payload due to a missing idempotency key check in the v2.4.1 release. This has caused the message queue to flood and is leading to user confusion. Requesting immediate patch to enforce unique event ID validation before dispatching to Twilio.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT2-NOT\",\n      \"component\": \"sms-alerting\",\n      \"priority\": \"P3\",\n      \"title\": \"System generating multiple redundant SMS messages for one transaction\",\n      \"description\": \"We have received a complaint from account 8842-19-B regarding a $1,200.00 transaction that occurred at 14:03 UTC on 2023-10-12. The user states they got the same alert four times. Looking at the backend, Event ID evt_99210 was processed by the AWS SNS listener four separate times, resulting in four distinct calls to Twilio. This appears to be a bug introduced in version 2.4.1 where the idempotency check is missing, causing the queue to overflow. We need to fix the unique event ID validation logic to prevent these duplicate dispatches.\"\n    },\n    {\n      \"project\": \"TKT2-NOT\",\n      \"component\": \"sms-alerting\",\n      \"priority\": \"P3\",\n      \"title\": \"Redundant notification flood for Event evt_99210\",\n      \"description\": \"A user (ID 8842-19-B) reported four duplicate SMS texts for a single $1,200.00 purchase on 2023-10-12 at 14:03 UTC. Logs confirm that Event ID evt_99210 triggered four independent Twilio API calls because the AWS SNS handler failed to deduplicate the message. This is a regression from the 2.4.1 update where the idempotency logic was stripped out. The resulting queue congestion is increasing support tickets. Please implement a fix to ensure only one SMS is sent per unique event ID.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT2-NOT\",\n      \"component\": \"sms-alerting\",\n      \"priority\": \"P3\",\n      \"title\": \"Login attempt alerts failing due to invalid phone number format validation\",\n      \"description\": \"Users reporting that they are not receiving SMS alerts for suspicious login attempts. The Twilio API is returning error code 21608 (Invalid To Number) for approximately 15% of our user base. This is happening because the new validation logic added in v2.4.1 is rejecting E.164 formats with leading zeros for international numbers. This is causing the delivery rate to drop below the 95% SLA. We need to update the regex validation to accept all valid E.164 formats regardless of leading zeros.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT2-NOT\",\n      \"component\": \"sms-alerting\",\n      \"priority\": \"P3\",\n      \"title\": \"Duplicate SMS alerts triggered for single high-value transaction event\",\n      \"description\": \"Customer ID 8842-19-B reported receiving four identical SMS notifications for a single $1,200.00 purchase made at 14:03 UTC on 2023-10-12. The Twilio logs show four separate send requests generated for Event ID evt_99210. However, unlike the previous issue, the AWS SNS handler is correctly deduplicating the payload. The root cause is a race condition in the database transaction where the 'sent' flag is updated asynchronously after the SMS is dispatched, allowing the next poller to pick up the unmarked event again. This is a concurrency bug in the persistence layer, not the SNS listener. Requesting a fix to use optimistic locking for the event status update.\"\n    },\n    {\n      \"project\": \"TKT2-NOT\",\n      \"component\": \"sms-alerting\",\n      \"priority\": \"P3\",\n      \"title\": \"Duplicate SMS alerts triggered for single high-value transaction event\",\n      \"description\": \"We are seeing duplicate SMS alerts for Event ID evt_99210 associated with a $1,200.00 transaction for user 8842-19-B on 2023-10-12. The system sent four messages. While this looks like the SNS idempotency issue, the logs show that the event was only received once from the source system. The duplication is occurring within the Twilio client library itself, which is retrying the API call due to a transient 503 error from the carrier, but the retry logic is not checking if the message was already partially processed. This is a distinct bug in the Twilio SDK configuration, specifically the retry backoff strategy being too aggressive. We need to adjust the SDK retry parameters to handle carrier congestion without generating duplicate sends.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT2-NOT",
+      "component": "sms-alerting",
+      "priority": "P3",
+      "title": "Duplicate SMS alerts triggered for single high-value transaction event",
+      "description": "Customer ID 8842-19-B reported receiving four identical SMS notifications for a single $1,200.00 purchase made at 14:03 UTC on 2023-10-12. The Twilio logs show four separate send requests generated for Event ID evt_99210. Investigation indicates the AWS SNS subscription handler is re-processing the same payload due to a missing idempotency key check in the v2.4.1 release. This has caused the message queue to flood and is leading to user confusion. Requesting immediate patch to enforce unique event ID validation before dispatching to Twilio."
+    },
+    "same": [
+      {
+        "project": "TKT2-NOT",
+        "component": "sms-alerting",
+        "priority": "P3",
+        "title": "System generating multiple redundant SMS messages for one transaction",
+        "description": "We have received a complaint from account 8842-19-B regarding a $1,200.00 transaction that occurred at 14:03 UTC on 2023-10-12. The user states they got the same alert four times. Looking at the backend, Event ID evt_99210 was processed by the AWS SNS listener four separate times, resulting in four distinct calls to Twilio. This appears to be a bug introduced in version 2.4.1 where the idempotency check is missing, causing the queue to overflow. We need to fix the unique event ID validation logic to prevent these duplicate dispatches."
+      },
+      {
+        "project": "TKT2-NOT",
+        "component": "sms-alerting",
+        "priority": "P3",
+        "title": "Redundant notification flood for Event evt_99210",
+        "description": "A user (ID 8842-19-B) reported four duplicate SMS texts for a single $1,200.00 purchase on 2023-10-12 at 14:03 UTC. Logs confirm that Event ID evt_99210 triggered four independent Twilio API calls because the AWS SNS handler failed to deduplicate the message. This is a regression from the 2.4.1 update where the idempotency logic was stripped out. The resulting queue congestion is increasing support tickets. Please implement a fix to ensure only one SMS is sent per unique event ID."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT2-NOT",
+        "component": "sms-alerting",
+        "priority": "P3",
+        "title": "Login attempt alerts failing due to invalid phone number format validation",
+        "description": "Users reporting that they are not receiving SMS alerts for suspicious login attempts. The Twilio API is returning error code 21608 (Invalid To Number) for approximately 15% of our user base. This is happening because the new validation logic added in v2.4.1 is rejecting E.164 formats with leading zeros for international numbers. This is causing the delivery rate to drop below the 95% SLA. We need to update the regex validation to accept all valid E.164 formats regardless of leading zeros."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT2-NOT",
+        "component": "sms-alerting",
+        "priority": "P3",
+        "title": "Duplicate SMS alerts triggered for single high-value transaction event",
+        "description": "Customer ID 8842-19-B reported receiving four identical SMS notifications for a single $1,200.00 purchase made at 14:03 UTC on 2023-10-12. The Twilio logs show four separate send requests generated for Event ID evt_99210. However, unlike the previous issue, the AWS SNS handler is correctly deduplicating the payload. The root cause is a race condition in the database transaction where the 'sent' flag is updated asynchronously after the SMS is dispatched, allowing the next poller to pick up the unmarked event again. This is a concurrency bug in the persistence layer, not the SNS listener. Requesting a fix to use optimistic locking for the event status update."
+      },
+      {
+        "project": "TKT2-NOT",
+        "component": "sms-alerting",
+        "priority": "P3",
+        "title": "Duplicate SMS alerts triggered for single high-value transaction event",
+        "description": "We are seeing duplicate SMS alerts for Event ID evt_99210 associated with a $1,200.00 transaction for user 8842-19-B on 2023-10-12. The system sent four messages. While this looks like the SNS idempotency issue, the logs show that the event was only received once from the source system. The duplication is occurring within the Twilio client library itself, which is retrying the API call due to a transient 503 error from the carrier, but the retry logic is not checking if the message was already partially processed. This is a distinct bug in the Twilio SDK configuration, specifically the retry backoff strategy being too aggressive. We need to adjust the SDK retry parameters to handle carrier congestion without generating duplicate sends."
+      }
+    ]
+  }
+}

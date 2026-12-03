@@ -59,6 +59,15 @@ export interface EventStore {
    * Returns events with `sequence > afterSequence`, ordered ascending.
    */
   listAfterSequence(afterSequence: number, limit: number): Promise<DomainEvent[]>;
+  /**
+   * Distributed-trace pivot: every event whose `metadata.traceId` equals
+   * `traceId`, ordered ascending by sequence. Backs the operator Event Trace
+   * Explorer. This is a direct lookup (Postgres uses the `idx_events_trace`
+   * index on `events((metadata->>'traceId'))`) rather than a bounded
+   * recent-events scan, so a trace is found regardless of how many events were
+   * written after it.
+   */
+  listByTraceId(traceId: string): Promise<DomainEvent[]>;
 }
 
 export type EventHandler = (event: DomainEvent) => void | Promise<void>;

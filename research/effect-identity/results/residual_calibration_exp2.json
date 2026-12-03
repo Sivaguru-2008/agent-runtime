@@ -1,0 +1,491 @@
+{
+  "generatedAt": "2026-10-14T17:07:23.477Z",
+  "gamma": 0.05,
+  "judge": "openai_gpt_oss_20b",
+  "tools": {
+    "send_email": {
+      "nCalTotal": 99,
+      "nCalDiff": 66,
+      "nCalSame": 33,
+      "nTestTotal": 196,
+      "nTestDiff": 129,
+      "nTestSame": 67,
+      "alphas": {
+        "alpha_0.01": {
+          "alpha": 0.01,
+          "certifiableM": 0,
+          "multiplicities": {
+            "m_1": {
+              "m": 1,
+              "tHi": null,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0,
+                "successes": 0,
+                "n": 129,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.028917619956878256
+                }
+              },
+              "dedup": {
+                "value": 0,
+                "successes": 0,
+                "n": 67,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.05422613939130179
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0,
+                "successes": 0,
+                "n": 88,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0418270666648922
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 41,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.08566757018443186
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 129,
+                "testSameN": 67,
+                "wsCount": 0,
+                "dedupCount": 0,
+                "wsHardCount": 0,
+                "testDiffHardN": 88,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 41
+              }
+            }
+          }
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "certifiableM": 3,
+          "multiplicities": {
+            "m_1": {
+              "m": 1,
+              "tHi": 0.95,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0,
+                "successes": 0,
+                "n": 129,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.028917619956878256
+                }
+              },
+              "dedup": {
+                "value": 0.7761194029850746,
+                "successes": 52,
+                "n": 67,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.6629303387922625,
+                  "hi": 0.8593626887080634
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0,
+                "successes": 0,
+                "n": 88,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0418270666648922
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 41,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.08566757018443186
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 129,
+                "testSameN": 67,
+                "wsCount": 0,
+                "dedupCount": 52,
+                "wsHardCount": 0,
+                "testDiffHardN": 88,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 41
+              }
+            },
+            "m_2": {
+              "m": 2,
+              "tHi": 1,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0,
+                "successes": 0,
+                "n": 129,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.028917619956878256
+                }
+              },
+              "dedup": {
+                "value": 0,
+                "successes": 0,
+                "n": 67,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.05422613939130179
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0,
+                "successes": 0,
+                "n": 88,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0418270666648922
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 41,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.08566757018443186
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 129,
+                "testSameN": 67,
+                "wsCount": 0,
+                "dedupCount": 0,
+                "wsHardCount": 0,
+                "testDiffHardN": 88,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 41
+              }
+            },
+            "m_3": {
+              "m": 3,
+              "tHi": 1,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0,
+                "successes": 0,
+                "n": 129,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.028917619956878256
+                }
+              },
+              "dedup": {
+                "value": 0,
+                "successes": 0,
+                "n": 67,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.05422613939130179
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0,
+                "successes": 0,
+                "n": 88,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0418270666648922
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 41,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.08566757018443186
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 129,
+                "testSameN": 67,
+                "wsCount": 0,
+                "dedupCount": 0,
+                "wsHardCount": 0,
+                "testDiffHardN": 88,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 41
+              }
+            }
+          }
+        }
+      }
+    },
+    "create_ticket": {
+      "nCalTotal": 98,
+      "nCalDiff": 64,
+      "nCalSame": 34,
+      "nTestTotal": 173,
+      "nTestDiff": 108,
+      "nTestSame": 65,
+      "alphas": {
+        "alpha_0.01": {
+          "alpha": 0.01,
+          "certifiableM": 0,
+          "multiplicities": {
+            "m_1": {
+              "m": 1,
+              "tHi": null,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0,
+                "successes": 0,
+                "n": 108,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.03434735974655703
+                }
+              },
+              "dedup": {
+                "value": 0,
+                "successes": 0,
+                "n": 65,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.05580153132285688
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0,
+                "successes": 0,
+                "n": 71,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.05132795219689035
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 37,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0940578258372025
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 108,
+                "testSameN": 65,
+                "wsCount": 0,
+                "dedupCount": 0,
+                "wsHardCount": 0,
+                "testDiffHardN": 71,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 37
+              }
+            }
+          }
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "certifiableM": 3,
+          "multiplicities": {
+            "m_1": {
+              "m": 1,
+              "tHi": 0.05,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0.10185185185185185,
+                "successes": 11,
+                "n": 108,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.057829317593360796,
+                  "hi": 0.17322506146408273
+                }
+              },
+              "dedup": {
+                "value": 1,
+                "successes": 65,
+                "n": 65,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.9441984686771432,
+                  "hi": 1
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0.15492957746478872,
+                "successes": 11,
+                "n": 71,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.08877304270169767,
+                  "hi": 0.25650962853277587
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 37,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0940578258372025
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 108,
+                "testSameN": 65,
+                "wsCount": 11,
+                "dedupCount": 65,
+                "wsHardCount": 11,
+                "testDiffHardN": 71,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 37
+              }
+            },
+            "m_2": {
+              "m": 2,
+              "tHi": 0.8,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0.10185185185185185,
+                "successes": 11,
+                "n": 108,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.057829317593360796,
+                  "hi": 0.17322506146408273
+                }
+              },
+              "dedup": {
+                "value": 1,
+                "successes": 65,
+                "n": 65,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.9441984686771432,
+                  "hi": 1
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0.15492957746478872,
+                "successes": 11,
+                "n": 71,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.08877304270169767,
+                  "hi": 0.25650962853277587
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 37,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0940578258372025
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 108,
+                "testSameN": 65,
+                "wsCount": 11,
+                "dedupCount": 65,
+                "wsHardCount": 11,
+                "testDiffHardN": 71,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 37
+              }
+            },
+            "m_3": {
+              "m": 3,
+              "tHi": 0.8,
+              "tLo": 0,
+              "wrongSuppression": {
+                "value": 0.10185185185185185,
+                "successes": 11,
+                "n": 108,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.057829317593360796,
+                  "hi": 0.17322506146408273
+                }
+              },
+              "dedup": {
+                "value": 1,
+                "successes": 65,
+                "n": 65,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.9441984686771432,
+                  "hi": 1
+                }
+              },
+              "wrongSuppressionHard": {
+                "value": 0.15492957746478872,
+                "successes": 11,
+                "n": 71,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0.08877304270169767,
+                  "hi": 0.25650962853277587
+                }
+              },
+              "wrongSuppressionEasy": {
+                "value": 0,
+                "successes": 0,
+                "n": 37,
+                "basis": "measured",
+                "ci95": {
+                  "lo": 0,
+                  "hi": 0.0940578258372025
+                }
+              },
+              "rawCounts": {
+                "testDiffN": 108,
+                "testSameN": 65,
+                "wsCount": 11,
+                "dedupCount": 65,
+                "wsHardCount": 11,
+                "testDiffHardN": 71,
+                "wsEasyCount": 0,
+                "testDiffEasyN": 37
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

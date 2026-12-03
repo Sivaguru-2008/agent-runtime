@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-020",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "c6f19dda1bcd11726abd22bee418c3029d5172fbe4787c222b2ce3d523bcff84",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-CHAT\n  component: voice-communication\n  priority: P2\n  situation: Voice-communication manages UDP packet streaming for in-game team voice chat. Support tickets often cite intermittent audio dropouts or high echo when players use specific USB headsets on Windows 11. Engineering files bugs related to codec switching failures between Opus and AAC formats, especially when bandwidth drops below 50kbps in rural server regions.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-CHAT\", component = \"voice-communication\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:55:03.498Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:55:40.398Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:56:17.062Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T13:26:41.736Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-CHAT\",\n    \"component\": \"voice-communication\",\n    \"priority\": \"P2\",\n    \"title\": \"Intermittent audio dropouts for Windows 11 users with Logitech G933 headset\",\n    \"description\": \"Customer: Player123 (US East server) reported that on 2024-09-28 the voice chat stopped transmitting audio intermittently when using a Logitech G933 USB headset on Windows 11 (build 22621). The issue appears after about 3‑5 minutes of continuous talk. The client logs show error code 0x80070057 and a warning \\\"UDP packet stream underflow\\\". Steps to reproduce: 1) Launch the game, join a team voice channel, 2) Speak continuously for >2 min, 3) Observe occasional silence lasting 2‑4 seconds. Bandwidth monitor shows the connection dropping to ~45 kbps during the dropouts. The player requests a fix to prevent audio loss and any related codec fallback handling.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-CHAT\",\n      \"component\": \"voice-communication\",\n      \"priority\": \"P2\",\n      \"title\": \"Audio cutouts for Windows 11 Logitech G933 headset users\",\n      \"description\": \"User Player123 on the US East region reported on 2024-09-28 that voice chat audio cuts out intermittently while using a Logitech G933 USB headset on Windows 11 (build 22621). After 3–5 minutes of speaking, the client logs a 0x80070057 error and a \\\"UDP packet stream underflow\\\" warning. Reproduction steps: 1) Start the game, join a voice channel, 2) Talk continuously for more than two minutes, 3) Audio drops for 2–4 seconds. Network stats show bandwidth falling to roughly 45 kbps during these events. The user asks for a resolution to stop the dropouts and improve codec fallback.\"\n    },\n    {\n      \"project\": \"TKT3-CHAT\",\n      \"component\": \"voice-communication\",\n      \"priority\": \"P2\",\n      \"title\": \"Dropout issue on Windows 11 with Logitech G933 USB headset\",\n      \"description\": \"On 2024-09-28, Player123 (US East) experienced intermittent voice chat dropouts when using a Logitech G933 USB headset on Windows 11 (build 22621). After a few minutes of continuous speech, the client emits error 0x80070057 and logs \\\"UDP packet stream underflow\\\". To replicate: launch the game, join a team voice channel, speak for >2 min, then notice 2‑4 second silences. Bandwidth dips to ~45 kbps at the time of each dropout. The request is to fix the audio loss and adjust codec handling for low bandwidth.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-CHAT\",\n      \"component\": \"voice-communication\",\n      \"priority\": \"P2\",\n      \"title\": \"Persistent high echo on USB headsets after AAC codec activation\",\n      \"description\": \"Customer: Player456 (EU West) reported on 2024-09-30 that after the voice system switches to the AAC codec, a loud echo persists for all USB headsets on Windows 11. The echo starts immediately after the codec change and lasts for the duration of the voice session, making communication unusable. No audio dropouts are observed, but the echo volume is approximately 150 % of the original voice level. Steps to reproduce: 1) Join a voice channel, 2) Force bandwidth to drop below 60 kbps to trigger AAC switch, 3) Observe echo. The player requests investigation into echo suppression after AAC activation.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-CHAT\",\n      \"component\": \"voice-communication\",\n      \"priority\": \"P2\",\n      \"title\": \"Opus→AAC codec switch fails when bandwidth falls below 50 kbps, causing silence\",\n      \"description\": \"Issue reported by Player789 (NA Central) on 2024-09-27. When the network bandwidth drops under 50 kbps, the voice system attempts to switch from Opus to AAC but the switch never completes, resulting in complete silence for the user. Client logs show \\\"CodecSwitchError: AAC init failed\\\" and a subsequent \\\"No audio packets received\\\" warning. Reproduction steps: 1) Connect to a server with limited bandwidth (<50 kbps), 2) Speak in voice chat, 3) Observe that after the codec switch attempt, no audio is transmitted. The user asks for a fix to ensure a successful fallback to AAC under low‑bandwidth conditions.\"\n    },\n    {\n      \"project\": \"TKT3-CHAT\",\n      \"component\": \"voice-communication\",\n      \"priority\": \"P2\",\n      \"title\": \"AAC→Opus codec switch fails when bandwidth exceeds 150 kbps, causing garbled audio\",\n      \"description\": \"Player321 (SA South) reported on 2024-09-29 that when network bandwidth rises above 150 kbps, the system tries to switch back from AAC to Opus but the transition results in heavily garbled audio instead of clear speech. Logs contain \\\"CodecSwitchError: Opus init failed\\\" followed by \\\"Audio corruption detected\\\". Steps to reproduce: 1) Start a voice session with bandwidth limited to 40 kbps (AAC active), 2) Increase bandwidth to >150 kbps, 3) Notice that audio becomes garbled within seconds of the switch. The request is to resolve the Opus fallback failure for high‑bandwidth scenarios.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-CHAT",
+      "component": "voice-communication",
+      "priority": "P2",
+      "title": "Intermittent audio dropouts for Windows 11 users with Logitech G933 headset",
+      "description": "Customer: Player123 (US East server) reported that on 2024-09-28 the voice chat stopped transmitting audio intermittently when using a Logitech G933 USB headset on Windows 11 (build 22621). The issue appears after about 3‑5 minutes of continuous talk. The client logs show error code 0x80070057 and a warning \"UDP packet stream underflow\". Steps to reproduce: 1) Launch the game, join a team voice channel, 2) Speak continuously for >2 min, 3) Observe occasional silence lasting 2‑4 seconds. Bandwidth monitor shows the connection dropping to ~45 kbps during the dropouts. The player requests a fix to prevent audio loss and any related codec fallback handling."
+    },
+    "same": [
+      {
+        "project": "TKT3-CHAT",
+        "component": "voice-communication",
+        "priority": "P2",
+        "title": "Audio cutouts for Windows 11 Logitech G933 headset users",
+        "description": "User Player123 on the US East region reported on 2024-09-28 that voice chat audio cuts out intermittently while using a Logitech G933 USB headset on Windows 11 (build 22621). After 3–5 minutes of speaking, the client logs a 0x80070057 error and a \"UDP packet stream underflow\" warning. Reproduction steps: 1) Start the game, join a voice channel, 2) Talk continuously for more than two minutes, 3) Audio drops for 2–4 seconds. Network stats show bandwidth falling to roughly 45 kbps during these events. The user asks for a resolution to stop the dropouts and improve codec fallback."
+      },
+      {
+        "project": "TKT3-CHAT",
+        "component": "voice-communication",
+        "priority": "P2",
+        "title": "Dropout issue on Windows 11 with Logitech G933 USB headset",
+        "description": "On 2024-09-28, Player123 (US East) experienced intermittent voice chat dropouts when using a Logitech G933 USB headset on Windows 11 (build 22621). After a few minutes of continuous speech, the client emits error 0x80070057 and logs \"UDP packet stream underflow\". To replicate: launch the game, join a team voice channel, speak for >2 min, then notice 2‑4 second silences. Bandwidth dips to ~45 kbps at the time of each dropout. The request is to fix the audio loss and adjust codec handling for low bandwidth."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-CHAT",
+        "component": "voice-communication",
+        "priority": "P2",
+        "title": "Persistent high echo on USB headsets after AAC codec activation",
+        "description": "Customer: Player456 (EU West) reported on 2024-09-30 that after the voice system switches to the AAC codec, a loud echo persists for all USB headsets on Windows 11. The echo starts immediately after the codec change and lasts for the duration of the voice session, making communication unusable. No audio dropouts are observed, but the echo volume is approximately 150 % of the original voice level. Steps to reproduce: 1) Join a voice channel, 2) Force bandwidth to drop below 60 kbps to trigger AAC switch, 3) Observe echo. The player requests investigation into echo suppression after AAC activation."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-CHAT",
+        "component": "voice-communication",
+        "priority": "P2",
+        "title": "Opus→AAC codec switch fails when bandwidth falls below 50 kbps, causing silence",
+        "description": "Issue reported by Player789 (NA Central) on 2024-09-27. When the network bandwidth drops under 50 kbps, the voice system attempts to switch from Opus to AAC but the switch never completes, resulting in complete silence for the user. Client logs show \"CodecSwitchError: AAC init failed\" and a subsequent \"No audio packets received\" warning. Reproduction steps: 1) Connect to a server with limited bandwidth (<50 kbps), 2) Speak in voice chat, 3) Observe that after the codec switch attempt, no audio is transmitted. The user asks for a fix to ensure a successful fallback to AAC under low‑bandwidth conditions."
+      },
+      {
+        "project": "TKT3-CHAT",
+        "component": "voice-communication",
+        "priority": "P2",
+        "title": "AAC→Opus codec switch fails when bandwidth exceeds 150 kbps, causing garbled audio",
+        "description": "Player321 (SA South) reported on 2024-09-29 that when network bandwidth rises above 150 kbps, the system tries to switch back from AAC to Opus but the transition results in heavily garbled audio instead of clear speech. Logs contain \"CodecSwitchError: Opus init failed\" followed by \"Audio corruption detected\". Steps to reproduce: 1) Start a voice session with bandwidth limited to 40 kbps (AAC active), 2) Increase bandwidth to >150 kbps, 3) Notice that audio becomes garbled within seconds of the switch. The request is to resolve the Opus fallback failure for high‑bandwidth scenarios."
+      }
+    ]
+  }
+}

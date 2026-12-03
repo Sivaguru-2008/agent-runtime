@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-11-02T15:33:20.691Z",
+  "alpha": 0.05,
+  "method": "BetaBinomial(N, n+1-k, k), k = ceil((n+1)(1-alpha)); exact for continuous exchangeable scores, least favourable under ties",
+  "scorings": {
+    "matchedPersisted": {
+      "poolN": 142,
+      "testN": 144,
+      "observed": 4,
+      "observedRate": 0.027777777777777776,
+      "percentile": 0.2121402530155711,
+      "pAtLeastObserved": 0.8381770276268877,
+      "reference": {
+        "expectedRate": 0.04895104895104895,
+        "pAboveAlpha": 0.40312091194399563,
+        "predictive95": {
+          "loCount": 1,
+          "hiCount": 15,
+          "lo": 0.006944444444444444,
+          "hi": 0.10416666666666667
+        },
+        "predictive90": {
+          "loCount": 2,
+          "hiCount": 14,
+          "lo": 0.013888888888888888,
+          "hi": 0.09722222222222222
+        }
+      }
+    },
+    "matchedFresh": {
+      "poolN": 142,
+      "testN": 144,
+      "observed": 6,
+      "observedRate": 0.041666666666666664,
+      "percentile": 0.43234630251915585,
+      "pAtLeastObserved": 0.6248317577028742,
+      "reference": {
+        "expectedRate": 0.04895104895104895,
+        "pAboveAlpha": 0.40312091194399563,
+        "predictive95": {
+          "loCount": 1,
+          "hiCount": 15,
+          "lo": 0.006944444444444444,
+          "hi": 0.10416666666666667
+        },
+        "predictive90": {
+          "loCount": 2,
+          "hiCount": 14,
+          "lo": 0.013888888888888888,
+          "hi": 0.09722222222222222
+        }
+      }
+    },
+    "mismatched": {
+      "poolN": 142,
+      "testN": 144,
+      "observed": 6,
+      "observedRate": 0.041666666666666664,
+      "percentile": 0.43234630251915585,
+      "pAtLeastObserved": 0.6248317577028742,
+      "reference": {
+        "expectedRate": 0.04895104895104895,
+        "pAboveAlpha": 0.40312091194399563,
+        "predictive95": {
+          "loCount": 1,
+          "hiCount": 15,
+          "lo": 0.006944444444444444,
+          "hi": 0.10416666666666667
+        },
+        "predictive90": {
+          "loCount": 2,
+          "hiCount": 14,
+          "lo": 0.013888888888888888,
+          "hi": 0.09722222222222222
+        }
+      }
+    },
+    "mismatchedReverse": {
+      "poolN": 142,
+      "testN": 144,
+      "observed": 4,
+      "observedRate": 0.027777777777777776,
+      "percentile": 0.2121402530155711,
+      "pAtLeastObserved": 0.8381770276268877,
+      "reference": {
+        "expectedRate": 0.04895104895104895,
+        "pAboveAlpha": 0.40312091194399563,
+        "predictive95": {
+          "loCount": 1,
+          "hiCount": 15,
+          "lo": 0.006944444444444444,
+          "hi": 0.10416666666666667
+        },
+        "predictive90": {
+          "loCount": 2,
+          "hiCount": 14,
+          "lo": 0.013888888888888888,
+          "hi": 0.09722222222222222
+        }
+      }
+    },
+    "mismatchedThirdScoring": {
+      "poolN": 142,
+      "testN": 144,
+      "observed": 8,
+      "observedRate": 0.05555555555555555,
+      "percentile": 0.6441921310600999,
+      "pAtLeastObserved": 0.40312091194399524,
+      "reference": {
+        "expectedRate": 0.04895104895104895,
+        "pAboveAlpha": 0.40312091194399563,
+        "predictive95": {
+          "loCount": 1,
+          "hiCount": 15,
+          "lo": 0.006944444444444444,
+          "hi": 0.10416666666666667
+        },
+        "predictive90": {
+          "loCount": 2,
+          "hiCount": 14,
+          "lo": 0.013888888888888888,
+          "hi": 0.09722222222222222
+        }
+      }
+    }
+  },
+  "seedSplit": {
+    "judge": "openai_gpt_oss_120b",
+    "reps": 200,
+    "meanPoolN": 143,
+    "meanWholeTestN": 231,
+    "approxResidualTestN": 143,
+    "observedShareAboveAlpha": 0.105,
+    "observedMeanRate": 0.0271323256474783,
+    "reference": {
+      "expectedWholeRate": 0.030092592592592594,
+      "pAboveAlpha": 0.11132848162085239,
+      "predictive95": {
+        "loCount": 1,
+        "hiCount": 15,
+        "lo": 0.004329004329004329,
+        "hi": 0.06493506493506493
+      }
+    },
+    "note": "split sizes vary across seed-level splits; the reference uses the mean pool and test sizes and the shipped split's residual share"
+  },
+  "deployed": {
+    "poolN": 142,
+    "testN": 144,
+    "k": 136,
+    "expectedRate": 0.04895104895104895,
+    "pAboveAlpha": 0.40312091194399563,
+    "predictive95": {
+      "loCount": 1,
+      "hiCount": 15,
+      "lo": 0.006944444444444444,
+      "hi": 0.10416666666666667
+    },
+    "predictive90": {
+      "loCount": 2,
+      "hiCount": 14,
+      "lo": 0.013888888888888888,
+      "hi": 0.09722222222222222
+    }
+  }
+}

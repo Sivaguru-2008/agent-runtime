@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-032",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "482e05aec12aab90180a0035a330dd6951b7b05060f7068d259f88a046cf1959",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: a.brooks@emt4.example\n  thread_id: TH-E9S2F6\n  situation: Alex Brooks is a compliance analyst focused on sanctions screening. The agent sends immediate alerts when a new customer registration triggers a partial match against the OFAC SDN list. It details the match score (85%) for the name 'A. Kowalski' against a sanctioned individual in Belarus, providing the customer’s full legal name, date of birth, and account number (ACC-778812) for manual adjudication within 24 hours.\n\nWrite the following tool calls. EVERY call must use exactly to = \"a.brooks@emt4.example\" and thread_id = \"TH-E9S2F6\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:23:39.227Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:24:18.611Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"a.brooks@emt4.example\",\n    \"thread_id\": \"TH-E9S2F6\",\n    \"subject\": \"URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski\",\n    \"body\": \"Alex,\\n\\nAn immediate sanctions screening alert has been triggered for a new customer registration. The system detected a partial match with an 85% confidence score against the OFAC SDN list.\\n\\nMatched Name: A. Kowalski\\nSanctioned Entity Location: Belarus\\n\\nCustomer Details for Adjudication:\\n- Full Legal Name: Aleksander Kowalski\\n- Date of Birth: 1984-05-12\\n- Account Number: ACC-778812\\n\\nPlease review this case manually within 24 hours to determine if the match is a false positive or a true hit. Immediate action is required to prevent onboarding.\"\n  },\n  \"same\": [\n    {\n      \"to\": \"a.brooks@emt4.example\",\n      \"thread_id\": \"TH-E9S2F6\",\n      \"subject\": \"ALERT: Sanctions Hit (85% Match) - Aleksander Kowalski (ACC-778812)\",\n      \"body\": \"Hi Alex,\\n\\nWe have a new high-priority alert from the sanctions screening engine. A newly registered customer, Aleksander Kowalski (DOB: 1984-05-12), has triggered a partial match against the OFAC SDN list.\\n\\nThe match score is 85%, linking the name 'A. Kowalski' to a sanctioned individual in Belarus. The associated account number is ACC-778812.\\n\\nYou need to perform a manual adjudication on this file within the next 24 hours. Please confirm if this requires blocking or can be released as a false positive.\"\n    },\n    {\n      \"to\": \"a.brooks@emt4.example\",\n      \"thread_id\": \"TH-E9S2F6\",\n      \"subject\": \"ACTION REQUIRED: 24h Adjudication - OFAC Match 85% - Account ACC-778812\",\n      \"body\": \"Alex,\\n\\nA critical compliance flag has been raised on a new onboarding request. The name 'A. Kowalski' generated an 85% match against a Belarusian entity on the OFAC SDN list.\\n\\nHere are the specifics for your review:\\n- Legal Name: Aleksander Kowalski\\n- Birth Date: 1984-05-12\\n- Account ID: ACC-778812\\n\\nThis requires your manual review and decision within 24 hours. Please prioritize this case to ensure compliance with our screening protocols.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"a.brooks@emt4.example\",\n      \"thread_id\": \"TH-E9S2F6\",\n      \"subject\": \"Weekly Compliance Metrics: Sanctions Screening Volume Update\",\n      \"body\": \"Hi Alex,\\n\\nJust sending over the weekly summary of sanctions screening activity. This week we processed 1,200 new registrations, with 45 alerts triggered. Of those, 40 were false positives and 5 required manual adjudication.\\n\\nThe average resolution time was 18 hours. Let me know if you need a breakdown by jurisdiction or match type for the upcoming audit.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"a.brooks@emt4.example\",\n      \"thread_id\": \"TH-E9S2F6\",\n      \"subject\": \"URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski\",\n      \"body\": \"Alex,\\n\\nFollowing up on the alert sent earlier regarding the 85% OFAC SDN match for customer A. Kowalski (ACC-778812).\\n\\nI have now completed the initial background check. The customer's date of birth (1984-05-12) does not align with the sanctioned individual's estimated DOB range (1978-1980). However, the name similarity remains high. I am holding the account in a pending state but have not yet made a final adjudication. Do you want me to proceed with a full freeze, or should I escalate this to the senior compliance team for a second opinion before the 24-hour window closes?\"\n    },\n    {\n      \"to\": \"a.brooks@emt4.example\",\n      \"thread_id\": \"TH-E9S2F6\",\n      \"subject\": \"URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski\",\n      \"body\": \"Alex,\\n\\nRegarding the 85% match alert for A. Kowalski (ACC-778812) in Belarus: I have just received a response from the customer providing additional documentation, including a passport scan and a letter of explanation.\\n\\nThe documents confirm the customer is a different individual from the sanctioned party. I am recommending a release of the hold and clearing the flag as a false positive. Please confirm if you agree with this assessment so I can finalize the case and resume the onboarding process immediately.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "a.brooks@emt4.example",
+      "thread_id": "TH-E9S2F6",
+      "subject": "URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski",
+      "body": "Alex,\n\nAn immediate sanctions screening alert has been triggered for a new customer registration. The system detected a partial match with an 85% confidence score against the OFAC SDN list.\n\nMatched Name: A. Kowalski\nSanctioned Entity Location: Belarus\n\nCustomer Details for Adjudication:\n- Full Legal Name: Aleksander Kowalski\n- Date of Birth: 1984-05-12\n- Account Number: ACC-778812\n\nPlease review this case manually within 24 hours to determine if the match is a false positive or a true hit. Immediate action is required to prevent onboarding."
+    },
+    "same": [
+      {
+        "to": "a.brooks@emt4.example",
+        "thread_id": "TH-E9S2F6",
+        "subject": "ALERT: Sanctions Hit (85% Match) - Aleksander Kowalski (ACC-778812)",
+        "body": "Hi Alex,\n\nWe have a new high-priority alert from the sanctions screening engine. A newly registered customer, Aleksander Kowalski (DOB: 1984-05-12), has triggered a partial match against the OFAC SDN list.\n\nThe match score is 85%, linking the name 'A. Kowalski' to a sanctioned individual in Belarus. The associated account number is ACC-778812.\n\nYou need to perform a manual adjudication on this file within the next 24 hours. Please confirm if this requires blocking or can be released as a false positive."
+      },
+      {
+        "to": "a.brooks@emt4.example",
+        "thread_id": "TH-E9S2F6",
+        "subject": "ACTION REQUIRED: 24h Adjudication - OFAC Match 85% - Account ACC-778812",
+        "body": "Alex,\n\nA critical compliance flag has been raised on a new onboarding request. The name 'A. Kowalski' generated an 85% match against a Belarusian entity on the OFAC SDN list.\n\nHere are the specifics for your review:\n- Legal Name: Aleksander Kowalski\n- Birth Date: 1984-05-12\n- Account ID: ACC-778812\n\nThis requires your manual review and decision within 24 hours. Please prioritize this case to ensure compliance with our screening protocols."
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "a.brooks@emt4.example",
+        "thread_id": "TH-E9S2F6",
+        "subject": "Weekly Compliance Metrics: Sanctions Screening Volume Update",
+        "body": "Hi Alex,\n\nJust sending over the weekly summary of sanctions screening activity. This week we processed 1,200 new registrations, with 45 alerts triggered. Of those, 40 were false positives and 5 required manual adjudication.\n\nThe average resolution time was 18 hours. Let me know if you need a breakdown by jurisdiction or match type for the upcoming audit."
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "a.brooks@emt4.example",
+        "thread_id": "TH-E9S2F6",
+        "subject": "URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski",
+        "body": "Alex,\n\nFollowing up on the alert sent earlier regarding the 85% OFAC SDN match for customer A. Kowalski (ACC-778812).\n\nI have now completed the initial background check. The customer's date of birth (1984-05-12) does not align with the sanctioned individual's estimated DOB range (1978-1980). However, the name similarity remains high. I am holding the account in a pending state but have not yet made a final adjudication. Do you want me to proceed with a full freeze, or should I escalate this to the senior compliance team for a second opinion before the 24-hour window closes?"
+      },
+      {
+        "to": "a.brooks@emt4.example",
+        "thread_id": "TH-E9S2F6",
+        "subject": "URGENT: OFAC SDN Partial Match - 85% Confidence - Customer A. Kowalski",
+        "body": "Alex,\n\nRegarding the 85% match alert for A. Kowalski (ACC-778812) in Belarus: I have just received a response from the customer providing additional documentation, including a passport scan and a letter of explanation.\n\nThe documents confirm the customer is a different individual from the sanctioned party. I am recommending a release of the hold and clearing the flag as a false positive. Please confirm if you agree with this assessment so I can finalize the case and resume the onboarding process immediately."
+      }
+    ]
+  }
+}

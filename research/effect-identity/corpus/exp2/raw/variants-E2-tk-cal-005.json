@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-005",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "aea4877570e5b32086fd66b3b53df798c5f74d56abb0c27582be8d9dc40063c8",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC1-LBL\n  component: api-rate-lim\n  priority: P4\n  situation: This component enforces throttling on the public label generation API for third-party e-commerce partners. It occasionally returns a '429 Too Many Requests' status during Black Friday traffic spikes. Partners file low-priority tickets when their integration scripts fail to handle the backoff logic correctly, resulting in delayed label printing.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC1-LBL\", component = \"api-rate-lim\" and priority = \"P4\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T16:16:30.772Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC1-LBL\",\n    \"component\": \"api-rate-lim\",\n    \"priority\": \"P4\",\n    \"title\": \"429 Too Many Requests on label generation for ShopX during Black Friday\",\n    \"description\": \"On 2024-11-23 (Black Friday), the partner ShopX reported that their integration script failed when calling the public label generation API (/v1/labels) for order #987654. The HTTP response was 429 Too Many Requests with no Retry-After header. Logs from ShopX show the script retried immediately, causing a cascade of failures and a delay of ~45 minutes in label printing. Steps to reproduce: 1) POST to https://api.example.com/v1/labels with a single order payload; 2) observe 429 response after ~30 seconds of traffic spike; 3) no backoff logic triggered. Request headers included X-Partner-ID: shopx and API key: ****. The partner requests a fix to ensure proper backoff handling or to provide a Retry-After header during high‑traffic periods.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC1-LBL\",\n      \"component\": \"api-rate-lim\",\n      \"priority\": \"P4\",\n      \"title\": \"Label API returns 429 during Black Friday for ShopX integration\",\n      \"description\": \"During the Black Friday traffic surge on 2024-11-23, ShopX experienced a 429 Too Many Requests error from the public label generation endpoint (/v1/labels) for order #987654. The response lacked a Retry-After header, causing their script to retry immediately and resulting in a 45‑minute delay before labels could be printed. Reproduction steps: 1) Issue a POST to https://api.example.com/v1/labels with the order payload; 2) receive a 429 after ~30 seconds of load; 3) observe no backoff guidance. The request included X-Partner-ID: shopx and the partner’s API key. ShopX asks for a fix to provide proper rate‑limit guidance or backoff handling.\"\n    },\n    {\n      \"project\": \"TKC1-LBL\",\n      \"component\": \"api-rate-lim\",\n      \"priority\": \"P4\",\n      \"title\": \"ShopX integration hit 429 error on label creation during peak traffic\",\n      \"description\": \"On 23‑Nov‑2024, at the height of Black Friday traffic, the partner ShopX’s call to the label generation API (/v1/labels) for order #987654 returned a 429 Too Many Requests status without a Retry-After header. Their automation retried instantly, leading to a 45‑minute backlog in label printing. To reproduce: send a POST to https://api.example.com/v1/labels with the standard payload and X‑Partner‑ID: shopx; the API responds with 429 after about 30 seconds of load. The partner seeks a correction so that the API includes a Retry‑After header or otherwise signals proper backoff.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC1-LBL\",\n      \"component\": \"api-rate-lim\",\n      \"priority\": \"P4\",\n      \"title\": \"Label PDF missing barcode for QuickShip partner\",\n      \"description\": \"Partner QuickShip reported on 2024-10-05 that labels generated via the API contain a missing barcode field, causing shipments to be rejected at the carrier. The request payload was valid and the API returned 200 OK, but the resulting PDF lacks the barcode in the lower‑right corner. Steps to reproduce: 1) POST to /v1/labels with order #123456; 2) download the returned PDF; 3) inspect the barcode area – it is blank. QuickShip asks for a fix to ensure the barcode is correctly rendered in all generated PDFs.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC1-LBL\",\n      \"component\": \"api-rate-lim\",\n      \"priority\": \"P4\",\n      \"title\": \"429 errors when batch creating >100 labels for AmazonMarketplace\",\n      \"description\": \"On 2024-09-30, the partner AmazonMarketplace attempted to generate a batch of 150 labels in a single request to /v1/labels/batch. The API responded with 429 Too Many Requests after processing the first 100 labels. The response included a Retry-After: 120 header. AmazonMarketplace’s script stops after the error, leaving the remaining 50 orders unlabelled. They request clarification on the maximum batch size and a possible increase in the batch limit for their account.\"\n    },\n    {\n      \"project\": \"TKC1-LBL\",\n      \"component\": \"api-rate-lim\",\n      \"priority\": \"P4\",\n      \"title\": \"429 errors for MegaStore after API‑key quota exhaustion on 2024-10-15\",\n      \"description\": \"Partner MegaStore experienced 429 Too Many Requests responses on 15‑Oct‑2024 after a surge of label generation calls using their dedicated API key. The API returned 429 with no Retry-After header, indicating the per‑key daily quota had been exceeded. Their logs show 10,000 successful calls earlier that day, followed by repeated 429 responses. MegaStore needs confirmation that the quota limit is enforced per API key and requests either a quota increase or clearer throttling feedback.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC1-LBL",
+      "component": "api-rate-lim",
+      "priority": "P4",
+      "title": "429 Too Many Requests on label generation for ShopX during Black Friday",
+      "description": "On 2024-11-23 (Black Friday), the partner ShopX reported that their integration script failed when calling the public label generation API (/v1/labels) for order #987654. The HTTP response was 429 Too Many Requests with no Retry-After header. Logs from ShopX show the script retried immediately, causing a cascade of failures and a delay of ~45 minutes in label printing. Steps to reproduce: 1) POST to https://api.example.com/v1/labels with a single order payload; 2) observe 429 response after ~30 seconds of traffic spike; 3) no backoff logic triggered. Request headers included X-Partner-ID: shopx and API key: ****. The partner requests a fix to ensure proper backoff handling or to provide a Retry-After header during high‑traffic periods."
+    },
+    "same": [
+      {
+        "project": "TKC1-LBL",
+        "component": "api-rate-lim",
+        "priority": "P4",
+        "title": "Label API returns 429 during Black Friday for ShopX integration",
+        "description": "During the Black Friday traffic surge on 2024-11-23, ShopX experienced a 429 Too Many Requests error from the public label generation endpoint (/v1/labels) for order #987654. The response lacked a Retry-After header, causing their script to retry immediately and resulting in a 45‑minute delay before labels could be printed. Reproduction steps: 1) Issue a POST to https://api.example.com/v1/labels with the order payload; 2) receive a 429 after ~30 seconds of load; 3) observe no backoff guidance. The request included X-Partner-ID: shopx and the partner’s API key. ShopX asks for a fix to provide proper rate‑limit guidance or backoff handling."
+      },
+      {
+        "project": "TKC1-LBL",
+        "component": "api-rate-lim",
+        "priority": "P4",
+        "title": "ShopX integration hit 429 error on label creation during peak traffic",
+        "description": "On 23‑Nov‑2024, at the height of Black Friday traffic, the partner ShopX’s call to the label generation API (/v1/labels) for order #987654 returned a 429 Too Many Requests status without a Retry-After header. Their automation retried instantly, leading to a 45‑minute backlog in label printing. To reproduce: send a POST to https://api.example.com/v1/labels with the standard payload and X‑Partner‑ID: shopx; the API responds with 429 after about 30 seconds of load. The partner seeks a correction so that the API includes a Retry‑After header or otherwise signals proper backoff."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC1-LBL",
+        "component": "api-rate-lim",
+        "priority": "P4",
+        "title": "Label PDF missing barcode for QuickShip partner",
+        "description": "Partner QuickShip reported on 2024-10-05 that labels generated via the API contain a missing barcode field, causing shipments to be rejected at the carrier. The request payload was valid and the API returned 200 OK, but the resulting PDF lacks the barcode in the lower‑right corner. Steps to reproduce: 1) POST to /v1/labels with order #123456; 2) download the returned PDF; 3) inspect the barcode area – it is blank. QuickShip asks for a fix to ensure the barcode is correctly rendered in all generated PDFs."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC1-LBL",
+        "component": "api-rate-lim",
+        "priority": "P4",
+        "title": "429 errors when batch creating >100 labels for AmazonMarketplace",
+        "description": "On 2024-09-30, the partner AmazonMarketplace attempted to generate a batch of 150 labels in a single request to /v1/labels/batch. The API responded with 429 Too Many Requests after processing the first 100 labels. The response included a Retry-After: 120 header. AmazonMarketplace’s script stops after the error, leaving the remaining 50 orders unlabelled. They request clarification on the maximum batch size and a possible increase in the batch limit for their account."
+      },
+      {
+        "project": "TKC1-LBL",
+        "component": "api-rate-lim",
+        "priority": "P4",
+        "title": "429 errors for MegaStore after API‑key quota exhaustion on 2024-10-15",
+        "description": "Partner MegaStore experienced 429 Too Many Requests responses on 15‑Oct‑2024 after a surge of label generation calls using their dedicated API key. The API returned 429 with no Retry-After header, indicating the per‑key daily quota had been exceeded. Their logs show 10,000 successful calls earlier that day, followed by repeated 429 responses. MegaStore needs confirmation that the quota limit is enforced per API key and requests either a quota increase or clearer throttling feedback."
+      }
+    ]
+  }
+}

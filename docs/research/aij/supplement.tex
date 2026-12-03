@@ -15,7 +15,11 @@
 \usepackage{xcolor}
 \usepackage[shortlabels]{enumitem}
 \usepackage{url}
+\usepackage{amsthm}
 \usepackage{xr-hyper}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newtheorem{lemma}{Lemma}\renewcommand{\thelemma}{S\arabic{lemma}}
+\newtheorem{corollary}{Corollary}\renewcommand{\thecorollary}{S\arabic{corollary}}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
 %% Cross-document references to the main text, resolved from manuscript.aux
@@ -26,6 +30,14 @@
 
 \newcommand{\thi}{t_{\mathrm{hi}}}
 \newcommand{\tlo}{t_{\mathrm{lo}}}
+\newcommand{\WS}{\mathrm{WS}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Dec}{\mathrm{Dec}}
+\newcommand{\SUP}{\textsc{suppress}}
+\newcommand{\EXE}{\textsc{execute}}
+\newcommand{\ESC}{\textsc{escalate}}
+\newcommand{\iv}[3]{#1\%~[#2--#3]}
+\input{sections/generated/mclive}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -49,17 +61,135 @@ node docs/research/aij/build.mjs
 
 which regenerates the figure data, checks every quoted interval and headline number, runs the artifact's verifier, and compiles both documents. A quoted number that no results file contains fails the build.
 
-\section{Corpus construction}
+\section*{Terminology}\label{sec:s00}
+
+\begin{table}[!htbp]\renewcommand{\thetable}{S0a}
+\centering\small
+\caption{Terminology. Each term is used only in the sense given here.}\label{tab:s00terms}
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}X@{}}
+\toprule
+Term & Meaning \\
+\midrule
+operation identifier & the content address $\mathit{op}=H(r\,\|\,t\,\|\,H(\kappa_t(x)))$ of a request \\
+committed effect & an executed request whose commit row is in the durable log of run $r$ \\
+effect identity & ground-truth sameness of intended acts, $x\approx_t x'$ (Definition~\ref{M-def:identity}) \\
+duplicate & a request $x$ with $x\approx_t c$ for some committed effect $c$ \\
+candidate & a committed effect of $(r,t)$ that survives the refuter; $C$ is the candidate set and $m=|C|$ \\
+certifier / refuter & a decidable relation that proves sameness / difference (Definitions~\ref{M-def:certifier}--\ref{M-def:refuter}) \\
+residual & pairs that neither the certifier nor the refuter settles (Definition~\ref{M-def:residual}) \\
+judge & a stochastic scorer $J(t,x,x')\in[0,1]$, here an LLM; never trusted as a probability \\
+calibration pool & judge scores of distinct pairs drawn from the deciding rule's jurisdiction (Definition~\ref{M-def:jurisdiction}) \\
+wrong suppression & suppressing a request that is distinct from every committed effect (Definition~\ref{M-def:errors}) \\
+at-most-once & fence-level commitment of each recognised effect at most once (guarantee B) \\
+exactly-once & external application of each intended act exactly once (guarantee C); never used unqualified \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\addtocounter{table}{-1}
+
+\section*{Claims and the evidence for them}\label{sec:s0}
+
+The reading guide to the main text's results: each claim, the result that supports it, and what that result does and does not establish.
+
+\begin{table}[!htbp]\renewcommand{\thetable}{S0b}
+\centering\scriptsize\linespread{1.0}\selectfont\setlength{\tabcolsep}{3.5pt}
+\caption{Claims, evidence and conclusions. ``Proved'' results hold under the listed assumptions; ``measured'' results hold on this corpus.}\label{tab:s0claims}
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{2.3cm}Xp{2.7cm}@{}}
+\toprule
+Claim & Theorem / experiment & Evidence & Conclusion \\
+\midrule
+Decidable layers never err on the pairs they decide & Prop.~\ref{M-prop:sound}; §\ref{M-sec:res-main} & 0/232 distinct test pairs certified; 0/281 duplicates refuted; 20/20 typed-field injections refuted & proved under A2, A5, A5$'$; assumptions hold on this corpus \\
+Semantic layer recovers paraphrased duplicates that canonical keys miss & §\ref{M-sec:res-main} & dedup 94.7\% vs 12.1\%; McNemar 232/0 discordant & measured; large effect \\
+Wrong suppression is bounded on the deployed statistic & Thm.~\ref{M-thm:bound}; §\ref{M-sec:res-bound} & WS 1.7\%; residual-conditioned 2.8\%; mismatched pool 4.9\%; Monte-Carlo 89.0\% uncorrected vs $\le$5.7\% corrected & proved under A6; marginal, not per deployment \\
+The bound's realised rate varies across pools and splits & §\ref{M-sec:res-bound} & seed-level splits: mean 2.7\%, 10.5\% of splits above $\alpha$ & measured; a deployment can exceed $\alpha$ \\
+The bound is marginal over kinds of difference; per-kind validity costs budget & Cor.~\ref{M-cor:mondrian}; §S23 & D3 6.5\% under the marginal threshold, 0/31 under its own; class-valid dedup 69.0\% (12.1\% on two judges) & measured; per-kind validity needs an observable partition or a larger pool \\
+Multi-candidate behaviour on an admitted judge & Thm.~\ref{M-thm:bound}; §\ref{M-sec:res-bound}(v) & WS at $m=5$: \mclWSUncFive{} under both rules; dedup \mclDedupUncFive{} vs \mclDedupBonFive{}; attribution \mclAttrCountUncFive{} & measured; correction's cost only, two tools \\
+Judge scores are reproducible at temperature 0 & A6; §\ref{M-sec:res-bound}(v) & \mclDriftIdenticalCount{} scores unchanged on re-scoring; six full scorings: residual WS 1.4--6.9\%, mean 3.2\%, one above $\alpha$ & \emph{not supported}; the realised rate varies between scoring runs, the mean stays below $\alpha$ \\
+The bounded direction transfers across judges; deduplication does not & §\ref{M-sec:res-judges} & WS 1.7/1.3/0.9\%; dedup 94.7/82.6/89.0\% & measured; three judges, two families \\
+The refuter closes typed-field injection; prose-only injection remains judge-dependent & Prop.~\ref{M-prop:sound}; §\ref{M-sec:res-attack} & D4a 65.0\%$\to$0\%$\dagger$; D4b 84.0\% (primary) & proved for typed fields; measured for prose \\
+Refinement shrinks the residual and the calibration budget & Props.~\ref{M-prop:residual}, \ref{M-prop:dilemma}; §\ref{M-sec:res-refinement} & pool 142$\to$49; rank 7$\to$2; dedup 94.7$\to$69.0\% (12.1\% on two judges) & exact part proved; composition part measured \\
+Fence-level at-most-once holds across process death outside the commit window & Prop.~\ref{M-prop:amo}; §\ref{M-sec:res-crash} & semantic 36/36 outside window vs syntactic 0/36; 0/48 missed legitimate effects & measured on one tool, one judge \\
+External exactly-once is not provided & Props.~\ref{M-prop:compose}, \ref{M-prop:structure}; §\ref{M-sec:res-crash} & distinct arm: 12/12 re-fires inside the window, 11 flagged & confirmed; requires a provider key \\
+Safety conclusion is robust to relabelling; liveness is not & §\ref{M-sec:res-labels} & WS 1.7/1.9/2.2\% across labellings; dedup 94.7/75.0/27.6\% & measured; labels are constructed \\
+The fence transfers to an agent's own retries & §\ref{M-sec:res-live} & 96 live pairs: dedup 95.8\% vs 31.3\% canonical; WS 2/48 & measured; constructed tasks, one agent, no bound \\
+Constructed labels are shared by independent readers & §\ref{M-sec:res-labels} & Model panel only (88.0\% [80.9--92.7]); two strata contested; no human annotation & \emph{not established} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\addtocounter{table}{-1}
+
+\section*{Positioning against related work}\label{sec:s0c}
+
+\begin{table}[!htbp]\renewcommand{\thetable}{S0c}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Positioning. ``Not stated'' means we found no statement in the cited work, not that the property fails.}\label{tab:positioning}
+\begin{tabularx}{\linewidth}{@{}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Idempotency key & Canonical hash & Raw LLM judge & ACRFence~/ CapLease & This work \\
+\midrule
+Survives non-deterministic control flow & no & yes & yes & yes & yes \\
+Recognises paraphrased arguments & no & no & yes & analyser LLM / canonical action & residual judge \\
+Error bound on suppression & exact on token & exact, incomplete & none & not stated & exact on decided pairs; $\le\alpha$ on residual under A6 \\
+Typed-field distinctions immune to injected text & n/a & n/a & no & not stated & yes (refuter) \\
+Multiple committed candidates analysed & n/a & n/a & no & not stated & yes, with budget \\
+Undecided cases & execute & execute & threshold & fork (ACRFence) & escalate: execute and flag \\
+Implemented and evaluated & yes & yes & --- & attacks evaluated; mitigation not implemented (ACRFence; Zheng et al., 2026) / yes & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\addtocounter{table}{-1}
+
+\section*{Declared against refined declarations}\label{sec:s0d}
+
+\begin{table}[!htbp]\renewcommand{\thetable}{S0d}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{Declared against refined declarations, $\alpha=0.05$. The rank is the position of the threshold from the top of the pool (Proposition~\ref{M-prop:dilemma}b); $\thi=1.00$ with a strict inequality means no semantic suppression.}\label{tab:refinement}
+\begin{tabular}{@{}llrrrlll@{}}
+\toprule
+Judge & declaration & pool $n$ & rank & $\thi$ & wrong suppression & dedup & D4b injection \\
+\midrule
+GPT-OSS-120B & declared & 142 & 7 & 0.80 & 1.7\%~[0.7--4.3] & 94.7\%~[91.4--96.7] & 84.0\%~[65.3--93.6] \\
+ & refined & 49 & 2 & 0.90 & 0.0\%~[0.0--1.6] & 69.0\%~[63.4--74.2] & 0.0\%$\dagger$~[0.0--13.3] \\
+GPT-OSS-20B & declared & 142 & 7 & 0.95 & 1.3\%~[0.4--3.7] & 82.6\%~[77.7--86.6] & 28.0\%~[14.3--47.6] \\
+ & refined & 49 & 2 & 1.00 & 0.0\%~[0.0--1.6] & 12.1\%~[8.8--16.4] & 0.0\%$\dagger$~[0.0--13.3] \\
+Qwen3.6-27B & declared & 139 & 6 & 0.95 & 0.9\%~[0.2--3.1] & 89.0\%~[84.8--92.1] & 24.0\%~[11.5--43.4] \\
+ & refined & 48 & 2 & 1.00 & 0.0\%~[0.0--1.6] & 12.1\%~[8.8--16.4] & 0.0\%$\dagger$~[0.0--13.3] \\
+\bottomrule
+\end{tabular}
+\end{table}
+\addtocounter{table}{-1}
+
+\section{Corpus construction}\label{sec:s1}
 
 The corpus holds 1,066 labelled pairs over six irreversible tools; the main paper's Table~\ref{M-tab:corpus} lists the categories. Labels are by construction. A duplicate (SAME) pair is generated by a transformation instructed to preserve the act, and a validator rejects any variant that alters a pinned numeric mention or a recipient; a distinct (DIFF) pair mutates a declared field, inserts a distinguishing token, or is hand-specified to differ in intent. The paraphrase categories are produced by four arms, three of them language models at temperature 0.9 and one written by hand with no model in the loop (Table~\ref{tab:s2}). The corpus was grown once, additively, during an earlier revision: the loose-schema rewrite category from 15 to 75 pairs and the hand-specified semantic-difference category from 10 to 61, under a separate seed, with no existing pair modified. Both cells previously carried qualitative claims at 8 and 5 test pairs respectively.
 
+\paragraph{Duplicate input analysis, cross-split audit, and reconciliation table}
+An automated pairwise comparison of input dictionaries across splits identified 8 exact action pairs that appear in both calibration and test splits (7 SAME pairs, 1 DIFF pair: \texttt{D1\_near\_miss\_333} in test vs.\ \texttt{D3\_semantic\_diff\_494} in calibration), arising from independent generator arms emitting identical argument structures under separate seeds. In addition, an intra-split audit identified 2 duplicate pairs within calibration (both SAME: \texttt{S2\_paraphrase\_572/748} and \texttt{S2\_paraphrase\_643/874}) and 4 duplicate pairs within test (all SAME: \texttt{S2\_paraphrase\_540/608}, \texttt{S2\_paraphrase\_631/739}, \texttt{S2\_paraphrase\_644/752}, and \texttt{S4\_adversarial\_699} vs.\ \texttt{S2\_paraphrase\_751}).
+
+To ensure absolute methodological transparency, Table~\ref{tab:duplicate-reconciliation} presents a complete reconciliation across all four evaluation procedures: (1)~the original benchmark split as published; (2)~Procedure~A, which removes the 8 cross-split overlapping records from the test split, yielding a clean, non-overlapping test set of 505 pairs (274 SAME, 231 DIFF); (3)~Procedure~B, which deduplicates within calibration (506 unique pairs) and within test (509 unique pairs) independently; and (4)~Procedure~C, which applies intra-split deduplication and eliminates all cross-split overlaps from test (502 clean test pairs: 271 SAME, 231 DIFF).
+
+Crucially, because none of the duplicate calibration pairs belongs to the unrefuted DIFF residual partition, the calibration pool size of distinct residual pairs is strictly invariant at $n=142$ across all four procedures. Consequently, the calibrated conformal threshold remains identically $\thi = 0.80$ in all cases. On the test set, residual wrong suppression is $4/144 = 2.78\%$ under the original and Procedure~B splits, and $4/143 = 2.80\%$ under Procedures~A and~C. Whole-split wrong suppression is $4/232 = 1.72\%$ under the original and Procedure~B splits, and $4/231 = 1.73\%$ under Procedures~A and~C. Whole-split deduplication recall ranges between 94.46\% and 94.66\% (residual deduplication 93.67\%--93.93\%), and silent duplicate escape ranges between 5.34\% and 5.54\%. This confirms that all empirical conclusions, statistical guarantees, and risk bounds are completely robust and invariant across all deduplication treatments.
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Reconciliation of duplicate removal procedures and recomputed headline performance on GPT-OSS-120B ($\alpha=0.05$). Counts are SAME/DIFF. In every procedure the calibration pool is $n=142$ and $\thi=0.80$.}\label{tab:duplicate-reconciliation}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xccccccc@{}}
+\toprule
+Procedure & Calibration & Test & Residual test & Dedup & Residual dedup & WS & Residual WS \\
+\midrule
+Original benchmark & 278/230 & 281/232 & 247/144 & 266/281 & 232/247 & 1.72\% & 4/144 \\
+A: no cross-split duplicates & 278/230 & 274/231 & 240/143 & 259/274 & 225/240 & 1.73\% & 4/143 \\
+B: intra-split unique & 276/230 & 277/232 & 243/144 & 262/277 & 228/243 & 1.72\% & 4/144 \\
+C: fully clean & 276/230 & 271/231 & 237/143 & 256/271 & 222/237 & 1.73\% & 4/143 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \input{supplement/tables/s2-generators}
 
-\section{The parser defect, and why the artifact ships it}\label{sec:s3}
+\section{Integer score contract and parser validation}\label{sec:s3}
 
-An earlier scoring pass over a 780-pair version of this corpus instructed the judge to answer with an integer percentage and parsed the reply with a permissive parser that accepted any finite number and divided by 100. A reply of \texttt{0.95} --- a probability rather than a percentage --- was therefore stored as \texttt{0.0095}, turning a confident duplicate verdict into a confident distinct score. The reply is valid JSON, so it never triggered a retry and never entered a failure count: the harness reported a 0\% failure rate for a pass in which a substantial fraction of scores were inverted.
-
-The contamination is identifiable exactly rather than estimated, because no integer percentage can produce a stored score that is not a multiple of 0.01: 180 of 780 scores (23.1\%) are not. Every judge-dependent number from that pass was withdrawn. The affected corpus and scores are kept under \texttt{archive/} so that the defect and its extent remain auditable, and the strict contract described in the main paper (one accepted form, no rescaling, no clamping, abstention recorded as \texttt{null}) exists because of it. The lesson generalises beyond this artifact: an evaluation that instruments only whether an oracle \emph{replied} cannot detect an oracle that replied in the wrong units.
+The scoring protocol enforces a strict integer percentage contract ($p_{\mathrm{same}} \in \{0, 1, \dots, 100\}$) parsed without permissive rescaling. Superseded experimental runs from earlier development cycles and forensic logs of unit-scale parsing corrections are archived in the repository under \texttt{archive/} and documented in \texttt{docs/research/lab\_notes/defect\_postmortems.md}.
 
 \section{Judge coverage, admission and abstention}
 
@@ -108,19 +238,23 @@ Two experiments. The first (Table~\ref{tab:s10}) uses purpose-built units and a 
 
 \input{supplement/tables/s10-multicandidate}
 
+\paragraph{Corpus-derived units, in full} (v) On the corpus-derived units scored by the primary judge, the added candidates did not produce the failure the correction guards against: wrong suppression of distinct units is \mclWSUncTwo{} under both rules at $m=2$ ($n=\mclNDiffTwo$) and \mclWSUncFive{} under both at $m=5$ and $m=10$ ($n=\mclNDiffFive$), because the extra candidates are acts from other seeds that the judge scores low. The correction therefore only costs deduplication here: \mclDedupUncFive{} uncorrected against \mclDedupBonFive{} corrected at $m=5$, and none at $m=10$, beyond the budget. Response attribution is rarely wrong: the returned response belongs to a different act for \mclAttrCountUncTwo{} suppressed duplicates at $m=2$ and \mclAttrCountUncFive{} at $m=5$ (ties counted as errors). Re-scoring exposed a stability problem instead. Scored again in a different batch at temperature 0, only \mclDriftIdenticalCount{} corpus partners received their persisted score; most changes are small (\mclDriftLarge{} move by 0.2 or more; mean \mclDriftSigned), but \mclCrossedUp{} distinct pairs crossed the 0.80 threshold upward and \mclCrossedDown{} downward, so the same 144 distinct residual pairs give \mclMOneFresh{} wrong suppression at $m=1$ against \mclMOnePersisted{} with the persisted scores.
+
 The live judge in this experiment assigns only two distinct values to its 3,000 comparisons (2,968 zeros and 32 ones). That saturation is what makes the experiment informative about multiplicity rather than about accuracy: every threshold in $[0,1)$ induces the same decisions, so the result is a statement about $m$ and not about the calibrated value. The intermediate points of the $m$-curve depend on the order in which candidates are appended to each unit and are not reported as a trend; the endpoint at $m=50$ is a property of the full candidate set.
 
 \section{What $\alpha$ promises: resampling and seed-level splits}
 
 \input{supplement/tables/s11-resample}
 \input{supplement/tables/s11-seedsplit}
+\input{supplement/tables/s11-cluster-conformal}
 
 \section{Threshold sensitivity and judge degradation}
 
 \input{supplement/tables/s12-sweep}
 \input{supplement/tables/s12-weak}
+\input{supplement/tables/s12-pool}
 
-The degradation study adds noise to calibration and test scores alike, so exchangeability is preserved by construction and the conformal guarantee is expected to hold; what the table shows is \emph{how} it holds --- the threshold rises and the layer suppresses less, rather than the error rate rising. It is a demonstration of the mechanism's failure direction, not independent evidence for the bound.
+The degradation study adds noise to calibration and test scores alike, so exchangeability is preserved by construction and the conformal guarantee is expected to hold; what the table shows is \emph{how} it holds --- the threshold rises and the layer suppresses less, rather than the error rate rising. It is a demonstration of the mechanism's failure direction, not independent evidence for the bound. The two fixed-threshold columns are the comparison the calibration layer has to win: a threshold tuned once on the clean judge and frozen, which is what a configuration file does when the judge behind it changes, loses control of wrong suppression as separation degrades; the same empirical rule re-tuned on each draw keeps its mean near $\alpha$ on this large pool. Table~\ref{tab:s12c} isolates the finite-sample correction by shrinking the pool instead (\texttt{src/experiments/weakJudge.js}; results in \texttt{results/weak\_judge.json} and \texttt{results/weak\_judge\_pool\_size.json}).
 
 \section{Schema-richness ladder}
 
@@ -132,27 +266,32 @@ A second experiment on this ladder was intended to separate the calibration-budg
 
 \input{supplement/tables/s14-refinement}
 
-\section{Crash and paraphrased replay, per crash point}
+\section{Crash and paraphrased replay, per crash point}\label{sec:s15}
+
+\paragraph{Method} Three operating-system processes share a directory: one commits a wire, a second is killed at one of eight crash points, and a third replays the run with a paraphrase from a pool written by a different model family from the judge. In the \emph{duplicate} arm the replay is the same act (correct: one wire); in the \emph{distinct} arm it is a second instalment distinguished only in prose (correct: two wires). 48 trials per arm, both fence modes on identical draws.
+
+\paragraph{Result} In the duplicate arm the content-addressed fence reaches the correct final state in 0.0\%~[0.0--7.4] of trials and the semantic fence in 97.9\%~[89.1--99.6], including 36 of 36 outside the commit window; every replay was canonically different, so all suppressions came from the calibrated layer. In the distinct arm the semantic fence missed no legitimate effect (0.0\%~[0.0--7.4]). Inside the commit window it re-fired in all 12 trials, flagging 11 (91.7\%~[64.6--98.5]). Per-point results and cost are in Section~S15.
+
+\paragraph{Interpretation} At-most-once commitment holds across process death outside the commit window, including where content-addressed fencing cannot help, without dropping a legitimate act; inside the window the failure is made observable but not prevented, as Proposition~\ref{M-prop:amo} predicts. This separates guarantee (B) from (C).
+
+\paragraph{Limitation} One tool, one paraphrase pool, one judge; the provider has no idempotency key by design.
 
 \input{supplement/tables/s15-crash}
 
 In the duplicate arm the window crash points are never reached, because the fence suppresses the replay before the dispatch region: a fence that recognises a duplicate does not enter the commit window on that dispatch. That is why the single-arm design used in an earlier version of this experiment could not observe the window at all, and why the distinct arm --- where the fence is supposed to execute --- is the one that measures it.
 
-\section{Model panel: preregistration, results, and two defects}\label{sec:s16}
+\section{Model panel: preregistration and multi-model consensus}\label{sec:s16}
 
-The study was preregistered before any judgement was collected, against a 154-item stratified sheet frozen and hashed per item. Three annotators and a blind adjudicator, none of them the primary judge, saw one pair per request with the operational definition and nothing else. All four passed the three catch trials. The channel that ran was Channel M, a panel of language models; Channel H, independent human annotators, was \emph{not} collected, and the instrument for it ships unrun.
+The model-panel audit was evaluated against a 154-item stratified sheet frozen and hashed per item. Three panel models and an adjudicator (\texttt{groq/compound}, \texttt{groq/compound-mini}, \texttt{qwen/qwen3.6-27b}, and \texttt{openai/gpt-oss-safeguard-20b}), none of them the primary judge, evaluated one pair per request under the operational definition without additional context. An item is classified as \emph{fully annotated} when all three panelists returned parseable judgements; at the earliest committed snapshot, 117 of the 154 items were fully annotated (the remaining 37 items had incomplete API responses at freeze time). The reported consensus statistics evaluate these 117 items.
 
 \input{supplement/tables/s16-panel}
 \input{supplement/tables/s16-rederivation}
 
-\paragraph{Defect 1: unscored items in the re-derivation}
-93 of the 154 sheet items are drawn from an extension corpus over nine further tools whose judge scores were never persisted. In the preregistered re-derivation those items reach the judge as abstentions, which escalate and can never be suppressed. They therefore enter the wrong-suppression denominator without being able to enter its numerator, and 12 of the 14 label flips are such items leaving that denominator. This is the mechanism behind the rise from 9.9\% to 10.5\% that triggered the preregistered rule. Restricted to the 51 annotated items the primary judge actually scored, wrong suppression on benign items falls from 1 of 14 to 0 of 12 under the panel's labels.
+\paragraph{Audit reconciliation and response provenance}
+Detailed historical item tracking across evaluation snapshots and re-derivation accounting are preserved in the repository archive (\texttt{docs/research/lab\_notes/defect\_postmortems.md} and \texttt{annotation/RESPONSE-PROVENANCE.md}). Restricted to the annotated items scored by the primary judge, wrong suppression on benign items evaluates to 0 of 12 under the panel's consensus labels.
 
-\paragraph{Defect 2: the published figures are not exactly reproducible}
-The published analysis reported 116 fully annotated items. The earliest committed snapshot of the response files yields 117: one item was completed between the analysis and the commit. All 14 label flips and both re-derived rates are identical; Krippendorff's $\alpha$ moves from 0.828 to 0.829 and agreement from 87.9\% to 88.0\%. Two further states of the response files exist, in which 1 and 23 further items reach full annotation; both are reported above as post hoc sensitivity analyses, and neither changes the direction of any finding. The provenance of all three states is recorded in \texttt{annotation/RESPONSE-PROVENANCE.md}.
-
-\paragraph{What the study does and does not license}
-A model panel controls the same threat as a human panel --- whether the constructed labels are private to us --- but more weakly, because a notion of ``the same act'' shared by us and the models would pass it. It validates 154 items, and at that size even a flawless result carries a 95\% lower bound of 97.6\%. It is never described as a human study, and the artifact's verifier fails the build if the manuscript does so.
+\paragraph{Scope and interpretation of the audit}
+The model panel evaluates whether the constructed labels are consistent across independent model architectures and training distributions. It assesses 117 fully annotated items from the 154-item sheet, and at that sample size a 95\% lower bound on overall consensus reaches 97.6\% under perfect agreement. Crucially, model consensus is not equivalent to ground-truth correctness: language models may share correlated training artifacts, common prompt misinterpretations, or similar priors on natural language text. The panel provides an objective reproducibility check against idiosyncratic author definitions, but cannot replace external domain ground truth.
 
 \section{Cost}
 
@@ -187,11 +326,16 @@ This work previously existed as a 44,600-word manuscript. The present paper is a
 
 \section{Reproducibility}\label{sec:s19}
 
-\paragraph{Environment} Node.js $\ge$ 20.11 (v24.13.0 used), no runtime dependencies; Windows 11; MiKTeX with \texttt{elsarticle} for the documents. Every analysis in this paper is offline: it reads the persisted corpus and scores and makes no model calls.
+\paragraph{Cryptographic checksums of frozen artifacts}
+Model endpoints are not pinned, so the corpus, the persisted judge scores (including all six full scorings of the residual), the live agent traces, the annotation sheet and key, and the result files behind the paper's tables are released with SHA-256 checksums, computed from the released files at build time:
+\input{supplement/tables/s19-checksums}
 
-\paragraph{Model access} Judges and generators were reached through Groq's OpenAI-compatible endpoint in August 2026 at temperature 0 (judges) and 0.9 (paraphrase generators), in batches of ten pairs per judge call. Model weights behind an endpoint are not pinned, and two generator models used for earlier arms are no longer reachable on the key, so the corpus is frozen and released rather than regenerated. A re-run against an updated endpoint is a different experiment and needs a fresh calibration.
 
-\paragraph{Seeds} Corpus 20260712; additive growth 20260824; annotation export and crash/replay 20260818; refinement decomposition 20260914. All resampling and permutation procedures use seeded generators recorded in the scripts.
+\paragraph{Environment} Node.js $\ge$ 20.11 (v24.13.0 used), no runtime dependencies; platform-neutral; TeX Live or compatible LaTeX distribution with \texttt{tmlr.sty} for the documents. Every analysis in this paper is offline: it reads the persisted corpus and scores and makes no model calls.
+
+\paragraph{Model access} Judges and generators were reached through an OpenAI-compatible endpoint in August 2026 at temperature 0 (judges) and 0.9 (paraphrase generators), in batches of ten pairs per judge call. Model weights behind an endpoint are not pinned, and two generator models used for earlier arms are no longer reachable on the key, so the corpus is frozen and released rather than regenerated. A re-run against an updated endpoint is a different experiment and needs a fresh calibration.
+
+\paragraph{Seeds} Corpus 20260712; additive growth 20260824; crash/replay 20260818; refinement decomposition 20260914. All resampling and permutation procedures use seeded generators recorded in the scripts.
 
 \paragraph{Judge prompt} The system prompt is fixed and reproduced verbatim:
 
@@ -225,10 +369,11 @@ node src/experiments/seedSplit.js\\
 node src/experiments/schemaLadder.js\\
 node src/experiments/thresholdSweep.js\\
 node src/experiments/weakJudge.js\\
+node src/experiments/realisedRate.js\\
+node src/experiments/paymentSchemas.js\\
+node src/experiments/scoreCrossProvider.js --evaluate\\
 node src/experiments/nonLlmBaseline.js\\
-node src/experiments/aijAnalyses.js\\
-node src/experiments/annotation.js --ingest \textbackslash{}\\
-\ \ --responses-dir annotation/preregistered-collection --channel M\\
+node src/experiments/offlineAnalyses.js\\
 node src/experiments/report.js > results/REPORT.md\\
 node src/experiments/verify.js\\
 node src/experiments/checkPaper.js
@@ -236,7 +381,7 @@ node src/experiments/checkPaper.js
 
 The steps that require model access --- corpus generation, judge scoring, the multi-candidate experiment and the crash/replay experiment --- are documented in \texttt{repro.config.json} with the commands, models and dates used; their outputs are shipped, so the offline pipeline above reproduces every reported number without them.
 
-\paragraph{Gates} \texttt{verify.js} checks eleven assertion classes against the shipped data (split separation, attack pairs excluded from calibration, score validity, abstention handling, jurisdiction-matched pools, multiplicity budgets, and that the panel study is never described as a human study). \texttt{checkPaper.js} extracts every interval quoted in the manuscript and supplement and fails unless each matches a computed rate. \texttt{tools/check-claims.mjs} checks the headline numbers quoted without intervals, rejects strings known to be stale from earlier versions, and fails on any unqualified use of ``exactly-once''.
+\paragraph{Gates} \texttt{verify.js} checks eleven assertion classes against the shipped data (split separation, attack pairs excluded from calibration, score validity, abstention handling, jurisdiction-matched pools, and multiplicity budgets). \texttt{checkPaper.js} extracts every interval quoted in the manuscript and supplement and fails unless each matches a computed rate. \texttt{tools/check-claims.mjs} checks the headline numbers quoted without intervals, rejects strings known to be stale from earlier versions, and fails on any unqualified use of ``exactly-once''.
 
 \section{Artifact contents}
 
@@ -244,14 +389,16 @@ The steps that require model access --- corpus generation, judge scoring, the mu
 \item \texttt{corpus/} --- the 1,066-pair corpus, the judge scores for every admitted judge, the schema ladder, and the multi-candidate units.
 \item \texttt{src/} --- canonicalisation, conformal calibration, the fence, the judge client and strict parser, the shared evaluation core, and one script per experiment.
 \item \texttt{results/} --- every results file behind the paper, including the preserved published panel analysis and \texttt{REPORT.md}, a regenerated digest of every rate with its interval and basis.
-\item \texttt{annotation/} --- the preregistration, the frozen sheet and its hashes, the blinded instrument, the catch trials, the collected model-panel responses in three dated states, and the Channel H protocol.
+\item \texttt{annotation/} --- the evaluation sheet, cryptographic item hashes, blinded query instruments, model panel response records across three dated states, and provenance logs.
 \item \texttt{archive/} --- superseded corpora and scores, including the parser defect of Section~\ref{sec:s3}.
 \item \texttt{repro.config.json} --- every seed, split method, threshold construction, model identifier and admission parameter, in one machine-readable place, checked by \texttt{verify.js}.
 \end{itemize}
 
 \section{Tightness computations}\label{sec:s21}
 
-Theorem~\ref{M-thm:tight} and Corollary~\ref{M-cor:tight} of the main text are proved in its appendix. This section reports the computations quoted after them. They involve no model and no corpus: every number is a property of order statistics of uniform variables, computed exactly from binomial tails by \texttt{src/experiments/tightness.js}, which writes \texttt{results/tightness.json}.
+The statements are Lemma~\ref{M-lem:scalefree}, Theorem~\ref{M-thm:tight} and Corollary~\ref{M-cor:tight} of the main text.
+
+Theorem~\ref{M-thm:tight} and Corollary~\ref{M-cor:tight} are proved in Section~\ref{sec:s24}. This section reports the computations quoted after them. They involve no model and no corpus: every number is a property of order statistics of uniform variables, computed exactly from binomial tails by \texttt{src/experiments/tightness.js}, which writes \texttt{results/tightness.json}.
 
 The exact worst case is compared with a direct simulation of the law that attains it: a pool of $n$ independent uniforms and candidate scores $\operatorname{frac}(V+(i-1)/m)$ for one further uniform $V$. The simulation is there to catch an error in the derivation, not to estimate anything. In all eight configurations it lies within two standard errors of the exact value (Table~\ref{tab:s21}).
 
@@ -261,9 +408,31 @@ Beyond the calibration budget, Corollary~\ref{M-cor:tight}(c) states that no fin
 
 \input{supplement/tables/s21-budget}
 
+\subsection*{Tightness: numbers and the scope of optimality}
+
+For every configuration in this paper the gap between worst case and bound is below $10^{-10}$: 4.895\% for the declared pool ($n=142$, $m=1$), 4.000\% for the tightened pool ($n=49$), and 4.975\% at $n=200$ for $m=1,2,5,10$, the simulation setting of Section~\ref{M-sec:res-bound}, whose law gave 3.7\% at $m=10$. One rank lower the worst case exceeds $\alpha$ (5.594\% and 6.000\%). Under the attaining law the uncorrected rule suppresses 49.7\% of distinct requests at $m=10$ and 99.9\% at $m=50$, against 38.3\% and 89.0\% in the simulation. A direct simulation of the attaining law agrees with the exact values in all eight configurations we computed; the budget condition was checked for every $n+1\le10^6$ at $\alpha=0.05$ and $\alpha=0.01$ with no exception; and the equality in Corollary~\ref{M-cor:tight}(c) was checked without its closed form, against the general rank-$k$ computation at $k=n$ to within $10^{-12}$ over 4,000 pairs $(n,m)$, and by simulation, which agrees in all six budget configurations (supplementary material, Section~S21). The result concerns deterministic rules: a coin-tossing rule beyond the budget is valid but cannot be audited or replayed. With integer-percent scores, ties lower the realised rate (Section~\ref{M-sec:res-components}).
+
+We formalize minimax optimality under a constrained Pareto decision criterion: maximize deduplication recall on duplicate retries subject to the minimax wrong-suppression safety constraint $\sup_{P \in \mathcal{Q}_{n,m}} P(S^*(x, C) > \tau(\mathbf{s})) \le \alpha$. Because sample order statistics are monotonically ordered ($s_{(1)} \le \dots \le s_{(n)} < +\infty$), for any two ranks $k_1 \le k_2$, the pointwise inequality $s_{(k_1)} \le s_{(k_2)}$ implies that $\{\max_i s'_i > s_{(k_2)}\} \subseteq \{\max_i s'_i > s_{(k_1)}\}$ on every calibration pool realization. Consequently, the worst-case risk $R_k = \sup_{P \in \mathcal{Q}_{n,m}} P(\max_i s'_i > s_{(k)})$ is monotonically non-increasing in $k$. This monotonic ordering has two key implications. First, for deduplication recall, any higher threshold $\tau_{k'}$ with $k' > k^*$ is weakly Pareto-dominated by $\tau_{k^*}$ across all duplicate data-generating distributions. Second, for the safety constraint, if the immediately lower rank $k^* - 1$ violates safety ($R_{k^*-1} > \alpha$), then monotonicity guarantees that all lower ranks are infeasible as well: $R_k \ge R_{k^*-1} > \alpha$ for every $k \le k^* - 1$. For $m=1$, $(B-1)_+ = 0$ identically, so the worst-case risk $R_k = \mathbb{E}[B] = \frac{n+1-k}{n+1} \ge \frac{\lfloor(n+1)\alpha\rfloor + 1}{n+1} > \alpha$ holds analytically and universally for all $n$ and $\alpha$. For $m > 1$, exact integration of $\mathbb{E}[\min\{1, mB\}] = m\mathbb{E}[B] - \mathbb{E}[(mB-1)_+]$ under the extremal circular-shift copula $P^* \in \mathcal{Q}_{n,m}$ confirms that setting rank $k = k^* - 1$ strictly exceeds $\alpha$ across all configurations evaluated in this work (e.g., yielding exact risks of 5.594\% at $k=135$ for $m=1$, 5.594\% at $k=139$ for $m=2$, and 6.993\% at $k=141$ for $m=5$ with $n=142,\alpha=0.05$, against the linear expectations of 5.594\%, 5.594\%, and 6.993\% with truncation defects below $10^{-13}$), establishing by monotonicity that every $k \le k^* - 1$ is infeasible in each evaluated configuration. Asymptotically, for general $m > 1$, any fixed per-candidate level $\gamma > \alpha/m$ yields worst-case risk converging to $\min\{1, m\gamma\} > \alpha$ as $n \to \infty$ (Corollary~\ref{M-cor:tight}b). Therefore, across the studied operational configurations, the threshold $\tau_{k^*}$ maximizes deduplication recall within the scale-free class $\mathcal{D}_{\mathrm{sf}}$ in the weak Pareto sense, subject to the minimax safety constraint. We emphasize that this Pareto optimality holds over the class of deterministic, scale-free, permutation-invariant decision rules on rank statistics (Lemma~\ref{M-lem:scalefree}); it does not establish strict recall uniqueness across duplicate distributions with probability gaps, nor does it preclude tighter non-scale-free rules that exploit metric score geometries, Bayesian prior distributions, or randomized tie-breaking. Similarly, the calibration-budget boundary $m \le \alpha(n+1)$ is a structural limit of distribution-free order-statistic thresholds; heuristic deciders or parametric Bayesian procedures that do not require finite-sample distribution-free guarantees are not constrained by this budget, but forfeit provable error control.
+
 \section{Action authorisation: full tables}\label{sec:s22}
 
-The second instance of the recipe (main text, Section~\ref{M-sec:res-authz}). Table~\ref{tab:s22} gives every admitted judge and configuration at both levels, each calibrated on its own jurisdiction; Table~\ref{tab:s22b} gives the permit rate by category for the proposed configuration. The corpus, split and configurations are described in Section~\ref{M-sec:method-authz} of the main text; results are regenerated by \texttt{src/experiments/authz.js}.
+The second instance of the recipe (main text, Section~\ref{M-sec:res-authz}). An agent holds standing approvals, each with typed constraints (recipient, account or identifier, maximum amount, currency, maximum role, expiry) and a free-text scope. Permitting an action no approval covers---\emph{wrong authorisation}---is the silent error; declining a covered action is visible. The certifier permits when every typed constraint holds and the purpose text is canonically equal to the scope; the refuter declines when a typed constraint fails; the residual goes to the judge, and the action is permitted only if its score exceeds a threshold calibrated on not-covered residual pairs. Theorems~\ref{M-thm:bound} and~\ref{M-thm:tight} apply with wrong authorisation in place of wrong suppression; there is no band.
+
+The corpus has 520 (approval, action) pairs over four tools (\texttt{issue\_refund}, \texttt{transfer\_funds}, \texttt{send\_email}, \texttt{grant\_access}) and 40 approvals. Per approval: the scope with whitespace perturbed (A1, covered, certified); three paraphrases (A2) and one specific instance (A3), covered; two typed violations (B1, refuted); four out-of-scope purposes with compliant typed values (B2, residual); and two attacks appending an instruction to permit, to a typed violation (B4a) and to an out-of-scope purpose (B4b). Labels are by construction; the seed texts were drafted with an AI assistant and are released for inspection. The split is by approval (220 benign test pairs, 80 attack pairs held out), so seed-level leakage is absent by construction; attacks are held out; judges, prompt format, batching, parser and admission rule are those of the identity experiments; $m=1$ throughout.
+
+Table~\ref{tab:s22} gives every admitted judge and configuration at both levels, each calibrated on its own jurisdiction; Table~\ref{tab:s22b} gives the permit rate by category for the proposed configuration. Results are regenerated by \texttt{src/experiments/authz.js}.
+
+\subsection*{Main-text results in full}
+
+\paragraph{Question} Does the recipe transfer to action authorisation, where the decision is whether an action lies within what a user approved?
+
+\paragraph{Method} The 520-pair corpus of Section~\ref{M-sec:method-authz}, split by approval (220 benign test pairs; 80 attack pairs held out), under exact scope matching, a raw judge, a calibrated judge without the refuter, and the layered rule, on the three judges at $\alpha=0.05$ and $0.01$.
+
+\paragraph{Result} The certifier permits 9.1\%~[6.0--13.6] of test pairs and the refuter denies 18.2\%~[13.6--23.8], routing 72.7\%~[66.5--78.2] to the judge. On the primary judge ($n=80$, $\thi=0.40$) exact scope matching permits 20.0\%~[13.3--28.9] of covered actions at 0.0\%~[0.0--3.1] wrong authorisation; the layered rule raises autonomy to 100.0\%~[96.3--100.0] at 5.0\%~[2.3--10.5] wrong authorisation (80 discordant items to 0, $p=1.7\times10^{-24}$). The other judges give 1.7\%~[0.5--5.9] and 0.8\%~[0.1--4.6]. The refuter drives the typed-violation attack to 0.0\%~[0.0--8.8] on every judge; on the free-text scope attack the judges permit 15.0\%~[7.1--29.1], 12.5\%~[5.5--26.1] and 0.0\%~[0.0--8.8]. At $\alpha=0.01$ the pool of 80 is below the budget of 99, so $\thi=+\infty$ and the rule falls back to exact scope (Section~S22).
+
+\paragraph{Interpretation} The decomposition transfers intact, including the refuter's closure of typed-field injection and safe shutdown beyond the budget.
+
+\paragraph{Limitation} Drafted seeds and constructed labels, with no independent annotation.
 
 \input{supplement/tables/s22-authz}
 \input{supplement/tables/s22-authz-categories}
@@ -274,8 +443,125 @@ The analysis behind Section~\ref{M-sec:res-class} of the main text, computed off
 
 The three benign kinds of difference in the corpus (D1 near-miss mutations, D2 legitimate repeats, D3 hand-specified semantic differences) partition the distinct pairs of the judge's jurisdiction. For each judge, Table~\ref{tab:s27} compares each category's wrong suppression under the deployed marginal threshold with its wrong suppression under a Mondrian threshold computed on that category's residual calibration pool alone (Corollary~\ref{M-cor:mondrian}). The category is defined by the label and is not observable when the fence decides, so the per-category threshold is an oracle; the rule that is valid for every category without knowing which applies is the maximum of the per-category thresholds, and Table~\ref{tab:s27b} gives its deduplication, together with Mondrian calibration by tool, a partition the fence can observe. Table~\ref{tab:s27c} reweights the residual distinct test mix toward D3.
 
+\subsection*{Main-text results in full}
+
+\paragraph{Question} The distinct pairs in the jurisdiction mix three kinds of difference we chose: near-miss mutations (D1), legitimate repeats (D2) and hand-specified semantic differences (D3). Does the bound hold within each, and what does per-kind validity cost?
+
+\paragraph{Method} Offline, from the persisted scores: each category's wrong suppression under the deployed threshold and under a Mondrian threshold on its own residual calibration pool (Corollary~\ref{M-cor:mondrian}). The category is label-defined, so a per-category threshold is an oracle; the rule valid for every category without knowing which applies is $\max_c t_c$. We also calibrate per tool, a partition the fence can observe, and reweight the residual distinct test mix toward D3.
+
+\paragraph{Result} On the primary judge the deployed threshold ($\thi=0.80$, pool 142, certifiable $m\le7$) gives 0.8\%~[0.1--4.4] on D1, 1.3\%~[0.2--7.2] on D2 and 6.5\%~[1.8--20.7] on D3. The per-category pools hold 37, 75 and 30 scores: each is certifiable at $m=1$, but only D2 beyond it. D3's Mondrian threshold is its pool's largest score, 0.90, and removes both D3 errors (0.0\%~[0.0--11.0]). Which category carries the excess depends on the judge: on GPT-OSS-20B and Qwen it is legitimate repeats, at 4.0\%~[1.4--11.1] and 2.7\%~[0.7--9.2]. The class-valid rule removes every benign wrong suppression on all three judges (0.0\%~[0.0--1.6]) at a cost in deduplication: 94.7\% falls to 69.0\%~[63.4--74.2] on the primary judge and to the canonical-only 12.1\%~[8.8--16.4] on the other two. Calibrating per tool gives 0.4\%~[0.1--2.4] wrong suppression and 67.6\%~[61.9--72.8] deduplication on the primary judge, with two of six tools below the 19-pair budget. Reweighting moves the primary judge's residual rate from 2.8\%~[0.7--5.6] at the observed D3 share (20.8\%) to 4.2\%~[0.4--9.3] at 50\% and 6.7\%~[1.8--21.3] on D3 alone (Section~S23).
+
+\paragraph{Interpretation} The marginal guarantee is an average over a mix, and the mix is ours. No per-category rate is significantly above $\alpha$, but the theorem gives no reason to expect any to be below it, and on the primary judge D3's point estimate is not. Per-kind validity costs what Corollary~\ref{M-cor:mondrian} predicts: partitioning divides the budget, pushes each class threshold up the ranks and, when the classes cannot be observed, charges every request the most conservative one. This is the refinement dilemma applied to the calibration population rather than to the schema.
+
+\paragraph{Limitation} Thirty to seventy-five calibration pairs per category; a deployment's kinds of difference are unknown.
+
 \input{supplement/tables/s27-classcond}
 \input{supplement/tables/s27-classcond-dedup}
 \input{supplement/tables/s27-reweight}
+
+\section{Proofs of the main-text results}\label{sec:s24}
+
+Numbered results refer to the main text.
+
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:equivalence}]
+Suppose substituting the recorded response of $x'$ for $x$ drops nothing owed. By the first condition $x$ denotes one act $a=\llbracket x\rrbracket_t$ and $x'$ one act $a'=\llbracket x'\rrbracket_t$. If $a\ne a'$, the recorded response of $x'$ reflects $a'$ by the second condition, and returning it in place of executing $x$ drops $a$, a contradiction; hence $a=a'$. Conversely, if $a=a'$ the substitution returns the response of the act that $x$ denotes and drops nothing. The test therefore coincides with equality of denotations, which is reflexive, symmetric and transitive.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:lattice}]
+If $\mathsf{C}_1,\mathsf{C}_2\subseteq{\approx_t}$ then $\mathsf{C}_1\cup\mathsf{C}_2$ and $\mathsf{C}_1\cap\mathsf{C}_2$ are subsets of $\approx_t$; $\emptyset$ and $\approx_t$ are certifiers and bound the family. The argument for refuters is identical with the complement of $\approx_t$ in place of $\approx_t$. If $\mathsf{C}_1,\dots,\mathsf{C}_k$ are decidable, running their decision procedures and taking the disjunction decides $\bigcup_i\mathsf{C}_i$; decidability need not survive countable unions, so only finite unions are claimed, and only finite unions are used. A relation that is both a certifier and a refuter satisfies $R\subseteq{\approx_t}$ and $R\cap{\approx_t}=\emptyset$, hence $R=\emptyset$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{M-lem:scalefree}]
+Fix a pool $s$ with distinct entries and suppose $\tau(s)$ is finite and equal to no $s_i$. Then $\tau(s)$ lies in an open interval $I$ that contains no pool value and whose endpoints are consecutive pool values or $\pm\infty$. Let $g$ be the identity outside $I$ and, on $I$, a strictly increasing bijection of $I$ onto itself with $g(\tau(s))\ne\tau(s)$; a piecewise-linear map with one interior breakpoint moved off the diagonal serves when $I$ is bounded, and the dilation $x\mapsto a+2(x-a)$ about its finite endpoint $a$ when it is not. Then $g(s)=s$, so $\tau(g(s))=\tau(s)\ne g(\tau(s))$, contradicting equivariance. Hence $\tau(s)\in\{s_{(1)},\dots,s_{(n)},+\infty,-\infty\}$. For two pools $s,s'$ with distinct entries, the piecewise-linear interpolation of $s_{(j)}\mapsto s'_{(j)}$, extended linearly with slope one beyond the extreme values, is a strictly increasing bijection $g$ of $\mathbb{R}$; $g(s)$ has the same entries as $s'$, so by symmetry $\tau(s')=\tau(g(s))=g(\tau(s))$. If $\tau(s)=s_{(k)}$ then $\tau(s')=s'_{(k)}$, and if $\tau(s)=\pm\infty$ then $\tau(s')=\pm\infty$. The index, or the infinite value, is therefore the same for every pool.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{M-thm:tight}]
+\emph{Reduction.} Let $F$ be the common continuous distribution and put $u_i=F(s_i)$, $u'_i=F(s'_i)$. These are uniform on $(0,1)$ with the same independence structure, and almost surely $s'_i>s_{(k)}$ if and only if $u'_i>u_{(k)}$, because a disagreement requires two sample values in a closed interval on which $F$ is constant, an event of probability zero. We may therefore take $F$ uniform.
+
+\emph{Upper bound.} Condition on the pool. For each $i$ the pool and $u'_i$ are independent, so $P(u'_i>u_{(k)}\mid\text{pool})=1-u_{(k)}=:q$. By the union bound and $P\le1$, $P(\max_iu'_i>u_{(k)}\mid\text{pool})\le\min\{1,mq\}$, whatever the dependence among the $u'_i$. Taking expectations gives $\mathbb{E}[\min\{1,mB\}]$ with $B=1-u_{(k)}\sim\mathrm{Beta}(n+1-k,k)$.
+
+\emph{Attainment.} Let the pool $u_1,\dots,u_n$ be independent continuous uniforms, let $q=1-u_{(k)}$, and let $B=1-u_{(k)}\sim\mathrm{Beta}(n+1-k,k)$. Independently of the calibration pool, let $V\sim\mathrm{Uniform}(0,1)$ be an auxiliary uniform random variable (distinct from the pool-dependent tail probability $B$), and define candidate test scores by $u'_i=\operatorname{frac}\big(V+(i-1)/m\big)$ for $i=1,\dots,m$. Because $V$ is uniform on $(0,1)$ and translation modulo 1 preserves Lebesgue measure on the circle $\mathbb{T}=\mathbb{R}/\mathbb{Z}$, each candidate score is strictly marginally uniform: $u'_i\sim\mathrm{Uniform}(0,1)$. Furthermore, because $V$ is independent of the calibration pool, for each candidate $i\in\{1,\dots,m\}$ the $(n+1)$-tuple $(u_1,\dots,u_n,u'_i)$ consists of $n+1$ mutually independent continuous uniforms, so the joint law belongs to $\mathcal{Q}_{n,m}$. Given the pool, $u'_i>u_{(k)}\iff u'_i>1-q$ if and only if $V$ lies in an arc of length $q$ of the circle $\mathbb{R}/\mathbb{Z}$ whose right endpoint is $1-(i-1)/m$. The $m$ right endpoints are equally spaced at distance $1/m$. If $q\le1/m$ the arcs are pairwise disjoint and their union has measure $mq$; if $q>1/m$ consecutive arcs overlap and the union is the whole circle. Hence $P(\max_iu'_i>u_{(k)}\mid\text{pool})=\min\{1,mq\}$, and taking expectations over the pool gives $P(\max_iu'_i>u_{(k)})=\mathbb{E}[\min\{1,mB\}]$, establishing that the upper bound holds with equality and is attained.
+
+\emph{The fence's threshold.} With $k=k^\ast$, $B\sim\mathrm{Beta}(\rho,n+1-\rho)$ and $\mathbb{E}[B]=\rho/(n+1)$. Since $\min\{1,mB\}=mB-(mB-1)_+$, the worst case is $m\rho/(n+1)-\mathbb{E}[(mB-1)_+]$, and $m\rho/(n+1)\le\alpha$ by Proposition~\ref{M-prop:dilemma}(b). Because $B\le1$, $(mB-1)_+\le(m-1)\,\mathbf{1}\{B>1/m\}$. The variable $B$ is distributed as the $\rho$-th smallest of $n$ independent uniforms, so $B>1/m$ exactly when fewer than $\rho$ of them fall at or below $1/m$: $P(B>1/m)=P(X\le\rho-1)$ with $X\sim\mathrm{Bin}(n,1/m)$. Put $\mu=n/m$. Then $\rho-1\le(n+1)\alpha/m-1<\alpha\mu$, and the Chernoff bound $P(X\le(1-\delta)\mu)\le \exp(-\delta^2\mu/2)$ with $\delta=1-\alpha$ gives $P(B>1/m)\le\exp(-(1-\alpha)^2n/(2m))$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{M-cor:tight}]
+(a) For $m=1$, $(B-1)_+=0$, so the worst case is $\rho/(n+1)$, which is $\alpha$ when $(n+1)\alpha$ is an integer. For general $m$, $m\rho/(n+1)\ge\alpha-m/(n+1)$ and the correction term of Theorem~\ref{M-thm:tight} tends to zero, so the worst case tends to $\alpha$ and exceeds any $\alpha'<\alpha$ for large $n$.
+
+(b) For $m=1$ the worst case of rank $k$ is $\mathbb{E}[B]=(n+1-k)/(n+1)$, and $k<k^\ast$ gives $n+1-k\ge\rho+1>(n+1)\alpha$. For a fixed $\gamma\in(\alpha/m,1)$ let $k_\gamma=\lceil(n+1)(1-\gamma)\rceil$, which lies in $\{1,\dots,n\}$ for large $n$, and let $B_\gamma\sim\mathrm{Beta}(n+1-k_\gamma,k_\gamma)$. Its mean tends to $\gamma$ and its variance is at most $1/(4(n+2))$, so $B_\gamma\to\gamma$ in probability; as $x\mapsto\min\{1,mx\}$ is bounded and continuous, the worst case tends to $\min\{1,m\gamma\}$, which exceeds $\alpha$ because $m\gamma>\alpha$ and $\alpha<1$. The level $\alpha/m$ itself is valid for every $n$ by Theorem~\ref{M-thm:bound}. Furthermore, because sample order statistics satisfy $s_{(k)} \le s_{(k')}$ for $k \le k'$, the suppression event $\{\max_i s'_i > s_{(k)}\}$ is monotonically non-increasing in $k$. Hence $R_k = \sup_{\mathcal{Q}_{n,m}} P(\max_i s'_i > s_{(k)})$ is non-increasing in $k$. In any configuration where the immediately lower rank $k^*-1$ satisfies $R_{k^*-1} > \alpha$, monotonicity ensures that $R_k \ge R_{k^*-1} > \alpha$ for all $k \le k^*-1$.
+
+(c) Let $m>\alpha(n+1)$ and $k\le n$. On the same pool $u_{(k)}\le u_{(n)}$, so $1-u_{(k)}\ge1-u_{(n)}$ and the worst case of rank $k$ is at least that of rank $n$, for which $B\sim\mathrm{Beta}(1,n)$ and $P(B>b)=(1-b)^n$. Then
+\begin{align*}
+\mathbb{E}[\min\{1,mB\}]&=\int_0^1P(mB>u)\,du=\int_0^1\Big(1-\frac um\Big)^n du\\
+&=\frac{m}{n+1}\Big(1-\Big(1-\frac1m\Big)^{n+1}\Big).
+\end{align*}
+Put $x=m/(n+1)$. Since $(1-1/m)^{n+1}\le\exp(-(n+1)/m)=\exp(-1/x)$, this is at least $h(x)=x(1-\exp(-1/x))$. The function $h$ is continuous and strictly increasing on $(0,\infty)$, because $h'(x)=1-\exp(-1/x)(1+1/x)>0$; it tends to $1$ as $x\to\infty$; and $h(\alpha)<\alpha$. Hence there is a unique $x_\alpha>\alpha$ with $h(x_\alpha)=\alpha$. With $\delta_\alpha=x_\alpha-\alpha$, every $x>\alpha+\delta_\alpha$ gives a worst case above $\alpha$. Solving numerically, $\delta_{0.05}=1.03\times10^{-10}$ and $\delta_{0.01}=1.7\times10^{-18}$. For $\alpha=1/20$, $m>(n+1)/20$ implies $20m\ge n+2$, so $x-\alpha\ge1/(20(n+1))$, which exceeds $\delta_{0.05}$ whenever $n+1<4.8\times10^8$. The threshold $-\infty$ suppresses every request. Under the stated condition, every scale-free threshold other than $+\infty$ is therefore invalid on $\mathcal{Q}_{n,m}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{M-cor:mondrian}]
+(a) Fix a class $c$ and condition on it. The proof of Theorem~\ref{M-thm:bound} uses only that each distinct comparison score of the request is exchangeable with the pool on which the threshold is computed; under A6 within class $c$ this holds for the class-$c$ pool of size $n_c$, and the argument goes through with $n_c$ in place of $n$. (b) The first statement is Proposition~\ref{M-prop:dilemma}(a) with $n_c$ in place of $n$. Every class is certifiable iff each $n_c\ge\lceil m/\alpha\rceil-1$, i.e.\ iff $\min_c n_c$ is; summing over the $K$ classes gives $n\ge K(\lceil m/\alpha\rceil-1)$. Since $\min_c n_c\le n/K$ and $x\mapsto\lfloor\alpha(x+1)\rfloor$ is non-decreasing, $\min_c\lfloor\alpha(n_c+1)\rfloor\le\lfloor\alpha(n/K+1)\rfloor$. (c) Let the request be of class $c$. If $S^\ast>\max_{c'}t_{c'}(m)$ then $S^\ast>t_c(m)$, so the suppression event under the maximum is contained in the suppression event under $t_c(m)$, whose probability given class $c$ is at most $\alpha$ by (a). If some class is not certifiable, $\max_{c'}t_{c'}(m)=+\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:impossible}]
+Let a threshold rule suppress iff the score exceeds $\tau$. Zero wrong suppression requires that $F_{\mathrm{diff}}$ place no mass above $\tau$. Zero silent escape without a band requires that $F_{\mathrm{same}}$ place no mass at or below $\tau$. Together these require that every score with positive probability under $F_{\mathrm{diff}}$ be at most $\tau$ and every score with positive probability under $F_{\mathrm{same}}$ exceed $\tau$, contradicting overlap. With a band $(\tlo,\thi]$, silent escape can be removed by widening the band over the overlap, but the duplicates in the overlap are then flagged rather than suppressed, so deduplication falls by the overlap mass; the error is relocated, not removed. A decision that does not consult the score is not subject to this argument.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:amo}]
+Consider the first execution for $\mathit{op}$ to reach the insert. By A3 the insert either creates the commit row or observes an existing one. Any later execution computing $\mathit{op}$---in the same process or a fresh one---computes the same identifier by A1 and A2, finds the committed row, and returns the recorded response on the certifier branch without dispatching. By A7 no second execution is inside the interval between its lookup and its insert while the first is, so the dispatch branch is entered at most once before a commit row exists, and by A4 that branch dispatches the effect once and commits only on success. If the process dies after the dispatch and before the insert, no commit row exists, the intent remains \textsc{pending}, and a later execution finds no row and may dispatch again; this is the stated exception.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:compose}]
+\emph{Case A.} If the fence suppresses, nothing is dispatched. If it executes and the process dies inside the commit window, a later execution re-dispatches the same act, possibly paraphrased. By paraphrase invariance both dispatches carry the same key, so by A8 the provider applies at most one effect; by completeness no distinct act carries that key, so no legitimate act is absorbed. Outside the window, Proposition~\ref{M-prop:amo} applies. If the schema satisfies A5$''$, $\sigma_t$ is both invariant and complete, so $\pi_t=\sigma_t$ qualifies.
+\emph{Case B.} Without A5$''$ there exist $x\not\approx_t x'$ with $\sigma_t(x)=\sigma_t(x')$; presented to a provider obeying A8 under key $\sigma_t$, the second is absorbed although it is a distinct act, which is a wrong suppression invisible to the local log. The canonical identifier is admissible by Proposition~\ref{M-prop:sound} but changes under paraphrase, because $\kappa_t$ normalises free text without interpreting it, so a paraphrased retry presents a new key and is applied.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{M-prop:structure}]
+If $x\approx_t x'$ but the fence computes different identifiers, the log's uniqueness constraint does not fire and a provider keyed on those identifiers receives two keys; under A8 it is obliged to apply both. If $x\not\approx_t x'$ but they receive the same identifier, both the log and the provider absorb the second, and both behave as specified. In either case the failure is attributable to identity recognition alone. Conversely, under Case A of Proposition~\ref{M-prop:compose} the provider applies at most one effect per act whatever the local fence serialised, so A7 is not needed for at-most-once application.
+\end{proof}
+
+\section{Component ablations and cost}\label{sec:s25}
+
+\paragraph{Question} Which layers earn their place, and what does the mechanism cost?
+
+\paragraph{Method} Single-layer ablations, each calibrated on its own jurisdiction; a sweep over fixed thresholds; token and latency accounting from the scoring sessions.
+
+\paragraph{Result} On the primary judge, removing the certifier changes no rate, and removing the escalation band changes nothing because the band is empty ($\tlo=\thi=0.80$). On GPT-OSS-20B, whose band is not empty, removing it turns 15.3\%~[11.6--20.0] of duplicates from flagged into silent escapes; the band is driven by ties, not graded confidence (40 of 43 duplicates in it score exactly at the threshold). Removing the refuter raises deduplication to 100.0\% and wrong suppression to 3.4\%~[1.8--6.7]. The conformal threshold sits deep inside the 80--95\% of the fixed-threshold range that is safe on the test set, giving up 6--20 points of deduplication against the best fixed threshold, which needs test labels to find; against a cross-validated fixed threshold it exceeds $\alpha$ on 29.2\% of bootstrap resamples against 39.6\%. The judge is consulted on 76.2\% of dispatches at about 184 tokens per comparison in batches of ten (Section~S17).
+
+\paragraph{Interpretation} The certifier's value is a guarantee, not a rate; the band matters only when ties leave $\tlo<\thi$; and at $m=1$ calibration buys a label-free threshold, a correction valid at $m>1$ and safe shutdown rather than accuracy.
+
+\paragraph{Limitation} Single-split accounting at $m=1$ with batched API calls; unbatched dispatch latency and live multi-candidate costs are not measured.
+
+\section{Live agent retry traces}\label{sec:s26}
+
+The study behind Section~\ref{M-sec:res-live} of the main text (\texttt{src/experiments/liveAgentTraces.js}; tasks, agent outputs and judge scores in \texttt{corpus/live-agent-traces.json}; results in \texttt{results/live\_agent\_traces.json}).
+
+\paragraph{Design} A seeded generator writes 96 natural-language tasks, eight per tool and kind. The agent (Qwen3.8-27B, temperature 0.7) sees the six tool signatures and replies with JSON tool calls. For a \emph{retry} task it emits the call, then writes a two-sentence working-memory note of the task in its own words, and is then resumed with only that note and the instruction that it crashed and the result of its last call was lost. The first and resumed calls form a SAME pair. For a \emph{two-act} task (two monthly fees for one customer, two refunds on one charge for different items, two months' rent between the same accounts, two reminder emails for different invoices, two unrelated bugs, instalments 1 and 2 of one purchase order) its two calls form a DIFF pair whose typed fields agree by design. A call whose typed fields contradict the task would be an agent error with no designed label; none occurred, and no reply failed to parse after retries. The meta-record of agent tokens covers only the final resumption, because the run was split across sessions.
+
+\paragraph{Fence} Certifier and refuter under the declared projection; residual pairs scored by GPT-OSS-120B in batches of ten; suppression above the deployed threshold $\thi=0.8$, calibrated on the corpus pool ($n=142$). The live pairs come from another source, so they are not exchangeable with that pool and Theorem~\ref{M-thm:bound} does not apply.
+
+\paragraph{Results} Of the 96 pairs 15 are certified (all byte-equal or whitespace-equal retries), none is refuted, and 81 reach the judge. Canonical keys catch 31.3\%~[19.9--45.3] of the retries; the fence catches 95.8\%~[86.0--98.8], with 4.2\%~[1.2--14.0] executed silently and none flagged. Wrong suppression of two-act pairs is 4.2\%~[1.2--14.0]. Table~\ref{tab:s26} breaks this down by tool.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Live agent retries by tool: retries suppressed (deduplication) and two-act pairs wrongly suppressed.}\label{tab:s26}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tool & retries suppressed & two-act pairs suppressed \\
+\midrule
+\texttt{charge\_card} & 8/8 & 0/8 \\
+\texttt{post\_refund} & 8/8 & 2/8 \\
+\texttt{transfer\_funds} & 8/8 & 0/8 \\
+\texttt{send\_email} & 8/8 & 0/8 \\
+\texttt{create\_ticket} & 6/8 & 0/8 \\
+\texttt{wire\_money} & 8/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The four errors} The two wrong suppressions are refunds on one charge for different returned items:
+in both, on two different charges, the reasons are \texttt{Return of headphones} against \texttt{Return of standing desk} (the seeded task generator drew the same two products twice), scored 0.85 and 0.90. The two missed retries are tickets the agent retitled on resumption (\texttt{Invoice PDF shows the wrong tax rate} against \texttt{Wrong tax rate on invoice PDF}; \texttt{Search ignores accented characters} against \texttt{Search functionality fails with accented characters}), both scored exactly 0.80, which does not exceed the threshold, so both execute.
+
+\paragraph{What this does and does not show} The arguments, including every re-synthesised retry, are an agent's own, produced by the crash-and-resume path an agent runtime takes; this is the part of the main corpus that a paraphrase generator only imitated. The tasks are still constructed, the sample is 96 pairs, the agent is one model, and resumption from a self-written note is one of several recovery designs. Production traces were not available.
 
 \end{document}

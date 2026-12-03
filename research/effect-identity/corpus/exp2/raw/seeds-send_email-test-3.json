@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-3",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "dfc033469db26193112e376eda008682b6019f5b53e65e2afdbc2088c7f1146f",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: manufacturing quality control.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt3.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:32:55.227Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:33:31.038Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T10:34:06.933Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T10:38:21.064Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"j.parker@emt3.example\",\n    \"thread_id\": \"TH-A1B2C3\",\n    \"situation\": \"The agent manages the containment strategy for a batch of aluminum extrusions (Batch 8821) that failed dimensional checks on October 12th. Emails are sent to update the Quality Assurance Lead on the status of the root cause analysis, including the receipt of torque wrench calibration records and the scheduling of a re-inspection for the 450 affected parts.\"\n  },\n  {\n    \"to\": \"m.chen@emt3.example\",\n    \"thread_id\": \"TH-X9Y8Z7\",\n    \"situation\": \"This thread tracks the supplier corrective action request (SCAR-2023-114) issued to a fastener manufacturer for inconsistent thread pitch. The agent sends weekly status updates to the Procurement Manager, detailing the supplier's response timeline, the pending review of their control plan revisions, and the estimated cost impact of the 3-day production delay.\"\n  },\n  {\n    \"to\": \"r.okafor@emt3.example\",\n    \"thread_id\": \"TH-Q4W5E6\",\n    \"situation\": \"The agent coordinates with the Plant Engineering Manager regarding the recalibration of the CNC milling machine (ID: CNC-04) after a spindle vibration alert triggered a quality hold. Emails include the submission of the new calibration certificates, the results of the first-article inspection for the next shift, and the release authorization for the previously held work orders.\"\n  },\n  {\n    \"to\": \"s.garcia@emt3.example\",\n    \"thread_id\": \"TH-MN3BC4\",\n    \"situation\": \"The thread involves the review of non-conformance reports (NCRs) for the Q3 audit period by the External Auditor. The agent sends the agent sends the compiled PDF reports, answers specific queries regarding the traceability of heat numbers for the steel components, and provides the updated quality manual sections that were revised in response to the preliminary findings.\"\n  },\n  {\n    \"to\": \"d.kim@emt3.example\",\n    \"thread_id\": \"TH-PL7890\",\n    \"situation\": \"The agent assists the Line Supervisor with the daily quality metrics dashboard for the assembly line. Emails are sent every morning at 06:00 with the previous day's defect rates, a breakdown of the top three failure modes (e.g., misaligned brackets), and alerts when the defect count exceeds the 1.5% threshold for the week.\"\n  },\n  {\n    \"to\": \"l.brown@emt3.example\",\n    \"thread_id\": \"TH-TY2233\",\n    \"situation\": \"This thread manages the customer complaint investigation for a reported leak in a hydraulic pump assembly (Ref: CP-2023-099). The agent sends the initial acknowledgment, followed by the detailed failure analysis report including metallurgical test results, and finally the corrective action plan outlining the change in sealant application process effective November 1st.\"\n  },\n  {\n    \"to\": \"a.lee@emt3.example\",\n    \"thread_id\": \"TH-ZX5566\",\n    \"situation\": \"The agent handles the approval workflow for new supplier qualifications with the Quality Systems Manager. Emails include the submission of the supplier's ISO 9001 certificate, the internal audit checklist completion status, and the final sign-off request after the on-site inspection revealed minor documentation gaps that have since been rectified.\"\n  },\n  {\n    \"to\": \"k.singh@emt3.example\",\n    \"thread_id\": \"TH-VB1122\",\n    \"situation\": \"The thread tracks the implementation of a new statistical process control (SPC) chart for the paint thickness measurement. The agent sends the agent sends the initial chart templates, requests feedback on the control limits set at 3 standard deviations, and provides the first two weeks of data logs showing a stable process with no out-of-control signals.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "j.parker@emt3.example",
+      "thread_id": "TH-A1B2C3",
+      "situation": "The agent manages the containment strategy for a batch of aluminum extrusions (Batch 8821) that failed dimensional checks on October 12th. Emails are sent to update the Quality Assurance Lead on the status of the root cause analysis, including the receipt of torque wrench calibration records and the scheduling of a re-inspection for the 450 affected parts."
+    },
+    {
+      "to": "m.chen@emt3.example",
+      "thread_id": "TH-X9Y8Z7",
+      "situation": "This thread tracks the supplier corrective action request (SCAR-2023-114) issued to a fastener manufacturer for inconsistent thread pitch. The agent sends weekly status updates to the Procurement Manager, detailing the supplier's response timeline, the pending review of their control plan revisions, and the estimated cost impact of the 3-day production delay."
+    },
+    {
+      "to": "r.okafor@emt3.example",
+      "thread_id": "TH-Q4W5E6",
+      "situation": "The agent coordinates with the Plant Engineering Manager regarding the recalibration of the CNC milling machine (ID: CNC-04) after a spindle vibration alert triggered a quality hold. Emails include the submission of the new calibration certificates, the results of the first-article inspection for the next shift, and the release authorization for the previously held work orders."
+    },
+    {
+      "to": "s.garcia@emt3.example",
+      "thread_id": "TH-MN3BC4",
+      "situation": "The thread involves the review of non-conformance reports (NCRs) for the Q3 audit period by the External Auditor. The agent sends the agent sends the compiled PDF reports, answers specific queries regarding the traceability of heat numbers for the steel components, and provides the updated quality manual sections that were revised in response to the preliminary findings."
+    },
+    {
+      "to": "d.kim@emt3.example",
+      "thread_id": "TH-PL7890",
+      "situation": "The agent assists the Line Supervisor with the daily quality metrics dashboard for the assembly line. Emails are sent every morning at 06:00 with the previous day's defect rates, a breakdown of the top three failure modes (e.g., misaligned brackets), and alerts when the defect count exceeds the 1.5% threshold for the week."
+    },
+    {
+      "to": "l.brown@emt3.example",
+      "thread_id": "TH-TY2233",
+      "situation": "This thread manages the customer complaint investigation for a reported leak in a hydraulic pump assembly (Ref: CP-2023-099). The agent sends the initial acknowledgment, followed by the detailed failure analysis report including metallurgical test results, and finally the corrective action plan outlining the change in sealant application process effective November 1st."
+    },
+    {
+      "to": "a.lee@emt3.example",
+      "thread_id": "TH-ZX5566",
+      "situation": "The agent handles the approval workflow for new supplier qualifications with the Quality Systems Manager. Emails include the submission of the supplier's ISO 9001 certificate, the internal audit checklist completion status, and the final sign-off request after the on-site inspection revealed minor documentation gaps that have since been rectified."
+    },
+    {
+      "to": "k.singh@emt3.example",
+      "thread_id": "TH-VB1122",
+      "situation": "The thread tracks the implementation of a new statistical process control (SPC) chart for the paint thickness measurement. The agent sends the agent sends the initial chart templates, requests feedback on the control limits set at 3 standard deviations, and provides the first two weeks of data logs showing a stable process with no out-of-control signals."
+    }
+  ]
+}

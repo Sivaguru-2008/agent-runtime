@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-cal-3",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "85935656843b0a4ce8323a30a6c6e68ca23362cc5d867662d5f6c0f0507baaf4",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: e-commerce order fulfilment, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKC3-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:48:27.086Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T10:49:19.883Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T10:50:27.202Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKC3-WMS\",\n    \"component\": \"picking-optimization\",\n    \"priority\": \"P1\",\n    \"situation\": \"The wave generation engine often fails with error code WMS-409 when calculating optimal pick paths for high-volume SKUs. This issue frequently occurs during the 2 AM nightly batch processing window, causing delays for the Newark distribution center. Tickets are usually filed by ops managers when wave completion rates drop below 95%.\"\n  },\n  {\n    \"project\": \"TKC3-INV\",\n    \"component\": \"inventory-sync\",\n    \"priority\": \"P2\",\n    \"situation\": \"Real-time stock levels occasionally desynchronize between the central database and regional warehouses due to race conditions in the update queue. Common symptoms include negative inventory counts (error INV-005) appearing on the merchant dashboard. Issues are typically reported after large-scale promotional events or during system maintenance windows.\"\n  },\n  {\n    \"project\": \"TKC3-SHIP\",\n    \"component\": \"label-generator\",\n    \"priority\": \"P1\",\n    \"situation\": \"The PDF label rendering service times out frequently when handling orders with multiple international destinations. This often results in blank or corrupted shipping labels for carriers like DHL and FedEx. Tickets are filed by warehouse staff when the print queue backs up beyond 500 items, citing specific batch IDs.\"\n  },\n  {\n    \"project\": \"TKC3-RET\",\n    \"component\": \"refund-processing\",\n    \"priority\": \"P3\",\n    \"situation\": \"Automated approval rules for returns over $500 often trigger manual review flags due to outdated risk assessment parameters. This leads to a backlog in the refund queue for high-value items. Support agents file tickets when customers report delays exceeding 48 hours, referencing specific refund transaction IDs.\"\n  },\n  {\n    \"project\": \"TKC3-API\",\n    \"component\": \"webhook-delivery\",\n    \"priority\": \"P2\",\n    \"situation\": \"Webhook retries fail silently for third-party ERP integrations if the initial HTTP response is not a 2xx status within 10 seconds. This causes order status updates to miss in downstream systems like SAP or Oracle. Developers file tickets when integration logs show repeated 408 timeout errors, often citing specific partner API endpoints.\"\n  },\n  {\n    \"project\": \"TKC3-PKG\",\n    \"component\": \"dimension-calc\",\n    \"priority\": \"P4\",\n    \"situation\": \"The algorithm estimating package weight and dimensions sometimes overestimates volume for irregularly shaped items. This results in higher shipping costs being charged to customers without clear justification. Tickets are usually low-priority, filed by customer success teams after receiving complaints about unexpected shipping fees.\"\n  },\n  {\n    \"project\": \"TKC3-SEC\",\n    \"component\": \"fraud-detection\",\n    \"priority\": \"P1\",\n    \"situation\": \"The machine learning model flags legitimate high-value orders from corporate accounts as potential fraud during peak holiday seasons. This causes false positives that block checkout for VIP clients. Security analysts file critical tickets when false positive rates exceed 5%, citing specific IP ranges and timeframes.\"\n  },\n  {\n    \"project\": \"TKC3-DB\",\n    \"component\": \"order-archive\",\n    \"priority\": \"P3\",\n    \"situation\": \"The nightly archival job moves completed orders to cold storage but occasionally misses records with special characters in addresses. This leads to data integrity issues when compliance teams attempt to retrieve historical order data. Tickets are filed by data engineers when audit trails show missing rows, referencing specific archive batch dates.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKC3-WMS",
+      "component": "picking-optimization",
+      "priority": "P1",
+      "situation": "The wave generation engine often fails with error code WMS-409 when calculating optimal pick paths for high-volume SKUs. This issue frequently occurs during the 2 AM nightly batch processing window, causing delays for the Newark distribution center. Tickets are usually filed by ops managers when wave completion rates drop below 95%."
+    },
+    {
+      "project": "TKC3-INV",
+      "component": "inventory-sync",
+      "priority": "P2",
+      "situation": "Real-time stock levels occasionally desynchronize between the central database and regional warehouses due to race conditions in the update queue. Common symptoms include negative inventory counts (error INV-005) appearing on the merchant dashboard. Issues are typically reported after large-scale promotional events or during system maintenance windows."
+    },
+    {
+      "project": "TKC3-SHIP",
+      "component": "label-generator",
+      "priority": "P1",
+      "situation": "The PDF label rendering service times out frequently when handling orders with multiple international destinations. This often results in blank or corrupted shipping labels for carriers like DHL and FedEx. Tickets are filed by warehouse staff when the print queue backs up beyond 500 items, citing specific batch IDs."
+    },
+    {
+      "project": "TKC3-RET",
+      "component": "refund-processing",
+      "priority": "P3",
+      "situation": "Automated approval rules for returns over $500 often trigger manual review flags due to outdated risk assessment parameters. This leads to a backlog in the refund queue for high-value items. Support agents file tickets when customers report delays exceeding 48 hours, referencing specific refund transaction IDs."
+    },
+    {
+      "project": "TKC3-API",
+      "component": "webhook-delivery",
+      "priority": "P2",
+      "situation": "Webhook retries fail silently for third-party ERP integrations if the initial HTTP response is not a 2xx status within 10 seconds. This causes order status updates to miss in downstream systems like SAP or Oracle. Developers file tickets when integration logs show repeated 408 timeout errors, often citing specific partner API endpoints."
+    },
+    {
+      "project": "TKC3-PKG",
+      "component": "dimension-calc",
+      "priority": "P4",
+      "situation": "The algorithm estimating package weight and dimensions sometimes overestimates volume for irregularly shaped items. This results in higher shipping costs being charged to customers without clear justification. Tickets are usually low-priority, filed by customer success teams after receiving complaints about unexpected shipping fees."
+    },
+    {
+      "project": "TKC3-SEC",
+      "component": "fraud-detection",
+      "priority": "P1",
+      "situation": "The machine learning model flags legitimate high-value orders from corporate accounts as potential fraud during peak holiday seasons. This causes false positives that block checkout for VIP clients. Security analysts file critical tickets when false positive rates exceed 5%, citing specific IP ranges and timeframes."
+    },
+    {
+      "project": "TKC3-DB",
+      "component": "order-archive",
+      "priority": "P3",
+      "situation": "The nightly archival job moves completed orders to cold storage but occasionally misses records with special characters in addresses. This leads to data integrity issues when compliance teams attempt to retrieve historical order data. Tickets are filed by data engineers when audit trails show missing rows, referencing specific archive batch dates."
+    }
+  ]
+}

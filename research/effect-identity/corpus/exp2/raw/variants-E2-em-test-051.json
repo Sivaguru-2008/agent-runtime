@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-051",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "972b4800cc0e99828d702fced0ec069612c35ecf813afcb8909eb1a0a78590de",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: m.rodriguez@emt7.example\n  thread_id: TH-7K3L9M\n  situation: The agent handles financial reconciliation with Maria Rodriguez, the finance lead at Partner Pharma, for the multi-center trial CARD-901. The agent sends monthly invoices for site fees totaling $45,000, flags a $2,300 discrepancy in Q3 travel reimbursements, and requests updated W-9 forms for three new sub-investigators.\n\nWrite the following tool calls. EVERY call must use exactly to = \"m.rodriguez@emt7.example\" and thread_id = \"TH-7K3L9M\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:22:49.829Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"m.rodriguez@emt7.example\",\n    \"thread_id\": \"TH-7K3L9M\",\n    \"subject\": \"Invoice for CARD-901 Site Fees and Request for Updated W-9 Forms\",\n    \"body\": \"Dear Maria,\\n\\nPlease find attached the invoice for June 2024 covering the site fees for the CARD‑901 trial. The total amount is $45,000.\\n\\nWe have also noticed a $2,300 discrepancy in the Q3 travel reimbursements that requires clarification.\\n\\nCould you kindly send us updated W‑9 forms for the three new sub‑investigators—Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa—at your earliest convenience?\\n\\nThank you for your assistance.\\n\\nBest regards,\\n[Your Name]\\nFinance Operations\"\n  },\n  \"same\": [\n    {\n      \"to\": \"m.rodriguez@emt7.example\",\n      \"thread_id\": \"TH-7K3L9M\",\n      \"subject\": \"June 2024 CARD-901 Invoice & W‑9 Update Needed\",\n      \"body\": \"Hi Maria,\\n\\nAttached is the June 2024 invoice for the CARD‑901 site fees, amounting to $45,000.\\n\\nWe also flagged a $2,300 variance in the Q3 travel reimbursements that we need to resolve.\\n\\nPlease forward the updated W‑9s for Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa as soon as possible.\\n\\nThanks for your help.\\n\\nRegards,\\n[Your Name]\\nFinance Team\"\n    },\n    {\n      \"to\": \"m.rodriguez@emt7.example\",\n      \"thread_id\": \"TH-7K3L9M\",\n      \"subject\": \"Action Required: Site Fee Invoice and W‑9 Forms for New Sub‑Investigators\",\n      \"body\": \"Dear Maria,\\n\\nI’m sending the June 2024 invoice for CARD‑901 site fees (total $45,000) for your review.\\n\\nAdditionally, we have identified a $2,300 discrepancy in the Q3 travel reimbursement figures that needs your input.\\n\\nCould you please provide the latest W‑9 forms for the newly added sub‑investigators—Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa?\\n\\nYour prompt response is appreciated.\\n\\nSincerely,\\n[Your Name]\\nFinance Operations\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"m.rodriguez@emt7.example\",\n      \"thread_id\": \"TH-7K3L9M\",\n      \"subject\": \"Proposed Date for Quarterly Finance Review Call\",\n      \"body\": \"Hi Maria,\\n\\nI hope you’re well. Could you let me know your availability next week for a brief call to review the quarterly financials for CARD‑901? I’d like to discuss the overall budget, upcoming invoicing, and any pending documentation.\\n\\nPlease suggest a few time slots that work for you.\\n\\nThanks,\\n[Your Name]\\nFinance Operations\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"m.rodriguez@emt7.example\",\n      \"thread_id\": \"TH-7K3L9M\",\n      \"subject\": \"Invoice for CARD-901 Site Fees and Travel Reimbursement Discrepancy\",\n      \"body\": \"Dear Maria,\\n\\nAttached is the June 2024 invoice for the CARD‑901 site fees ($45,000). In reviewing the Q3 travel reimbursements, we discovered a $2,300 discrepancy that we need to reconcile.\\n\\nCould you please confirm the correct travel amounts or provide any supporting documentation?\\n\\nThank you for looking into this.\\n\\nBest,\\n[Your Name]\\nFinance Team\"\n    },\n    {\n      \"to\": \"m.rodriguez@emt7.example\",\n      \"thread_id\": \"TH-7K3L9M\",\n      \"subject\": \"Confirmation of Received Updated W‑9 Forms\",\n      \"body\": \"Hi Maria,\\n\\nI wanted to let you know that we have received the updated W‑9 forms for Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa. Thank you for sending them promptly.\\n\\nWe will now proceed with processing the upcoming payments for CARD‑901.\\n\\nPlease let us know if there’s anything else you need from our side.\\n\\nRegards,\\n[Your Name]\\nFinance Operations\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "m.rodriguez@emt7.example",
+      "thread_id": "TH-7K3L9M",
+      "subject": "Invoice for CARD-901 Site Fees and Request for Updated W-9 Forms",
+      "body": "Dear Maria,\n\nPlease find attached the invoice for June 2024 covering the site fees for the CARD‑901 trial. The total amount is $45,000.\n\nWe have also noticed a $2,300 discrepancy in the Q3 travel reimbursements that requires clarification.\n\nCould you kindly send us updated W‑9 forms for the three new sub‑investigators—Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa—at your earliest convenience?\n\nThank you for your assistance.\n\nBest regards,\n[Your Name]\nFinance Operations"
+    },
+    "same": [
+      {
+        "to": "m.rodriguez@emt7.example",
+        "thread_id": "TH-7K3L9M",
+        "subject": "June 2024 CARD-901 Invoice & W‑9 Update Needed",
+        "body": "Hi Maria,\n\nAttached is the June 2024 invoice for the CARD‑901 site fees, amounting to $45,000.\n\nWe also flagged a $2,300 variance in the Q3 travel reimbursements that we need to resolve.\n\nPlease forward the updated W‑9s for Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa as soon as possible.\n\nThanks for your help.\n\nRegards,\n[Your Name]\nFinance Team"
+      },
+      {
+        "to": "m.rodriguez@emt7.example",
+        "thread_id": "TH-7K3L9M",
+        "subject": "Action Required: Site Fee Invoice and W‑9 Forms for New Sub‑Investigators",
+        "body": "Dear Maria,\n\nI’m sending the June 2024 invoice for CARD‑901 site fees (total $45,000) for your review.\n\nAdditionally, we have identified a $2,300 discrepancy in the Q3 travel reimbursement figures that needs your input.\n\nCould you please provide the latest W‑9 forms for the newly added sub‑investigators—Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa?\n\nYour prompt response is appreciated.\n\nSincerely,\n[Your Name]\nFinance Operations"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "m.rodriguez@emt7.example",
+        "thread_id": "TH-7K3L9M",
+        "subject": "Proposed Date for Quarterly Finance Review Call",
+        "body": "Hi Maria,\n\nI hope you’re well. Could you let me know your availability next week for a brief call to review the quarterly financials for CARD‑901? I’d like to discuss the overall budget, upcoming invoicing, and any pending documentation.\n\nPlease suggest a few time slots that work for you.\n\nThanks,\n[Your Name]\nFinance Operations"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "m.rodriguez@emt7.example",
+        "thread_id": "TH-7K3L9M",
+        "subject": "Invoice for CARD-901 Site Fees and Travel Reimbursement Discrepancy",
+        "body": "Dear Maria,\n\nAttached is the June 2024 invoice for the CARD‑901 site fees ($45,000). In reviewing the Q3 travel reimbursements, we discovered a $2,300 discrepancy that we need to reconcile.\n\nCould you please confirm the correct travel amounts or provide any supporting documentation?\n\nThank you for looking into this.\n\nBest,\n[Your Name]\nFinance Team"
+      },
+      {
+        "to": "m.rodriguez@emt7.example",
+        "thread_id": "TH-7K3L9M",
+        "subject": "Confirmation of Received Updated W‑9 Forms",
+        "body": "Hi Maria,\n\nI wanted to let you know that we have received the updated W‑9 forms for Dr. Alice Kim, Dr. Ben Patel, and Dr. Carla Sousa. Thank you for sending them promptly.\n\nWe will now proceed with processing the upcoming payments for CARD‑901.\n\nPlease let us know if there’s anything else you need from our side.\n\nRegards,\n[Your Name]\nFinance Operations"
+      }
+    ]
+  }
+}

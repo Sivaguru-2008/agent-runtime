@@ -43,6 +43,7 @@ const texFiles = () => ["manuscript.tex", "supplement.tex",
 console.log("── 1. figure data from results/");
 run("node", [resolve(here, "tools", "make-figure-data.mjs")]);
 run("node", [resolve(here, "tools", "make-supp-tables.mjs")], { quiet: true });
+run("node", [resolve(here, "tools", "make-checksums.mjs")], { quiet: true });
 // Branch aij-revision-mclive: the multi-candidate experiment's result slots.
 // Fails (and so fails the build) until results/multi_candidate_live.json exists.
 run("node", [resolve(here, "tools", "make-mclive-slots.mjs")]);
@@ -74,5 +75,11 @@ for (const doc of ["manuscript", "supplement"]) {
   const pages = (log.match(/Output written on .*?\((\d+) pages?/) ?? [])[1];
   console.log(`${doc}.pdf: ${pages} pages; ${problems.length} undefined refs/cites; ${overfull.length} overfull boxes > 20pt`);
   if (problems.length) { for (const p of [...new Set(problems)]) console.error(`  ${p}`); process.exit(1); }
+}
+// The artifact DOI is minted on Zenodo by the author; until then the PDF prints
+// a placeholder. Warn on every build; refuse a --submission build.
+if (readFileSync(resolve(here, "manuscript.tex"), "utf8").includes("[ZENODO DOI]")) {
+  console.log("WARNING: artifact DOI is still the [ZENODO DOI] placeholder (manuscript.tex, \\artifactdoi)");
+  if (process.argv.includes("--submission")) { console.error("refusing a --submission build with a placeholder DOI"); process.exit(1); }
 }
 console.log("build complete");

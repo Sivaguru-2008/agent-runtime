@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-030",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "d890e6744af7b594e0fa1a7466bfe672cc7ba3cf6169a3a568ac5224402b5762",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT4-FIN\n  component: compliance-audit-log\n  priority: P2\n  situation: This immutable log records all financial transactions and manual adjustments for regulatory compliance with local housing authority standards. Data integrity issues arise when the log database exceeds 50GB, causing query timeouts that prevent auditors from generating quarterly reports. A recent ticket details that entries from the 'Metro Housing Authority' submission on January 15th are missing hash signatures, triggering a compliance warning flag.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT4-FIN\", component = \"compliance-audit-log\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:08:56.626Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T13:09:33.094Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T13:10:07.965Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT4-FIN\",\n    \"component\": \"compliance-audit-log\",\n    \"priority\": \"P2\",\n    \"title\": \"Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag\",\n    \"description\": \"Auditors are unable to generate the Q4 quarterly report due to a compliance warning flag raised on the immutable audit log. Investigation reveals that entries from the 'Metro Housing Authority' submission dated January 15th are missing their required SHA-256 hash signatures. Specifically, transaction IDs MH-2023-0115-001 through MH-2023-0115-015 lack the 'signature' field in the JSON payload, resulting in a 'NON_COMPLIANT_HASH' error in the validation pipeline. This prevents the integrity check from passing, blocking the export of the final audit package. Please investigate why the signature generation failed for this specific batch and backfill the missing hashes if possible, or provide a waiver for the audit report.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT4-FIN\",\n      \"component\": \"compliance-audit-log\",\n      \"priority\": \"P2\",\n      \"title\": \"Compliance warning: Unsigned entries in Jan 15 Metro Housing Authority batch\",\n      \"description\": \"We are experiencing a blockage in the quarterly audit process because of a 'NON_COMPLIANT_HASH' error flag. The issue stems from the 'Metro Housing Authority' data submitted on January 15th, where the audit log entries are missing their SHA-256 hash signatures. Transactions MH-2023-0115-001 to MH-2023-0115-015 do not contain the 'signature' field, causing the integrity validation to fail. This prevents auditors from completing the Q4 report. We need to determine why the signing process failed for this specific set of entries and either restore the hashes or issue a compliance waiver to unblock the report generation.\"\n    },\n    {\n      \"project\": \"TKT4-FIN\",\n      \"component\": \"compliance-audit-log\",\n      \"priority\": \"P2\",\n      \"title\": \"Q4 Audit Blocked: Missing Hash Signatures for Metro Housing Authority (Jan 15)\",\n      \"description\": \"The Q4 quarterly report cannot be generated due to a compliance flag triggered by data integrity issues in the audit log. Specifically, the 'Metro Housing Authority' submission from January 15th contains entries (IDs MH-2023-0115-001 through MH-2023-0115-015) that lack the mandatory SHA-256 hash signatures. The validation pipeline returns a 'NON_COMPLIANT_HASH' error for these records, preventing the final audit package from being exported. Please investigate the cause of the missing signatures for this batch and provide a remediation plan, such as backfilling the hashes or granting a waiver, so that the audit can proceed.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT4-FIN\",\n      \"component\": \"compliance-audit-log\",\n      \"priority\": \"P2\",\n      \"title\": \"Query timeout when generating quarterly report due to 50GB database limit\",\n      \"description\": \"The system is failing to generate the quarterly compliance report because the audit log database has exceeded the 50GB size limit, causing query timeouts. When attempting to export the full dataset for the Q4 period, the process hangs for over 10 minutes and then returns a 'QUERY_TIMEOUT' error. This is a performance issue related to database size, not data integrity or missing signatures. Please assist with archiving old entries or optimizing the query execution plan to allow the report to generate successfully within the standard timeout window.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT4-FIN\",\n      \"component\": \"compliance-audit-log\",\n      \"priority\": \"P2\",\n      \"title\": \"Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag\",\n      \"description\": \"Auditors are reporting a 'NON_COMPLIANT_HASH' error for the 'Metro Housing Authority' submission dated January 15th. However, unlike the recent issue where signatures were missing from the JSON payload, this incident involves the hash verification step failing even though the signature field is present. The error log shows 'HASH_MISMATCH' for transactions MH-2023-0115-016 through MH-2023-0115-030. The signatures exist, but the computed hash does not match the stored hash, suggesting potential data corruption during the write process rather than a failure to sign. Please investigate the integrity of the stored data for these specific entries.\"\n    },\n    {\n      \"project\": \"TKT4-FIN\",\n      \"component\": \"compliance-audit-log\",\n      \"priority\": \"P2\",\n      \"title\": \"Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag\",\n      \"description\": \"A compliance warning has been raised for the 'Metro Housing Authority' submission from January 15th. While the initial investigation pointed to missing signatures (as in ticket #4521), the root cause here is different: the signature generation service timed out during the batch processing window, resulting in empty signature fields for transactions MH-2023-0115-031 through MH-2023-0115-045. The logs indicate a 'SIGNING_SERVICE_TIMEOUT' error rather than a missing field due to schema mismatch. This is a transient infrastructure failure that needs to be retried or the batch re-signed, rather than a data corruption or missing data issue.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT4-FIN",
+      "component": "compliance-audit-log",
+      "priority": "P2",
+      "title": "Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag",
+      "description": "Auditors are unable to generate the Q4 quarterly report due to a compliance warning flag raised on the immutable audit log. Investigation reveals that entries from the 'Metro Housing Authority' submission dated January 15th are missing their required SHA-256 hash signatures. Specifically, transaction IDs MH-2023-0115-001 through MH-2023-0115-015 lack the 'signature' field in the JSON payload, resulting in a 'NON_COMPLIANT_HASH' error in the validation pipeline. This prevents the integrity check from passing, blocking the export of the final audit package. Please investigate why the signature generation failed for this specific batch and backfill the missing hashes if possible, or provide a waiver for the audit report."
+    },
+    "same": [
+      {
+        "project": "TKT4-FIN",
+        "component": "compliance-audit-log",
+        "priority": "P2",
+        "title": "Compliance warning: Unsigned entries in Jan 15 Metro Housing Authority batch",
+        "description": "We are experiencing a blockage in the quarterly audit process because of a 'NON_COMPLIANT_HASH' error flag. The issue stems from the 'Metro Housing Authority' data submitted on January 15th, where the audit log entries are missing their SHA-256 hash signatures. Transactions MH-2023-0115-001 to MH-2023-0115-015 do not contain the 'signature' field, causing the integrity validation to fail. This prevents auditors from completing the Q4 report. We need to determine why the signing process failed for this specific set of entries and either restore the hashes or issue a compliance waiver to unblock the report generation."
+      },
+      {
+        "project": "TKT4-FIN",
+        "component": "compliance-audit-log",
+        "priority": "P2",
+        "title": "Q4 Audit Blocked: Missing Hash Signatures for Metro Housing Authority (Jan 15)",
+        "description": "The Q4 quarterly report cannot be generated due to a compliance flag triggered by data integrity issues in the audit log. Specifically, the 'Metro Housing Authority' submission from January 15th contains entries (IDs MH-2023-0115-001 through MH-2023-0115-015) that lack the mandatory SHA-256 hash signatures. The validation pipeline returns a 'NON_COMPLIANT_HASH' error for these records, preventing the final audit package from being exported. Please investigate the cause of the missing signatures for this batch and provide a remediation plan, such as backfilling the hashes or granting a waiver, so that the audit can proceed."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT4-FIN",
+        "component": "compliance-audit-log",
+        "priority": "P2",
+        "title": "Query timeout when generating quarterly report due to 50GB database limit",
+        "description": "The system is failing to generate the quarterly compliance report because the audit log database has exceeded the 50GB size limit, causing query timeouts. When attempting to export the full dataset for the Q4 period, the process hangs for over 10 minutes and then returns a 'QUERY_TIMEOUT' error. This is a performance issue related to database size, not data integrity or missing signatures. Please assist with archiving old entries or optimizing the query execution plan to allow the report to generate successfully within the standard timeout window."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT4-FIN",
+        "component": "compliance-audit-log",
+        "priority": "P2",
+        "title": "Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag",
+        "description": "Auditors are reporting a 'NON_COMPLIANT_HASH' error for the 'Metro Housing Authority' submission dated January 15th. However, unlike the recent issue where signatures were missing from the JSON payload, this incident involves the hash verification step failing even though the signature field is present. The error log shows 'HASH_MISMATCH' for transactions MH-2023-0115-016 through MH-2023-0115-030. The signatures exist, but the computed hash does not match the stored hash, suggesting potential data corruption during the write process rather than a failure to sign. Please investigate the integrity of the stored data for these specific entries."
+      },
+      {
+        "project": "TKT4-FIN",
+        "component": "compliance-audit-log",
+        "priority": "P2",
+        "title": "Missing hash signatures in Metro Housing Authority submission (Jan 15) triggering compliance flag",
+        "description": "A compliance warning has been raised for the 'Metro Housing Authority' submission from January 15th. While the initial investigation pointed to missing signatures (as in ticket #4521), the root cause here is different: the signature generation service timed out during the batch processing window, resulting in empty signature fields for transactions MH-2023-0115-031 through MH-2023-0115-045. The logs indicate a 'SIGNING_SERVICE_TIMEOUT' error rather than a missing field due to schema mismatch. This is a transient infrastructure failure that needs to be retried or the batch re-signed, rather than a data corruption or missing data issue."
+      }
+    ]
+  }
+}

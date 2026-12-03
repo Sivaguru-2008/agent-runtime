@@ -1,9 +1,8 @@
 \section{The fence}\label{sec:fence}
 
-The fence instantiates the framework with canonical equality as certifier, typed-field inequality as refuter, an LLM judge as oracle, one-sided conformal calibration corrected for the number of candidates, and a three-way residual policy with an audited middle band; each is a design choice within the framework. The refuter runs \emph{before} the judge (Figures~\ref{fig:architecture} and~\ref{fig:flow}), so a candidate whose declared fields differ never reaches the judge, and every candidate it removes also shrinks the multiplicity $m$ the threshold must correct for.
+The fence instantiates the framework with canonical equality as certifier, typed-field inequality as refuter, an LLM judge as oracle, one-sided conformal calibration corrected for the number of candidates, and a three-way residual policy with an audited middle band; each is a design choice within the framework. The refuter runs \emph{before} the judge (Figure~\ref{fig:architecture} and Algorithm~\ref{alg:fence}), so a candidate whose declared fields differ never reaches the judge, and every candidate it removes also shrinks the multiplicity $m$ the threshold must correct for.
 
 \input{figures/fig-architecture}
-\input{figures/fig-flow}
 
 \subsection{Certifier: the canonical core}\label{sec:l0}
 

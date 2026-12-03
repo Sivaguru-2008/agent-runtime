@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-021",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "cd136d0fb00d51eebdcdd2672ee5eb7315f77d1cafe75f34a90c808bd295348a",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC3-API\n  component: webhook-delivery\n  priority: P2\n  situation: Webhook retries fail silently for third-party ERP integrations if the initial HTTP response is not a 2xx status within 10 seconds. This causes order status updates to miss in downstream systems like SAP or Oracle. Developers file tickets when integration logs show repeated 408 timeout errors, often citing specific partner API endpoints.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC3-API\", component = \"webhook-delivery\" and priority = \"P2\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:34:45.878Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC3-API\",\n    \"component\": \"webhook-delivery\",\n    \"priority\": \"P2\",\n    \"title\": \"Webhook retries silent failure for ERP partner XYZ when initial response 408 after 10 s\",\n    \"description\": \"On 2024‑11‑02 the integration logs for customer Acme Corp (site ID: ACME‑NY) show repeated 408 Request Timeout errors when posting order status updates to the partner endpoint https://api.xyzpartner.com/v1/orders/webhook. The initial HTTP response never returned a 2xx status within the 10‑second window, so the retry mechanism silently stopped after the first attempt. No follow‑up callbacks were delivered to SAP, resulting in missing order status changes. Request IDs 7f9c3a1, 7f9c3b2, and 7f9c3c5 are recorded in the logs. Developers need the retry logic to continue after a non‑2xx response or to surface an alert.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC3-API\",\n      \"component\": \"webhook-delivery\",\n      \"priority\": \"P2\",\n      \"title\": \"Repeated silent webhook retry failures for partner XYZ endpoint due to 408 timeout\",\n      \"description\": \"The logs from 2024‑11‑02 for Acme Corp (site ACME‑NY) contain multiple 408 Request Timeout responses when sending order status webhooks to https://api.xyzpartner.com/v1/orders/webhook. Because the first response is not a 2xx within 10 seconds, the retry logic aborts without any alert, leaving SAP without the expected updates. Affected request IDs: 7f9c3a1, 7f9c3b2, 7f9c3c5. Requesting a fix so retries continue or an error is surfaced.\"\n    },\n    {\n      \"project\": \"TKC3-API\",\n      \"component\": \"webhook-delivery\",\n      \"priority\": \"P2\",\n      \"title\": \"Silent failure of webhook retries on XYZ API after non‑2xx response\",\n      \"description\": \"Integration logs dated 2024‑11‑02 for the Acme Corp NY site show that webhook POSTs to https://api.xyzpartner.com/v1/orders/webhook receive a 408 timeout and never return a 2xx within the required 10‑second window. The retry mechanism stops silently, causing SAP to miss order status updates. Request identifiers 7f9c3a1, 7f9c3b2, 7f9c3c5 are present. Need the retry behavior adjusted or an alert generated.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC3-API\",\n      \"component\": \"webhook-delivery\",\n      \"priority\": \"P2\",\n      \"title\": \"Webhook payload truncation for large order updates causing missing fields\",\n      \"description\": \"When sending order payloads larger than 1 MB to the ERP partner (e.g., https://api.xyzpartner.com/v1/orders/webhook) the webhook service truncates the JSON body, resulting in missing fields such as \\\"deliveryDate\\\" and \\\"orderTotal\\\". This issue was observed on 2024‑10‑28 for customer Global Retail (site ID: GR‑EU). The truncated payload leads to failed processing in SAP. Request IDs: a1b2c3d, a1b2c4e. Requesting a fix to increase the payload size limit or enable chunked transfer.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC3-API\",\n      \"component\": \"webhook-delivery\",\n      \"priority\": \"P2\",\n      \"title\": \"OAuth token expiry causing webhook retries to receive 401 and stop silently\",\n      \"description\": \"On 2024‑11‑01 the logs for partner XYZ (https://api.xyzpartner.com/v1/orders/webhook) show that the access token used for authentication expired at 02:15 UTC, causing the webhook POSTs to return 401 Unauthorized. The retry mechanism treats the 401 as a final failure and does not retry, resulting in no order updates reaching SAP. Affected request IDs: 9d8e7f1, 9d8e7f2. Need the retry logic to refresh tokens automatically or to raise an alert.\"\n    },\n    {\n      \"project\": \"TKC3-API\",\n      \"component\": \"webhook-delivery\",\n      \"priority\": \"P2\",\n      \"title\": \"Malformed SAML assertion in webhook header leads to 400 errors and silent retry halt\",\n      \"description\": \"Integration logs from 2024‑11‑03 for the same XYZ partner endpoint indicate that some webhook calls include a malformed SAML assertion in the Authorization header, resulting in HTTP 400 Bad Request responses. The retry system stops after the first 400, silently discarding the update. Request IDs affected: b4c5d6e, b4c5d6f. This prevents order status changes from being delivered to Oracle. Request a fix to validate SAML assertions before sending or to retry on 400 errors.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC3-API",
+      "component": "webhook-delivery",
+      "priority": "P2",
+      "title": "Webhook retries silent failure for ERP partner XYZ when initial response 408 after 10 s",
+      "description": "On 2024‑11‑02 the integration logs for customer Acme Corp (site ID: ACME‑NY) show repeated 408 Request Timeout errors when posting order status updates to the partner endpoint https://api.xyzpartner.com/v1/orders/webhook. The initial HTTP response never returned a 2xx status within the 10‑second window, so the retry mechanism silently stopped after the first attempt. No follow‑up callbacks were delivered to SAP, resulting in missing order status changes. Request IDs 7f9c3a1, 7f9c3b2, and 7f9c3c5 are recorded in the logs. Developers need the retry logic to continue after a non‑2xx response or to surface an alert."
+    },
+    "same": [
+      {
+        "project": "TKC3-API",
+        "component": "webhook-delivery",
+        "priority": "P2",
+        "title": "Repeated silent webhook retry failures for partner XYZ endpoint due to 408 timeout",
+        "description": "The logs from 2024‑11‑02 for Acme Corp (site ACME‑NY) contain multiple 408 Request Timeout responses when sending order status webhooks to https://api.xyzpartner.com/v1/orders/webhook. Because the first response is not a 2xx within 10 seconds, the retry logic aborts without any alert, leaving SAP without the expected updates. Affected request IDs: 7f9c3a1, 7f9c3b2, 7f9c3c5. Requesting a fix so retries continue or an error is surfaced."
+      },
+      {
+        "project": "TKC3-API",
+        "component": "webhook-delivery",
+        "priority": "P2",
+        "title": "Silent failure of webhook retries on XYZ API after non‑2xx response",
+        "description": "Integration logs dated 2024‑11‑02 for the Acme Corp NY site show that webhook POSTs to https://api.xyzpartner.com/v1/orders/webhook receive a 408 timeout and never return a 2xx within the required 10‑second window. The retry mechanism stops silently, causing SAP to miss order status updates. Request identifiers 7f9c3a1, 7f9c3b2, 7f9c3c5 are present. Need the retry behavior adjusted or an alert generated."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC3-API",
+        "component": "webhook-delivery",
+        "priority": "P2",
+        "title": "Webhook payload truncation for large order updates causing missing fields",
+        "description": "When sending order payloads larger than 1 MB to the ERP partner (e.g., https://api.xyzpartner.com/v1/orders/webhook) the webhook service truncates the JSON body, resulting in missing fields such as \"deliveryDate\" and \"orderTotal\". This issue was observed on 2024‑10‑28 for customer Global Retail (site ID: GR‑EU). The truncated payload leads to failed processing in SAP. Request IDs: a1b2c3d, a1b2c4e. Requesting a fix to increase the payload size limit or enable chunked transfer."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC3-API",
+        "component": "webhook-delivery",
+        "priority": "P2",
+        "title": "OAuth token expiry causing webhook retries to receive 401 and stop silently",
+        "description": "On 2024‑11‑01 the logs for partner XYZ (https://api.xyzpartner.com/v1/orders/webhook) show that the access token used for authentication expired at 02:15 UTC, causing the webhook POSTs to return 401 Unauthorized. The retry mechanism treats the 401 as a final failure and does not retry, resulting in no order updates reaching SAP. Affected request IDs: 9d8e7f1, 9d8e7f2. Need the retry logic to refresh tokens automatically or to raise an alert."
+      },
+      {
+        "project": "TKC3-API",
+        "component": "webhook-delivery",
+        "priority": "P2",
+        "title": "Malformed SAML assertion in webhook header leads to 400 errors and silent retry halt",
+        "description": "Integration logs from 2024‑11‑03 for the same XYZ partner endpoint indicate that some webhook calls include a malformed SAML assertion in the Authorization header, resulting in HTTP 400 Bad Request responses. The retry system stops after the first 400, silently discarding the update. Request IDs affected: b4c5d6e, b4c5d6f. This prevents order status changes from being delivered to Oracle. Request a fix to validate SAML assertions before sending or to retry on 400 errors."
+      }
+    ]
+  }
+}

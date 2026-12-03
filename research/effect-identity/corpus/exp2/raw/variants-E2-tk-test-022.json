@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-022",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "7c1082c4ada67a0493d0e68442d961dba7f72477666c6a22bc57a3d3f1fb6c6f",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT3-ECON\n  component: item-trading-engine\n  priority: P3\n  situation: This engine validates and executes player-to-player item trades, ensuring no duplicated assets or negative inventory states. Tickets typically involve race conditions where two trades involving the same rare item complete simultaneously, resulting in asset loss for one party. The system also logs warnings when trade offers expire but are still visible in the UI for up to 30 seconds due to client-side caching delays.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT3-ECON\", component = \"item-trading-engine\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:57:54.607Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:58:31.165Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 3,
+      "at": "2026-10-11T12:59:07.744Z",
+      "error": "Groq HTTP 429 after 8 attempts: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ksymaatreynvt898ncp2q2dm` service tier `on_demand` on output tokens p",
+      "raw": null
+    },
+    {
+      "attempt": 4,
+      "at": "2026-10-11T13:34:38.683Z",
+      "error": "Expected ',' or ']' after array element in JSON at position 5 (line 1 column 6)",
+      "raw": null
+    },
+    {
+      "attempt": 5,
+      "at": "2026-10-11T13:42:53.873Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT3-ECON\",\n    \"component\": \"item-trading-engine\",\n    \"priority\": \"P3\",\n    \"title\": \"Race condition leads to loss of rare item when two players trade simultaneously\",\n    \"description\": \"During a live test on 2026-09-28, player ID 11234 attempted to trade rare item ID RARE-00123 to player ID 56789 at 14:02:15 UTC, while at the same moment player ID 98765 initiated a trade for the same item to player ID 54321 at 14:02:16 UTC. Both trades reported as successful in the server logs, but the item vanished from player 11234's inventory.\\n\\nRelevant log excerpt:\\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\\n\\nAfter the commits, an inventory audit shows player 11234 missing the item, while player 98765 still possesses it. This suggests a race condition in the item‑locking mechanism. Please investigate and implement exclusive locking to prevent concurrent trades on the same asset.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT3-ECON\",\n      \"component\": \"item-trading-engine\",\n      \"priority\": \"P3\",\n      \"title\": \"Concurrent trades of identical rare item result in missing asset for one user\",\n      \"description\": \"On 2026-09-28 at 14:02 UTC, player 11234 tried to send rare item RARE-00123 to player 56789. One second later, player 98765 started a trade for the same RARE-00123 to player 54321. Both trades completed according to the logs, yet the item was no longer present in player 11234's inventory.\\n\\nLog details:\\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\\n\\nPost‑trade verification shows the item missing from the first player's inventory while still owned by the second. The behavior points to a race condition in the lock handling for trades. Request a review and a fix to enforce exclusive item locks during trade initiation.\"\n    },\n    {\n      \"project\": \"TKT3-ECON\",\n      \"component\": \"item-trading-engine\",\n      \"priority\": \"P3\",\n      \"title\": \"Duplicate trade execution causes rare item disappearance\",\n      \"description\": \"Testing on 2026‑09‑28 revealed that when player 11234 initiated a trade of rare item RARE-00123 to player 56789 at 14:02:15 UTC, and almost simultaneously player 98765 started a trade for the same item to player 54321 at 14:02:16 UTC, both trades were logged as completed. However, after the commits the item was absent from player 11234's inventory.\\n\\nExcerpt from logs:\\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\\n\\nInventory audit shows the first player lost the item while the second retains it, indicating a race condition in the item‑locking process. Please investigate and add proper exclusive locking to prevent this.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT3-ECON\",\n      \"component\": \"item-trading-engine\",\n      \"priority\": \"P3\",\n      \"title\": \"Stale trade offers remain visible for up to 30 seconds after expiration\",\n      \"description\": \"Customers have reported that expired trade offers continue to appear in the UI for up to 30 seconds after the server marks them as expired. The server sends an \\\"OfferExpired\\\" event at the correct time, but the client-side cache does not purge the UI entry promptly, leading to confusion and occasional accidental acceptance of an already‑expired offer. This behavior was observed on 2026‑10‑05 across both web and mobile clients (versions 4.2.1 and 4.2.3). Request a fix to clear expired offers immediately on the client or reduce the cache window.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT3-ECON\",\n      \"component\": \"item-trading-engine\",\n      \"priority\": \"P3\",\n      \"title\": \"Deadlock occurs when two trades involving the same item attempt to lock inventory simultaneously\",\n      \"description\": \"On 2026‑09‑30, a deadlock was observed in the trade engine logs when player 22110 tried to trade item RARE-00456 to player 33445 while at the same time player 77889 initiated a trade for the same item to player 99001. Both trades entered the lock acquisition phase, and the logs show the following:\\n\\n[09:15:22.113] TradeEngine.AcquireLock(item=RARE-00456, tradeId=TX123)\\n[09:15:22.119] TradeEngine.AcquireLock(item=RARE-00456, tradeId=TX124)\\n[09:15:22.210] TradeEngine.WaitingForLock(tradeId=TX123)\\n[09:15:22.215] TradeEngine.WaitingForLock(tradeId=TX124)\\n\\nThe system eventually timed out, aborting both trades and leaving both players without the item. This is a distinct issue from the race condition that results in item loss; here the problem is a deadlock during lock acquisition. Please investigate the lock ordering and add a deterministic lock strategy to avoid deadlocks.\"\n    },\n    {\n      \"project\": \"TKT3-ECON\",\n      \"component\": \"item-trading-engine\",\n      \"priority\": \"P3\",\n      \"title\": \"Trade validation incorrectly rejects legitimate trades as duplicates, causing false failures\",\n      \"description\": \"During a QA run on 2026‑10‑02, the trade validation module flagged a legitimate trade as a duplicate and rejected it. The scenario involved player 44556 offering item RARE-00789 to player 66778. The server logged:\\n\\n[12:40:05.452] TradeValidator.StartValidation(tradeId=TX200, item=RARE-00789)\\n[12:40:05.460] TradeValidator.DuplicateCheck(item=RARE-00789) -> false positive (found recent trade TX199 with same item but different participants)\\n[12:40:05.468] TradeValidator.Reject(tradeId=TX200, reason=\\\"Duplicate trade detected\\\")\\n\\nThe trade was otherwise valid and should have succeeded. This issue is separate from the race‑condition loss of items; it concerns the duplicate‑detection logic producing false positives. Request a review of the duplicate‑trade detection algorithm and an update to correctly differentiate distinct trades involving the same item.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT3-ECON",
+      "component": "item-trading-engine",
+      "priority": "P3",
+      "title": "Race condition leads to loss of rare item when two players trade simultaneously",
+      "description": "During a live test on 2026-09-28, player ID 11234 attempted to trade rare item ID RARE-00123 to player ID 56789 at 14:02:15 UTC, while at the same moment player ID 98765 initiated a trade for the same item to player ID 54321 at 14:02:16 UTC. Both trades reported as successful in the server logs, but the item vanished from player 11234's inventory.\n\nRelevant log excerpt:\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\n\nAfter the commits, an inventory audit shows player 11234 missing the item, while player 98765 still possesses it. This suggests a race condition in the item‑locking mechanism. Please investigate and implement exclusive locking to prevent concurrent trades on the same asset."
+    },
+    "same": [
+      {
+        "project": "TKT3-ECON",
+        "component": "item-trading-engine",
+        "priority": "P3",
+        "title": "Concurrent trades of identical rare item result in missing asset for one user",
+        "description": "On 2026-09-28 at 14:02 UTC, player 11234 tried to send rare item RARE-00123 to player 56789. One second later, player 98765 started a trade for the same RARE-00123 to player 54321. Both trades completed according to the logs, yet the item was no longer present in player 11234's inventory.\n\nLog details:\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\n\nPost‑trade verification shows the item missing from the first player's inventory while still owned by the second. The behavior points to a race condition in the lock handling for trades. Request a review and a fix to enforce exclusive item locks during trade initiation."
+      },
+      {
+        "project": "TKT3-ECON",
+        "component": "item-trading-engine",
+        "priority": "P3",
+        "title": "Duplicate trade execution causes rare item disappearance",
+        "description": "Testing on 2026‑09‑28 revealed that when player 11234 initiated a trade of rare item RARE-00123 to player 56789 at 14:02:15 UTC, and almost simultaneously player 98765 started a trade for the same item to player 54321 at 14:02:16 UTC, both trades were logged as completed. However, after the commits the item was absent from player 11234's inventory.\n\nExcerpt from logs:\n[14:02:15.342] TradeEngine.StartTrade(item=RARE-00123, from=11234, to=56789)\n[14:02:16.101] TradeEngine.StartTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:16.789] TradeEngine.CommitTrade(item=RARE-00123, from=98765, to=54321)\n[14:02:17.012] TradeEngine.CommitTrade(item=RARE-00123, from=11234, to=56789)\n\nInventory audit shows the first player lost the item while the second retains it, indicating a race condition in the item‑locking process. Please investigate and add proper exclusive locking to prevent this."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT3-ECON",
+        "component": "item-trading-engine",
+        "priority": "P3",
+        "title": "Stale trade offers remain visible for up to 30 seconds after expiration",
+        "description": "Customers have reported that expired trade offers continue to appear in the UI for up to 30 seconds after the server marks them as expired. The server sends an \"OfferExpired\" event at the correct time, but the client-side cache does not purge the UI entry promptly, leading to confusion and occasional accidental acceptance of an already‑expired offer. This behavior was observed on 2026‑10‑05 across both web and mobile clients (versions 4.2.1 and 4.2.3). Request a fix to clear expired offers immediately on the client or reduce the cache window."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT3-ECON",
+        "component": "item-trading-engine",
+        "priority": "P3",
+        "title": "Deadlock occurs when two trades involving the same item attempt to lock inventory simultaneously",
+        "description": "On 2026‑09‑30, a deadlock was observed in the trade engine logs when player 22110 tried to trade item RARE-00456 to player 33445 while at the same time player 77889 initiated a trade for the same item to player 99001. Both trades entered the lock acquisition phase, and the logs show the following:\n\n[09:15:22.113] TradeEngine.AcquireLock(item=RARE-00456, tradeId=TX123)\n[09:15:22.119] TradeEngine.AcquireLock(item=RARE-00456, tradeId=TX124)\n[09:15:22.210] TradeEngine.WaitingForLock(tradeId=TX123)\n[09:15:22.215] TradeEngine.WaitingForLock(tradeId=TX124)\n\nThe system eventually timed out, aborting both trades and leaving both players without the item. This is a distinct issue from the race condition that results in item loss; here the problem is a deadlock during lock acquisition. Please investigate the lock ordering and add a deterministic lock strategy to avoid deadlocks."
+      },
+      {
+        "project": "TKT3-ECON",
+        "component": "item-trading-engine",
+        "priority": "P3",
+        "title": "Trade validation incorrectly rejects legitimate trades as duplicates, causing false failures",
+        "description": "During a QA run on 2026‑10‑02, the trade validation module flagged a legitimate trade as a duplicate and rejected it. The scenario involved player 44556 offering item RARE-00789 to player 66778. The server logged:\n\n[12:40:05.452] TradeValidator.StartValidation(tradeId=TX200, item=RARE-00789)\n[12:40:05.460] TradeValidator.DuplicateCheck(item=RARE-00789) -> false positive (found recent trade TX199 with same item but different participants)\n[12:40:05.468] TradeValidator.Reject(tradeId=TX200, reason=\"Duplicate trade detected\")\n\nThe trade was otherwise valid and should have succeeded. This issue is separate from the race‑condition loss of items; it concerns the duplicate‑detection logic producing false positives. Request a review of the duplicate‑trade detection algorithm and an update to correctly differentiate distinct trades involving the same item."
+      }
+    ]
+  }
+}

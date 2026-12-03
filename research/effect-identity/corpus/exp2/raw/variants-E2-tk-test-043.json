@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-test-043",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "8849c6dbadbce967b353767aeb1037915fafb4693aed9bffae576bd09afbd31f",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKT7-DIST\n  component: cdn-cache\n  priority: P1\n  situation: The Content Delivery Network cache ensures fast loading of articles and media assets for global readers. Stale content issues arise when cache invalidation signals are lost, causing users in Europe to see outdated headlines for up to 15 minutes after publication. Recent spikes in 404 errors during high-traffic events have been traced to misconfigured TTL values in the CloudFront distribution for the /assets/video endpoint.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKT7-DIST\", component = \"cdn-cache\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T13:28:13.413Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKT7-DIST\",\n    \"component\": \"cdn-cache\",\n    \"priority\": \"P1\",\n    \"title\": \"Lost cache invalidation causing 15-min stale headlines in EU and 404 spikes on /assets/video\",\n    \"description\": \"Since 2023-10-24 14:00 UTC, users in the EU region are seeing outdated headlines for up to 15 minutes after publication. This is due to lost cache invalidation signals. Additionally, we are observing spikes in 404 errors during high-traffic events, specifically on the /assets/video endpoint. Investigation shows this is caused by misconfigured TTL values in the CloudFront distribution. Immediate fix required to restore cache integrity and correct TTL settings.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKT7-DIST\",\n      \"component\": \"cdn-cache\",\n      \"priority\": \"P1\",\n      \"title\": \"EU readers seeing 15-min stale content due to failed invalidation and video asset 404s from bad TTLs\",\n      \"description\": \"We are experiencing a critical issue where cache invalidation signals are being dropped, resulting in European users viewing outdated headlines for as long as 15 minutes post-publication. This started on 2023-10-24 at 14:00 UTC. Furthermore, high-traffic events are triggering 404 error spikes on the /assets/video endpoint. The root cause has been identified as incorrect TTL configurations within the CloudFront distribution. We need these TTLs corrected and the invalidation flow stabilized immediately.\"\n    },\n    {\n      \"project\": \"TKT7-DIST\",\n      \"component\": \"cdn-cache\",\n      \"priority\": \"P1\",\n      \"title\": \"Critical: Stale EU headlines (15 min delay) and /assets/video 404s linked to CloudFront TTL misconfiguration\",\n      \"description\": \"As of 2023-10-24 14:00 UTC, the CDN is serving stale content to EU users, with headlines remaining outdated for up to 15 minutes after new publications. This is due to a failure in cache invalidation signals. Concurrently, we see elevated 404 errors on the /assets/video endpoint during peak traffic, traced to misconfigured TTLs in our CloudFront setup. Please address both the invalidation loss and the TTL errors to resolve this P1 incident.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKT7-DIST\",\n      \"component\": \"cdn-cache\",\n      \"priority\": \"P1\",\n      \"title\": \"Cache eviction storm causing 503s on /images/thumbnails during traffic spikes\",\n      \"description\": \"During the last high-traffic event, we observed a sudden surge in 503 errors specifically for the /images/thumbnails endpoint. Logs indicate a cache eviction storm triggered by an unexpected pattern of concurrent requests, overwhelming the cache layer. Unlike the stale content issue, this results in immediate service unavailability for image assets. We need to tune the eviction policy and increase cache capacity for thumbnail requests.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKT7-DIST\",\n      \"component\": \"cdn-cache\",\n      \"priority\": \"P1\",\n      \"title\": \"EU users seeing stale headlines for 15 minutes due to invalidation signal loss on /articles endpoint\",\n      \"description\": \"Starting 2023-10-24 14:00 UTC, European users are reporting that article headlines remain outdated for up to 15 minutes after publication. This is caused by cache invalidation signals being lost or delayed for the /articles endpoint. While the /assets/video endpoint is also experiencing issues, this ticket focuses exclusively on the stale text content for articles. We need to fix the invalidation pipeline specifically for article metadata to ensure immediate freshness.\"\n    },\n    {\n      \"project\": \"TKT7-DIST\",\n      \"component\": \"cdn-cache\",\n      \"priority\": \"P1\",\n      \"title\": \"404 errors on /assets/video during high traffic due to misconfigured CloudFront TTL values\",\n      \"description\": \"We are seeing spikes in 404 errors on the /assets/video endpoint, particularly during high-traffic events. This issue is distinct from the stale headline problem; it is strictly related to misconfigured TTL values in the CloudFront distribution for video assets. The cache is expiring video objects prematurely or failing to refresh them correctly, leading to 404s when users request media. We need to correct the TTL settings for the /assets/video path to stabilize media delivery.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKT7-DIST",
+      "component": "cdn-cache",
+      "priority": "P1",
+      "title": "Lost cache invalidation causing 15-min stale headlines in EU and 404 spikes on /assets/video",
+      "description": "Since 2023-10-24 14:00 UTC, users in the EU region are seeing outdated headlines for up to 15 minutes after publication. This is due to lost cache invalidation signals. Additionally, we are observing spikes in 404 errors during high-traffic events, specifically on the /assets/video endpoint. Investigation shows this is caused by misconfigured TTL values in the CloudFront distribution. Immediate fix required to restore cache integrity and correct TTL settings."
+    },
+    "same": [
+      {
+        "project": "TKT7-DIST",
+        "component": "cdn-cache",
+        "priority": "P1",
+        "title": "EU readers seeing 15-min stale content due to failed invalidation and video asset 404s from bad TTLs",
+        "description": "We are experiencing a critical issue where cache invalidation signals are being dropped, resulting in European users viewing outdated headlines for as long as 15 minutes post-publication. This started on 2023-10-24 at 14:00 UTC. Furthermore, high-traffic events are triggering 404 error spikes on the /assets/video endpoint. The root cause has been identified as incorrect TTL configurations within the CloudFront distribution. We need these TTLs corrected and the invalidation flow stabilized immediately."
+      },
+      {
+        "project": "TKT7-DIST",
+        "component": "cdn-cache",
+        "priority": "P1",
+        "title": "Critical: Stale EU headlines (15 min delay) and /assets/video 404s linked to CloudFront TTL misconfiguration",
+        "description": "As of 2023-10-24 14:00 UTC, the CDN is serving stale content to EU users, with headlines remaining outdated for up to 15 minutes after new publications. This is due to a failure in cache invalidation signals. Concurrently, we see elevated 404 errors on the /assets/video endpoint during peak traffic, traced to misconfigured TTLs in our CloudFront setup. Please address both the invalidation loss and the TTL errors to resolve this P1 incident."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKT7-DIST",
+        "component": "cdn-cache",
+        "priority": "P1",
+        "title": "Cache eviction storm causing 503s on /images/thumbnails during traffic spikes",
+        "description": "During the last high-traffic event, we observed a sudden surge in 503 errors specifically for the /images/thumbnails endpoint. Logs indicate a cache eviction storm triggered by an unexpected pattern of concurrent requests, overwhelming the cache layer. Unlike the stale content issue, this results in immediate service unavailability for image assets. We need to tune the eviction policy and increase cache capacity for thumbnail requests."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKT7-DIST",
+        "component": "cdn-cache",
+        "priority": "P1",
+        "title": "EU users seeing stale headlines for 15 minutes due to invalidation signal loss on /articles endpoint",
+        "description": "Starting 2023-10-24 14:00 UTC, European users are reporting that article headlines remain outdated for up to 15 minutes after publication. This is caused by cache invalidation signals being lost or delayed for the /articles endpoint. While the /assets/video endpoint is also experiencing issues, this ticket focuses exclusively on the stale text content for articles. We need to fix the invalidation pipeline specifically for article metadata to ensure immediate freshness."
+      },
+      {
+        "project": "TKT7-DIST",
+        "component": "cdn-cache",
+        "priority": "P1",
+        "title": "404 errors on /assets/video during high traffic due to misconfigured CloudFront TTL values",
+        "description": "We are seeing spikes in 404 errors on the /assets/video endpoint, particularly during high-traffic events. This issue is distinct from the stale headline problem; it is strictly related to misconfigured TTL values in the CloudFront distribution for video assets. The cache is expiring video objects prematurely or failing to refresh them correctly, leading to 404s when users request media. We need to correct the TTL settings for the /assets/video path to stabilize media delivery."
+      }
+    ]
+  }
+}

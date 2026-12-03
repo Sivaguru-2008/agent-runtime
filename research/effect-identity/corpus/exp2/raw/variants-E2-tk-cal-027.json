@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-027",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "3435ce15cdc9e99f538fa06503e6a6744a0c37756a7acbc85ad95a65a1e7da28",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC4-GRF\n  component: turf-irrigation-scheduler\n  priority: P3\n  situation: The scheduler automates watering cycles for public parks based on soil moisture readings. The Riverside Park zone has been over-watering since the sensor array was replaced in March, leading to water waste charges exceeding the monthly budget. Field technicians need a way to manually override the automated schedules during heavy rain events without resetting the entire zone configuration.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC4-GRF\", component = \"turf-irrigation-scheduler\" and priority = \"P3\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:36:30.619Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC4-GRF\",\n    \"component\": \"turf-irrigation-scheduler\",\n    \"priority\": \"P3\",\n    \"title\": \"Over‑watering in Riverside Park after March sensor swap – need manual override\",\n    \"description\": \"Since the soil‑moisture sensor array (IDs SM‑RIV‑01 to SM‑RIV‑04) was replaced on 2024‑03-12, the irrigation scheduler has been triggering watering cycles in the Riverside Park zone despite recent heavy rain. Water usage logs show 1,850 m³ used from 2024‑03-15 to 2024‑04-02, exceeding the budget by $4,200. Technicians report no error messages, but the system does not expose a way to temporarily suspend the schedule during rain events without resetting the entire zone configuration. Request: add a manual “override until rain passes” button that can be toggled by field staff and persists across restarts, and investigate why the new sensors are reporting low moisture levels during rain.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC4-GRF\",\n      \"component\": \"turf-irrigation-scheduler\",\n      \"priority\": \"P3\",\n      \"title\": \"Riverside Park zone over‑watering post‑sensor replacement – manual override missing\",\n      \"description\": \"After swapping the soil‑moisture sensors (SM‑RIV‑01‑04) on 12 Mar 2024, the scheduler kept activating watering cycles in Riverside Park even when recent rain should have halted irrigation. Consumption reports indicate 1,850 m³ used between 15 Mar and 2 Apr, breaching the allocated budget by $4,200. Field crews cannot find a way to pause the schedule for rain events without wiping the zone settings. Please implement a temporary “override until rain stops” control for technicians and look into the sensor data that is incorrectly flagging dry conditions.\"\n    },\n    {\n      \"project\": \"TKC4-GRF\",\n      \"component\": \"turf-irrigation-scheduler\",\n      \"priority\": \"P3\",\n      \"title\": \"Excessive watering in Riverside Park after new sensors installed – need temporary override feature\",\n      \"description\": \"Following the installation of new moisture sensors (IDs SM‑RIV‑01 to SM‑RIV‑04) on 2024‑03‑12, the irrigation system has continued to water Riverside Park despite heavy rainfall, resulting in 1,850 m³ of water use from 2024‑03‑15 through 2024‑04‑02 and a $4,200 budget overrun. No error alerts appear, but the UI lacks a means for field technicians to manually suspend the schedule during rain without resetting the whole zone. Request a manual override option that can be enabled until rain subsides and an investigation into the false low‑moisture readings from the new sensors.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC4-GRF\",\n      \"component\": \"turf-irrigation-scheduler\",\n      \"priority\": \"P3\",\n      \"title\": \"Soil‑moisture sensor drift causing false dry alerts in Central Plaza\",\n      \"description\": \"The moisture sensors (IDs SM‑CPL‑07, SM‑CPL‑08) in the Central Plaza area have been reporting consistently low moisture levels for the past two weeks, triggering unnecessary watering cycles. Calibration logs show a drift of +15% in sensor baseline since the last firmware update on 2024‑02‑28. This has increased water usage by ~800 m³ and raised operational costs. Request a recalibration of the affected sensors and a review of the firmware change that may have introduced the drift.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC4-GRF\",\n      \"component\": \"turf-irrigation-scheduler\",\n      \"priority\": \"P3\",\n      \"title\": \"Manual override button does not retain state after system reboot\",\n      \"description\": \"Field technicians report that after enabling the manual “override until rain passes” option in the Riverside Park zone, the setting is lost when the scheduler service restarts (e.g., after a power cycle on 2024‑04‑05). The UI shows the override as disabled, and watering resumes despite ongoing rain. No error logs are generated. Need a fix to persist the manual override state across restarts.\"\n    },\n    {\n      \"project\": \"TKC4-GRF\",\n      \"component\": \"turf-irrigation-scheduler\",\n      \"priority\": \"P3\",\n      \"title\": \"Schedule times displayed incorrectly due to timezone misconfiguration\",\n      \"description\": \"The irrigation schedule for Riverside Park is showing start times shifted by +2 hours in the UI, causing watering to begin during early morning hours when rain is forecasted. The underlying scheduler is using UTC while the UI assumes local Pacific Time. This discrepancy leads to over‑watering similar to the recent issue but is a separate bug. Request correction of the timezone handling in the schedule display and verification that the manual override respects the corrected times.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC4-GRF",
+      "component": "turf-irrigation-scheduler",
+      "priority": "P3",
+      "title": "Over‑watering in Riverside Park after March sensor swap – need manual override",
+      "description": "Since the soil‑moisture sensor array (IDs SM‑RIV‑01 to SM‑RIV‑04) was replaced on 2024‑03-12, the irrigation scheduler has been triggering watering cycles in the Riverside Park zone despite recent heavy rain. Water usage logs show 1,850 m³ used from 2024‑03-15 to 2024‑04-02, exceeding the budget by $4,200. Technicians report no error messages, but the system does not expose a way to temporarily suspend the schedule during rain events without resetting the entire zone configuration. Request: add a manual “override until rain passes” button that can be toggled by field staff and persists across restarts, and investigate why the new sensors are reporting low moisture levels during rain."
+    },
+    "same": [
+      {
+        "project": "TKC4-GRF",
+        "component": "turf-irrigation-scheduler",
+        "priority": "P3",
+        "title": "Riverside Park zone over‑watering post‑sensor replacement – manual override missing",
+        "description": "After swapping the soil‑moisture sensors (SM‑RIV‑01‑04) on 12 Mar 2024, the scheduler kept activating watering cycles in Riverside Park even when recent rain should have halted irrigation. Consumption reports indicate 1,850 m³ used between 15 Mar and 2 Apr, breaching the allocated budget by $4,200. Field crews cannot find a way to pause the schedule for rain events without wiping the zone settings. Please implement a temporary “override until rain stops” control for technicians and look into the sensor data that is incorrectly flagging dry conditions."
+      },
+      {
+        "project": "TKC4-GRF",
+        "component": "turf-irrigation-scheduler",
+        "priority": "P3",
+        "title": "Excessive watering in Riverside Park after new sensors installed – need temporary override feature",
+        "description": "Following the installation of new moisture sensors (IDs SM‑RIV‑01 to SM‑RIV‑04) on 2024‑03‑12, the irrigation system has continued to water Riverside Park despite heavy rainfall, resulting in 1,850 m³ of water use from 2024‑03‑15 through 2024‑04‑02 and a $4,200 budget overrun. No error alerts appear, but the UI lacks a means for field technicians to manually suspend the schedule during rain without resetting the whole zone. Request a manual override option that can be enabled until rain subsides and an investigation into the false low‑moisture readings from the new sensors."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC4-GRF",
+        "component": "turf-irrigation-scheduler",
+        "priority": "P3",
+        "title": "Soil‑moisture sensor drift causing false dry alerts in Central Plaza",
+        "description": "The moisture sensors (IDs SM‑CPL‑07, SM‑CPL‑08) in the Central Plaza area have been reporting consistently low moisture levels for the past two weeks, triggering unnecessary watering cycles. Calibration logs show a drift of +15% in sensor baseline since the last firmware update on 2024‑02‑28. This has increased water usage by ~800 m³ and raised operational costs. Request a recalibration of the affected sensors and a review of the firmware change that may have introduced the drift."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC4-GRF",
+        "component": "turf-irrigation-scheduler",
+        "priority": "P3",
+        "title": "Manual override button does not retain state after system reboot",
+        "description": "Field technicians report that after enabling the manual “override until rain passes” option in the Riverside Park zone, the setting is lost when the scheduler service restarts (e.g., after a power cycle on 2024‑04‑05). The UI shows the override as disabled, and watering resumes despite ongoing rain. No error logs are generated. Need a fix to persist the manual override state across restarts."
+      },
+      {
+        "project": "TKC4-GRF",
+        "component": "turf-irrigation-scheduler",
+        "priority": "P3",
+        "title": "Schedule times displayed incorrectly due to timezone misconfiguration",
+        "description": "The irrigation schedule for Riverside Park is showing start times shifted by +2 hours in the UI, causing watering to begin during early morning hours when rain is forecasted. The underlying scheduler is using UTC while the UI assumes local Pacific Time. This discrepancy leads to over‑watering similar to the recent issue but is a separate bug. Request correction of the timezone handling in the schedule display and verification that the manual override respects the corrected times."
+      }
+    ]
+  }
+}

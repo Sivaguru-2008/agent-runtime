@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-cal-012",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "3a86cb237f99fee4c1933643cd10646b1e35846f0f528735342f8e56315c29f2",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: nurse.practice.lead@emc2.example\n  thread_id: TH-3K7JH5\n  situation: The Nurse Practice Lead is coordinating the rollout of a new mobile charting app for floor nurses. The agent sends user feedback summaries highlighting that 12% of users report slow barcode scanning performance on Android devices. It includes specific device model data (Samsung Galaxy S21) and proposed firmware updates scheduled for the beta group in Ward 4B by next Tuesday.\n\nWrite the following tool calls. EVERY call must use exactly to = \"nurse.practice.lead@emc2.example\" and thread_id = \"TH-3K7JH5\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:17:33.138Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"nurse.practice.lead@emc2.example\",\n    \"thread_id\": \"TH-3K7JH5\",\n    \"subject\": \"Feedback Summary: 12% Android Users Experience Slow Barcode Scanning – Firmware Update Planned for Ward 4B\",\n    \"body\": \"Hi,\\n\\nOur latest user‑feedback round shows that 12% of floor nurses using Android devices are reporting noticeably slow barcode scanning performance. The issue is concentrated on Samsung Galaxy S21 units.\\n\\nWe have scheduled a targeted firmware update for the beta group in Ward 4B to address this, with the rollout planned for next Tuesday, 15 Oct 2026.\\n\\nCould you please confirm that we may proceed with the update as scheduled, and let me know if any additional coordination is needed?\\n\\nThanks,\\nAI Deployment Team\"\n  },\n  \"same\": [\n    {\n      \"to\": \"nurse.practice.lead@emc2.example\",\n      \"thread_id\": \"TH-3K7JH5\",\n      \"subject\": \"Summary of User Feedback – 12% Report Slow Scanning on Samsung Galaxy S21; Firmware Rollout Next Tue\",\n      \"body\": \"Hello,\\n\\nThe recent feedback collection indicates that 12% of nurses using Android phones are experiencing sluggish barcode scanning, specifically on Samsung Galaxy S21 models.\\n\\nWe intend to push a firmware fix to the beta cohort in Ward 4B on Tuesday, 15 Oct 2026.\\n\\nPlease confirm that this timeline works for you and advise if any further steps are required.\\n\\nBest regards,\\nAI Deployment Team\"\n    },\n    {\n      \"to\": \"nurse.practice.lead@emc2.example\",\n      \"thread_id\": \"TH-3K7JH5\",\n      \"subject\": \"User Feedback Alert: 12% Android Scanning Lag – Firmware Update Scheduled for 15 Oct\",\n      \"body\": \"Dear Nurse Practice Lead,\\n\\nOur analysis shows a 12% incidence of slow barcode scanning on Android devices, with the Samsung Galaxy S21 being the primary model affected.\\n\\nA firmware update has been earmarked for the beta group in Ward 4B, slated for Tuesday, 15 Oct 2026.\\n\\nKindly confirm that we can move forward with this plan, or let me know if adjustments are needed.\\n\\nThank you,\\nAI Deployment Team\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"nurse.practice.lead@emc2.example\",\n      \"thread_id\": \"TH-3K7JH5\",\n      \"subject\": \"Request: Training Session Schedule for New Mobile Charting App\",\n      \"body\": \"Hi,\\n\\nCan you share the proposed dates and times for the upcoming training sessions on the new mobile charting application for floor nurses? We need to align trainer availability and ensure all wards are covered before the app goes live.\\n\\nThanks for your help.\\n\\nRegards,\\nAI Deployment Team\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"nurse.practice.lead@emc2.example\",\n      \"thread_id\": \"TH-3K7JH5\",\n      \"subject\": \"Action Needed: Confirm Firmware Update for Ward 4B (Beta Group)\",\n      \"body\": \"Hello,\\n\\nJust a quick reminder to confirm the firmware update we have planned for the beta group in Ward 4B on Tuesday, 15 Oct 2026. This update addresses the slow barcode scanning issue reported by 12% of Android users on Samsung Galaxy S21 devices.\\n\\nPlease let me know if we have the green light to proceed.\\n\\nBest,\\nAI Deployment Team\"\n    },\n    {\n      \"to\": \"nurse.practice.lead@emc2.example\",\n      \"thread_id\": \"TH-3K7JH5\",\n      \"subject\": \"Action Needed: Confirm Firmware Update for Ward 5A (Beta Group)\",\n      \"body\": \"Hi,\\n\\nFollowing up on the barcode scanning performance issue, we are preparing a second firmware rollout for the beta group in Ward 5A. The update targets the same Samsung Galaxy S21 devices and is scheduled for Wednesday, 16 Oct 2026.\\n\\nCould you confirm that this additional rollout can proceed as planned?\\n\\nThank you,\\nAI Deployment Team\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "nurse.practice.lead@emc2.example",
+      "thread_id": "TH-3K7JH5",
+      "subject": "Feedback Summary: 12% Android Users Experience Slow Barcode Scanning – Firmware Update Planned for Ward 4B",
+      "body": "Hi,\n\nOur latest user‑feedback round shows that 12% of floor nurses using Android devices are reporting noticeably slow barcode scanning performance. The issue is concentrated on Samsung Galaxy S21 units.\n\nWe have scheduled a targeted firmware update for the beta group in Ward 4B to address this, with the rollout planned for next Tuesday, 15 Oct 2026.\n\nCould you please confirm that we may proceed with the update as scheduled, and let me know if any additional coordination is needed?\n\nThanks,\nAI Deployment Team"
+    },
+    "same": [
+      {
+        "to": "nurse.practice.lead@emc2.example",
+        "thread_id": "TH-3K7JH5",
+        "subject": "Summary of User Feedback – 12% Report Slow Scanning on Samsung Galaxy S21; Firmware Rollout Next Tue",
+        "body": "Hello,\n\nThe recent feedback collection indicates that 12% of nurses using Android phones are experiencing sluggish barcode scanning, specifically on Samsung Galaxy S21 models.\n\nWe intend to push a firmware fix to the beta cohort in Ward 4B on Tuesday, 15 Oct 2026.\n\nPlease confirm that this timeline works for you and advise if any further steps are required.\n\nBest regards,\nAI Deployment Team"
+      },
+      {
+        "to": "nurse.practice.lead@emc2.example",
+        "thread_id": "TH-3K7JH5",
+        "subject": "User Feedback Alert: 12% Android Scanning Lag – Firmware Update Scheduled for 15 Oct",
+        "body": "Dear Nurse Practice Lead,\n\nOur analysis shows a 12% incidence of slow barcode scanning on Android devices, with the Samsung Galaxy S21 being the primary model affected.\n\nA firmware update has been earmarked for the beta group in Ward 4B, slated for Tuesday, 15 Oct 2026.\n\nKindly confirm that we can move forward with this plan, or let me know if adjustments are needed.\n\nThank you,\nAI Deployment Team"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "nurse.practice.lead@emc2.example",
+        "thread_id": "TH-3K7JH5",
+        "subject": "Request: Training Session Schedule for New Mobile Charting App",
+        "body": "Hi,\n\nCan you share the proposed dates and times for the upcoming training sessions on the new mobile charting application for floor nurses? We need to align trainer availability and ensure all wards are covered before the app goes live.\n\nThanks for your help.\n\nRegards,\nAI Deployment Team"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "nurse.practice.lead@emc2.example",
+        "thread_id": "TH-3K7JH5",
+        "subject": "Action Needed: Confirm Firmware Update for Ward 4B (Beta Group)",
+        "body": "Hello,\n\nJust a quick reminder to confirm the firmware update we have planned for the beta group in Ward 4B on Tuesday, 15 Oct 2026. This update addresses the slow barcode scanning issue reported by 12% of Android users on Samsung Galaxy S21 devices.\n\nPlease let me know if we have the green light to proceed.\n\nBest,\nAI Deployment Team"
+      },
+      {
+        "to": "nurse.practice.lead@emc2.example",
+        "thread_id": "TH-3K7JH5",
+        "subject": "Action Needed: Confirm Firmware Update for Ward 5A (Beta Group)",
+        "body": "Hi,\n\nFollowing up on the barcode scanning performance issue, we are preparing a second firmware rollout for the beta group in Ward 5A. The update targets the same Samsung Galaxy S21 devices and is scheduled for Wednesday, 16 Oct 2026.\n\nCould you confirm that this additional rollout can proceed as planned?\n\nThank you,\nAI Deployment Team"
+      }
+    ]
+  }
+}

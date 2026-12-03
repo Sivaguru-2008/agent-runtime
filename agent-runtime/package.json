@@ -10,6 +10,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "start": "tsx src/spine/cli.ts",
+    "spine": "tsx src/spine/cli.ts",
+    "crash": "tsx src/spine/crashReplayCli.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

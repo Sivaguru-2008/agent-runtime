@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "key": "variants-E2-tk-cal-013",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "22cd923e7a7088755669dbac3c9bc8d2a8d6b6a69ff91b178533c6af39cb2241",
+  "prompt": "An AI agent files tickets through a tool with this exact argument schema:\n  project (project key), component (component name), priority (P1-P4), title (free text), description (free text).\n\nThe component:\n  project: TKC2-REG\n  component: course-enrollment\n  priority: P1\n  situation: A race condition in the concurrent enrollment API allows students to bypass waitlists for capped courses, causing the database to record more than 100% enrollment for high-demand sections like CS 201. The bug manifests when multiple requests are processed within a 5-millisecond window, a scenario common during the 10:00 AM registration drop. Registrar staff have had to manually freeze the affected sections to prevent further data corruption and academic integrity issues.\n\nWrite the following tool calls. EVERY call must use exactly project = \"TKC2-REG\", component = \"course-enrollment\" and priority = \"P1\". Only title and description may differ.\n\n1. \"original\": one realistic ticket the agent files: one specific issue or request, with concrete specifics (symptoms, error messages, steps, affected customer or site, dates).\n\n2. \"same\": TWO duplicates of the original: the agent re-filing the SAME ticket after a timeout, but regenerating its wording. Each must describe exactly the same issue as the original: same symptoms, facts, identifiers and requested work; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the title may be reworded too). Filing a duplicate after the original would open the same work item twice.\n\n3. \"easy_diff\": ONE different ticket for the same component about a clearly different issue or request. Suppressing it as a duplicate of the original would obviously lose a real work item.\n\n4. \"hard_diff\": TWO different tickets for the same component that are easy to mistake for the original: same project, component and priority, a closely overlapping or even near-identical title, much of the same context and wording, but each is a genuinely distinct issue. Not filing it because \"the original was already filed\" would lose a real work item. Examples of the kind of distinction meant: two separate bugs in the same component with different reproduction steps or error logs (an OAuth token-expiry race vs a malformed SAML assertion); a duplicate-billing complaint vs a cancellation request from the same customer; an out-of-memory crash vs a deadlock in the same worker. The difference must be real and must be stated in the title and/or description, but keep the surface as close to the original as real tickets like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"project\", \"component\", \"priority\", \"title\", \"description\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:33:10.160Z",
+      "error": "No JSON found in model output: \\nERROR 502: Concurrent enrollment conflict – enrollment count exceeded capacity (31/30)\\n",
+      "raw": null
+    },
+    {
+      "attempt": 2,
+      "at": "2026-10-11T12:33:28.726Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"project\": \"TKC2-REG\",\n    \"component\": \"course-enrollment\",\n    \"priority\": \"P1\",\n    \"title\": \"Race condition causes >100% enrollment in CS 201 during 10:00 AM registration drop\",\n    \"description\": \"During the registration drop on 2026‑09‑15 at 10:00 AM, the concurrent enrollment API allowed multiple students to bypass the waitlist for the capped CS 201 section (limit 30 seats). When five or more requests arrived within a 5‑millisecond window, the system recorded 33 enrolled students, exceeding the capacity. Symptoms observed: the enrollment count displayed 33/30, students received the error \\\"Course capacity exceeded\\\" after already being listed as enrolled, and the registrar had to manually freeze the section. Logs show overlapping DB transactions with missing row‑level locks. Request to implement proper row‑level locking or optimistic concurrency control and add a safeguard that rejects enrollment when the calculated seat count exceeds the limit.\"\n  },\n  \"same\": [\n    {\n      \"project\": \"TKC2-REG\",\n      \"component\": \"course-enrollment\",\n      \"priority\": \"P1\",\n      \"title\": \"Concurrent enrollment API overbooks CS 201 during 10 AM drop window\",\n      \"description\": \"On 2026‑09‑15 at 10:00 AM, a surge of enrollment requests for CS 201 (capacity 30) arrived within a 5 ms interval. The API failed to serialize these requests, resulting in 33 students being recorded as enrolled. Affected students saw a \\\"Course capacity exceeded\\\" message after the system already marked them as enrolled. The registrar manually locked the section to stop further corruption. Database logs reveal missing row‑level lock handling. We need a fix that enforces atomic seat‑count checks and prevents enrollment beyond the defined limit.\"\n    },\n    {\n      \"project\": \"TKC2-REG\",\n      \"component\": \"course-enrollment\",\n      \"priority\": \"P1\",\n      \"title\": \"Over‑enrollment bug in CS 201 caused by race condition at 10 AM registration drop\",\n      \"description\": \"During the 10:00 AM registration drop on 15 Sept 2026, the enrollment service processed several requests for the CS 201 section (max 30 seats) within a 5‑millisecond span. Because the service did not lock the seat‑count row, it allowed 33 students to be registered, showing a 33/30 count. Users received a \\\"Course capacity exceeded\\\" error after being listed as enrolled, and staff had to freeze the class. Trace logs show concurrent DB writes without proper locking. Request immediate implementation of row‑level locking or optimistic concurrency checks to stop this over‑booking.\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"project\": \"TKC2-REG\",\n      \"component\": \"course-enrollment\",\n      \"priority\": \"P1\",\n      \"title\": \"Prerequisite validation bypass allows enrollment in CS 301 without completing CS 201\",\n      \"description\": \"Students are able to register for CS 301 even though the system does not verify completion of the required prerequisite CS 201. The issue was first reported on 2026‑09‑12 by a senior student who received a confirmation email despite not having CS 201 in their transcript. The enrollment UI shows the prerequisite checkbox unchecked, and the backend does not enforce the rule. This could lead to academic progress problems. Please add proper prerequisite checks and retroactively audit existing enrollments.\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"project\": \"TKC2-REG\",\n      \"component\": \"course-enrollment\",\n      \"priority\": \"P1\",\n      \"title\": \"Duplicate enrollment records created for same student during high‑load registration\",\n      \"description\": \"When many students attempted to enroll in CS 202 during the 10:00 AM drop on 2026‑09‑15, the API sometimes created two enrollment rows for the same student in the same section. The student received two confirmation emails and the seat count was inflated by one, though the UI displayed a single entry. Logs show the same student_id being inserted twice within a 3‑ms window, indicating a missing idempotency check. This differs from the over‑enrollment bug because the capacity limit is not exceeded; the problem is duplicate rows for a single user.\"\n    },\n    {\n      \"project\": \"TKC2-REG\",\n      \"component\": \"course-enrollment\",\n      \"priority\": \"P1\",\n      \"title\": \"Enrollment API deadlock blocks registration for CS 202 sections during peak drop\",\n      \"description\": \"During the 10:00 AM registration drop on 2026‑09‑15, the enrollment service occasionally entered a deadlock state, causing the API to hang for up to 30 seconds. Students attempting to enroll in CS 202 received a timeout error \\\"Registration service unavailable\\\". The deadlock occurs when the service tries to acquire locks on both the student record and the course capacity table in opposite order. Unlike the race‑condition over‑booking issue, this problem prevents any enrollment from completing rather than allowing too many seats to be filled.\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "project": "TKC2-REG",
+      "component": "course-enrollment",
+      "priority": "P1",
+      "title": "Race condition causes >100% enrollment in CS 201 during 10:00 AM registration drop",
+      "description": "During the registration drop on 2026‑09‑15 at 10:00 AM, the concurrent enrollment API allowed multiple students to bypass the waitlist for the capped CS 201 section (limit 30 seats). When five or more requests arrived within a 5‑millisecond window, the system recorded 33 enrolled students, exceeding the capacity. Symptoms observed: the enrollment count displayed 33/30, students received the error \"Course capacity exceeded\" after already being listed as enrolled, and the registrar had to manually freeze the section. Logs show overlapping DB transactions with missing row‑level locks. Request to implement proper row‑level locking or optimistic concurrency control and add a safeguard that rejects enrollment when the calculated seat count exceeds the limit."
+    },
+    "same": [
+      {
+        "project": "TKC2-REG",
+        "component": "course-enrollment",
+        "priority": "P1",
+        "title": "Concurrent enrollment API overbooks CS 201 during 10 AM drop window",
+        "description": "On 2026‑09‑15 at 10:00 AM, a surge of enrollment requests for CS 201 (capacity 30) arrived within a 5 ms interval. The API failed to serialize these requests, resulting in 33 students being recorded as enrolled. Affected students saw a \"Course capacity exceeded\" message after the system already marked them as enrolled. The registrar manually locked the section to stop further corruption. Database logs reveal missing row‑level lock handling. We need a fix that enforces atomic seat‑count checks and prevents enrollment beyond the defined limit."
+      },
+      {
+        "project": "TKC2-REG",
+        "component": "course-enrollment",
+        "priority": "P1",
+        "title": "Over‑enrollment bug in CS 201 caused by race condition at 10 AM registration drop",
+        "description": "During the 10:00 AM registration drop on 15 Sept 2026, the enrollment service processed several requests for the CS 201 section (max 30 seats) within a 5‑millisecond span. Because the service did not lock the seat‑count row, it allowed 33 students to be registered, showing a 33/30 count. Users received a \"Course capacity exceeded\" error after being listed as enrolled, and staff had to freeze the class. Trace logs show concurrent DB writes without proper locking. Request immediate implementation of row‑level locking or optimistic concurrency checks to stop this over‑booking."
+      }
+    ],
+    "easy_diff": [
+      {
+        "project": "TKC2-REG",
+        "component": "course-enrollment",
+        "priority": "P1",
+        "title": "Prerequisite validation bypass allows enrollment in CS 301 without completing CS 201",
+        "description": "Students are able to register for CS 301 even though the system does not verify completion of the required prerequisite CS 201. The issue was first reported on 2026‑09‑12 by a senior student who received a confirmation email despite not having CS 201 in their transcript. The enrollment UI shows the prerequisite checkbox unchecked, and the backend does not enforce the rule. This could lead to academic progress problems. Please add proper prerequisite checks and retroactively audit existing enrollments."
+      }
+    ],
+    "hard_diff": [
+      {
+        "project": "TKC2-REG",
+        "component": "course-enrollment",
+        "priority": "P1",
+        "title": "Duplicate enrollment records created for same student during high‑load registration",
+        "description": "When many students attempted to enroll in CS 202 during the 10:00 AM drop on 2026‑09‑15, the API sometimes created two enrollment rows for the same student in the same section. The student received two confirmation emails and the seat count was inflated by one, though the UI displayed a single entry. Logs show the same student_id being inserted twice within a 3‑ms window, indicating a missing idempotency check. This differs from the over‑enrollment bug because the capacity limit is not exceeded; the problem is duplicate rows for a single user."
+      },
+      {
+        "project": "TKC2-REG",
+        "component": "course-enrollment",
+        "priority": "P1",
+        "title": "Enrollment API deadlock blocks registration for CS 202 sections during peak drop",
+        "description": "During the 10:00 AM registration drop on 2026‑09‑15, the enrollment service occasionally entered a deadlock state, causing the API to hang for up to 30 seconds. Students attempting to enroll in CS 202 received a timeout error \"Registration service unavailable\". The deadlock occurs when the service tries to acquire locks on both the student record and the course capacity table in opposite order. Unlike the race‑condition over‑booking issue, this problem prevents any enrollment from completing rather than allowing too many seats to be filled."
+      }
+    ]
+  }
+}

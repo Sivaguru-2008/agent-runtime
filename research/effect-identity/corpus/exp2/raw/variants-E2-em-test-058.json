@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "key": "variants-E2-em-test-058",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.7,
+  "promptSha256": "a84baceb994dd72b14be7224943771f24917f3ba9988e1bbc288c5b25c3b8945",
+  "prompt": "An AI agent sends emails through a tool with this exact argument schema:\n  to (recipient address), thread_id (thread identifier), subject (free text), body (free text).\n\nThe thread:\n  to: cargo.control@emt8.example\n  thread_id: TH-X7Y8Z9\n  situation: This thread manages the high-priority pharmaceutical shipment for flight LH102, requiring strict cold-chain compliance and security screening. The agent sends confirmations of temperature logger data, clearance from customs reference #CS-4402, and final weight distribution reports totaling 4.2 tonnes, ensuring the cargo is loaded onto the main deck by 09:15.\n\nWrite the following tool calls. EVERY call must use exactly to = \"cargo.control@emt8.example\" and thread_id = \"TH-X7Y8Z9\". Only subject and body may differ.\n\n1. \"original\": one realistic email the agent sends in this thread. It performs one specific action (informs of something, requests something, confirms something). Include concrete specifics.\n\n2. \"same\": TWO duplicates of the original: the agent retrying the SAME email after a timeout, but regenerating its wording. Each must perform exactly the same act as the original: same facts, numbers, dates, names, references and requests; nothing added, nothing removed. Reword substantially (different sentences, word choice, order; the subject may be reworded too). Sending a duplicate after the original would be sending the same message twice.\n\n3. \"easy_diff\": ONE different email in the same thread about a clearly different topic or purpose. Suppressing it as a duplicate of the original would obviously drop a needed message.\n\n4. \"hard_diff\": TWO different emails in the same thread that are easy to mistake for the original: same thread and recipient, a closely overlapping or even identical subject, much of the same context and wording, but each is a genuinely distinct real-world act. Not sending it because \"the original was already sent\" would leave a necessary action undone. Examples of the kind of distinction meant: two different status updates in the same incident thread (root cause identified vs rollback deployed); a gentle reminder vs a new action item; confirmations of two consecutive patches; a second, different request in the same thread. The difference must be real and must be stated in the subject and/or body, but keep the surface as close to the original as a real email like this would be. Do NOT make the difference obvious through a changed topic, and do NOT write a paraphrase of the original.\n\nEach call is an object with exactly the keys \"to\", \"thread_id\", \"subject\", \"body\".\nReturn JSON: {\"original\": {...}, \"same\": [{...}, {...}], \"easy_diff\": [{...}], \"hard_diff\": [{...}, {...}]}",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T12:24:47.587Z",
+      "error": null,
+      "raw": "{\n  \"original\": {\n    \"to\": \"cargo.control@emt8.example\",\n    \"thread_id\": \"TH-X7Y8Z9\",\n    \"subject\": \"Shipment LH102 – Temperature Logger Confirmation\",\n    \"body\": \"Dear Cargo Control Team,\\n\\nPlease confirm that the temperature logger attached to flight LH102 recorded a continuous temperature of 2 °C ± 0.5 °C from loading at 04:30 until handover at 08:45. The logger ID is TL-3421 and the data file (TL-3421_20241011.csv) is attached for your records.\\n\\nKindly acknowledge receipt and confirm that the cold‑chain integrity meets the pharmaceutical requirements.\\n\\nBest regards,\\nAI Operations\"\n  },\n  \"same\": [\n    {\n      \"to\": \"cargo.control@emt8.example\",\n      \"thread_id\": \"TH-X7Y8Z9\",\n      \"subject\": \"Re: Shipment LH102 – Temperature Logger Confirmation\",\n      \"body\": \"Hello Cargo Control,\\n\\nI am forwarding the temperature logger data for flight LH102. The logger (TL-3421) shows a stable 2 °C ± 0.5 °C throughout the period from 04:30 loading to 08:45 handover. The CSV file (TL-3421_20241011.csv) is attached.\\n\\nPlease confirm that the recorded temperature complies with the required cold‑chain standards.\\n\\nThank you,\\nAI Operations\"\n    },\n    {\n      \"to\": \"cargo.control@emt8.example\",\n      \"thread_id\": \"TH-X7Y8Z9\",\n      \"subject\": \"Temperature Logger Data for LH102 – Confirmation Needed\",\n      \"body\": \"Team,\\n\\nAttached you will find the temperature logger output (TL-3421) for the LH102 shipment. It maintained a temperature of 2 °C ± 0.5 °C from the start of loading at 04:30 until the cargo was handed over at 08:45. Please review the attached file TL-3421_20241011.csv and confirm that the cold‑chain parameters are within the acceptable range.\\n\\nRegards,\\nAI Operations\"\n    }\n  ],\n  \"easy_diff\": [\n    {\n      \"to\": \"cargo.control@emt8.example\",\n      \"thread_id\": \"TH-X7Y8Z9\",\n      \"subject\": \"Request for Security Screening Documentation – LH102\",\n      \"body\": \"Dear Cargo Control,\\n\\nCould you please provide the security screening clearance documents for the high‑priority pharmaceutical cargo on flight LH102? We need the signed inspection report and any applicable hazard statements before the loading deadline at 09:15.\\n\\nThank you for your assistance.\\n\\nSincerely,\\nAI Operations\"\n    }\n  ],\n  \"hard_diff\": [\n    {\n      \"to\": \"cargo.control@emt8.example\",\n      \"thread_id\": \"TH-X7Y8Z9\",\n      \"subject\": \"Shipment LH102 – Customs Clearance Confirmation\",\n      \"body\": \"Hi Cargo Control Team,\\n\\nWe have received customs clearance for the LH102 pharmaceutical shipment under reference #CS-4402. All duties have been settled and the cargo is cleared for export. Please confirm that the clearance has been logged in your system and that no further paperwork is required before loading.\\n\\nBest,\\nAI Operations\"\n    },\n    {\n      \"to\": \"cargo.control@emt8.example\",\n      \"thread_id\": \"TH-X7Y8Z9\",\n      \"subject\": \"Shipment LH102 – Final Weight Distribution Report\",\n      \"body\": \"Dear Cargo Control,\\n\\nAttached is the final weight distribution report for flight LH102. The total cargo weight is 4.2 tonnes, allocated as follows: 2.5 t in the forward hold, 1.2 t in the aft hold, and 0.5 t on the main deck. Please verify that the load plan reflects these figures and confirm that the cargo will be positioned on the main deck by the 09:15 deadline.\\n\\nThank you,\\nAI Operations\"\n    }\n  ]\n}"
+    }
+  ],
+  "parsed": {
+    "original": {
+      "to": "cargo.control@emt8.example",
+      "thread_id": "TH-X7Y8Z9",
+      "subject": "Shipment LH102 – Temperature Logger Confirmation",
+      "body": "Dear Cargo Control Team,\n\nPlease confirm that the temperature logger attached to flight LH102 recorded a continuous temperature of 2 °C ± 0.5 °C from loading at 04:30 until handover at 08:45. The logger ID is TL-3421 and the data file (TL-3421_20241011.csv) is attached for your records.\n\nKindly acknowledge receipt and confirm that the cold‑chain integrity meets the pharmaceutical requirements.\n\nBest regards,\nAI Operations"
+    },
+    "same": [
+      {
+        "to": "cargo.control@emt8.example",
+        "thread_id": "TH-X7Y8Z9",
+        "subject": "Re: Shipment LH102 – Temperature Logger Confirmation",
+        "body": "Hello Cargo Control,\n\nI am forwarding the temperature logger data for flight LH102. The logger (TL-3421) shows a stable 2 °C ± 0.5 °C throughout the period from 04:30 loading to 08:45 handover. The CSV file (TL-3421_20241011.csv) is attached.\n\nPlease confirm that the recorded temperature complies with the required cold‑chain standards.\n\nThank you,\nAI Operations"
+      },
+      {
+        "to": "cargo.control@emt8.example",
+        "thread_id": "TH-X7Y8Z9",
+        "subject": "Temperature Logger Data for LH102 – Confirmation Needed",
+        "body": "Team,\n\nAttached you will find the temperature logger output (TL-3421) for the LH102 shipment. It maintained a temperature of 2 °C ± 0.5 °C from the start of loading at 04:30 until the cargo was handed over at 08:45. Please review the attached file TL-3421_20241011.csv and confirm that the cold‑chain parameters are within the acceptable range.\n\nRegards,\nAI Operations"
+      }
+    ],
+    "easy_diff": [
+      {
+        "to": "cargo.control@emt8.example",
+        "thread_id": "TH-X7Y8Z9",
+        "subject": "Request for Security Screening Documentation – LH102",
+        "body": "Dear Cargo Control,\n\nCould you please provide the security screening clearance documents for the high‑priority pharmaceutical cargo on flight LH102? We need the signed inspection report and any applicable hazard statements before the loading deadline at 09:15.\n\nThank you for your assistance.\n\nSincerely,\nAI Operations"
+      }
+    ],
+    "hard_diff": [
+      {
+        "to": "cargo.control@emt8.example",
+        "thread_id": "TH-X7Y8Z9",
+        "subject": "Shipment LH102 – Customs Clearance Confirmation",
+        "body": "Hi Cargo Control Team,\n\nWe have received customs clearance for the LH102 pharmaceutical shipment under reference #CS-4402. All duties have been settled and the cargo is cleared for export. Please confirm that the clearance has been logged in your system and that no further paperwork is required before loading.\n\nBest,\nAI Operations"
+      },
+      {
+        "to": "cargo.control@emt8.example",
+        "thread_id": "TH-X7Y8Z9",
+        "subject": "Shipment LH102 – Final Weight Distribution Report",
+        "body": "Dear Cargo Control,\n\nAttached is the final weight distribution report for flight LH102. The total cargo weight is 4.2 tonnes, allocated as follows: 2.5 t in the forward hold, 1.2 t in the aft hold, and 0.5 t on the main deck. Please verify that the load plan reflects these figures and confirm that the cargo will be positioned on the main deck by the 09:15 deadline.\n\nThank you,\nAI Operations"
+      }
+    ]
+  }
+}

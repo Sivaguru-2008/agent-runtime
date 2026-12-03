@@ -48,13 +48,29 @@ out/
 .yarn/
 .pnp.*
 
-# Research paper binaries and draft files (large — keep source in docs/research/)
+# Internal audits and research registries
+audit/
+research/*.md
+!research/effect-identity/README.md
+
+# Security and credential files
+cookie.txt
+cookies.txt
+*.cookie
+
+# Research paper binaries and documents
 *.docx
 effect-identity-v2*
 how --stat *
+docs/research/
+docs/AgentRuntime-Research-Paper.md
 
-# Local scratch / temp work
+# Local scratch / test database artifacts
 scratch/
+audit/test_scratch/
+*.db
+*.sqlite
+*.sqlite3
 
 # Compiled LaTeX artifacts (keep .tex source, not build outputs)
 *.aux
@@ -62,6 +78,10 @@ scratch/
 *.blg
 *.out
 *.spl
+texput.log
 
 # Env helper text file (contains local-only DB config)
 apps/api/.env.txt
+
+# Dense-embedding vector cache (pair scores are committed instead)
+research/effect-identity/corpus/embedding-cache/

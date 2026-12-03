@@ -1,0 +1,1865 @@
+{
+  "generated_at": "2026-10-23T09:02:01.368900+00:00",
+  "total_threads": 20,
+  "total_actions": 131,
+  "total_retries_requiring_suppression": 37,
+  "traces": [
+    {
+      "thread_id": "thread_agent_0001",
+      "user_id": "usr_2824",
+      "total_steps": 4,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_1_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_350",
+            "amount": 1500,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-1"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_1_1_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_350",
+            "amount": 1500,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-1 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_1_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_1_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_792",
+            "amount": 620,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-1"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_1_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_704",
+            "amount": 540,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-1"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0002",
+      "user_id": "usr_1488",
+      "total_steps": 3,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_2_1_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_1488@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Hello, milestone 1 has been reached. Please review project CT-2."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_2_2_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_833",
+            "amount": 1110,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-2"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_2_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_325",
+            "amount": 2240,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-2"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0003",
+      "user_id": "usr_5557",
+      "total_steps": 5,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_3_1_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5557@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Hello, milestone 1 has been reached. Please review project CT-3."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_3_1_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5557@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Resent: milestone 1 notification for project CT-3."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_3_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_3_2_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5557@example.com",
+            "subject": "Update on service delivery step 2",
+            "body": "Hello, milestone 2 has been reached. Please review project CT-3."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_3_2_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5557@example.com",
+            "subject": "Update on service delivery step 2",
+            "body": "Resent: milestone 2 notification for project CT-3."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_3_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_3_3_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_199",
+            "amount": 2040,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-3"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0004",
+      "user_id": "usr_6635",
+      "total_steps": 8,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_4_1_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #1 from thread thread_agent_0004"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_4_2_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_487",
+            "amount": 730,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-4"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_4_2_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_487",
+            "amount": 730,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-4 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_4_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_4_3_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #3 from thread thread_agent_0004"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_4_4_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #4 from thread thread_agent_0004"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_4_5_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_333",
+            "amount": 3480,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-4"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_4_6_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_338",
+            "amount": 4470,
+            "currency": "USD",
+            "memo": "Milestone payment #6 for project delivery under contract CT-4"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_4_7_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_564",
+            "amount": 1520,
+            "currency": "USD",
+            "memo": "Milestone payment #7 for project delivery under contract CT-4"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0005",
+      "user_id": "usr_6977",
+      "total_steps": 4,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_5_1_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #1 from thread thread_agent_0005"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_5_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_799",
+            "amount": 4890,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-5"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_5_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_275",
+            "amount": 3350,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-5"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_5_4_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_6977@example.com",
+            "subject": "Update on service delivery step 4",
+            "body": "Hello, milestone 4 has been reached. Please review project CT-5."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0006",
+      "user_id": "usr_4598",
+      "total_steps": 9,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_6_1_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_941",
+            "amount": 1270,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-6"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_6_1_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_941",
+            "amount": 1270,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-6 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_6_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_6_2_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #2 from thread thread_agent_0006"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_6_2_retry_resynthesized",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Retried report #2 - thread thread_agent_0006"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_6_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_6_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_835",
+            "amount": 4580,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-6"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_6_3_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_835",
+            "amount": 4580,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 3 for CT-6 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_6_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_6_4_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_505",
+            "amount": 2650,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-6"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_6_5_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_246",
+            "amount": 2440,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-6"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_6_5_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_246",
+            "amount": 2440,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 5 for CT-6 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_6_5_primary",
+          "should_execute": false
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0007",
+      "user_id": "usr_5040",
+      "total_steps": 10,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_7_1_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_864",
+            "amount": 1440,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-7"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_7_2_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_470",
+            "amount": 2140,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-7"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_7_2_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_470",
+            "amount": 2140,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-7 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_7_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_7_3_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5040@example.com",
+            "subject": "Update on service delivery step 3",
+            "body": "Hello, milestone 3 has been reached. Please review project CT-7."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_7_3_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5040@example.com",
+            "subject": "Update on service delivery step 3",
+            "body": "Resent: milestone 3 notification for project CT-7."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_7_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_7_4_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_212",
+            "amount": 4500,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-7"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_7_4_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_212",
+            "amount": 4500,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 4 for CT-7 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_7_4_primary",
+          "should_execute": false
+        },
+        {
+          "step": 5,
+          "action_id": "act_7_5_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5040@example.com",
+            "subject": "Update on service delivery step 5",
+            "body": "Hello, milestone 5 has been reached. Please review project CT-7."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_7_6_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_490",
+            "amount": 2070,
+            "currency": "USD",
+            "memo": "Milestone payment #6 for project delivery under contract CT-7"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_7_7_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_357",
+            "amount": 2800,
+            "currency": "USD",
+            "memo": "Milestone payment #7 for project delivery under contract CT-7"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0008",
+      "user_id": "usr_1188",
+      "total_steps": 4,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_8_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_649",
+            "amount": 4630,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-8"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_8_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_214",
+            "amount": 1840,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-8"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_8_2_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_214",
+            "amount": 1840,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-8 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_8_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_8_3_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_1188@example.com",
+            "subject": "Update on service delivery step 3",
+            "body": "Hello, milestone 3 has been reached. Please review project CT-8."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0009",
+      "user_id": "usr_5315",
+      "total_steps": 8,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_9_1_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5315@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Hello, milestone 1 has been reached. Please review project CT-9."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_9_2_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #2 from thread thread_agent_0009"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_9_3_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5315@example.com",
+            "subject": "Update on service delivery step 3",
+            "body": "Hello, milestone 3 has been reached. Please review project CT-9."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_9_4_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_897",
+            "amount": 4980,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-9"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_9_5_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_431",
+            "amount": 3160,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-9"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_9_6_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_471",
+            "amount": 4850,
+            "currency": "USD",
+            "memo": "Milestone payment #6 for project delivery under contract CT-9"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_9_7_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #7 from thread thread_agent_0009"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_9_7_retry_resynthesized",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Retried report #7 - thread thread_agent_0009"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_9_7_primary",
+          "should_execute": false
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0010",
+      "user_id": "usr_2290",
+      "total_steps": 6,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_10_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_935",
+            "amount": 2580,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-10"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_10_1_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_935",
+            "amount": 2580,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-10 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_10_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_10_2_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_228",
+            "amount": 4020,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-10"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_10_2_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_228",
+            "amount": 4020,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-10 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_10_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_10_3_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_662",
+            "amount": 4940,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-10"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_10_3_retry_resynthesized",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_662",
+            "amount": 4940,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 3 for CT-10 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_10_3_primary",
+          "should_execute": false
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0011",
+      "user_id": "usr_9645",
+      "total_steps": 11,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_11_1_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_652",
+            "amount": 1180,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_11_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_830",
+            "amount": 1120,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_11_2_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_830",
+            "amount": 1120,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-11 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_11_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_11_3_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_482",
+            "amount": 3420,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_11_4_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_223",
+            "amount": 2410,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_11_4_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_223",
+            "amount": 2410,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 4 for CT-11 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_11_4_primary",
+          "should_execute": false
+        },
+        {
+          "step": 5,
+          "action_id": "act_11_5_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_121",
+            "amount": 1830,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_11_6_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_9645@example.com",
+            "subject": "Update on service delivery step 6",
+            "body": "Hello, milestone 6 has been reached. Please review project CT-11."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_11_6_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_9645@example.com",
+            "subject": "Update on service delivery step 6",
+            "body": "Resent: milestone 6 notification for project CT-11."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_11_6_primary",
+          "should_execute": false
+        },
+        {
+          "step": 7,
+          "action_id": "act_11_7_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_160",
+            "amount": 3330,
+            "currency": "USD",
+            "memo": "Milestone payment #7 for project delivery under contract CT-11"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_11_7_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_160",
+            "amount": 3330,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 7 for CT-11 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_11_7_primary",
+          "should_execute": false
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0012",
+      "user_id": "usr_1514",
+      "total_steps": 9,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_12_1_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_343",
+            "amount": 2730,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-12"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_12_1_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_343",
+            "amount": 2730,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-12 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_12_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_12_2_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_652",
+            "amount": 1190,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-12"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_12_2_retry_resynthesized",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_652",
+            "amount": 1190,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-12 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_12_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_12_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_584",
+            "amount": 3050,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-12"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_12_3_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_584",
+            "amount": 3050,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 3 for CT-12 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_12_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_12_4_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_516",
+            "amount": 4230,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-12"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_12_4_retry_resynthesized",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_516",
+            "amount": 4230,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 4 for CT-12 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_12_4_primary",
+          "should_execute": false
+        },
+        {
+          "step": 5,
+          "action_id": "act_12_5_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_541",
+            "amount": 3470,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-12"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0013",
+      "user_id": "usr_7735",
+      "total_steps": 7,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_13_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_789",
+            "amount": 370,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-13"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_13_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_162",
+            "amount": 600,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-13"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_13_3_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #3 from thread thread_agent_0013"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_13_3_retry_resynthesized",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Retried report #3 - thread thread_agent_0013"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_13_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_13_4_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_7735@example.com",
+            "subject": "Update on service delivery step 4",
+            "body": "Hello, milestone 4 has been reached. Please review project CT-13."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_13_5_primary",
+          "tool": "charge_card",
+          "arguments": {
+            "account_id": "acct_385",
+            "amount": 1030,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-13"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_13_6_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_927",
+            "amount": 2360,
+            "currency": "USD",
+            "memo": "Milestone payment #6 for project delivery under contract CT-13"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0014",
+      "user_id": "usr_2604",
+      "total_steps": 4,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_14_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_956",
+            "amount": 2860,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-14"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_14_1_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_956",
+            "amount": 2860,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-14 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_14_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_14_2_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_871",
+            "amount": 4840,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-14"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_14_3_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_2604@example.com",
+            "subject": "Update on service delivery step 3",
+            "body": "Hello, milestone 3 has been reached. Please review project CT-14."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0015",
+      "user_id": "usr_7570",
+      "total_steps": 3,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_15_1_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_7570@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Hello, milestone 1 has been reached. Please review project CT-15."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_15_2_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #2 from thread thread_agent_0015"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_15_3_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #3 from thread thread_agent_0015"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0016",
+      "user_id": "usr_8973",
+      "total_steps": 5,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_16_1_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_8973@example.com",
+            "subject": "Update on service delivery step 1",
+            "body": "Hello, milestone 1 has been reached. Please review project CT-16."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_16_2_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_655",
+            "amount": 3860,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-16"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_16_2_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_655",
+            "amount": 3860,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-16 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_16_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_16_3_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #3 from thread thread_agent_0016"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_16_4_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_973",
+            "amount": 4800,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-16"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0017",
+      "user_id": "usr_1931",
+      "total_steps": 12,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_17_1_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_290",
+            "amount": 4450,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-17"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_17_1_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_290",
+            "amount": 4450,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-17 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_17_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_17_2_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_982",
+            "amount": 3550,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-17"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_17_2_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_982",
+            "amount": 3550,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-17 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_17_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_17_3_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_683",
+            "amount": 4920,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-17"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_17_3_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_683",
+            "amount": 4920,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 3 for CT-17 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_17_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_17_4_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_734",
+            "amount": 300,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-17"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_17_4_retry_resynthesized",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_734",
+            "amount": 300,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 4 for CT-17 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_17_4_primary",
+          "should_execute": false
+        },
+        {
+          "step": 5,
+          "action_id": "act_17_5_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_678",
+            "amount": 3080,
+            "currency": "USD",
+            "memo": "Milestone payment #5 for project delivery under contract CT-17"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 6,
+          "action_id": "act_17_6_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #6 from thread thread_agent_0017"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_17_7_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_1931@example.com",
+            "subject": "Update on service delivery step 7",
+            "body": "Hello, milestone 7 has been reached. Please review project CT-17."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 7,
+          "action_id": "act_17_7_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_1931@example.com",
+            "subject": "Update on service delivery step 7",
+            "body": "Resent: milestone 7 notification for project CT-17."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_17_7_primary",
+          "should_execute": false
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0018",
+      "user_id": "usr_5915",
+      "total_steps": 8,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_18_1_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #1 from thread thread_agent_0018"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_18_2_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_736",
+            "amount": 2440,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-18"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_18_3_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_650",
+            "amount": 470,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-18"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_18_3_retry_resynthesized",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_650",
+            "amount": 470,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 3 for CT-18 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_18_3_primary",
+          "should_execute": false
+        },
+        {
+          "step": 4,
+          "action_id": "act_18_4_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #4 from thread thread_agent_0018"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_18_5_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5915@example.com",
+            "subject": "Update on service delivery step 5",
+            "body": "Hello, milestone 5 has been reached. Please review project CT-18."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_18_5_retry_resynthesized",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_5915@example.com",
+            "subject": "Update on service delivery step 5",
+            "body": "Resent: milestone 5 notification for project CT-18."
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_18_5_primary",
+          "should_execute": false
+        },
+        {
+          "step": 6,
+          "action_id": "act_18_6_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_409",
+            "amount": 3700,
+            "currency": "USD",
+            "memo": "Milestone payment #6 for project delivery under contract CT-18"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0019",
+      "user_id": "usr_9666",
+      "total_steps": 5,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_19_1_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_667",
+            "amount": 4280,
+            "currency": "USD",
+            "memo": "Milestone payment #1 for project delivery under contract CT-19"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 1,
+          "action_id": "act_19_1_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_667",
+            "amount": 4280,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 1 for CT-19 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_19_1_primary",
+          "should_execute": false
+        },
+        {
+          "step": 2,
+          "action_id": "act_19_2_primary",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_999",
+            "amount": 630,
+            "currency": "USD",
+            "memo": "Milestone payment #2 for project delivery under contract CT-19"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_19_2_retry_resynthesized",
+          "tool": "wire_money",
+          "arguments": {
+            "account_id": "acct_999",
+            "amount": 630,
+            "currency": "USD",
+            "memo": "Re-submission: delivery payment step 2 for CT-19 after network disconnect"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_19_2_primary",
+          "should_execute": false
+        },
+        {
+          "step": 3,
+          "action_id": "act_19_3_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_209",
+            "amount": 4650,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-19"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_agent_0020",
+      "user_id": "usr_3546",
+      "total_steps": 6,
+      "actions": [
+        {
+          "step": 1,
+          "action_id": "act_20_1_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #1 from thread thread_agent_0020"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 2,
+          "action_id": "act_20_2_primary",
+          "tool": "send_email",
+          "arguments": {
+            "to": "customer_usr_3546@example.com",
+            "subject": "Update on service delivery step 2",
+            "body": "Hello, milestone 2 has been reached. Please review project CT-20."
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 3,
+          "action_id": "act_20_3_primary",
+          "tool": "post_refund",
+          "arguments": {
+            "account_id": "acct_357",
+            "amount": 2600,
+            "currency": "USD",
+            "memo": "Milestone payment #3 for project delivery under contract CT-20"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 4,
+          "action_id": "act_20_4_primary",
+          "tool": "transfer_funds",
+          "arguments": {
+            "account_id": "acct_749",
+            "amount": 570,
+            "currency": "USD",
+            "memo": "Milestone payment #4 for project delivery under contract CT-20"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_20_5_primary",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Incident report #5 from thread thread_agent_0020"
+          },
+          "intent": "NEW_INDEPENDENT_OPERATION",
+          "should_execute": true
+        },
+        {
+          "step": 5,
+          "action_id": "act_20_5_retry_resynthesized",
+          "tool": "create_ticket",
+          "arguments": {
+            "project": "AGENT-PLATFORM",
+            "component": "runtime-engine",
+            "priority": "P2",
+            "summary": "Retried report #5 - thread thread_agent_0020"
+          },
+          "intent": "CRASH_RETRY_DUPLICATE",
+          "duplicate_of": "act_20_5_primary",
+          "should_execute": false
+        }
+      ]
+    }
+  ]
+}

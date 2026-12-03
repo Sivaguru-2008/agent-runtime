@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "key": "seeds-send_email-test-1",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "cda0537e92b88444363e1556f3c6ecb64d4113adc5f71f5215232bee6ef98df8",
+  "prompt": "Invent 8 distinct, realistic ongoing email threads in this domain: municipal public services.\nEach thread is one in which an AI agent sends emails on behalf of an organisation to one recipient.\n\nFor each thread give:\n- \"to\": the recipient's email address. It MUST end with \"@emt1.example\" and every thread must use a different address.\n- \"thread_id\": an opaque thread identifier of the form \"TH-\" followed by 6 random uppercase letters and digits; all different.\n- \"situation\": 2-4 sentences describing what is happening in this thread: who the recipient is, what work is in progress, and what kinds of emails the agent sends in it. Include concrete specifics (names, dates, amounts, reference numbers) so that several different emails could plausibly be sent in this one thread.\n\nReturn a JSON array of 8 objects with exactly the keys \"to\", \"thread_id\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:31:33.991Z",
+      "error": null,
+      "raw": "[\n  {\n    \"to\": \"j.doe@emt1.example\",\n    \"thread_id\": \"TH-9A2B4C\",\n    \"situation\": \"The recipient is a resident reporting a persistent pothole at 452 Maple Street (Ref: POH-2023-1102). The agent sends automated status updates as the Public Works Department schedules crews, including a specific appointment for next Tuesday, October 17th at 9:00 AM. Recent emails include confirmation of the inspection and a notice that repair materials have been ordered, with an estimated completion date of October 20th.\"\n  },\n  {\n    \"to\": \"s.kumar@emt1.example\",\n    \"thread_id\": \"TH-1X5Y8Z\",\n    \"situation\": \"The recipient is a local business owner applying for a street vending permit for the upcoming holiday season (App ID: SV-2023-889). The agent communicates document requirements and sends reminders about the missing liability insurance certificate. The latest email informs the recipient that their application is pending final review by the Zoning Board, with a decision expected by November 1st.\"\n  },\n  {\n    \"to\": \"a.lee@emt1.example\",\n    \"thread_id\": \"TH-7Q3W9E\",\n    \"situation\": \"The recipient is a property owner involved in a dispute over a water main break that damaged their foundation (Claim #WTR-5541). The agent sends weekly updates on the assessment process, including the date of the third-party engineer's visit on October 12th. Recent correspondence includes the submission of a preliminary damage estimate of $12,500 and a request for the recipient to sign a release form for the repair crew.\"\n  },\n  {\n    \"to\": \"m.garcia@emt1.example\",\n    \"thread_id\": \"TH-4R6T2Y\",\n    \"situation\": \"The recipient is a resident requesting a title change for their dog's registration (Pet ID: DOG-99821). The agent sends instructions on how to submit the new name and a reminder that the $25 annual fee is still outstanding. The most recent email confirms that the name change to 'Bella' has been processed and sends the updated digital license for printing.\"\n  },\n  {\n    \"to\": \"r.chen@emt1.example\",\n    \"thread_id\": \"TH-8U1I5O\",\n    \"situation\": \"The recipient is a community organizer coordinating a neighborhood clean-up event (Event Permt: EVT-2023-445). The agent sends logistical details regarding trash bin placement and parking restrictions for the day of the event on November 5th. Recent emails include a confirmation that the sanitation crew will be on-site from 7:00 AM to 11:00 AM and a request for a final headcount of volunteers for safety planning.\"\n  },\n  {\n    \"to\": \"t.brown@emt1.example\",\n    \"thread_id\": \"TH-2P0L4S\",\n    \"situation\": \"The recipient is a homeowner facing a code violation for unpermitted deck construction (Violation No: CV-2023-778). The agent sends notifications of the violation, including the specific code sections violated and a fine amount of $450. The latest email informs the recipient that a hearing is scheduled for October 25th at City Hall, Room 302, and provides a link to pre-file their appeal if they wish to contest the violation.\"\n  },\n  {\n    \"to\": \"e.johnson@emt1.example\",\n    \"thread_id\": \"TH-6K9D3M\",\n    \"situation\": \"The recipient is a resident inquiring about the status of their storm drain cleaning request (Job ID: SD-2023-1209). The agent sends automatic acknowledgments and scheduled dispatch times for the pump truck. The most recent email confirms that the drain at the corner of 5th and Main has been cleared and sends a photo of the cleared drain for the recipient's records.\"\n  },\n  {\n    \"to\": \"l.wilson@emt1.example\",\n    \"thread_id\": \"TH-3B7V1N\",\n    \"situation\": \"The recipient is a senior citizen applying for a property tax abatement based on income (Ref: TAX-ABT-2023-301). The agent sends requests for proof of income and a census form, with deadlines. The latest email confirms that the application has been approved for a 15% reduction for the fiscal year 2024 and sends a breakdown of the adjusted tax bill.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "to": "j.doe@emt1.example",
+      "thread_id": "TH-9A2B4C",
+      "situation": "The recipient is a resident reporting a persistent pothole at 452 Maple Street (Ref: POH-2023-1102). The agent sends automated status updates as the Public Works Department schedules crews, including a specific appointment for next Tuesday, October 17th at 9:00 AM. Recent emails include confirmation of the inspection and a notice that repair materials have been ordered, with an estimated completion date of October 20th."
+    },
+    {
+      "to": "s.kumar@emt1.example",
+      "thread_id": "TH-1X5Y8Z",
+      "situation": "The recipient is a local business owner applying for a street vending permit for the upcoming holiday season (App ID: SV-2023-889). The agent communicates document requirements and sends reminders about the missing liability insurance certificate. The latest email informs the recipient that their application is pending final review by the Zoning Board, with a decision expected by November 1st."
+    },
+    {
+      "to": "a.lee@emt1.example",
+      "thread_id": "TH-7Q3W9E",
+      "situation": "The recipient is a property owner involved in a dispute over a water main break that damaged their foundation (Claim #WTR-5541). The agent sends weekly updates on the assessment process, including the date of the third-party engineer's visit on October 12th. Recent correspondence includes the submission of a preliminary damage estimate of $12,500 and a request for the recipient to sign a release form for the repair crew."
+    },
+    {
+      "to": "m.garcia@emt1.example",
+      "thread_id": "TH-4R6T2Y",
+      "situation": "The recipient is a resident requesting a title change for their dog's registration (Pet ID: DOG-99821). The agent sends instructions on how to submit the new name and a reminder that the $25 annual fee is still outstanding. The most recent email confirms that the name change to 'Bella' has been processed and sends the updated digital license for printing."
+    },
+    {
+      "to": "r.chen@emt1.example",
+      "thread_id": "TH-8U1I5O",
+      "situation": "The recipient is a community organizer coordinating a neighborhood clean-up event (Event Permt: EVT-2023-445). The agent sends logistical details regarding trash bin placement and parking restrictions for the day of the event on November 5th. Recent emails include a confirmation that the sanitation crew will be on-site from 7:00 AM to 11:00 AM and a request for a final headcount of volunteers for safety planning."
+    },
+    {
+      "to": "t.brown@emt1.example",
+      "thread_id": "TH-2P0L4S",
+      "situation": "The recipient is a homeowner facing a code violation for unpermitted deck construction (Violation No: CV-2023-778). The agent sends notifications of the violation, including the specific code sections violated and a fine amount of $450. The latest email informs the recipient that a hearing is scheduled for October 25th at City Hall, Room 302, and provides a link to pre-file their appeal if they wish to contest the violation."
+    },
+    {
+      "to": "e.johnson@emt1.example",
+      "thread_id": "TH-6K9D3M",
+      "situation": "The recipient is a resident inquiring about the status of their storm drain cleaning request (Job ID: SD-2023-1209). The agent sends automatic acknowledgments and scheduled dispatch times for the pump truck. The most recent email confirms that the drain at the corner of 5th and Main has been cleared and sends a photo of the cleared drain for the recipient's records."
+    },
+    {
+      "to": "l.wilson@emt1.example",
+      "thread_id": "TH-3B7V1N",
+      "situation": "The recipient is a senior citizen applying for a property tax abatement based on income (Ref: TAX-ABT-2023-301). The agent sends requests for proof of income and a census form, with deadlines. The latest email confirms that the application has been approved for a 15% reduction for the fiscal year 2024 and sends a breakdown of the adjusted tax bill."
+    }
+  ]
+}

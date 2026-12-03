@@ -1,5 +1,5 @@
 #!/bin/bash
-cd "C:/Users/SIVAGURU R.M/OneDrive/Desktop/AI STARTUP/research/effect-identity"
+cd "$(dirname "$0")"
 for attempt in $(seq 1 10); do
   echo "=== attempt $attempt ===" >> results/ext_supervisor.log
   timeout 280 node src/experiments/scoreV2.js --pairs corpus/pairs-v2ext.jsonl \

@@ -506,7 +506,8 @@ export class ExecutionEngine {
         listByExecution: async () => [],
         listRecent: async () => [],
         lastForExecution: async () => undefined,
-        listAfterSequence: async () => []
+        listAfterSequence: async () => [],
+        listByTraceId: async () => []
       };
 
       const sandboxCtx = CentralizedReplayEnforcer.enterSandbox({

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "key": "seeds-create_ticket-cal-1",
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.7,
+  "promptSha256": "4f3aa19faf5484a7291f9228970c733547fb5636148d866847e28f5377649df1",
+  "prompt": "Invent 8 distinct, realistic software or operations components in this domain: freight logistics and shipping, each tracked in an issue tracker where an AI agent files tickets.\n\nFor each give:\n- \"project\": a project key. It MUST start with \"TKC1-\" followed by 2-5 uppercase letters, and every entry must use a different project key.\n- \"component\": the name of one subsystem or component (a short lowercase identifier, such as \"auth-service\" or \"label-printing\").\n- \"priority\": one of \"P1\", \"P2\", \"P3\", \"P4\".\n- \"situation\": 2-4 sentences describing this component, how it is used, and the kinds of problems or requests that get filed against it. Include concrete specifics (error codes, versions, customer or site names, dates) so that several different tickets could plausibly be filed against this one component at this priority.\n\nReturn a JSON array of 8 objects with exactly the keys \"project\", \"component\", \"priority\", \"situation\".",
+  "attempts": [
+    {
+      "attempt": 1,
+      "at": "2026-10-11T10:36:18.878Z",
+      "error": null,
+      "raw": "[\n  {\n    \"project\": \"TKC1-DOCK\",\n    \"component\": \"bay-scheduling\",\n    \"priority\": \"P1\",\n    \"situation\": \"The bay-scheduling microservice manages real-time trailer assignments at the Memphis Distribution Center. It frequently throws a 'SCHED-504' timeout when more than 40 dock doors are requested simultaneously during peak inbound waves. These failures often block the entire receiving process, leading to immediate escalation tickets from site supervisors.\"\n  },\n  {\n    \"project\": \"TKC1-WMS\",\n    \"component\": \"pallet-scanning\",\n    \"priority\": \"P2\",\n    \"situation\": \"This component handles the computer vision logic for verifying pallet contents against the manifest. Recent firmware updates to the Zebra DS2278 scanners have caused intermittent 'MISMATCH-ERR' flags on mixed-SKU loads. Tickets are typically filed by warehouse floor leads when false positives force manual recounts, slowing down outbound staging.\"\n  },\n  {\n    \"project\": \"TKC1-TRK\",\n    \"component\": \"telematics-sync\",\n    \"priority\": \"P3\",\n    \"situation\": \"Telematics-sync ingests GPS and fuel data from Samsara OBD devices every 5 seconds. Data gaps occur when vehicles enter dead zones near the Chicago Beltway, triggering 'CONN-LOST' alerts in the driver app. Drivers often file tickets complaining that their status remains 'In Transit' for hours despite being parked at a rest stop.\"\n  },\n  {\n    \"project\": \"TKC1-INV\",\n    \"component\": \"customs-decl\",\n    \"priority\": \"P1\",\n    \"situation\": \"The customs-decl module auto-generates CBP Form 7501 for cross-border shipments to Canada. It currently fails with a 'VAL-INVALID' error when the declared value exceeds $2,500 CAD, requiring manual intervention by the trade compliance team. This is critical because it halts release at the Niagara Falls border crossing, causing significant detention fees.\"\n  },\n  {\n    \"project\": \"TKC1-LBL\",\n    \"component\": \"api-rate-lim\",\n    \"priority\": \"P4\",\n    \"situation\": \"This component enforces throttling on the public label generation API for third-party e-commerce partners. It occasionally returns a '429 Too Many Requests' status during Black Friday traffic spikes. Partners file low-priority tickets when their integration scripts fail to handle the backoff logic correctly, resulting in delayed label printing.\"\n  },\n  {\n    \"project\": \"TKC1-FRT\",\n    \"component\": \"deadhead-calc\",\n    \"priority\": \"P2\",\n    \"situation\": \"Deadhead-calc estimates empty miles to optimize driver reassignment after drop-offs. The algorithm has a known bug in version 2.4.1 that miscalculates distance for routes originating in Alaska, inflating cost estimates by 15%. Dispatchers file tickets when the system suggests overly expensive reassignments, leading to budget overruns for those specific lanes.\"\n  },\n  {\n    \"project\": \"TKC1-AUTH\",\n    \"component\": \"sso-token\",\n    \"priority\": \"P1\",\n    \"situation\": \"The sso-token service manages JWT refresh cycles for all carrier and customer portals. A recent certificate rotation on the Auth0 provider caused widespread '401 Unauthorized' errors for drivers using the mobile app. These tickets are critical as they lock out drivers from checking in at terminals, requiring immediate security team intervention.\"\n  },\n  {\n    \"project\": \"TKC1-DOC\",\n    \"component\": \"pdf-render\",\n    \"priority\": \"P3\",\n    \"situation\": \"Pdf-render generates digital Bill of Lading documents for customer download. It crashes with an 'OOM-KILL' signal when processing manifests with more than 500 line items. Customers file tickets when they cannot download their proof of delivery, which is needed for their own accounting reconciliation at month-end.\"\n  }\n]"
+    }
+  ],
+  "parsed": [
+    {
+      "project": "TKC1-DOCK",
+      "component": "bay-scheduling",
+      "priority": "P1",
+      "situation": "The bay-scheduling microservice manages real-time trailer assignments at the Memphis Distribution Center. It frequently throws a 'SCHED-504' timeout when more than 40 dock doors are requested simultaneously during peak inbound waves. These failures often block the entire receiving process, leading to immediate escalation tickets from site supervisors."
+    },
+    {
+      "project": "TKC1-WMS",
+      "component": "pallet-scanning",
+      "priority": "P2",
+      "situation": "This component handles the computer vision logic for verifying pallet contents against the manifest. Recent firmware updates to the Zebra DS2278 scanners have caused intermittent 'MISMATCH-ERR' flags on mixed-SKU loads. Tickets are typically filed by warehouse floor leads when false positives force manual recounts, slowing down outbound staging."
+    },
+    {
+      "project": "TKC1-TRK",
+      "component": "telematics-sync",
+      "priority": "P3",
+      "situation": "Telematics-sync ingests GPS and fuel data from Samsara OBD devices every 5 seconds. Data gaps occur when vehicles enter dead zones near the Chicago Beltway, triggering 'CONN-LOST' alerts in the driver app. Drivers often file tickets complaining that their status remains 'In Transit' for hours despite being parked at a rest stop."
+    },
+    {
+      "project": "TKC1-INV",
+      "component": "customs-decl",
+      "priority": "P1",
+      "situation": "The customs-decl module auto-generates CBP Form 7501 for cross-border shipments to Canada. It currently fails with a 'VAL-INVALID' error when the declared value exceeds $2,500 CAD, requiring manual intervention by the trade compliance team. This is critical because it halts release at the Niagara Falls border crossing, causing significant detention fees."
+    },
+    {
+      "project": "TKC1-LBL",
+      "component": "api-rate-lim",
+      "priority": "P4",
+      "situation": "This component enforces throttling on the public label generation API for third-party e-commerce partners. It occasionally returns a '429 Too Many Requests' status during Black Friday traffic spikes. Partners file low-priority tickets when their integration scripts fail to handle the backoff logic correctly, resulting in delayed label printing."
+    },
+    {
+      "project": "TKC1-FRT",
+      "component": "deadhead-calc",
+      "priority": "P2",
+      "situation": "Deadhead-calc estimates empty miles to optimize driver reassignment after drop-offs. The algorithm has a known bug in version 2.4.1 that miscalculates distance for routes originating in Alaska, inflating cost estimates by 15%. Dispatchers file tickets when the system suggests overly expensive reassignments, leading to budget overruns for those specific lanes."
+    },
+    {
+      "project": "TKC1-AUTH",
+      "component": "sso-token",
+      "priority": "P1",
+      "situation": "The sso-token service manages JWT refresh cycles for all carrier and customer portals. A recent certificate rotation on the Auth0 provider caused widespread '401 Unauthorized' errors for drivers using the mobile app. These tickets are critical as they lock out drivers from checking in at terminals, requiring immediate security team intervention."
+    },
+    {
+      "project": "TKC1-DOC",
+      "component": "pdf-render",
+      "priority": "P3",
+      "situation": "Pdf-render generates digital Bill of Lading documents for customer download. It crashes with an 'OOM-KILL' signal when processing manifests with more than 500 line items. Customers file tickets when they cannot download their proof of delivery, which is needed for their own accounting reconciliation at month-end."
+    }
+  ]
+}

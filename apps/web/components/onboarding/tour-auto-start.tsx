@@ -15,6 +15,7 @@ import { useTour } from "./tour-provider";
 export function TourAutoStart({ surface, delayMs = 350 }: { surface: TourSurface; delayMs?: number }) {
   const { maybeAutoStart } = useTour();
   useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search.includes("notour=1")) return;
     const id = window.setTimeout(() => maybeAutoStart(surface), delayMs);
     return () => window.clearTimeout(id);
   }, [surface, delayMs, maybeAutoStart]);

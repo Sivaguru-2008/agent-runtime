@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Baseline and ablation matrix (primary judge, $\alpha=0.05$). Each row is calibrated on its own jurisdiction.}\label{tab:s7a}
+\caption{Baseline and ablation matrix (primary judge, $\alpha=0.05$). Each row is calibrated on its own jurisdiction. For B11 and B12 at $m=5$, evaluation is over the corpus test pairs ($m=1$ candidates per request); B11 (naive) maintains its pairwise threshold of 0.80 regardless of $m$ and is therefore numerically identical to $m=1$ by construction, whereas B12 (corrected) tightens to 0.95 at $m=5$ and drops deduplication to 22.1\%, demonstrating the multiplicity cost on identical inputs.}\label{tab:s7a}
 %% Scale down only when the natural width exceeds the text block.
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{@{}lrrlll@{}}
