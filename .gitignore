@@ -82,3 +82,6 @@ texput.log
 
 # Env helper text file (contains local-only DB config)
 apps/api/.env.txt
+
+# Dense-embedding vector cache (pair scores are committed instead)
+research/effect-identity/corpus/embedding-cache/

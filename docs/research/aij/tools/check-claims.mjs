@@ -85,6 +85,22 @@ const CLAIMS = [
       ["live: threshold", `$\\thi=${lv.thresholds.tHi.toFixed(2)}$`, ["sections/results.tex"]],
     ];
   })(),
+  // Dense-embedding baseline (results/embedding_baseline.json); TMLR text only.
+  ...(() => {
+    if (!TMLR) return [];
+    const eb = J("embedding_baseline.json");
+    const thr = (c) => Number(eb.configs[c].calibration.tHi).toFixed(3);
+    const med = (c) => Number(eb.categoryMedians[c]).toFixed(3);
+    return [
+      ["embedding: AUC", `AUC ${eb.separation.aucTest.toFixed(3)}`, []],
+      ["embedding: layered threshold", `& 142 & ${thr("embed-layered")} &`, []],
+      ["embedding: conformal threshold", `threshold rises to ${thr("embed-conformal")}`, []],
+      ["embedding: near-miss median", `(median cosine ${med("D1_near_miss")})`, []],
+      ["embedding: repeat median", `legitimate repeat (${med("D2_legit_repeat")})`, []],
+      ["embedding: paraphrase median", `reworded duplicate (${med("S2_paraphrase")})`, []],
+      ["embedding: one pair above canonical", eb.configs["embed-layered"].overall.dedup.successes - 34 === 1 ? "one pair more than canonical keys" : "EMBEDDING CLAIM FALSE", []],
+    ];
+  })(),
   // §8.2(vi) run-to-run spread over full scorings (results/scoring_stability.json).
   ...(() => {
     const rs = J("scoring_stability.json").runSpread;

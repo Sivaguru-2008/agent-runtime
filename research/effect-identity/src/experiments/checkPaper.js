@@ -52,6 +52,8 @@ const RESULT_FILES = [
   "live_agent_traces.json",
   // TMLR audit: calibration-conditional (PAC-style) threshold on the nominal split.
   "pac_threshold.json",
+  // TMLR revision: dense-embedding scorer (gemini-embedding-001) through the judge pipeline.
+  "embedding_baseline.json",
   // TMLR revision: post-hoc fourth judge from another lab and provider, and
   // Experiment 3 (realistic payment schemas).
   "cross_provider.json", "exp3_payment_schemas.json", "residual_calibration_exp2.json",
